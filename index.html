@@ -260,19 +260,86 @@ button{cursor:pointer}
  padding:7px 10px;border-radius:10px;margin:4px 4px 0 0;font-size:13px
 }
 
-/* Новый раздел «Гид» */
-.guide-intro{
- background:var(--card);border:1px solid var(--border);
- border-radius:20px;padding:16px;margin-bottom:15px;
- color:var(--muted);line-height:1.5;font-size:14px
+/* Обновлённый раздел «Гид» */
+.guide-hero{
+ position:relative;overflow:hidden;display:flex;align-items:center;
+ min-height:154px;padding:21px;border-radius:23px;
+ background:linear-gradient(135deg,var(--card),var(--card2));
+ border:1px solid var(--border);margin-bottom:20px
+}
+.guide-hero-copy{position:relative;z-index:1;max-width:76%}
+.guide-hero-kicker{
+ display:inline-flex;align-items:center;gap:6px;
+ color:var(--accent);font-size:11px;font-weight:750;
+ letter-spacing:1px;text-transform:uppercase;margin-bottom:9px
+}
+.guide-hero h2{font-size:24px;line-height:1.15;letter-spacing:-.7px;margin:0 0 8px}
+.guide-hero p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+.guide-hero-art{
+ position:absolute;right:13px;bottom:8px;font-size:76px;
+ opacity:.8;transform:rotate(-9deg);filter:drop-shadow(0 7px 8px #00000010)
+}
+.guide-search-wrap{position:relative;margin-bottom:20px}
+.guide-search-icon{
+ position:absolute;left:15px;top:50%;transform:translateY(-50%);
+ color:var(--muted);font-size:19px;pointer-events:none
 }
 .guide-search{
- width:100%;padding:14px 15px;border:1px solid var(--border);
- border-radius:14px;background:var(--surface);color:var(--text);
- margin-bottom:13px;outline:none
+ width:100%;padding:14px 15px 14px 43px;
+ border:1px solid var(--border);border-radius:15px;
+ background:var(--surface);color:var(--text);outline:none
 }
+.guide-search:focus{border-color:var(--accent)}
+.guide-section{margin-top:23px}
+.guide-section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:8px;margin:0 3px 12px
+}
+.guide-section-head h2{font-size:18px;letter-spacing:-.3px;margin:0}
+.guide-section-head button{
+ border:0;background:none;color:var(--accent);
+ font-size:12px;font-weight:650;padding:5px
+}
+.guide-topics{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px
+}
+.guide-topic{
+ display:flex;align-items:center;gap:10px;min-width:0;
+ padding:12px 10px;border:1px solid var(--border);
+ border-radius:16px;background:var(--surface);color:var(--text);
+ text-align:left;box-shadow:var(--shadow)
+}
+.guide-topic:active{transform:scale(.98)}
+.guide-topic-icon{
+ width:39px;height:39px;flex-shrink:0;display:flex;
+ align-items:center;justify-content:center;border-radius:13px;
+ background:var(--card);font-size:21px
+}
+.guide-topic-copy{min-width:0}
+.guide-topic-copy strong{display:block;font-size:13px}
+.guide-topic-copy small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.guide-featured{
+ display:flex;gap:13px;align-items:center;padding:14px;
+ background:var(--card);border:1px solid var(--border);
+ border-radius:19px;box-shadow:var(--shadow);cursor:pointer
+}
+.guide-featured-art{
+ width:76px;height:86px;flex-shrink:0;border-radius:15px;
+ display:flex;align-items:center;justify-content:center;
+ background:var(--surface);font-size:37px
+}
+.guide-featured-copy{flex:1;min-width:0}
+.guide-featured-label{
+ display:inline-block;color:var(--accent);font-size:10px;
+ font-weight:750;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px
+}
+.guide-featured-copy strong{display:block;font-size:14px;line-height:1.35}
+.guide-featured-copy p{font-size:11px;color:var(--muted);line-height:1.4;margin:5px 0 8px}
+.guide-meta-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.guide-meta{font-size:10px;color:var(--muted)}
+.guide-dot{width:3px;height:3px;border-radius:50%;background:var(--ordinary)}
 .guide-categories{
- display:flex;gap:7px;overflow-x:auto;padding:2px 1px 12px;
+ display:flex;gap:7px;overflow-x:auto;padding:2px 1px 10px;
  scrollbar-width:none
 }
 .guide-categories::-webkit-scrollbar{display:none}
@@ -285,8 +352,7 @@ button{cursor:pointer}
  background:var(--accent);border-color:var(--accent);color:white
 }
 .guide-filter-row{
- display:flex;justify-content:space-between;align-items:center;
- gap:8px;margin:5px 2px 13px;flex-wrap:wrap
+ display:flex;align-items:center;gap:8px;margin:7px 2px 13px
 }
 .guide-filter{
  border:1px solid var(--border);background:var(--surface);
@@ -295,34 +361,56 @@ button{cursor:pointer}
 .guide-filter.active{
  background:var(--card);color:var(--accent);border-color:var(--accent)
 }
-.guide-count{font-size:12px;color:var(--muted)}
-.guide-list{display:grid;gap:11px}
+.guide-count{font-size:11px;color:var(--muted);margin-left:auto}
+.guide-list{display:grid;gap:10px}
 .guide-card{
- display:flex;gap:13px;align-items:center;
+ display:flex;gap:11px;align-items:center;
  background:var(--surface);border:1px solid var(--border);
- border-radius:19px;padding:13px;box-shadow:var(--shadow);
+ border-radius:18px;padding:12px;box-shadow:var(--shadow);
  cursor:pointer;min-width:0
 }
 .guide-cover{
- width:63px;height:63px;flex-shrink:0;border-radius:16px;
+ width:58px;height:62px;flex-shrink:0;border-radius:15px;
  display:flex;align-items:center;justify-content:center;
- background:var(--card);color:var(--accent);font-size:25px
+ background:var(--card);font-size:26px
 }
 .guide-card-main{flex:1;min-width:0}
-.guide-card-main strong{display:block;font-size:15px;line-height:1.35}
+.guide-card-main strong{display:block;font-size:13px;line-height:1.35}
 .guide-card-main p{
- color:var(--muted);font-size:12px;line-height:1.4;
+ color:var(--muted);font-size:11px;line-height:1.4;
  margin:5px 0 7px
 }
-.guide-meta{font-size:11px;color:var(--accent);font-weight:650}
+.guide-card-bottom{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.guide-badge{
+ background:var(--card2);color:var(--accent);
+ border-radius:7px;padding:4px 7px;font-size:10px;font-weight:650
+}
+.guide-new{
+ background:#e9d8d9;color:#875b61;border-radius:7px;
+ padding:4px 7px;font-size:9px;font-weight:750
+}
+.dark .guide-new{background:#59434a;color:#f0cbd0}
 .guide-favorite{
  flex-shrink:0;border:0;background:transparent;
- color:var(--accent);font-size:24px;padding:5px
+ color:var(--accent);font-size:23px;padding:5px
 }
 .guide-empty{
- text-align:center;color:var(--muted);padding:30px 12px;
- background:var(--card);border-radius:18px
+ text-align:center;color:var(--muted);padding:27px 12px;
+ background:var(--card);border-radius:18px;line-height:1.5
 }
+.guide-empty p{font-size:12px;margin:7px 0 0}
+.guide-important{
+ display:flex;gap:11px;align-items:flex-start;
+ padding:14px;border:1px solid var(--border);
+ border-radius:17px;background:var(--card);margin-top:22px
+}
+.guide-important-icon{
+ width:33px;height:33px;flex-shrink:0;border-radius:11px;
+ display:flex;align-items:center;justify-content:center;
+ background:var(--surface);color:var(--accent);font-size:18px
+}
+.guide-important strong{display:block;font-size:13px;margin-bottom:5px}
+.guide-important p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}
 .guide-article-body{font-size:14px;line-height:1.7;color:var(--text)}
 .guide-article-body p{margin:0 0 13px}
 .guide-article-note{
@@ -330,7 +418,6 @@ button{cursor:pointer}
  border-radius:14px;padding:12px;margin-top:16px;
  font-size:12px;line-height:1.5;color:var(--muted)
 }
-
 @media(max-width:370px){
  .app{padding-left:12px;padding-right:12px}
  .pets-grid{gap:9px}.pet-photo{height:155px}
@@ -339,8 +426,11 @@ button{cursor:pointer}
  .calendar-day{min-height:39px}
  .nav-item{font-size:9px;gap:3px}
  .nav-icon,.nav-icon svg{width:22px;height:22px}
- .guide-cover{width:55px;height:55px}
- .guide-card{gap:9px;padding:10px}
+ .guide-topic{padding:10px 8px;gap:7px}
+ .guide-topic-icon{width:34px;height:34px;font-size:18px}
+ .guide-featured-art{width:65px;height:76px}
+ .guide-card{gap:8px;padding:10px}
+ .guide-cover{width:51px;height:56px}
 }
 @media(min-width:700px){
  .app{padding-top:28px}
@@ -438,22 +528,52 @@ button{cursor:pointer}
 </section>
 
 <section class="page" id="guidePage">
- <h1 class="page-title">Гид</h1>
- <div class="guide-intro">
-  Полезные статьи, рекомендации и инструкции
-  для заботы о питомцах. Выбирай категорию, ищи нужную
-  информацию и сохраняй понравившиеся материалы в избранное.
+ <div class="guide-hero">
+  <div class="guide-hero-copy">
+   <div class="guide-hero-kicker">Claw Mobile · База знаний</div>
+   <h2>Гид по заботе<br>о питомцах</h2>
+   <p>Полезные советы и понятные инструкции для счастливой жизни рядом.</p>
+  </div>
+  <div class="guide-hero-art">📖</div>
  </div>
- <input class="guide-search" id="guideSearch"
-  placeholder="⌕ Поиск по статьям..."
-  oninput="renderGuide()">
- <div class="guide-categories" id="guideCategories"></div>
- <div class="guide-filter-row">
-  <button class="guide-filter active" id="guideAllFilter" onclick="showGuideAll()">Все статьи</button>
-  <button class="guide-filter" id="guideFavFilter" onclick="showGuideFavorites()">♡ Избранное</button>
-  <span class="guide-count" id="guideCount"></span>
+ <div class="guide-search-wrap">
+  <span class="guide-search-icon">⌕</span>
+  <input class="guide-search" id="guideSearch"
+   placeholder="Найти статью или совет..."
+   oninput="renderGuide()">
  </div>
- <div class="guide-list" id="guideList"></div>
+ <section class="guide-section">
+  <div class="guide-section-head">
+   <h2>Популярные темы</h2>
+  </div>
+  <div class="guide-topics" id="guideTopics"></div>
+ </section>
+ <section class="guide-section" id="guideFeaturedSection">
+  <div class="guide-section-head">
+   <h2>Рекомендуем прочитать</h2>
+  </div>
+  <div id="guideFeatured"></div>
+ </section>
+ <section class="guide-section">
+  <div class="guide-section-head">
+   <h2>Библиотека статей</h2>
+   <button onclick="showGuideFavorites()">Избранное ♥</button>
+  </div>
+  <div class="guide-categories" id="guideCategories"></div>
+  <div class="guide-filter-row">
+   <button class="guide-filter active" id="guideAllFilter" onclick="showGuideAll()">Все статьи</button>
+   <button class="guide-filter" id="guideFavFilter" onclick="showGuideFavorites()">♡ Избранное</button>
+   <span class="guide-count" id="guideCount"></span>
+  </div>
+  <div class="guide-list" id="guideList"></div>
+ </section>
+ <div class="guide-important">
+  <div class="guide-important-icon">✦</div>
+  <div>
+   <strong>Важно знать</strong>
+   <p>Статьи помогают разобраться в основах ухода, но не заменяют осмотр и рекомендации ветеринарного врача. При тревожных симптомах не откладывай обращение к специалисту.</p>
+  </div>
+ </div>
 </section>
 
 <section class="page" id="expensesPage">
@@ -579,7 +699,7 @@ function readImage(file){
   const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);
  });
 }
-  /* Питомцы */
+ /* Питомцы */
 function openPetForm(){
  openModal('Новый питомец',`
  <form onsubmit="addPet(event)">
@@ -661,7 +781,7 @@ async function saveHeroPhoto(){
 }
 function removeHeroPhoto(){localStorage.removeItem('clawHeroPhoto');applyHeroPhoto()}
 
-/* Категории событий — SVG вместо эмодзи */
+/* Категории событий */
 const categoryGroups=[
  {name:'Здоровье',icon:'medical',items:['Ветеринар','Прививки']},
  {name:'Лечение',icon:'pill',items:['Лекарства','Обработка от паразитов']},
@@ -670,7 +790,6 @@ const categoryGroups=[
  {name:'Активность',icon:'pawIcon',items:['Прогулка','Тренировка']},
  {name:'Другое',icon:'plus',items:['Другое']}
 ];
-
 iconSVG.pill=`<svg class="category-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.9 14.9 9.2-9.2a4.2 4.2 0 0 1 5.9 5.9l-9.2 9.2a4.2 4.2 0 0 1-5.9-5.9Z"/><path d="m8 12 6 6"/></svg>`;
 iconSVG.syringe=`<svg class="category-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5M12 7l5 5M3 21l8-8M7 17l-2-2M5 19l-2-2M14 3l7 7M10 9l5 5M8 11l5 5"/></svg>`;
 iconSVG.medical=`<svg class="category-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/><path d="M12 9v6M9 12h6"/></svg>`;
@@ -684,20 +803,8 @@ iconSVG.plus=`<svg class="category-svg" viewBox="0 0 24 24" fill="none" stroke="
 const weekdays=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 function groupForCategory(cat){return categoryGroups.find(g=>g.items.includes(cat))?.name||'Другое'}
 function categoryIcon(cat){
- const icons={
-  'Ветеринар':'medical',
-  'Прививки':'syringe',
-  'Лекарства':'pill',
-  'Обработка от паразитов':'pill',
-  'Другое питание':'bowl',
-  'Купание':'drops',
-  'Груминг':'brush',
-  'Прогулка':'pawIcon',
-  'Тренировка':'activity',
-  'Другое':'plus'
- };
- const key=icons[cat]||'pawIcon';
- return iconSVG[key];
+ const icons={'Ветеринар':'medical','Прививки':'syringe','Лекарства':'pill','Обработка от паразитов':'pill','Другое питание':'bowl','Купание':'drops','Груминг':'brush','Прогулка':'pawIcon','Тренировка':'activity','Другое':'plus'};
+ return iconSVG[icons[cat]||'pawIcon'];
 }
 function showCareTab(tab){
  careTab=tab;
@@ -707,7 +814,7 @@ function showCareTab(tab){
  $('historyTab').classList.toggle('active',tab==='history');
  if(tab==='history')renderHistory();else renderCare();
 }
- function fillPetFilters(){
+function fillPetFilters(){
  ['petFilter','historyPetFilter'].forEach(id=>{
   const el=$(id),old=el.value||'all';
   el.innerHTML='<option value="all">Все питомцы</option>'+pets.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join('');
@@ -763,8 +870,7 @@ function chooseCategoryGroup(name){
  toggleCustomCategory();
 }
 function toggleCustomCategory(){
- const isOther=$('categorySelect').value==='Другое';
- $('customCategory').style.display=isOther?'block':'none';
+ $('customCategory').style.display=$('categorySelect').value==='Другое'?'block':'none';
 }
 function updateRepeatFields(){
  const type=$('repeatType').value;
@@ -772,32 +878,18 @@ function updateRepeatFields(){
  $('weekdayOptions').style.display=type==='weekdays'?'flex':'none';
  $('intervalOptions').style.display=type==='interval'?'block':'none';
 }
- function saveTask(event,id){
+function saveTask(event,id){
  event.preventDefault();const d=new FormData(event.target);
  const type=d.get('repeatType'),category=d.get('category');
  const finalCategory=category==='Другое'?(d.get('customCategory').trim()||'Другое'):category;
- const repeatRule={
-  type,interval:Number(d.get('interval'))||2,unit:d.get('intervalUnit')||'days',
-  weekdays:d.getAll('weekdays').map(Number)
- };
+ const repeatRule={type,interval:Number(d.get('interval'))||2,unit:d.get('intervalUnit')||'days',weekdays:d.getAll('weekdays').map(Number)};
  if(type==='weekdays'&&!repeatRule.weekdays.length){alert('Выбери хотя бы один день недели.');return}
- const obj={
-  id:id||uid(),petId:d.get('petId'),category:finalCategory,
-  title:d.get('title').trim(),date:d.get('date'),time:d.get('time'),
-  notes:d.get('notes').trim(),priority:d.get('priority'),
-  repeatRule,done:false
- };
- if(id){
-  const old=tasks.find(x=>String(x.id)===String(id));
-  if(old){obj.done=old.done;Object.assign(old,obj)}
- }else tasks.push(obj);
+ const obj={id:id||uid(),petId:d.get('petId'),category:finalCategory,title:d.get('title').trim(),date:d.get('date'),time:d.get('time'),notes:d.get('notes').trim(),priority:d.get('priority'),repeatRule,done:false};
+ if(id){const old=tasks.find(x=>String(x.id)===String(id));if(old){obj.done=old.done;Object.assign(old,obj)}}else tasks.push(obj);
  persist();closeModal();render();
 }
 function editTask(id){openTaskForm(id)}
-function deleteTask(id){
- if(!confirm('Удалить это событие?'))return;
- tasks=tasks.filter(t=>String(t.id)!==String(id));persist();render();
-}
+function deleteTask(id){if(!confirm('Удалить это событие?'))return;tasks=tasks.filter(t=>String(t.id)!==String(id));persist();render()}
 function isFeeding(t){return /кормлен|питан/i.test(t.category||'')||/кормлен/i.test(t.title||'')}
 function nextOccurrence(task,afterDate){
  const r=task.repeatRule||{type:task.repeat==='daily'?'daily':'once'};
@@ -806,13 +898,10 @@ function nextOccurrence(task,afterDate){
  let guard=0;
  while(d<=limit&&guard++<5000){
   if(r.type==='daily')d=addDays(d,1);
-  else if(r.type==='weekdays'){
-   d=addDays(d,1);
-   while(!(r.weekdays||[]).includes((dateObj(d).getDay()+6)%7))d=addDays(d,1);
-  }else if(r.type==='weekly')d=addDays(d,7);
-  else if(r.type==='monthly'){
-   const x=dateObj(d);x.setMonth(x.getMonth()+1);d=localDate(x);
-  }else if(r.type==='interval'){
+  else if(r.type==='weekdays'){d=addDays(d,1);while(!(r.weekdays||[]).includes((dateObj(d).getDay()+6)%7))d=addDays(d,1)}
+  else if(r.type==='weekly')d=addDays(d,7);
+  else if(r.type==='monthly'){const x=dateObj(d);x.setMonth(x.getMonth()+1);d=localDate(x)}
+  else if(r.type==='interval'){
    const n=Math.max(1,Number(r.interval)||1);
    if(r.unit==='weeks')d=addDays(d,n*7);
    else if(r.unit==='months'){const x=dateObj(d);x.setMonth(x.getMonth()+n);d=localDate(x)}
@@ -851,12 +940,9 @@ function repeatLabel(t){
 function completeTask(id){
  const t=tasks.find(x=>String(x.id)===String(id));if(!t)return;
  const now=today();
- if(t.priority==='important'&&!isFeeding(t)){
-  history.push({id:uid(),taskId:t.id,petId:t.petId,title:t.title,category:groupForCategory(t.category),detailCategory:t.category,date:now,time:t.time,notes:t.notes||'',priority:t.priority});
- }
+ if(t.priority==='important'&&!isFeeding(t))history.push({id:uid(),taskId:t.id,petId:t.petId,title:t.title,category:groupForCategory(t.category),detailCategory:t.category,date:now,time:t.time,notes:t.notes||'',priority:t.priority});
  const r=t.repeatRule||{type:t.repeat==='daily'?'daily':'once'};
- if(r.type==='once'){t.done=true;t.completedAt=now}
- else{t.date=nextOccurrence(t,now)||addDays(now,1);t.done=false}
+ if(r.type==='once'){t.done=true;t.completedAt=now}else{t.date=nextOccurrence(t,now)||addDays(now,1);t.done=false}
  persist();render();
 }
 function taskMatchesFilters(t){
@@ -866,13 +952,11 @@ function taskMatchesFilters(t){
  if(search&&!`${t.title} ${t.category} ${petName(t.petId)}`.toLowerCase().includes(search))return false;
  return true;
 }
-function eventCard(t,date){
- const overdue=t.priority==='important'&&!t.done&&(t.date||'')<today();
- const done=t.done;
- return `<div class="event ${overdue?'overdue':''}">
+function eventCard(t){
+ const overdue=t.priority==='important'&&!t.done&&(t.date||'')<today(),done=t.done;
+ return `<div class="event">
   <div class="event-icon">${categoryIcon(t.category)}</div>
-  <div class="event-copy">
-   <strong>${safe(t.title||t.category)}</strong>
+  <div class="event-copy"><strong>${safe(t.title||t.category)}</strong>
    <small>${safe(petName(t.petId))} · ${safe(t.time||'Время не указано')} · ${safe(t.category)}</small>
    ${t.repeatRule&&t.repeatRule.type!=='once'?`<small>${repeatLabel(t)} · следующая дата: ${safe(t.date)}</small>`:''}
    ${t.notes?`<small>${safe(t.notes)}</small>`:''}
@@ -888,14 +972,10 @@ function eventCard(t,date){
 }
 function filteredTasks(){return tasks.filter(t=>taskMatchesFilters(t))}
 function renderStats(){
- const month=localDate(new Date()).slice(0,7);
- const done=history.filter(h=>(h.date||'').startsWith(month)).length;
+ const month=today().slice(0,7),done=history.filter(h=>(h.date||'').startsWith(month)).length;
  const pending=tasks.filter(t=>!t.done).length;
  const overdue=tasks.filter(t=>!t.done&&t.priority==='important'&&(t.date||'')<today()).length;
- $('careStats').innerHTML=`
- <div class="stat"><strong>${done}</strong><small>Выполнено за месяц</small></div>
- <div class="stat"><strong>${pending}</strong><small>Ожидает</small></div>
- <div class="stat"><strong>${overdue}</strong><small>Важные просрочены</small></div>`;
+ $('careStats').innerHTML=`<div class="stat"><strong>${done}</strong><small>Выполнено за месяц</small></div><div class="stat"><strong>${pending}</strong><small>Ожидает</small></div><div class="stat"><strong>${overdue}</strong><small>Важные просрочены</small></div>`;
 }
 function renderCalendar(){
  const y=calendarDate.getFullYear(),m=calendarDate.getMonth();
@@ -904,8 +984,7 @@ function renderCalendar(){
  let html=weekdays.map(d=>`<div class="weekday">${d}</div>`).join('');
  for(let i=0;i<offset;i++)html+='<div></div>';
  for(let day=1;day<=days;day++){
-  const date=localDate(new Date(y,m,day,12));
-  const items=filteredTasks().filter(t=>occursOn(t,date));
+  const date=localDate(new Date(y,m,day,12)),items=filteredTasks().filter(t=>occursOn(t,date));
   const dots=items.slice(0,3).map(t=>`<i class="day-dot ${t.priority==='important'?'important':''}"></i>`).join('');
   html+=`<button class="calendar-day ${date===selectedDate?'selected':''} ${date===today()?'today':''}" onclick="selectCalendarDay('${date}')">${day}<span class="day-dots">${dots}</span></button>`;
  }
@@ -913,53 +992,32 @@ function renderCalendar(){
 }
 function changeMonth(n){
  calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+n,1);
- selectedDate=localDate(new Date(calendarDate.getFullYear(),calendarDate.getMonth(),1));
- renderCare();
+ selectedDate=localDate(new Date(calendarDate.getFullYear(),calendarDate.getMonth(),1));renderCare();
 }
 function selectCalendarDay(date){selectedDate=date;renderCare()}
 function renderSelectedDay(){
  const d=dateObj(selectedDate);
  $('selectedDayTitle').textContent=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',weekday:'long'}).format(d);
  const list=filteredTasks().filter(t=>occursOn(t,selectedDate)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
- $('selectedDayEvents').innerHTML=list.length?list.map(t=>eventCard(t,selectedDate)).join():
- `<div class="empty-care"><div class="illustration">🐾</div><b>Пока нет запланированных событий</b><p>На этот день ничего не запланировано.</p><button class="primary" onclick="openTaskForm()">＋ Добавить событие</button></div>`;
+ $('selectedDayEvents').innerHTML=list.length?list.map(eventCard).join():`<div class="empty-care"><div class="illustration">🐾</div><b>Пока нет запланированных событий</b><p>На этот день ничего не запланировано.</p><button class="primary" onclick="openTaskForm()">＋ Добавить событие</button></div>`;
 }
-function renderCare(){
- fillPetFilters();renderStats();renderCalendar();renderSelectedDay();renderFeeding();
-}
+function renderCare(){fillPetFilters();renderStats();renderCalendar();renderSelectedDay();renderFeeding()}
 function renderHistory(){
  fillPetFilters();
  const pet=$('historyPetFilter').value,cat=$('historyCategoryFilter').value,search=$('historySearch').value.trim().toLowerCase();
  const list=[...history].filter(h=>(pet==='all'||String(h.petId)===pet)&&(cat==='all'||h.category===cat)&&(!search||`${h.title} ${h.detailCategory} ${petName(h.petId)}`.toLowerCase().includes(search))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- $('historyList').innerHTML=list.length?list.map(h=>`
- <div class="event">
-  <div class="event-icon">${categoryIcon(h.detailCategory)}</div>
-  <div class="event-copy"><strong>${safe(h.title)}</strong><small>${safe(petName(h.petId))} · ${safe(h.date)} ${safe(h.time||'')}</small><small>${safe(h.detailCategory||h.category)}</small>${h.notes?`<small>${safe(h.notes)}</small>`:''}</div>
-  <span class="event-tag done">Выполнено</span>
- </div>`).join(''):'<div class="empty-care"><div class="illustration">📖</div><b>История пока пуста</b><p>Здесь будут храниться важные завершённые события.</p></div>';
+ $('historyList').innerHTML=list.length?list.map(h=>`<div class="event"><div class="event-icon">${categoryIcon(h.detailCategory)}</div><div class="event-copy"><strong>${safe(h.title)}</strong><small>${safe(petName(h.petId))} · ${safe(h.date)} ${safe(h.time||'')}</small><small>${safe(h.detailCategory||h.category)}</small>${h.notes?`<small>${safe(h.notes)}</small>`:''}</div><span class="event-tag done">Выполнено</span></div>`).join():'<div class="empty-care"><div class="illustration">📖</div><b>История пока пуста</b><p>Здесь будут храниться важные завершённые события.</p></div>';
 }
- /* Простое расписание кормления: только время, без журнала каждого кормления */
 function renderFeeding(){
  $('feedingSchedules').innerHTML=pets.length?pets.map(p=>{
   const times=(feeding[p.id]||[]).slice().sort();
-  return `<div class="feeding-card">
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-    <strong>${safe(p.name)}</strong>
-    <button class="small-btn" onclick="manageFeeding('${safe(p.id)}')">Настроить</button>
-   </div>
-   <div style="margin-top:6px;color:var(--muted);font-size:12px">Ежедневно</div>
-   ${times.length?times.map(t=>`<span class="time-chip">${safe(t)}</span>`).join(''):'<div style="color:var(--muted);font-size:13px;margin-top:8px">Время кормления пока не задано.</div>'}
-  </div>`;
- }).join(''):'<div class="empty">Сначала добавь питомца.</div>';
+  return `<div class="feeding-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${safe(p.name)}</strong><button class="small-btn" onclick="manageFeeding('${safe(p.id)}')">Настроить</button></div><div style="margin-top:6px;color:var(--muted);font-size:12px">Ежедневно</div>${times.length?times.map(t=>`<span class="time-chip">${safe(t)}</span>`).join(''):'<div style="color:var(--muted);font-size:13px;margin-top:8px">Время кормления пока не задано.</div>'}</div>`;
+ }).join():'<div class="empty">Сначала добавь питомца.</div>';
 }
 function manageFeeding(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const times=feeding[id]||[];
- openModal('Кормление · '+p.name,`
-  <p style="color:var(--muted);font-size:13px">Ежедневное расписание. Добавляй удобное время — все часы будут находиться в одной карточке.</p>
-  <div id="feedingTimeList">${times.slice().sort().map(t=>`<div class="event"><div class="event-copy"><strong>${safe(t)}</strong></div><button class="icon-action" onclick="removeFeedingTime('${safe(id)}','${safe(t)}')">×</button></div>`).join('')||'<div class="empty">Время ещё не добавлено.</div>'}</div>
-  <label class="form-field"><span>Новое время</span><input type="time" id="newFeedingTime"></label>
-  <button class="primary" onclick="addFeedingTime('${safe(id)}')">＋ Добавить время</button>`);
+ openModal('Кормление · '+p.name,`<p style="color:var(--muted);font-size:13px">Ежедневное расписание. Добавляй удобное время — все часы будут находиться в одной карточке.</p><div id="feedingTimeList">${times.slice().sort().map(t=>`<div class="event"><div class="event-copy"><strong>${safe(t)}</strong></div><button class="icon-action" onclick="removeFeedingTime('${safe(id)}','${safe(t)}')">×</button></div>`).join('')||'<div class="empty">Время ещё не добавлено.</div>'}</div><label class="form-field"><span>Новое время</span><input type="time" id="newFeedingTime"></label><button class="primary" onclick="addFeedingTime('${safe(id)}')">＋ Добавить время</button>`);
 }
 function addFeedingTime(id){
  const time=$('newFeedingTime').value;if(!time){alert('Выбери время.');return}
@@ -967,11 +1025,8 @@ function addFeedingTime(id){
  if(feeding[id].includes(time)){alert('Это время уже добавлено.');return}
  feeding[id].push(time);feeding[id].sort();persist();manageFeeding(id);
 }
-function removeFeedingTime(id,time){
- feeding[id]=(feeding[id]||[]).filter(t=>t!==time);persist();manageFeeding(id);
-}
-
-/* Расходы */
+function removeFeedingTime(id,time){feeding[id]=(feeding[id]||[]).filter(t=>t!==time);persist();manageFeeding(id)}
+ /* Расходы */
 function openExpenseForm(){
  openModal('Новый расход',`
  <form onsubmit="addExpense(event)">
@@ -1029,15 +1084,11 @@ function importData(event){
  };
  reader.readAsText(file);
 }
- /* =====================================================
-   РАЗДЕЛ «ГИД»
-===================================================== */
 
+/* Библиотека статей раздела «Гид» */
 const guideArticles=[
  {
-  id:1,
-  category:'Кошки',
-  icon:'🐈',
+  id:1,category:'Кошки',icon:'🐈',time:'4 мин',isNew:false,
   title:'Как подготовить дом к появлению кошки',
   description:'Что купить заранее и как сделать новое пространство безопасным.',
   body:[
@@ -1055,9 +1106,7 @@ const guideArticles=[
   ]
  },
  {
-  id:2,
-  category:'Собаки',
-  icon:'🐕',
+  id:2,category:'Собаки',icon:'🐕',time:'3 мин',isNew:false,
   title:'Что должно быть в рационе собаки',
   description:'Основные принципы питания и организации режима.',
   body:[
@@ -1072,9 +1121,7 @@ const guideArticles=[
   ]
  },
  {
-  id:3,
-  category:'Грызуны',
-  icon:'🐹',
+  id:3,category:'Грызуны',icon:'🐹',time:'4 мин',isNew:false,
   title:'Безопасный дом для грызунов',
   description:'Клетка, наполнитель, укрытия и ежедневная забота.',
   body:[
@@ -1089,9 +1136,7 @@ const guideArticles=[
   ]
  },
  {
-  id:4,
-  category:'Птицы',
-  icon:'🦜',
+  id:4,category:'Птицы',icon:'🦜',time:'3 мин',isNew:false,
   title:'Уход за птицей и её клеткой',
   description:'Как поддерживать чистоту и комфортную среду.',
   body:[
@@ -1106,9 +1151,7 @@ const guideArticles=[
   ]
  },
  {
-  id:5,
-  category:'Рыбы',
-  icon:'🐠',
+  id:5,category:'Рыбы',icon:'🐠',time:'4 мин',isNew:false,
   title:'Как поддерживать чистоту аквариума',
   description:'Основы ухода за водой и аквариумной средой.',
   body:[
@@ -1124,9 +1167,7 @@ const guideArticles=[
   ]
  },
  {
-  id:6,
-  category:'Рептилии',
-  icon:'🦎',
+  id:6,category:'Рептилии',icon:'🦎',time:'4 мин',isNew:false,
   title:'Комфортный террариум для рептилии',
   description:'Температура, освещение, укрытия и подходящие условия.',
   body:[
@@ -1141,9 +1182,7 @@ const guideArticles=[
   ]
  },
  {
-  id:7,
-  category:'Уход',
-  icon:'🧳',
+  id:7,category:'Уход',icon:'🧳',time:'3 мин',isNew:true,
   title:'Как выбрать переноску для питомца',
   description:'На что обратить внимание перед поездкой.',
   body:[
@@ -1158,9 +1197,7 @@ const guideArticles=[
   ]
  },
  {
-  id:8,
-  category:'Уход',
-  icon:'🩺',
+  id:8,category:'Уход',icon:'🩺',time:'3 мин',isNew:true,
   title:'Ежедневный осмотр питомца',
   description:'Какие изменения в поведении и внешнем виде стоит замечать.',
   body:[
@@ -1176,9 +1213,7 @@ const guideArticles=[
   ]
  },
  {
-  id:9,
-  category:'Уход',
-  icon:'🎾',
+  id:9,category:'Уход',icon:'🎾',time:'3 мин',isNew:true,
   title:'Игры и умственная нагрузка',
   description:'Почему питомцу важно не только отдыхать, но и исследовать мир.',
   body:[
@@ -1193,9 +1228,7 @@ const guideArticles=[
   ]
  },
  {
-  id:10,
-  category:'Уход',
-  icon:'🏡',
+  id:10,category:'Уход',icon:'🏡',time:'3 мин',isNew:true,
   title:'Как помочь питомцу привыкнуть к новому месту',
   description:'Спокойная адаптация без лишнего стресса.',
   body:[
@@ -1209,25 +1242,31 @@ const guideArticles=[
    '• Уделяй внимание, но не навязывай контакт.',
    'Если стресс сохраняется или появляются тревожные симптомы, обсуди ситуацию с ветеринарным врачом.'
   ]
- }
-];
+};
 
 let guideFavorites=read('clawGuideFavorites',[]);
 if(!Array.isArray(guideFavorites))guideFavorites=[];
 let guideCategory='Все';
 let guideFavoritesOnly=false;
-
-const guideCategories=[
- 'Все','Кошки','Собаки','Грызуны',
- 'Птицы','Рыбы','Рептилии','Уход'
+const guideCategories=['Все','Кошки','Собаки','Грызуны','Птицы','Рыбы','Рептилии','Уход'];
+const guideTopicData=[
+ {name:'Кошки',icon:'🐈',subtitle:'Мурлыкающие друзья'},
+ {name:'Собаки',icon:'🐕',subtitle:'Верные компаньоны'},
+ {name:'Грызуны',icon:'🐹',subtitle:'Маленькие питомцы'},
+ {name:'Птицы',icon:'🦜',subtitle:'Пернатые друзья'},
+ {name:'Рыбы',icon:'🐠',subtitle:'Мир аквариума'},
+ {name:'Рептилии',icon:'🦎',subtitle:'Особенный уход'},
+ {name:'Уход',icon:'♡',subtitle:'Здоровье и забота'}
 ];
 
 function showGuideCategory(category){
  guideCategory=category;
+ guideFavoritesOnly=false;
  renderGuide();
 }
 function showGuideAll(){
  guideFavoritesOnly=false;
+ guideCategory='Все';
  renderGuide();
 }
 function showGuideFavorites(){
@@ -1236,34 +1275,26 @@ function showGuideFavorites(){
 }
 function toggleGuideFavorite(id,event){
  if(event)event.stopPropagation();
-
- if(guideFavorites.includes(id)){
-  guideFavorites=guideFavorites.filter(x=>x!==id);
- }else{
-  guideFavorites.push(id);
- }
-
+ if(guideFavorites.includes(id))guideFavorites=guideFavorites.filter(x=>x!==id);
+ else guideFavorites.push(id);
  save('clawGuideFavorites',guideFavorites);
  renderGuide();
 }
 function openGuideArticle(id){
  const article=guideArticles.find(x=>x.id===id);
  if(!article)return;
-
  const body=article.body.map(line=>{
-  if(line.startsWith('•')){
-   return `<p style="padding-left:8px;margin-bottom:7px">${safe(line)}</p>`;
-  }
+  if(line.startsWith('•'))return `<p style="padding-left:8px;margin-bottom:7px">${safe(line)}</p>`;
   return `<p>${safe(line)}</p>`;
  }).join('');
-
  const isFavorite=guideFavorites.includes(article.id);
-
  openModal(article.title,`
-  <div class="guide-meta">${safe(article.category)}</div>
-  <div class="guide-article-body" style="margin-top:15px">
-   ${body}
+  <div class="guide-meta-row">
+   <span class="guide-badge">${safe(article.category)}</span>
+   <span class="guide-dot"></span>
+   <span class="guide-meta">${safe(article.time)} чтения</span>
   </div>
+  <div class="guide-article-body" style="margin-top:17px">${body}</div>
   <div class="guide-article-note">
    Информация в статье носит ознакомительный характер.
    Она не заменяет консультацию ветеринарного врача.
@@ -1276,11 +1307,41 @@ function openGuideArticle(id){
   </button>
  `);
 }
-function renderGuide(){
+ function renderGuide(){
  const categories=$('guideCategories');
  const list=$('guideList');
  if(!categories||!list)return;
 
+ /* Популярные темы */
+ $('guideTopics').innerHTML=guideTopicData.map(topic=>{
+  const count=guideArticles.filter(a=>a.category===topic.name).length;
+  return `<button class="guide-topic" onclick="showGuideCategory('${topic.name}')">
+   <span class="guide-topic-icon">${topic.icon}</span>
+   <span class="guide-topic-copy">
+    <strong>${topic.name}</strong>
+    <small>${count} ${count===1?'статья':'материалов'}</small>
+   </span>
+  </button>`;
+ }).join('');
+
+ /* Рекомендуемая статья */
+ const featured=guideArticles.find(a=>a.id===8);
+ $('guideFeatured').innerHTML=featured?`
+  <article class="guide-featured" onclick="openGuideArticle(${featured.id})">
+   <div class="guide-featured-art">${featured.icon}</div>
+   <div class="guide-featured-copy">
+    <span class="guide-featured-label">Совет редакции</span>
+    <strong>${safe(featured.title)}</strong>
+    <p>${safe(featured.description)}</p>
+    <div class="guide-meta-row">
+     <span class="guide-badge">${safe(featured.category)}</span>
+     <span class="guide-dot"></span>
+     <span class="guide-meta">${safe(featured.time)} чтения</span>
+    </div>
+   </div>
+  </article>`:'';
+
+ /* Категории библиотеки */
  categories.innerHTML=guideCategories.map(category=>`
   <button class="guide-category ${guideCategory===category&&!guideFavoritesOnly?'active':''}"
    onclick="showGuideCategory('${category}')">
@@ -1297,23 +1358,19 @@ function renderGuide(){
   const categoryMatch=guideCategory==='Все'||article.category===guideCategory;
   const favoriteMatch=!guideFavoritesOnly||guideFavorites.includes(article.id);
   const searchText=[
-   article.title,
-   article.description,
-   article.category,
-   ...article.body
+   article.title,article.description,article.category,...article.body
   ].join(' ').toLowerCase();
   const searchMatch=!search||searchText.includes(search);
-
   return categoryMatch&&favoriteMatch&&searchMatch;
  });
 
- $('guideCount').textContent=filtered.length+' статей';
+ $('guideCount').textContent=filtered.length+' из '+guideArticles.length;
 
  if(!filtered.length){
   list.innerHTML=`
    <div class="guide-empty">
     ${guideFavoritesOnly?'В избранном пока нет статей.':'Статьи не найдены.'}
-    <p>Попробуй изменить поиск или категорию.</p>
+    <p>${guideFavoritesOnly?'Сохраняй понравившиеся материалы, нажимая на сердечко.':'Попробуй изменить поисковый запрос или категорию.'}</p>
    </div>`;
   return;
  }
@@ -1324,10 +1381,14 @@ function renderGuide(){
    <div class="guide-card-main">
     <strong>${safe(article.title)}</strong>
     <p>${safe(article.description)}</p>
-    <div class="guide-meta">${safe(article.category)}</div>
+    <div class="guide-card-bottom">
+     <span class="guide-badge">${safe(article.category)}</span>
+     <span class="guide-meta">${safe(article.time)}</span>
+     ${article.isNew?'<span class="guide-new">НОВОЕ</span>':''}
+    </div>
    </div>
    <button class="guide-favorite"
-    aria-label="Добавить в избранное"
+    aria-label="${guideFavorites.includes(article.id)?'Убрать из избранного':'Добавить в избранное'}"
     onclick="toggleGuideFavorite(${article.id},event)">
     ${guideFavorites.includes(article.id)?'♥':'♡'}
    </button>
@@ -1335,9 +1396,13 @@ function renderGuide(){
  `).join('');
 }
 
-/* Общий запуск */
+/* Общий запуск приложения */
 function render(){
- renderPets();renderCare();renderHistory();renderExpenses();renderGuide();
+ renderPets();
+ renderCare();
+ renderHistory();
+ renderExpenses();
+ renderGuide();
 }
 if(localStorage.getItem('clawTheme')==='dark')document.body.classList.add('dark');
 render();
