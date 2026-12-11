@@ -330,6 +330,23 @@ button{cursor:pointer}
  border-radius:14px;padding:12px;margin-top:16px;
  font-size:12px;line-height:1.5;color:var(--muted)
 }
+.guide-important{
+ background:var(--card);border-left:3px solid var(--accent);
+ border-radius:12px;padding:12px 13px;margin:14px 0;
+ font-size:13px;line-height:1.55;color:var(--text)
+}
+.guide-important strong{display:block;margin-bottom:4px;color:var(--accent)}
+.guide-reading-time{font-size:11px;color:var(--muted);margin-top:4px}
+.guide-related{margin-top:18px}
+.guide-related h3{font-size:14px;margin:0 0 9px}
+.guide-related-list{display:grid;gap:7px}
+.guide-related-item{
+ width:100%;display:flex;align-items:center;gap:9px;text-align:left;
+ border:1px solid var(--border);background:var(--surface);
+ color:var(--text);border-radius:12px;padding:10px;font-size:12px
+}
+.guide-related-item span:first-child{font-size:18px}
+.guide-related-item span:last-child{flex:1}
 .guide-tools{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;margin:0 0 15px;box-shadow:var(--shadow)}
 .guide-tools-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .guide-tools-head strong{font-size:15px}.guide-tools-head span{font-size:11px;color:var(--muted)}
@@ -1651,12 +1668,23 @@ function openGuideArticle(id){
   return `<p>${safe(line)}</p>`;
  }).join('');
 
+ const wordCount=article.body.join(' ').trim().split(/\\s+/).filter(Boolean).length;
+ const readingTime=Math.max(1,Math.ceil(wordCount/180));
+ const related=guideArticles
+  .filter(x=>x.id!==article.id&&x.category===article.category)
+  .slice(0,3);
+ const importantText='Советы в этой статье нужно адаптировать под вид, возраст и особенности конкретного питомца. Если есть сомнения или изменения в самочувствии, уточни дальнейшие действия у ветеринарного врача.';
  const isFavorite=guideFavorites.includes(article.id);
 
  openModal(article.title,`
   <div class="guide-meta">${safe(article.category)}</div>
+  <div class="guide-reading-time">◷ Примерно ${readingTime} мин. чтения</div>
   <div class="guide-article-body" style="margin-top:15px">
    ${body}
+  </div>
+  <div class="guide-important">
+   <strong>Важно знать</strong>
+   ${safe(importantText)}
   </div>
   <div class="guide-article-note">
    Информация в статье носит ознакомительный характер.
@@ -1664,6 +1692,14 @@ function openGuideArticle(id){
    При симптомах заболевания, ухудшении самочувствия
    или вопросах о лечении обратись к специалисту.
   </div>
+  ${related.length?`
+   <div class="guide-related">
+    <h3>Читайте также</h3>
+    <div class="guide-related-list">
+     ${related.map(item=>`<button class="guide-related-item" onclick="openGuideArticle(${item.id})"><span>${item.icon}</span><span>${safe(item.title)}</span><span>›</span></button>`).join('')}
+    </div>
+   </div>
+  `:''}
   <button class="primary" style="margin-top:15px;width:100%"
    onclick="toggleGuideFavorite(${article.id});openGuideArticle(${article.id})">
    ${isFavorite?'♥ Убрать из избранного':'♡ Добавить в избранное'}
