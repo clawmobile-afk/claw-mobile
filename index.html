@@ -1022,6 +1022,17 @@ input:disabled,select:disabled,textarea:disabled{
   </div>
  </div>
  <div class="settings-group">
+  <div class="settings-group-title">Уведомления</div>
+  <div class="settings-card">
+   <div class="settings-row">
+    <div class="settings-row-icon">♧</div>
+    <div class="settings-row-copy"><strong>Напоминания об уходе</strong><span id="notificationDescription">Уведомления о событиях в выбранное время.</span></div>
+   </div>
+   <button class="primary" id="notificationPermissionButton" onclick="enableCareNotifications()" style="width:100%;margin-top:12px">Включить уведомления</button>
+   <p style="font-size:11px;line-height:1.5;color:var(--muted);margin:10px 0 0">Уведомления приходят, пока Claw Mobile открыт в браузере. Если время не указано, напоминание срабатывает в 09:00. При закрытом приложении уведомления не отправляются.</p>
+  </div>
+ </div>
+ <div class="settings-group">
   <div class="settings-group-title">Персонализация</div>
   <div class="settings-card">
    <div class="settings-row">
@@ -1691,6 +1702,48 @@ function renderPaletteSettings(){
  });
  const description=$('paletteDescription');
  if(description)description.textContent='Выбрана: '+(paletteNames[palette]||paletteNames.rose)+'.';
+}
+function renderNotificationSettings(){
+ const description=$('notificationDescription'),button=$('notificationPermissionButton');
+ if(!description||!button)return;
+ if(!('Notification' in window)){
+  description.textContent='Этот браузер не поддерживает уведомления.';
+  button.textContent='Недоступно';button.disabled=true;return;
+ }
+ const permission=Notification.permission;
+ description.textContent=permission==='granted'?'Уведомления разрешены. Проверка событий выполняется, пока приложение открыто.':permission==='denied'?'Доступ запрещён в настройках браузера.':'Разреши браузеру показывать уведомления о событиях.';
+ button.textContent=permission==='granted'?'Уведомления включены':permission==='denied'?'Разрешить в настройках браузера':'Включить уведомления';
+ button.disabled=permission==='granted'||permission==='denied';
+}
+async function enableCareNotifications(){
+ if(!('Notification' in window)){alert('Этот браузер не поддерживает уведомления.');renderNotificationSettings();return}
+ try{
+  const permission=await Notification.requestPermission();
+  renderNotificationSettings();
+  if(permission==='granted'){
+   checkCareNotifications();
+   alert('Уведомления включены. Они будут приходить, пока Claw Mobile открыт в браузере.');
+  }else if(permission==='denied'){
+   alert('Доступ запрещён. Его можно изменить в настройках сайта в браузере.');
+  }
+ }catch(e){alert('Не удалось включить уведомления в этом браузере.')}
+}
+function checkCareNotifications(){
+ if(!('Notification' in window)||Notification.permission!=='granted'||document.visibilityState==='hidden')return;
+ const now=new Date(),date=today(),clock=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ tasks.filter(t=>!t.done&&!isFeeding(t)&&occursOn(t,date)).forEach(t=>{
+  const reminderTime=t.time||'09:00';
+  if(reminderTime>clock)return;
+  const key='clawNotified_'+String(t.id)+'_'+date;
+  if(localStorage.getItem(key))return;
+  try{
+   new Notification('Claw Mobile · Напоминание',{
+    body:petName(t.petId)+': '+(t.title||t.category),
+    tag:key
+   });
+   localStorage.setItem(key,'1');
+  }catch(e){}
+ });
 }
 function exportData(){
  const data={pets,tasks,expenses,history,feeding,theme:localStorage.getItem('clawTheme')||'light',heroPhoto:localStorage.getItem('clawHeroPhoto')||'',guideFavorites:read('clawGuideFavorites',[])};
@@ -2508,7 +2561,11 @@ document.body.dataset.palette=Object.prototype.hasOwnProperty.call(paletteNames,
 render();
 renderThemeSettings();
 renderPaletteSettings();
+renderNotificationSettings();
 applyHeroPhoto();
+checkCareNotifications();
+setInterval(checkCareNotifications,30000);
+document.addEventListener("visibilitychange",checkCareNotifications);
 </script>
 </body>
 </html>
