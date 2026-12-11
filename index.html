@@ -650,6 +650,23 @@ button:focus-visible{
 .expense-top-fill{height:100%;background:var(--accent);border-radius:10px}
 @media(max-width:370px){.expense-analytics-card{padding:12px}.expense-chart{gap:4px}.expense-chart-value{font-size:8px}.expense-chart-label{font-size:9px}}
 
+
+/* Месячный бюджет */
+.expense-budget{background:linear-gradient(135deg,var(--surface),var(--card));border:1px solid var(--border);border-radius:18px;padding:15px;margin:14px 0;box-shadow:var(--shadow)}
+.expense-budget-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.expense-budget-head strong{font-size:14px}
+.expense-budget-caption{font-size:11px;color:var(--muted);line-height:1.45}
+.expense-budget-values{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin:13px 0 9px}
+.expense-budget-spent{font-size:23px;font-weight:800;letter-spacing:-.5px}
+.expense-budget-remaining{text-align:right;font-size:12px;color:var(--muted)}
+.expense-budget-remaining strong{display:block;color:var(--text);font-size:14px;margin-top:3px}
+.expense-budget-track{height:9px;border-radius:20px;background:var(--surface);overflow:hidden}
+.expense-budget-fill{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .2s}
+.expense-budget-fill.over{background:#c66f79}
+.expense-budget-status{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4}
+.expense-budget-form{display:flex;gap:8px;margin-top:13px;align-items:center}
+.expense-budget-form input{flex:1;min-width:0;width:100%;padding:11px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text)}
+.expense-budget-form button{white-space:nowrap;padding:11px 13px}
 </style>
 </head>
 <body>
@@ -800,6 +817,15 @@ button:focus-visible{
   <div style="font-size:12px;color:var(--muted)">Потрачено за выбранный месяц</div>
   <div id="expenseCategories" style="margin-top:18px"></div>
  </div>
+
+ <div class="expense-budget">
+  <div class="expense-budget-head"><strong>Мой бюджет на месяц</strong><span style="font-size:18px">🎯</span></div>
+  <div class="expense-budget-caption">Установи лимит и следи, сколько осталось на выбранный месяц.</div>
+  <div class="expense-budget-values"><div><div class="expense-budget-spent" id="expenseBudgetSpent">0 ₽</div><div class="expense-budget-caption">Потрачено из бюджета</div></div><div class="expense-budget-remaining"><span id="expenseBudgetRemainingLabel">Осталось</span><strong id="expenseBudgetRemaining">—</strong></div></div>
+  <div class="expense-budget-track"><div class="expense-budget-fill" id="expenseBudgetFill"></div></div>
+  <div class="expense-budget-status" id="expenseBudgetStatus">Задай месячный лимит, чтобы контролировать расходы.</div>
+  <div class="expense-budget-form"><input id="expenseBudgetInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Например, 5000" aria-label="Бюджет на месяц"><button class="primary" type="button" onclick="saveMonthlyBudget()">Сохранить</button></div>
+ </div>
  <div class="expense-analytics">
   <div class="expense-analytics-card">
    <div class="expense-analytics-title">Сравнение с прошлым месяцем</div>
@@ -890,6 +916,7 @@ const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 let pets=read('clawPets');
 let tasks=read('clawTasks');
 let expenses=read('clawExpenses');
+let monthlyExpenseBudget=Math.max(0,Number(localStorage.getItem('clawMonthlyExpenseBudget'))||0);
 let history=read('clawHistory');
 let feeding=read('clawFeeding',{});
 let careTab='calendar';
@@ -1379,6 +1406,14 @@ function deleteExpense(id){
  expenses=expenses.filter(e=>String(e.id)!==String(id));
  persist();renderExpenses();
 }
+function saveMonthlyBudget(){
+ const input=$('expenseBudgetInput');
+ const value=Math.max(0,Math.floor(Number(input.value)||0));
+ monthlyExpenseBudget=value;
+ if(value>0)localStorage.setItem('clawMonthlyExpenseBudget',String(value));
+ else localStorage.removeItem('clawMonthlyExpenseBudget');
+ renderExpenses();
+}
 function renderExpenses(){
  const total=expenses.reduce((s,e)=>s+(Number(e.amount)||0),0);
  $('totalExpenses').textContent=total.toLocaleString('ru-RU')+' ₽';
@@ -1388,6 +1423,20 @@ function renderExpenses(){
  if(monthInput&&!monthInput.value)monthInput.value=month;
  const monthItems=expenses.filter(e=>(e.date||'').slice(0,7)===month);
  const monthTotal=monthItems.reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+ const budgetInput=$('expenseBudgetInput');
+ if(budgetInput&&document.activeElement!==budgetInput)budgetInput.value=monthlyExpenseBudget||'';
+ $('expenseBudgetSpent').textContent=monthTotal.toLocaleString('ru-RU')+' ₽';
+ const budgetFill=$('expenseBudgetFill'),budgetRemaining=$('expenseBudgetRemaining'),budgetLabel=$('expenseBudgetRemainingLabel'),budgetStatus=$('expenseBudgetStatus');
+ if(monthlyExpenseBudget>0){
+  const remaining=monthlyExpenseBudget-monthTotal,percent=Math.round(monthTotal/monthlyExpenseBudget*100),width=Math.min(100,percent);
+  budgetRemaining.textContent=Math.abs(remaining).toLocaleString('ru-RU')+' ₽';
+  budgetLabel.textContent=remaining>=0?'Осталось':'Сверх бюджета';
+  budgetFill.style.width=width+'%';budgetFill.classList.toggle('over',remaining<0);
+  budgetStatus.textContent=remaining<0?'Лимит превышен на '+Math.abs(remaining).toLocaleString('ru-RU')+' ₽. Можно скорректировать бюджет или расходы.':percent>=85?'Ты уже использовала '+percent+'% бюджета. Осталось '+remaining.toLocaleString('ru-RU')+' ₽.':'Использовано '+percent+'% месячного бюджета.';
+ }else{
+  budgetRemaining.textContent='—';budgetLabel.textContent='Лимит не задан';budgetFill.style.width='0%';budgetFill.classList.remove('over');budgetStatus.textContent='Задай месячный лимит, чтобы контролировать расходы.';
+ }
+
  $('expenseMonthTotal').textContent=monthTotal.toLocaleString('ru-RU')+' ₽';
  const groups={};
  monthItems.forEach(e=>{const key=e.category||'Другое';groups[key]=(groups[key]||0)+(Number(e.amount)||0)});
