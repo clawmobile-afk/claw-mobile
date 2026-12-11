@@ -407,6 +407,23 @@ button{cursor:pointer}
 .guide-check-reset{border:0;background:transparent;color:var(--accent);font-size:12px;padding:9px 0 0}
 
 
+
+/* Цветовые палитры */
+body[data-palette="lavender"]{--bg:#f7f5fb;--surface:#fdfcff;--card:#ebe7f5;--card2:#f2eff8;--text:#302b3b;--muted:#746d83;--accent:#8e83b8;--accent2:#c9c1e2;--border:#ded8eb;--shadow:0 5px 18px #463b650d;--important:#927fb9;--ordinary:#b5aacb}
+body[data-palette="mint"]{--bg:#f3f8f5;--surface:#fbfefc;--card:#e5f0e9;--card2:#edf5f0;--text:#29352f;--muted:#6d7b73;--accent:#729d85;--accent2:#b8d5c3;--border:#d4e5da;--shadow:0 5px 18px #345d430d;--important:#6d9a7e;--ordinary:#a8c4b1}
+body[data-palette="cream"]{--bg:#faf7f0;--surface:#fffdf8;--card:#f1eadb;--card2:#f7f1e6;--text:#383128;--muted:#7b7163;--accent:#aa8758;--accent2:#d9c39e;--border:#e7dcc8;--shadow:0 5px 18px #66502d0d;--important:#a77b48;--ordinary:#c4b08e}
+body.dark[data-palette="lavender"]{--accent:#b9addf;--accent2:#8174a8;--border:#5b536e;--important:#c5b4ed;--ordinary:#a99bc7}
+body.dark[data-palette="mint"]{--accent:#a4d0b4;--accent2:#648c73;--border:#4d6657;--important:#a9d8b8;--ordinary:#91b49d}
+body.dark[data-palette="cream"]{--accent:#dfbd8b;--accent2:#92744d;--border:#695a45;--important:#e2c18f;--ordinary:#b49b76}
+.palette-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.palette-option{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid var(--border);border-radius:13px;background:var(--card2);color:var(--text);font-size:12px;font-weight:650;text-align:left}
+.palette-option.active{border-color:var(--accent);background:var(--card);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.palette-swatch{width:25px;height:25px;border-radius:50%;flex-shrink:0;border:2px solid #ffffffaa;box-shadow:0 0 0 1px #00000012}
+.swatch-rose{background:linear-gradient(135deg,#b98286 0 50%,#f3e7e8 50%)}
+.swatch-lavender{background:linear-gradient(135deg,#8e83b8 0 50%,#ebe7f5 50%)}
+.swatch-mint{background:linear-gradient(135deg,#729d85 0 50%,#e5f0e9 50%)}
+.swatch-cream{background:linear-gradient(135deg,#aa8758 0 50%,#f1eadb 50%)}
+
 /* Настройки */
 .settings-intro{display:flex;align-items:center;gap:13px;padding:17px;margin:0 0 23px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(135deg,var(--card),var(--surface))}
 .settings-intro-icon{width:45px;height:45px;display:grid;place-items:center;flex-shrink:0;border-radius:15px;background:var(--surface);color:var(--accent);font-size:23px}
@@ -986,6 +1003,21 @@ input:disabled,select:disabled,textarea:disabled{
    <div class="theme-options">
     <button class="theme-option" id="themeLight" onclick="setTheme('light')"><span>☀</span> Светлая</button>
     <button class="theme-option" id="themeDark" onclick="setTheme('dark')"><span>☾</span> Тёмная</button>
+   </div>
+  </div>
+ </div>
+ <div class="settings-group">
+  <div class="settings-group-title">Цветовая палитра</div>
+  <div class="settings-card">
+   <div class="settings-row">
+    <div class="settings-row-icon">◉</div>
+    <div class="settings-row-copy"><strong>Цвет приложения</strong><span id="paletteDescription">Выбери оттенки, которые тебе нравятся.</span></div>
+   </div>
+   <div class="palette-options">
+    <button class="palette-option" data-palette-choice="rose" onclick="setPalette('rose')" aria-label="Пудровая палитра"><span class="palette-swatch swatch-rose"></span><span>Пудровая</span></button>
+    <button class="palette-option" data-palette-choice="lavender" onclick="setPalette('lavender')" aria-label="Лавандовая палитра"><span class="palette-swatch swatch-lavender"></span><span>Лавандовая</span></button>
+    <button class="palette-option" data-palette-choice="mint" onclick="setPalette('mint')" aria-label="Мятная палитра"><span class="palette-swatch swatch-mint"></span><span>Мятная</span></button>
+    <button class="palette-option" data-palette-choice="cream" onclick="setPalette('cream')" aria-label="Кремовая палитра"><span class="palette-swatch swatch-cream"></span><span>Кремовая</span></button>
    </div>
   </div>
  </div>
@@ -1642,6 +1674,23 @@ function renderThemeSettings(){
  if(lightButton){lightButton.classList.toggle('active',!dark);lightButton.setAttribute('aria-pressed',String(!dark))}
  if(darkButton){darkButton.classList.toggle('active',dark);darkButton.setAttribute('aria-pressed',String(dark))}
  if(description)description.textContent=dark?'Сейчас включена тёмная тема.':'Сейчас включена светлая тема.';
+}
+const paletteNames={rose:'Пудровая палитра',lavender:'Лавандовая палитра',mint:'Мятная палитра',cream:'Кремовая палитра'};
+function setPalette(palette){
+ if(!Object.prototype.hasOwnProperty.call(paletteNames,palette))return;
+ document.body.dataset.palette=palette;
+ localStorage.setItem('clawPalette',palette);
+ renderPaletteSettings();
+}
+function renderPaletteSettings(){
+ const palette=document.body.dataset.palette||'rose';
+ document.querySelectorAll('[data-palette-choice]').forEach(button=>{
+  const active=button.dataset.paletteChoice===palette;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+ const description=$('paletteDescription');
+ if(description)description.textContent='Выбрана: '+(paletteNames[palette]||paletteNames.rose)+'.';
 }
 function exportData(){
  const data={pets,tasks,expenses,history,feeding,theme:localStorage.getItem('clawTheme')||'light',heroPhoto:localStorage.getItem('clawHeroPhoto')||'',guideFavorites:read('clawGuideFavorites',[])};
@@ -2454,8 +2503,11 @@ function render(){
  renderPets();renderCare();renderHistory();renderExpenses();renderGuide();renderHomeDashboard();
 }
 if(localStorage.getItem('clawTheme')==='dark')document.body.classList.add('dark');
+const savedPalette=localStorage.getItem('clawPalette');
+document.body.dataset.palette=Object.prototype.hasOwnProperty.call(paletteNames,savedPalette)?savedPalette:'rose';
 render();
 renderThemeSettings();
+renderPaletteSettings();
 applyHeroPhoto();
 </script>
 </body>
