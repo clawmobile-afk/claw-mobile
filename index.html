@@ -1317,7 +1317,6 @@ function renderGuide(){
    </div>`;
   return;
  }
-
  list.innerHTML=filtered.map(article=>`
   <article class="guide-card" onclick="openGuideArticle(${article.id})">
    <div class="guide-cover">${article.icon}</div>
@@ -1334,7 +1333,6 @@ function renderGuide(){
   </article>
  `).join('');
 }
-
 /* Общий запуск */
 function render(){
  renderPets();renderCare();renderHistory();renderExpenses();renderGuide();
