@@ -672,6 +672,47 @@ button:focus-visible{
 .expense-budget-form{display:flex;gap:8px;margin-top:13px;align-items:center}
 .expense-budget-form input{flex:1;min-width:0;width:100%;padding:11px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text)}
 .expense-budget-form button{white-space:nowrap;padding:11px 13px}
+
+/* Единая система кнопок */
+button{
+  font-family:inherit;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,
+    box-shadow .16s ease,transform .16s ease,filter .16s ease;
+}
+.primary,.secondary,.small-btn,.care-tab,.category-option,.guide-category,
+.guide-filter,.guide-check-tab,.expense-budget-form button{
+  font-family:inherit;
+  font-weight:600;
+}
+.primary,.secondary,.small-btn,.care-tab{
+  border-radius:13px;
+}
+.primary{
+  min-height:44px;
+  padding:12px 18px;
+}
+.secondary{
+  min-height:42px;
+  padding:10px 15px;
+}
+.small-btn{
+  min-height:36px;
+  padding:8px 11px;
+}
+.care-tab{
+  min-height:42px;
+}
+button:not(.nav-item):not(.icon-btn):not(.favorite):not(.icon-action):not(.close):not(.text-link):not(.home-event-empty button):not(.home-quick button):not(.calendar-head button):not(.guide-memos-head button):not(.guide-memo-actions button):active{
+  transform:translateY(1px) scale(.99);
+}
+button:disabled{
+  opacity:.48;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+
 </style>
 </head>
 <body>
