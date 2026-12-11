@@ -2519,7 +2519,7 @@ function openGuideArticle(id){
    <div class="guide-related">
     <h3>Читайте также</h3>
     <div class="guide-related-list">
-     ${related.map(item=>`<button class="guide-related-item" onclick="openGuideArticle(${item.id})"><span>${guideIcon(({'vet-kit':'medical','new-home':'home','daily-care':'care',travel:'travel'})[item.id])}</span><span>${safe(item.title)}</span><span>›</span></button>`).join('')}
+     ${related.map(item=>`<button class="guide-related-item" onclick="openGuideArticle(${item.id})"><span>${articleGuideIcon(item)}</span><span>${safe(item.title)}</span><span>›</span></button>`).join('')}
     </div>
    </div>
   `:''}
