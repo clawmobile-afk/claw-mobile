@@ -606,6 +606,27 @@ button:focus-visible{
 .home-event-tag{font-size:10px;color:var(--accent);background:var(--card2);padding:6px 7px;border-radius:9px;white-space:nowrap}
 @media(max-width:370px){.home-stat{padding:11px 8px}.home-stat strong{font-size:19px}.home-quick button{min-height:62px}.home-quick button b{font-size:9px}}
 
+/* Карточки питомцев — более выразительная фотография и аккуратные метки */
+.pet-card{border-radius:22px;border:1px solid color-mix(in srgb,var(--border) 80%,transparent);overflow:hidden;background:var(--surface);box-shadow:0 7px 22px #4936380d}
+.pet-photo{height:184px;position:relative;isolation:isolate}
+.pet-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,#21191b28);pointer-events:none;z-index:0}
+.pet-photo .empty{font-size:48px}
+.pet-photo-type{position:absolute;left:10px;bottom:10px;z-index:1;padding:6px 9px;border-radius:10px;background:#fffaf0e8;color:#76565a;font-size:10px;font-weight:750;box-shadow:0 2px 8px #00000012}
+.favorite{z-index:2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:#ffffffbb}
+.favorite.active{background:#fff1f2;color:#c45f75}
+.pet-info{padding:14px 13px 15px}
+.pet-name-row{margin-bottom:9px;align-items:center}
+.pet-info strong{font-size:17px;letter-spacing:-.35px}
+.pet-open{font-size:10px;font-weight:700;white-space:nowrap;color:var(--accent);background:var(--card2);padding:6px 8px;border-radius:9px}
+.pet-chip{border-radius:9px;background:var(--card2);font-size:10px;padding:6px 8px}
+.pet-chip.species{background:var(--card);color:var(--accent)}
+.pet-card-hint{font-size:10px;color:var(--muted);padding:5px 1px}
+.pets-grid.single .pet-photo{height:260px}
+.pets-grid.single .pet-info{padding:16px 17px 18px}
+.pets-grid.single .pet-info strong{font-size:21px}
+.pets-grid.single .pet-photo-type{left:13px;bottom:13px;font-size:11px}
+@media(max-width:370px){.pet-photo{height:158px}.pet-info{padding:11px 10px 12px}.pet-info strong{font-size:15px}.pet-open{font-size:9px;padding:5px 6px}}
+
 </style>
 </head>
 <body>
@@ -892,13 +913,19 @@ async function addPet(event){
 function renderPets(){
  const makeCards=list=>list.map(p=>`
  <article class="pet-card" onclick="openPet('${safe(p.id)}')">
-  <div class="pet-photo">${p.photo?`<img src="${p.photo}" alt="${safe(p.name)}">`:'<div class="empty">🐾</div>'}
+  <div class="pet-photo">
+   ${p.photo?`<img src="${p.photo}" alt="${safe(p.name)}">`:'<div class="empty">🐾</div>'}
+   <span class="pet-photo-type">${safe(p.species||p.type||'Питомец')}</span>
    <button class="favorite ${p.favorite?'active':''}" aria-label="Избранное" onclick="event.stopPropagation();toggleFavorite('${safe(p.id)}')">${p.favorite?'♥':'♡'}</button>
   </div>
-  <div class="pet-info"><div class="pet-name-row"><strong>${safe(p.name)}</strong><span class="pet-open">›</span></div>
-   <div class="pet-meta"><span class="pet-chip species">${safe(p.species||p.type||'Питомец')}</span>
-   ${p.age?`<span class="pet-chip">♡ ${safe(p.age)}</span>`:''}
-   ${p.weight?`<span class="pet-chip">⚖ ${safe(p.weight)}</span>`:''}</div>
+  <div class="pet-info">
+   <div class="pet-name-row"><strong>${safe(p.name)}</strong><span class="pet-open">Открыть ›</span></div>
+   <div class="pet-meta">
+    ${p.breed?`<span class="pet-chip">${safe(p.breed)}</span>`:''}
+    ${p.age?`<span class="pet-chip">♡ ${safe(p.age)}</span>`:''}
+    ${p.weight?`<span class="pet-chip">⚖ ${safe(p.weight)}</span>`:''}
+    ${!p.breed&&!p.age&&!p.weight?'<span class="pet-card-hint">Нажми, чтобы посмотреть профиль</span>':''}
+   </div>
   </div>
  </article>`).join('');
  const hp=pets.slice(0,2);
