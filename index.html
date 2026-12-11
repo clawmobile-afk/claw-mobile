@@ -1668,7 +1668,7 @@ function openGuideArticle(id){
   return `<p>${safe(line)}</p>`;
  }).join('');
 
- const wordCount=article.body.join(' ').trim().split(/\\s+/).filter(Boolean).length;
+ const wordCount=article.body.join(' ').trim().split(/\s+/).filter(Boolean).length;
  const readingTime=Math.max(1,Math.ceil(wordCount/180));
  const related=guideArticles
   .filter(x=>x.id!==article.id&&x.category===article.category)
