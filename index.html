@@ -43,7 +43,19 @@ button{cursor:pointer}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:0 4px 15px}
 .section-head h2{font-size:22px;margin:0;letter-spacing:-.5px}
 .text-link{border:0;background:none;color:var(--muted);font-size:14px;padding:5px}
-.pets-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+
+/* Карточки питомцев */
+.pets-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+.pets-grid.single{grid-template-columns:1fr}
+.pets-grid.single .pet-photo{height:230px}
+.pets-grid.single .pet-info{padding:14px 16px 16px}
+.pets-grid.single .pet-info strong{font-size:21px}
+.pets-grid.single .pet-info small{font-size:14px}
+
 .pet-card{border:1px solid var(--border);border-radius:21px;overflow:hidden;
  background:var(--card);box-shadow:var(--shadow);position:relative}
 .pet-photo{height:145px;background:var(--card2)}
@@ -53,6 +65,7 @@ button{cursor:pointer}
 .pet-info{padding:11px 13px 13px}
 .pet-info strong{display:block;font-size:18px;margin-bottom:3px}
 .pet-info small{font-size:13px;color:var(--muted)}
+
 .event{display:flex;align-items:center;gap:13px;padding:14px;
  border-radius:21px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
 .event-icon{font-size:32px}
@@ -204,7 +217,8 @@ button{cursor:pointer}
   <div id="modalContent"></div>
  </div>
 </div>
-  <script>
+
+<script>
 const $=id=>document.getElementById(id);
 const read=(key,fallback=[])=>{
  try{return JSON.parse(localStorage.getItem(key))??fallback}
@@ -313,6 +327,7 @@ async function addPet(event){
   persist();closeModal();render();
  }catch(e){alert('Не удалось обработать фотографию. Попробуй другое фото.')}
 }
+
 function renderPets(){
  const cards=pets.map(p=>`
  <article class="pet-card" onclick="openPet('${safe(p.id)}')">
@@ -324,6 +339,11 @@ function renderPets(){
    <small>${safe(p.species||p.type||'Питомец')} · ${safe(p.age||'Возраст не указан')}</small>
   </div>
  </article>`).join('');
+
+ const gridClass=pets.length===1?'pets-grid single':'pets-grid';
+ $('homePets').className=gridClass;
+ $('allPets').className=gridClass;
+
  $('homePets').innerHTML=cards||'<div class="empty" style="grid-column:1/-1">Пока нет питомцев. Добавь первого! 🐾</div>';
  $('allPets').innerHTML=cards||'<div class="empty" style="grid-column:1/-1">Здесь появятся твои питомцы.</div>';
 }
@@ -366,7 +386,8 @@ function deletePet(id){
  pets=pets.filter(p=>String(p.id)!==String(id));
  persist();closeModal();render();
 }
-    function applyHeroPhoto(){
+
+function applyHeroPhoto(){
  const photo=localStorage.getItem('clawHeroPhoto');
  const img=$('heroImage');
  if(photo){img.src=photo;img.style.display='block'}
@@ -470,7 +491,7 @@ function openExpenseForm(){
    </select>
   </label>
   <label class="form-field"><span>Сумма, ₽</span><input name="amount" type="number" min="0" step="0.01" required></label>
-  <label class="form-field"><span>Дата</span><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></label>
+  <label class="form-field"><span>Дата</span><input type="date" name="date" required value="${new Date().toISOString().slice(0,10)}"></label>
   <label class="form-field"><span>Комментарий</span><textarea name="comment"></textarea></label>
   <button class="primary" type="submit">Сохранить расход</button>
  </form>`);
