@@ -2,117 +2,312 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f5ef">
-  <title>Claw Mobile — забота о питомцах</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #f7f5ef;
-      color: #29372e;
-    }
-    header {
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #fffefa;
-    }
-    .logo { font-size: 23px; font-weight: 800; }
-    .logo span { color: #78977b; }
-    .menu { color: #647568; font-size: 14px; }
-    main { max-width: 1050px; margin: auto; padding: 45px 7%; }
-    .hero {
-      background: #e8eee4;
-      border-radius: 28px;
-      padding: 48px 30px;
-      text-align: center;
-    }
-    .paw { font-size: 38px; }
-    h1 { font-size: clamp(32px, 7vw, 52px); margin: 15px 0; }
-    .hero p { color: #657568; line-height: 1.7; max-width: 490px; margin: auto; }
-    .button {
-      display: inline-block;
-      margin-top: 25px;
-      padding: 14px 25px;
-      background: #718d73;
-      color: white;
-      text-decoration: none;
-      border-radius: 14px;
-      font-weight: 600;
-    }
-    h2 { margin-top: 48px; font-size: 25px; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 14px;
-      margin-top: 20px;
-    }
-    .card {
-      background: #fffefa;
-      padding: 24px 12px;
-      border-radius: 20px;
-      text-align: center;
-      border: 1px solid #eeece4;
-    }
-    .card div { font-size: 34px; margin-bottom: 10px; }
-    .card strong { font-size: 15px; }
-    .about {
-      margin-top: 35px;
-      padding: 28px;
-      background: #fffefa;
-      border-radius: 22px;
-      line-height: 1.7;
-      color: #657568;
-    }
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #89958a;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F4F0">
+<title>Claw Mobile — забота о питомцах</title>
+<style>
+:root{
+ --bg:#F7F4F0;--card:#FFFFFF;--text:#39353D;--muted:#89828B;
+ --line:#EEE8E3;--pink:#E7B5A9;--pink2:#F8E8E3;
+ --purple:#A995BD;--purple2:#F0EAF5;--yellow:#E8C77F;
+ --yellow2:#FBF2DD;--mint:#89AAA1;--mint2:#E8F0EC;
+ --shadow:0 5px 22px #51413D0B;
+}
+[data-theme="dark"]{
+ --bg:#29272F;--card:#393640;--text:#F7F3F0;--muted:#BEB6C2;
+ --line:#4B4651;--pink:#C88F87;--pink2:#59413F;
+ --purple:#AD98C7;--purple2:#494153;--yellow:#D8AD61;
+ --yellow2:#514630;--mint:#83AAA0;--mint2:#394D49;
+ --shadow:0 5px 22px #00000020;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+transition:.2s}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:20px 17px 100px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:-.5px}
+.logo{width:43px;height:43px;border-radius:15px;background:var(--pink2);
+display:grid;place-items:center;font-size:23px}
+.tagline{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--text);
+width:42px;height:42px;border-radius:14px;font-size:19px}
+h1{font-size:28px;line-height:1.15;margin:0 0 8px;letter-spacing:-.8px}
+.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.hero{background:var(--pink2);border-radius:24px;padding:22px;margin-bottom:24px;
+position:relative;overflow:hidden}
+.hero:after{content:"🐾";position:absolute;right:18px;bottom:7px;
+font-size:75px;opacity:.16;transform:rotate(-18deg)}
+.hero h2{font-size:22px;margin:0 0 8px;max-width:75%}
+.hero p{font-size:13px;line-height:1.5;margin:0;color:var(--muted);max-width:75%}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:25px 0 13px}
+.sectionhead h2{font-size:18px;margin:0}
+.link{border:0;background:none;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:19px;
+padding:15px;box-shadow:var(--shadow)}
+.petemoji{height:100px;border-radius:15px;display:grid;place-items:center;
+font-size:57px;margin-bottom:12px;background:var(--pink2)}
+.petname{font-weight:750;font-size:16px;margin-bottom:4px}
+.small{font-size:12px;color:var(--muted)}
+.addcard{border:1.5px dashed var(--pink);background:transparent;box-shadow:none;
+display:grid;place-items:center;min-height:170px;color:var(--muted);gap:8px}
+.plus{width:38px;height:38px;border-radius:13px;background:var(--pink2);
+display:grid;place-items:center;color:var(--text);font-size:24px}
+.task{display:flex;align-items:center;gap:12px;padding:13px 0}
+.task+.task{border-top:1px solid var(--line)}
+.taskicon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px}
+.taskinfo{flex:1;min-width:0}
+.tasktitle{font-size:14px;font-weight:700;margin-bottom:4px}
+.pill{font-size:10px;padding:5px 9px;border-radius:20px;background:var(--yellow2);color:var(--text)}
+.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:13px;line-height:1.5}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quick button{border:0;border-radius:17px;padding:14px 5px;background:var(--card);
+color:var(--text);box-shadow:var(--shadow);font-size:12px}
+.quick span{display:block;font-size:24px;margin-bottom:7px}
+.page{display:none}.page.active{display:block}
+.pagehead{margin:8px 0 20px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);
+border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;
+padding:9px 5px max(9px,env(safe-area-inset-bottom))}
+.nav{width:100%;max-width:760px;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav button{border:0;background:none;color:var(--muted);font-size:10px;padding:5px 0}
+.nav button span{display:block;font-size:21px;margin-bottom:4px}
+.nav button.active{color:var(--pink);font-weight:750}
+.primary{border:0;border-radius:14px;background:var(--pink);color:#39353D;
+padding:12px 17px;font-weight:750;font-size:13px}
+.wide{width:100%;margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.field{display:block;width:100%;margin:12px 0}
+.field span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;padding:13px;border:1px solid var(--line);
+border-radius:12px;background:var(--bg);color:var(--text);outline:none}
+.modal{display:none;position:fixed;inset:0;background:#17141B88;z-index:10;
+align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modalbox{width:100%;max-width:420px;background:var(--card);border-radius:23px;
+padding:21px;max-height:90vh;overflow:auto}
+.modalbox h2{margin:0 0 15px;font-size:20px}
+.close{border:0;background:none;color:var(--muted);font-size:23px}
+.delete{border:0;background:none;color:#C47C79;font-size:12px}
+@media(min-width:600px){.app{padding-top:30px}.petemoji{height:125px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">Claw <span>Mobile</span> 🐾</div>
-    <div class="menu">Пространство для питомцев</div>
-  </header>
+<div class="app">
+<header>
+ <div class="brand">
+  <div class="logo">🐾</div>
+  <div>Claw Mobile<div class="tagline">Твой мир заботы о питомцах</div></div>
+ </div>
+ <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">☾</button>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="paw">🐾</div>
-      <h1>Всё для счастья<br>твоего питомца</h1>
-      <p>
-        Удобное пространство, где можно заботиться о любимцах,
-        следить за их здоровьем и сохранять самые важные моменты.
-      </p>
-      <a class="button" href="#pets">Познакомиться с нами</a>
-    </section>
+<main>
+<section class="page active" id="home">
+ <div class="hero">
+  <h2>Забота начинается с любви ♡</h2>
+  <p>Все важные моменты жизни твоих любимцев — в одном уютном месте.</p>
+ </div>
+ <div class="sectionhead">
+  <h2>Мои питомцы</h2>
+  <button class="link" onclick="showPage('pets')">Все питомцы →</button>
+ </div>
+ <div class="grid" id="homePets"></div>
+ <div class="sectionhead"><h2>Ближайшие дела</h2>
+  <button class="link" onclick="showPage('care')">Все →</button></div>
+ <div class="card" id="homeTasks"></div>
+ <div class="sectionhead"><h2>Быстрые действия</h2></div>
+ <div class="quick">
+  <button onclick="openPet()"><span>🐾</span>Добавить питомца</button>
+  <button onclick="showPage('care')"><span>🗓️</span>Уход</button>
+  <button onclick="showPage('expenses')"><span>♡</span>Расходы</button>
+ </div>
+ <div class="sectionhead"><h2>Маленький совет</h2></div>
+ <div class="card" style="background:var(--purple2)">
+  <div style="font-size:25px;margin-bottom:8px">💜</div>
+  <b>Не забывай о внимании</b>
+  <p class="sub" style="margin-top:6px">Регулярный уход, наблюдение за самочувствием и немного любви каждый день помогают питомцам чувствовать себя лучше.</p>
+ </div>
+</section>
 
-    <section id="pets">
-      <h2>Для каждого любимца</h2>
-      <div class="cards">
-        <div class="card"><div>🐱</div><strong>Кошки</strong></div>
-        <div class="card"><div>🐶</div><strong>Собаки</strong></div>
-        <div class="card"><div>🐰</div><strong>Грызуны</strong></div>
-        <div class="card"><div>🦜</div><strong>Птицы</strong></div>
-        <div class="card"><div>🐢</div><strong>Рептилии</strong></div>
-        <div class="card"><div>🐠</div><strong>Другие</strong></div>
-      </div>
-    </section>
+<section class="page" id="pets">
+ <div class="pagehead"><h1>Мои питомцы 🐾</h1>
+ <p class="sub">У каждого любимца своя история.</p></div>
+ <div class="grid" id="allPets"></div>
+ <button class="primary wide" onclick="openPet()">＋ Добавить питомца</button>
+</section>
 
-    <section class="about">
-      <h2 style="margin-top:0">Забота в одном месте</h2>
-      Здесь появятся профили питомцев, календарь прививок,
-      напоминания об уходе, история посещений ветеринара,
-      учёт расходов и сообщество владельцев животных.
-    </section>
-  </main>
+<section class="page" id="care">
+ <div class="pagehead"><h1>Уход и забота</h1>
+ <p class="sub">Важные дела и напоминания.</p></div>
+ <div class="card">
+  <div class="row"><b>Мои напоминания</b><button class="link" onclick="addTask()">＋ Добавить</button></div>
+  <div id="tasks"></div>
+ </div>
+ <button class="primary wide" onclick="addTask()">＋ Новое напоминание</button>
+</section>
 
-  <footer>Claw Mobile © 2026 · Создано с любовью к питомцам</footer>
+<section class="page" id="expenses">
+ <div class="pagehead"><h1>Расходы</h1>
+ <p class="sub">Следи за покупками и затратами на питомцев.</p></div>
+ <div class="card">
+  <div class="small">Всего записано</div>
+  <div id="total" style="font-size:30px;font-weight:800;margin:6px 0">0 ₽</div>
+  <div class="small">Сумма добавленных расходов</div>
+ </div>
+ <div class="sectionhead"><h2>История расходов</h2></div>
+ <div class="card" id="expenseList"></div>
+ <button class="primary wide" onclick="addExpense()">＋ Добавить расход</button>
+</section>
+
+<section class="page" id="profile">
+ <div class="pagehead"><h1>Мой профиль</h1>
+ <p class="sub">Настройки твоего Claw Mobile.</p></div>
+ <div class="card">
+  <div style="font-size:36px">🐾</div>
+  <h2 style="margin:8px 0">Добро пожаловать!</h2>
+  <p class="sub">Здесь будут настройки аккаунта, уведомлений и конфиденциальности.</p>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <div class="row"><b>Внешний вид</b><button class="link" onclick="toggleTheme()">Сменить тему</button></div>
+  <p class="sub">Можно выбрать светлое или тёмное оформление.</p>
+ </div>
+</section>
+</main>
+</div>
+
+<nav class="bottom"><div class="nav">
+ <button class="active" data-page="home"><span>⌂</span>Главная</button>
+ <button data-page="pets"><span>🐾</span>Питомцы</button>
+ <button data-page="care"><span>♡</span>Уход</button>
+ <button data-page="expenses"><span>▤</span>Расходы</button>
+ <button data-page="profile"><span>☻</span>Профиль</button>
+</div></nav>
+
+<div class="modal" id="modal">
+ <div class="modalbox">
+  <div class="row"><h2 id="modalTitle">Добавить питомца</h2>
+   <button class="close" onclick="closeModal()">×</button></div>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let pets=JSON.parse(localStorage.getItem('clawPets')||'[]');
+let tasks=JSON.parse(localStorage.getItem('clawTasks')||'[]');
+let expenses=JSON.parse(localStorage.getItem('clawExpenses')||'[]');
+
+function save(){
+ localStorage.setItem('clawPets',JSON.stringify(pets));
+ localStorage.setItem('clawTasks',JSON.stringify(tasks));
+ localStorage.setItem('clawExpenses',JSON.stringify(expenses));
+ render();
+}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+
+function toggleTheme(){
+ const dark=document.documentElement.dataset.theme!=='dark';
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ $('themeBtn').textContent=dark?'☀':'☾';
+ localStorage.setItem('clawTheme',dark?'dark':'light');
+}
+$('themeBtn').onclick=toggleTheme;
+if(localStorage.getItem('clawTheme')==='dark'){
+ document.documentElement.dataset.theme='dark';$('themeBtn').textContent='☀';
+}
+function openModal(title,content){
+ $('modalTitle').textContent=title;$('modalContent').innerHTML=content;$('modal').classList.add('open');
+}
+function closeModal(){$('modal').classList.remove('open')}
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+
+function openPet(){
+ openModal('Новый питомец',`
+ <form id="petForm">
+ <label class="field"><span>Имя питомца</span><input name="name" placeholder="Например, Луна" required></label>
+ <label class="field"><span>Кто это?</span><select name="type"><option>Кошка</option><option>Собака</option><option>Птица</option><option>Грызун</option><option>Рептилия</option><option>Рыбка</option><option>Другое</option></select></label>
+ <label class="field"><span>Порода (необязательно)</span><input name="breed" placeholder="Порода"></label>
+ <label class="field"><span>Возраст</span><input name="age" placeholder="Например, 2 года"></label>
+ <button class="primary wide">Сохранить питомца</button></form>`);
+ $('petForm').onsubmit=e=>{
+  e.preventDefault();let f=new FormData(e.target);
+  let icons={'Кошка':'🐱','Собака':'🐶','Птица':'🦜','Грызун':'🐹','Рептилия':'🦎','Рыбка':'🐠','Другое':'🐾'};
+  pets.push({id:Date.now(),name:f.get('name'),type:f.get('type'),breed:f.get('breed'),age:f.get('age'),emoji:icons[f.get('type')]});
+  closeModal();save();
+ };
+}
+function addTask(){
+ openModal('Новое напоминание',`
+ <form id="taskForm">
+ <label class="field"><span>Что нужно сделать?</span><input name="title" placeholder="Например, купить корм" required></label>
+ <label class="field"><span>Для кого?</span><select name="pet"><option>Общее</option>${pets.map(p=>`<option>${escapeHTML(p.name)}</option>`).join('')}</select></label>
+ <label class="field"><span>Дата</span><input name="date" type="date"></label>
+ <button class="primary wide">Сохранить</button></form>`);
+ $('taskForm').onsubmit=e=>{
+  e.preventDefault();let f=new FormData(e.target);
+  tasks.push({id:Date.now(),title:f.get('title'),pet:f.get('pet'),date:f.get('date'),done:false});
+  closeModal();save();
+ };
+}
+function addExpense(){
+ openModal('Новый расход',`
+ <form id="expenseForm">
+ <label class="field"><span>На что потрачено?</span><input name="title" placeholder="Корм, игрушка, ветеринар" required></label>
+ <label class="field"><span>Сумма в рублях</span><input name="amount" type="number" min="1" placeholder="500" required></label>
+ <label class="field"><span>Для кого?</span><select name="pet"><option>Общее</option>${pets.map(p=>`<option>${escapeHTML(p.name)}</option>`).join('')}</select></label>
+ <button class="primary wide">Сохранить расход</button></form>`);
+ $('expenseForm').onsubmit=e=>{
+  e.preventDefault();let f=new FormData(e.target);
+  expenses.push({id:Date.now(),title:f.get('title'),amount:Number(f.get('amount')),pet:f.get('pet')});
+  closeModal();save();
+ };
+}
+function escapeHTML(s){
+ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function petCard(p){
+ return `<div class="card"><div class="petemoji">${p.emoji}</div>
+ <div class="petname">${escapeHTML(p.name)}</div>
+ <div class="small">${escapeHTML(p.type)}${p.age?' · '+escapeHTML(p.age):''}</div>
+ ${p.breed?`<div class="small" style="margin-top:4px">${escapeHTML(p.breed)}</div>`:''}
+ <button class="delete" style="margin-top:12px" onclick="removePet(${p.id})">Удалить</button></div>`;
+}
+function removePet(id){
+ if(confirm('Удалить профиль питомца?')){pets=pets.filter(p=>p.id!==id);save()}
+}
+function taskHTML(t){
+ return `<div class="task">
+ <div class="taskicon" style="background:var(--yellow2)">♡</div>
+ <div class="taskinfo"><div class="tasktitle" style="${t.done?'text-decoration:line-through;opacity:.5':''}">${escapeHTML(t.title)}</div>
+ <div class="small">${escapeHTML(t.pet)}${t.date?' · '+escapeHTML(t.date):''}</div></div>
+ <input aria-label="Выполнено" type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})">
+ <button class="delete" onclick="removeTask(${t.id})">×</button></div>`;
+}
+function toggleTask(id){let t=tasks.find(t=>t.id===id);if(t)t.done=!t.done;save()}
+function removeTask(id){tasks=tasks.filter(t=>t.id!==id);save()}
+function render(){
+ $('homePets').innerHTML=pets.length?pets.slice(0,2).map(petCard).join()+
+ (pets.length===1?`<button class="card addcard" onclick="openPet()"><span class="plus">＋</span>Добавить питомца</button>`:''):
+ `<button class="card addcard" onclick="openPet()"><span class="plus">＋</span>Добавить первого питомца</button>`;
+ $('allPets').innerHTML=pets.length?pets.map(petCard).join(''):'<div class="empty" style="grid-column:1/-1">Пока здесь пусто. Добавь своего первого любимца ♡</div>';
+ $('tasks').innerHTML=tasks.length?tasks.map(taskHTML).join(''):'<div class="empty">Напоминаний пока нет. Добавь первое важное дело ♡</div>';
+ $('homeTasks').innerHTML=tasks.length?tasks.slice(0,3).map(taskHTML).join(''):'<div class="empty">Здесь появятся ближайшие дела и напоминания.</div>';
+ $('total').textContent=expenses.reduce((s,e)=>s+e.amount,0).toLocaleString('ru-RU')+' ₽';
+ $('expenseList').innerHTML=expenses.length?expenses.map(e=>`<div class="task"><div class="taskicon" style="background:var(--mint2)">♡</div><div class="taskinfo"><div class="tasktitle">${escapeHTML(e.title)}</div><div class="small">${escapeHTML(e.pet)}</div></div><b>${e.amount.toLocaleString('ru-RU')} ₽</b><button class="delete" onclick="removeExpense(${e.id})">×</button></div>`).join(''):'<div class="empty">Расходов пока нет. Добавь первую покупку.</div>';
+}
+function removeExpense(id){expenses=expenses.filter(e=>e.id!==id);save()}
+render();
+</script>
 </body>
 </html>
