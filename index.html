@@ -845,25 +845,6 @@ input:disabled,select:disabled,textarea:disabled{
 }
 
 
-/* Ветеринарный паспорт питомца */
-.medical-passport{margin:16px 0;padding:15px;background:var(--surface);border:1px solid var(--border);border-radius:18px}
-.medical-passport-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.medical-eyebrow{font-size:9px;letter-spacing:.1em;font-weight:800;color:var(--accent)}
-.medical-passport-head h3{font-size:18px;margin:4px 0 2px;letter-spacing:-.4px}
-.medical-passport-head small{font-size:11px;color:var(--muted)}
-.medical-passport-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:var(--card);color:var(--accent);font-size:23px}
-.medical-upcoming{display:grid;gap:3px;padding:11px 12px;margin:10px 0 12px;border-radius:12px;background:var(--card)}
-.medical-upcoming small{font-size:10px;color:var(--muted)}.medical-upcoming strong{font-size:13px}.medical-upcoming span{font-size:11px;color:var(--accent);font-weight:700}
-.medical-add{width:100%;margin-bottom:12px}
-.medical-records{display:grid;gap:8px}
-.medical-record{padding:11px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
-.medical-record-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.medical-record-type{font-size:10px;color:var(--accent);font-weight:750}.medical-record-date{font-size:10px;color:var(--muted)}
-.medical-record>strong{display:block;font-size:13px;line-height:1.4}.medical-record>small{display:block;margin-top:5px;font-size:11px;color:var(--muted);line-height:1.4}.medical-record>small.medical-next{color:var(--accent);font-weight:700}.medical-record>p{font-size:12px;line-height:1.5;margin:8px 0 0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
-.medical-delete{border:0;background:transparent;color:var(--muted);font-size:10px;padding:8px 0 0}
-.medical-empty{padding:15px 10px;text-align:center;border-radius:12px;background:var(--card);font-size:12px;line-height:1.5;color:var(--muted)}
-.medical-disclaimer{font-size:10px;line-height:1.5;color:var(--muted);margin:12px 0 0}.pet-detail-actions{display:flex;gap:8px;flex-wrap:wrap}.pet-detail-actions button{flex:1}
-
 </style>
 </head>
 <body>
@@ -1262,60 +1243,10 @@ function renderPets(){
 function toggleFavorite(id){const p=pets.find(x=>String(x.id)===String(id));if(p){p.favorite=!p.favorite;persist();renderPets()}}
 function openPet(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
- const records=Array.isArray(p.medicalRecords)?p.medicalRecords:[];
- const upcoming=records.filter(r=>r.nextDate&&r.nextDate>=today()).sort((a,b)=>a.nextDate.localeCompare(b.nextDate))[0];
- const recordCount=records.length;
- const recordHtml=records.length?records.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(r=>
-  '<div class="medical-record"><div class="medical-record-top"><span class="medical-record-type">'+safe(r.type||'Запись')+'</span><span class="medical-record-date">'+formatMedicalDate(r.date)+'</span></div>'+
-  '<strong>'+safe(r.title)+'</strong>'+
-  (r.clinic?'<small>Клиника / врач: '+safe(r.clinic)+'</small>':'')+
-  (r.nextDate?'<small class="medical-next">Следующая дата: '+formatMedicalDate(r.nextDate)+'</small>':'')+
-  (r.notes?'<p>'+safe(r.notes)+'</p>':'')+
-  '<button class="medical-delete" onclick="deleteMedicalRecord(\''+safe(p.id)+'\',\''+safe(r.id)+'\')">Удалить запись</button></div>'
- ).join(''):'<div class="medical-empty">Записей пока нет. Добавь первую прививку, обработку или визит к врачу.</div>';
- const photo=p.photo?'<img src="'+p.photo+'" style="width:100%;height:210px;object-fit:cover;border-radius:16px">':'<div class="empty">🐾</div>';
- const upcomingHtml=upcoming?'<div class="medical-upcoming"><small>Ближайшая процедура</small><strong>'+safe(upcoming.title)+'</strong><span>'+formatMedicalDate(upcoming.nextDate)+'</span></div>':'';
- openModal(p.name,photo+
- '<div class="panel" style="margin-top:13px"><p><b>Вид:</b> '+safe(p.species||p.type)+'</p><p><b>Порода:</b> '+safe(p.breed||'Не указана')+'</p><p><b>Возраст:</b> '+safe(p.age||'Не указан')+'</p><p><b>Вес:</b> '+safe(p.weight||'Не указан')+'</p></div>'+
- '<section class="medical-passport"><div class="medical-passport-head"><div><span class="medical-eyebrow">CLAW MOBILE · ЗДОРОВЬЕ</span><h3>Ветеринарный паспорт</h3><small>'+recordCount+' '+medicalCountLabel(recordCount)</small></div><span class="medical-passport-icon">＋</span></div>'+
- upcomingHtml+
- '<button class="primary medical-add" onclick="openMedicalRecordForm(\''+safe(p.id)+'\')">＋ Добавить запись</button>'+
- '<div class="medical-records">'+recordHtml+'</div>'+
- '<p class="medical-disclaimer">Храни здесь историю прививок, обработок, осмотров и других процедур. Записи помогают не забывать даты, но не заменяют официальный ветеринарный паспорт и рекомендации врача.</p></section>'+
- '<div class="pet-detail-actions"><button class="secondary" onclick="editPetPhoto(\''+safe(p.id)+'\')">Изменить фото</button><button class="secondary" onclick="deletePet(\''+safe(p.id)+'\')">Удалить питомца</button></div>');
-}
-function medicalCountLabel(n){return n%10===1&&n%100!==11?'запись':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'записи':'записей'}
-function formatMedicalDate(value){
- if(!value)return 'Дата не указана';
- const d=new Date(value+'T12:00:00');
- return Number.isNaN(d.getTime())?safe(value):new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(d);
-}
-function openMedicalRecordForm(petId){
- openModal('Новая запись в паспорт',
- '<form onsubmit="addMedicalRecord(event,\''+safe(petId)+'\')">'+
- '<label class="form-field"><span>Тип записи</span><select name="type"><option>Прививка</option><option>Обработка от паразитов</option><option>Ветеринарный осмотр</option><option>Анализ / обследование</option><option>Лечение</option><option>Операция</option><option>Другое</option></select></label>'+
- '<label class="form-field"><span>Название процедуры</span><input name="title" required maxlength="90" placeholder="Например, комплексная вакцинация"></label>'+
- '<label class="form-field"><span>Дата процедуры</span><input name="date" type="date" required value="'+today()+'"></label>'+
- '<label class="form-field"><span>Клиника или ветеринарный врач</span><input name="clinic" maxlength="100" placeholder="Необязательно"></label>'+
- '<label class="form-field"><span>Следующая дата / повторная процедура</span><input name="nextDate" type="date"></label>'+
- '<label class="form-field"><span>Заметки</span><textarea name="notes" maxlength="600" placeholder="Название препарата, результаты, рекомендации врача..."></textarea></label>'+
- '<button class="primary" type="submit">Сохранить запись</button></form>');
-}
-function addMedicalRecord(event,petId){
- event.preventDefault();
- const p=pets.find(x=>String(x.id)===String(petId));if(!p)return;
- const d=new FormData(event.target);
- const record={id:uid(),type:String(d.get('type')||'Другое'),title:String(d.get('title')||'').trim(),date:String(d.get('date')||''),clinic:String(d.get('clinic')||'').trim(),nextDate:String(d.get('nextDate')||''),notes:String(d.get('notes')||'').trim()};
- if(!record.title||!record.date){alert('Укажи название и дату процедуры.');return}
- if(record.nextDate&&record.nextDate<record.date){alert('Следующая дата не может быть раньше даты процедуры.');return}
- if(!Array.isArray(p.medicalRecords))p.medicalRecords=[];
- p.medicalRecords.push(record);persist();openPet(petId);
-}
-function deleteMedicalRecord(petId,recordId){
- const p=pets.find(x=>String(x.id)===String(petId));if(!p)return;
- if(!confirm('Удалить эту запись из ветеринарного паспорта?'))return;
- p.medicalRecords=(Array.isArray(p.medicalRecords)?p.medicalRecords:[]).filter(r=>String(r.id)!==String(recordId));
- persist();openPet(petId);
+ openModal(p.name,\`\${p.photo?\`<img src="\${p.photo}" style="width:100%;height:210px;object-fit:cover;border-radius:16px">\`:'<div class="empty">🐾</div>'}
+ <div class="panel" style="margin-top:13px"><p><b>Вид:</b> \${safe(p.species||p.type)}</p><p><b>Порода:</b> \${safe(p.breed||'Не указана')}</p><p><b>Возраст:</b> \${safe(p.age||'Не указан')}</p><p><b>Вес:</b> \${safe(p.weight||'Не указан')}</p></div>
+ <button class="secondary" onclick="editPetPhoto('\${safe(p.id)}')">Изменить фото</button>
+ <button class="secondary" onclick="deletePet('\${safe(p.id)}')">Удалить питомца</button>\`);
 }
 function editPetPhoto(id){
  openModal('Изменить фотографию',`<label class="form-field"><span>Выбери новое фото</span><input type="file" accept="image/*" id="newPetPhoto"></label><button class="primary" onclick="savePetPhoto('${safe(id)}')">Сохранить фото</button>`);
