@@ -55,7 +55,6 @@ button{cursor:pointer}
 .pets-grid.single .pet-info{padding:14px 16px 16px}
 .pets-grid.single .pet-info strong{font-size:21px}
 .pets-grid.single .pet-info small{font-size:14px}
-
 .pet-card{border:1px solid var(--border);border-radius:21px;overflow:hidden;
  background:var(--card);box-shadow:var(--shadow);position:relative}
 .pet-photo{height:145px;background:var(--card2)}
@@ -65,7 +64,6 @@ button{cursor:pointer}
 .pet-info{padding:11px 13px 13px}
 .pet-info strong{display:block;font-size:18px;margin-bottom:3px}
 .pet-info small{font-size:13px;color:var(--muted)}
-
 .event{display:flex;align-items:center;gap:13px;padding:14px;
  border-radius:21px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
 .event-icon{font-size:32px}
@@ -135,8 +133,10 @@ button{cursor:pointer}
   </div>
  </div>
  <section class="section">
-  <div class="section-head"><h2>Мои питомцы</h2>
-   <button class="text-link" onclick="navigate('pets')">Все питомцы →</button></div>
+  <div class="section-head">
+   <h2>Мои питомцы</h2>
+   <button class="text-link" onclick="navigate('pets')">Все питомцы →</button>
+  </div>
   <div class="pets-grid" id="homePets"></div>
  </section>
  <section class="section">
@@ -328,8 +328,10 @@ async function addPet(event){
  }catch(e){alert('Не удалось обработать фотографию. Попробуй другое фото.')}
 }
 
+/* Здесь главная получает только двух питомцев,
+   а раздел «Все питомцы» получает полный список. */
 function renderPets(){
- const cards=pets.map(p=>`
+ const makeCards=list=>list.map(p=>`
  <article class="pet-card" onclick="openPet('${safe(p.id)}')">
   <div class="pet-photo">
    ${p.photo?`<img src="${p.photo}" alt="${safe(p.name)}">`:'<div class="empty">🐾</div>'}
@@ -340,12 +342,20 @@ function renderPets(){
   </div>
  </article>`).join('');
 
- const gridClass=pets.length===1?'pets-grid single':'pets-grid';
- $('homePets').className=gridClass;
- $('allPets').className=gridClass;
+ const homePets=pets.slice(0,2);
+ const homeGrid=$('homePets');
+ const allGrid=$('allPets');
 
- $('homePets').innerHTML=cards||'<div class="empty" style="grid-column:1/-1">Пока нет питомцев. Добавь первого! 🐾</div>';
- $('allPets').innerHTML=cards||'<div class="empty" style="grid-column:1/-1">Здесь появятся твои питомцы.</div>';
+ homeGrid.className=homePets.length===1?'pets-grid single':'pets-grid';
+ allGrid.className=pets.length===1?'pets-grid single':'pets-grid';
+
+ homeGrid.innerHTML=homePets.length
+  ?makeCards(homePets)
+  :'<div class="empty" style="grid-column:1/-1">Пока нет питомцев. Добавь первого! 🐾</div>';
+
+ allGrid.innerHTML=pets.length
+  ?makeCards(pets)
+  :'<div class="empty" style="grid-column:1/-1">Здесь появятся твои питомцы.</div>';
 }
 function toggleFavorite(id){
  const p=pets.find(x=>String(x.id)===String(id));
@@ -557,6 +567,7 @@ function render(){
  renderTasks();
  renderExpenses();
 }
+
 if(localStorage.getItem('clawTheme')==='dark')document.body.classList.add('dark');
 render();
 applyHeroPhoto();
