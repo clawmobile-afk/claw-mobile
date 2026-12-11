@@ -348,6 +348,22 @@ button{cursor:pointer}
 .guide-related-item span:first-child{font-size:18px}
 .guide-related-item span:last-child{flex:1}
 .guide-tools{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;margin:0 0 15px;box-shadow:var(--shadow)}
+.guide-memos{margin:0 0 16px}
+.guide-memos-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.guide-memos-head strong{font-size:15px}
+.guide-memos-head button{border:0;background:transparent;color:var(--accent);font-size:12px}
+.guide-memo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.guide-memo-card{position:relative;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:12px;color:var(--text);min-height:112px}
+.guide-memo-icon{font-size:23px;display:block;margin-bottom:7px}
+.guide-memo-card strong{display:block;font-size:13px;line-height:1.35;padding-right:14px}
+.guide-memo-card small{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin-top:5px}
+.guide-memo-star{position:absolute;right:9px;top:8px;color:var(--accent);font-size:17px}
+.guide-memo-points{display:grid;gap:9px;margin:14px 0}
+.guide-memo-point{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.5}
+.guide-memo-point span:first-child{color:var(--accent);font-weight:700}
+.guide-memo-actions{display:flex;gap:8px;margin-top:14px}
+.guide-memo-actions button{flex:1}
+
 .guide-tools-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .guide-tools-head strong{font-size:15px}.guide-tools-head span{font-size:11px;color:var(--muted)}
 .guide-check-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
@@ -481,6 +497,13 @@ button{cursor:pointer}
   <div class="guide-progress"><div class="guide-progress-fill" id="guideChecklistBar" style="width:0%"></div></div>
   <div class="guide-check-list" id="guideChecklistItems"></div>
   <button class="guide-check-reset" onclick="resetGuideChecklist()">Сбросить отметки</button>
+ </div>
+ <div class="guide-memos">
+  <div class="guide-memos-head">
+   <strong>♡ Библиотека памяток</strong>
+   <button id="guideMemoFilter" onclick="toggleGuideMemoFavorites()">Только сохранённые</button>
+  </div>
+  <div class="guide-memo-grid" id="guideMemoGrid"></div>
  </div>
  <input class="guide-search" id="guideSearch"
   placeholder="⌕ Поиск по статьям..."
@@ -1594,6 +1617,15 @@ const guideArticles=[
    ]
   }
  ];
+const guideMemos=[
+ {id:'vet-kit',icon:'🩺',title:'Собираемся к ветеринару',desc:'Что подготовить перед приёмом',points:['Запиши симптомы и когда они появились.','Подготовь список лекарств и добавок, которые получает питомец.','Возьми ветеринарный паспорт и результаты прошлых обследований.','Перевози питомца безопасно: в переноске или с подходящей фиксацией.','Заранее запиши вопросы врачу.']},
+ {id:'new-home',icon:'🏡',title:'Первые дни дома',desc:'Мягкая адаптация нового питомца',points:['Подготовь спокойное отдельное место для отдыха.','Поставь миски, воду и лоток/место для туалета с учётом вида животного.','Убери провода, бытовую химию и мелкие опасные предметы.','Не торопи знакомство с людьми и другими животными.','Уточни у ветеринара график осмотров и профилактики.']},
+ {id:'daily-care',icon:'🧼',title:'Ежедневный уход',desc:'Небольшая рутина на каждый день',points:['Проверь, есть ли свежая вода.','Предложи подходящий корм по привычному режиму.','Удели время активности и общению с учётом потребностей питомца.','Проверь чистоту места отдыха, мисок и туалета.','Обрати внимание на аппетит, поведение и общее самочувствие.']},
+ {id:'travel',icon:'🧳',title:'Поездка с питомцем',desc:'Что проверить перед дорогой',points:['Уточни правила перевозки у транспортной компании.','Подготовь надёжную переноску или другое безопасное средство фиксации.','Возьми воду, привычный корм, поводок/шлейку и необходимые принадлежности.','Проверь документы и требования к поездке заранее.','Не оставляй питомца одного в закрытом автомобиле.']}
+];
+let guideMemoFavorites=read('clawGuideMemoFavorites',[]);
+if(!Array.isArray(guideMemoFavorites))guideMemoFavorites=[];
+let guideMemoFavoritesOnly=false;
 let guideFavorites=read('clawGuideFavorites',[]);
 if(!Array.isArray(guideFavorites))guideFavorites=[];
 let guideChecklistProgress=read('clawGuideChecklistProgress',{});
@@ -1612,6 +1644,37 @@ const guideCategories=[
  'Птицы','Рыбы','Рептилии','Уход'
 ];
 
+function renderGuideMemos(){
+ const grid=$('guideMemoGrid');
+ if(!grid)return;
+ const items=guideMemoFavoritesOnly?guideMemos.filter(x=>guideMemoFavorites.includes(x.id)):guideMemos;
+ $('guideMemoFilter').textContent=guideMemoFavoritesOnly?'Показать все':'Только сохранённые';
+ grid.innerHTML=items.length?items.map(item=>`
+  <button class="guide-memo-card" onclick="openGuideMemo('${item.id}')">
+   <span class="guide-memo-icon">${item.icon}</span>
+   <span class="guide-memo-star">${guideMemoFavorites.includes(item.id)?'♥':'♡'}</span>
+   <strong>${safe(item.title)}</strong><small>${safe(item.desc)}</small>
+  </button>`).join(''):'<div class="guide-empty">Пока нет сохранённых памяток.</div>';
+}
+function toggleGuideMemoFavorites(){guideMemoFavoritesOnly=!guideMemoFavoritesOnly;renderGuideMemos()}
+function toggleGuideMemoFavorite(id){
+ if(guideMemoFavorites.includes(id))guideMemoFavorites=guideMemoFavorites.filter(x=>x!==id);
+ else guideMemoFavorites.push(id);
+ save('clawGuideMemoFavorites',guideMemoFavorites);
+ openGuideMemo(id);
+ renderGuideMemos();
+}
+function openGuideMemo(id){
+ const memo=guideMemos.find(x=>x.id===id);
+ if(!memo)return;
+ const saved=guideMemoFavorites.includes(id);
+ openModal(memo.title,`
+  <div class="guide-meta">ПАМЯТКА ДЛЯ ВЛАДЕЛЬЦА</div>
+  <div class="guide-memo-points">${memo.points.map((point,i)=>`<div class="guide-memo-point"><span>${i+1}.</span><span>${safe(point)}</span></div>`).join('')}</div>
+  <div class="guide-article-note">Памятка носит общий информационный характер. Учитывай вид, возраст и индивидуальные особенности питомца; при вопросах о здоровье обратись к ветеринарному врачу.</div>
+  <div class="guide-memo-actions"><button class="primary" onclick="toggleGuideMemoFavorite('${id}')">${saved?'♥ Сохранено':'♡ Сохранить'}</button></div>
+ `);
+}
 function renderGuideChecklists(){
  const tabs=$('guideChecklistTabs'),items=$('guideChecklistItems');
  if(!tabs||!items)return;
@@ -1707,6 +1770,7 @@ function openGuideArticle(id){
  `);
 }
 function renderGuide(){
+ renderGuideMemos();
  renderGuideChecklists();
  const categories=$('guideCategories');
  const list=$('guideList');
