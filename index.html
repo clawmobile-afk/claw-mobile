@@ -237,6 +237,36 @@ button{cursor:pointer}
 .day-dot{width:5px;height:5px;border-radius:50%;background:var(--ordinary)}
 .day-dot.important{background:var(--important)}
 .day-title{font-size:16px;font-weight:700;margin:17px 2px 11px}
+.care-day-summary{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+ padding:12px;background:var(--surface);border:1px solid var(--border);
+ border-radius:15px;margin:0 0 14px
+}
+.care-day-summary div{display:flex;flex-direction:column;gap:3px;text-align:center;min-width:0}
+.care-day-summary strong{font-size:19px;font-weight:750;color:var(--text)}
+.care-day-summary span{font-size:11px;color:var(--muted)}
+.care-list-heading{
+ display:flex;align-items:center;justify-content:space-between;
+ margin:15px 2px 8px;font-size:13px;color:var(--text)
+}
+.care-list-heading span{
+ min-width:22px;padding:3px 7px;text-align:center;border-radius:20px;
+ background:var(--card);color:var(--muted);font-size:11px
+}
+.care-list-heading.completed{color:var(--muted)}
+#selectedDayEvents .event{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:15px;padding:12px;margin-bottom:8px;box-shadow:none
+}
+#selectedDayEvents .event-copy{min-width:0}
+#selectedDayEvents .event-copy strong{font-size:14px;line-height:1.35}
+#selectedDayEvents .event-copy small{line-height:1.4}
+#selectedDayEvents .event-actions{gap:5px}
+@media(max-width:390px){
+ .care-day-summary{gap:4px;padding:10px 6px}
+ .care-day-summary strong{font-size:17px}
+ .care-day-summary span{font-size:10px}
+}
 .category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .category-option{
  border:1px solid var(--border);background:var(--surface);
@@ -1588,8 +1618,19 @@ function renderSelectedDay(){
  const d=dateObj(selectedDate);
  $('selectedDayTitle').textContent=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',weekday:'long'}).format(d);
  const list=filteredTasks().filter(t=>occursOn(t,selectedDate)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
- $('selectedDayEvents').innerHTML=list.length?list.map(t=>eventCard(t,selectedDate)).join():
- `<div class="empty-care"><div class="illustration">🐾</div><b>Пока нет запланированных событий</b><p>На этот день ничего не запланировано.</p><button class="primary" onclick="openTaskForm()">＋ Добавить событие</button></div>`;
+ if(!list.length){
+  $('selectedDayEvents').innerHTML=`<div class="empty-care"><div class="illustration">🐾</div><b>Пока нет запланированных событий</b><p>На этот день ничего не запланировано.</p><button class="primary" onclick="openTaskForm()">＋ Добавить событие</button></div>`;
+  return;
+ }
+ const completed=list.filter(t=>t.done),upcoming=list.filter(t=>!t.done);
+ const summary=`<div class="care-day-summary">
+  <div><strong>${list.length}</strong><span>Всего</span></div>
+  <div><strong>${upcoming.length}</strong><span>Предстоит</span></div>
+  <div><strong>${completed.length}</strong><span>Выполнено</span></div>
+ </div>`;
+ const pendingHtml=upcoming.length?`<div class="care-list-heading"><strong>Предстоит</strong><span>${upcoming.length}</span></div>`+upcoming.map(t=>eventCard(t,selectedDate)).join():'';
+ const doneHtml=completed.length?`<div class="care-list-heading completed"><strong>Выполнено</strong><span>${completed.length}</span></div>`+completed.map(t=>eventCard(t,selectedDate)).join():'';
+ $('selectedDayEvents').innerHTML=summary+pendingHtml+doneHtml;
 }
 function renderCare(){
  fillPetFilters();renderStats();renderCalendar();renderSelectedDay();renderFeeding();
