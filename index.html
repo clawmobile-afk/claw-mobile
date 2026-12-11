@@ -330,6 +330,20 @@ button{cursor:pointer}
  border-radius:14px;padding:12px;margin-top:16px;
  font-size:12px;line-height:1.5;color:var(--muted)
 }
+.guide-tools{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;margin:0 0 15px;box-shadow:var(--shadow)}
+.guide-tools-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.guide-tools-head strong{font-size:15px}.guide-tools-head span{font-size:11px;color:var(--muted)}
+.guide-check-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.guide-check-tabs::-webkit-scrollbar{display:none}
+.guide-check-tab{flex-shrink:0;border:1px solid var(--border);background:var(--card);color:var(--muted);padding:8px 11px;border-radius:12px;font-size:12px}
+.guide-check-tab.active{background:var(--accent);border-color:var(--accent);color:white}
+.guide-progress{height:6px;background:var(--card);border-radius:8px;overflow:hidden;margin:5px 0 12px}
+.guide-progress-fill{height:100%;background:var(--accent);border-radius:8px;transition:width .2s}
+.guide-check-list{display:grid;gap:8px}
+.guide-check-item{display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--card);border-radius:12px;font-size:13px;line-height:1.45}
+.guide-check-item input{width:17px;height:17px;flex-shrink:0;margin:1px 0 0;accent-color:var(--accent)}
+.guide-check-item.done span{text-decoration:line-through;color:var(--muted)}
+.guide-check-reset{border:0;background:transparent;color:var(--accent);font-size:12px;padding:9px 0 0}
 
 @media(max-width:370px){
  .app{padding-left:12px;padding-right:12px}
@@ -443,6 +457,13 @@ button{cursor:pointer}
   Полезные статьи, рекомендации и инструкции
   для заботы о питомцах. Выбирай категорию, ищи нужную
   информацию и сохраняй понравившиеся материалы в избранное.
+ </div>
+ <div class="guide-tools">
+  <div class="guide-tools-head"><strong>✓ Полезные чек-листы</strong><span id="guideChecklistProgress">0 из 5</span></div>
+  <div class="guide-check-tabs" id="guideChecklistTabs"></div>
+  <div class="guide-progress"><div class="guide-progress-fill" id="guideChecklistBar" style="width:0%"></div></div>
+  <div class="guide-check-list" id="guideChecklistItems"></div>
+  <button class="guide-check-reset" onclick="resetGuideChecklist()">Сбросить отметки</button>
  </div>
  <input class="guide-search" id="guideSearch"
   placeholder="⌕ Поиск по статьям..."
@@ -1558,6 +1579,14 @@ const guideArticles=[
  ];
 let guideFavorites=read('clawGuideFavorites',[]);
 if(!Array.isArray(guideFavorites))guideFavorites=[];
+let guideChecklistProgress=read('clawGuideChecklistProgress',{});
+if(!guideChecklistProgress||typeof guideChecklistProgress!=='object'||Array.isArray(guideChecklistProgress))guideChecklistProgress={};
+let activeGuideChecklist='home';
+const guideChecklists=[
+{id:'home',title:'Подготовка дома',items:['Убрать провода, бытовую химию и мелкие опасные предметы.','Проверить окна, балкон и места возможного падения или побега.','Убедиться, что комнатные растения безопасны для питомца.','Подготовить место для еды и чистой воды.','Организовать спокойное место для отдыха и укрытия.']},
+{id:'vet',title:'Перед визитом к ветеринару',items:['Записать симптомы и когда они появились.','Вспомнить изменения аппетита, питья, активности и поведения.','Подготовить ветеринарные документы и сведения о прививках.','Составить список вопросов врачу.','Подготовить безопасную переноску или способ перевозки.']},
+{id:'daily',title:'Ежедневный уход',items:['Проверить наличие свежей питьевой воды.','Покормить питомца подходящим ему рационом.','Убедиться, что место кормления и миски чистые.','Проверить привычную активность и самочувствие.','Уделить время движению, игре или спокойному общению.']}
+];
 let guideCategory='Все';
 let guideFavoritesOnly=false;
 
@@ -1566,6 +1595,27 @@ const guideCategories=[
  'Птицы','Рыбы','Рептилии','Уход'
 ];
 
+function renderGuideChecklists(){
+ const tabs=$('guideChecklistTabs'),items=$('guideChecklistItems');
+ if(!tabs||!items)return;
+ tabs.innerHTML=guideChecklists.map(c=>`<button class="guide-check-tab ${activeGuideChecklist===c.id?'active':''}" onclick="selectGuideChecklist('${c.id}')">${c.title}</button>`).join('');
+ const current=guideChecklists.find(c=>c.id===activeGuideChecklist)||guideChecklists[0];
+ const checked=guideChecklistProgress[current.id]||[];
+ $('guideChecklistProgress').textContent=checked.length+' из '+current.items.length;
+ $('guideChecklistBar').style.width=Math.round(checked.length/current.items.length*100)+'%';
+ items.innerHTML=current.items.map((item,index)=>`<label class="guide-check-item ${checked.includes(index)?'done':''}"><input type="checkbox" ${checked.includes(index)?'checked':''} onchange="toggleGuideChecklistItem('${current.id}',${index},this.checked)"><span>${safe(item)}</span></label>`).join('');
+}
+function selectGuideChecklist(id){activeGuideChecklist=id;renderGuideChecklists()}
+function toggleGuideChecklistItem(id,index,checked){
+ if(!Array.isArray(guideChecklistProgress[id]))guideChecklistProgress[id]=[];
+ if(checked){if(!guideChecklistProgress[id].includes(index))guideChecklistProgress[id].push(index)}
+ else{guideChecklistProgress[id]=guideChecklistProgress[id].filter(x=>x!==index)}
+ save('clawGuideChecklistProgress',guideChecklistProgress);renderGuideChecklists();
+}
+function resetGuideChecklist(){
+ guideChecklistProgress[activeGuideChecklist]=[];
+ save('clawGuideChecklistProgress',guideChecklistProgress);renderGuideChecklists();
+}
 function showGuideCategory(category){
  guideCategory=category;
  renderGuide();
@@ -1621,6 +1671,7 @@ function openGuideArticle(id){
  `);
 }
 function renderGuide(){
+ renderGuideChecklists();
  const categories=$('guideCategories');
  const list=$('guideList');
  if(!categories||!list)return;
