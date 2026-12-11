@@ -408,6 +408,45 @@ button{cursor:pointer}
 
 
 
+/* Минималистичный стиль раздела «Гид» */
+.guide-intro{background:transparent;border:0;border-left:2px solid var(--accent2);border-radius:0;padding:2px 0 2px 13px;margin:0 0 18px;font-size:13px}
+.guide-tools{padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:none}
+.guide-tools-head{margin-bottom:12px}.guide-tools-head strong,.guide-memos-head strong{font-size:14px}
+.guide-memo-grid{gap:8px}
+.guide-memo-card{min-height:0;padding:12px;border-radius:14px;box-shadow:none}
+.guide-memo-icon{width:34px;height:34px;display:grid;place-items:center;margin:0 0 9px;border-radius:10px;background:var(--card);color:var(--accent);font-size:0}
+.guide-memo-icon svg{width:19px;height:19px}
+.guide-memo-card strong{font-size:12px;padding-right:10px}
+.guide-memo-card small{font-size:10px;line-height:1.4}
+.guide-memo-star{top:10px;right:10px;font-size:0;width:15px;height:15px}
+.guide-memo-star svg{width:15px;height:15px}
+.guide-memo-hero{min-height:0;padding:14px;margin:8px 0 16px;border-radius:15px;background:var(--card);gap:12px}
+.guide-memo-art{width:46px;height:46px;border-radius:13px;background:var(--surface);box-shadow:none;color:var(--accent);font-size:0}
+.guide-memo-art svg{width:24px;height:24px}
+.guide-memo-art:after,.guide-memo-decoration{display:none}
+.guide-memo-hero-copy small{font-size:9px;letter-spacing:.07em}
+.guide-memo-hero-copy strong{font-size:14px}
+.guide-memo-hero-copy p{font-size:11px}
+.guide-memo-point{background:transparent;border-bottom:1px solid var(--border);border-radius:0;padding:9px 2px}
+.guide-memo-point span:first-child{width:22px;height:22px;border-radius:7px;background:var(--card);font-size:10px}
+.guide-memo-points{gap:2px;margin:10px 0}
+.guide-check-tab{background:var(--surface);border-radius:10px;padding:8px 10px}
+.guide-check-tab.active{background:var(--card);border-color:var(--accent);color:var(--accent)}
+.guide-check-item{background:transparent;border-bottom:1px solid var(--border);border-radius:0;padding:10px 2px}
+.guide-check-reset{padding-top:12px}
+.guide-card{gap:11px;padding:11px;border-radius:15px;box-shadow:none}
+.guide-cover{width:43px;height:43px;border-radius:12px;font-size:0;background:var(--card)}
+.guide-cover svg{width:21px;height:21px}
+.guide-card-main strong{font-size:13px}
+.guide-card-main p{font-size:11px;margin:4px 0 6px}
+.guide-meta{font-size:10px}
+.guide-favorite{width:30px;height:30px;display:grid;place-items:center;padding:5px}
+.guide-favorite svg{width:17px;height:17px}
+.guide-related-item{border-radius:10px;padding:10px}
+.guide-related-item span:first-child{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:var(--card);color:var(--accent);font-size:0}
+.guide-related-item span:first-child svg{width:16px;height:16px}
+.guide-reading-time svg{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
+
 /* Цветовые палитры */
 body:not(.dark)[data-palette="lavender"]{--bg:#f7f5fb;--surface:#fdfcff;--card:#ebe7f5;--card2:#f2eff8;--text:#302b3b;--muted:#746d83;--accent:#8e83b8;--accent2:#c9c1e2;--border:#ded8eb;--shadow:0 5px 18px #463b650d;--important:#927fb9;--ordinary:#b5aacb}
 body:not(.dark)[data-palette="mint"]{--bg:#f3f8f5;--surface:#fbfefc;--card:#e5f0e9;--card2:#edf5f0;--text:#29352f;--muted:#6d7b73;--accent:#729d85;--accent2:#b8d5c3;--border:#d4e5da;--shadow:0 5px 18px #345d430d;--important:#6d9a7e;--ordinary:#a8c4b1}
@@ -913,7 +952,7 @@ input:disabled,select:disabled,textarea:disabled{
   информацию и сохраняй понравившиеся материалы в избранное.
  </div>
  <div class="guide-tools">
-  <div class="guide-tools-head"><strong>✓ Полезные чек-листы</strong><span id="guideChecklistProgress">0 из 5</span></div>
+  <div class="guide-tools-head"><strong>Чек-листы</strong><span id="guideChecklistProgress">0 из 5</span></div>
   <div class="guide-check-tabs" id="guideChecklistTabs"></div>
   <div class="guide-progress"><div class="guide-progress-fill" id="guideChecklistBar" style="width:0%"></div></div>
   <div class="guide-check-list" id="guideChecklistItems"></div>
@@ -921,7 +960,7 @@ input:disabled,select:disabled,textarea:disabled{
  </div>
  <div class="guide-memos">
   <div class="guide-memos-head">
-   <strong>♡ Библиотека памяток</strong>
+   <strong>Библиотека памяток</strong>
    <button id="guideMemoFilter" onclick="toggleGuideMemoFavorites()">Только сохранённые</button>
   </div>
   <div class="guide-memo-grid" id="guideMemoGrid"></div>
@@ -932,7 +971,7 @@ input:disabled,select:disabled,textarea:disabled{
  <div class="guide-categories" id="guideCategories"></div>
  <div class="guide-filter-row">
   <button class="guide-filter active" id="guideAllFilter" onclick="showGuideAll()">Все статьи</button>
-  <button class="guide-filter" id="guideFavFilter" onclick="showGuideFavorites()">♡ Избранное</button>
+  <button class="guide-filter" id="guideFavFilter" onclick="showGuideFavorites()">Избранное</button>
   <span class="guide-count" id="guideCount"></span>
  </div>
  <div class="guide-list" id="guideList"></div>
@@ -2325,6 +2364,31 @@ const guideCategories=[
  'Птицы','Рыбы','Рептилии','Уход'
 ];
 
+function guideIcon(name){
+ const paths={
+  medical:'<path d="M9 3h6v4h4v6h-4v4H9v-4H5V7h4z"/><path d="M12 9v6M9 12h6"/>',
+  home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  care:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4m8-4v4M8 11h8m-8 4h5"/>',
+  travel:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/>',
+  cat:'<path d="M5 10 4 4l5 3a9 9 0 0 1 6 0l5-3-1 6a8 8 0 1 1-14 0Z"/><path d="M9 13h.01M15 13h.01M10 17c1.2 1 2.8 1 4 0"/>',
+  dog:'<path d="M5 9 3 5l5 1a9 9 0 0 1 8 0l5-1-2 5a8 8 0 1 1-14 0Z"/><path d="M9 13h.01M15 13h.01M10 17c1.2 1 2.8 1 4 0"/>',
+  paw:'<ellipse cx="12" cy="15.5" rx="5" ry="4"/><ellipse cx="5.5" cy="9" rx="2" ry="2.6"/><ellipse cx="10" cy="5.5" rx="2" ry="2.6"/><ellipse cx="15" cy="5.5" rx="2" ry="2.6"/><ellipse cx="18.5" cy="9" rx="2" ry="2.6"/>',
+  bird:'<path d="M4 14c4-8 12-9 16-6-2 7-8 11-16 6Z"/><path d="m12 12 8-4M7 16l-2 4m5-4v4"/>',
+  fish:'<path d="M3 12s4-6 10-6 8 6 8 6-2 6-8 6S3 12 3 12Z"/><path d="m3 12-2-4v8l2-4Zm10-2h.01"/>',
+  reptile:'<path d="M4 12c3-5 9-6 13-2l4-2-1 5-4 1c-4 4-10 3-12-2Z"/><path d="m8 10-2-3m8 2 2-3m-7 9-2 3m8-3 2 3"/>',
+  leaf:'<path d="M20 4C10 4 4 8 4 15a5 5 0 0 0 5 5c7 0 11-6 11-16Z"/><path d="M4 20c3-5 7-8 12-11"/>',
+  book:'<path d="M12 6c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z"/><path d="M12 6v15"/>'
+ };
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.book)+'</svg>';
+}
+function guideHeartIcon(saved){
+ return '<svg viewBox="0 0 24 24" fill="'+(saved?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.4Z"/></svg>';
+}
+function articleGuideIcon(article){
+ const byCategory={Кошки:'cat',Собаки:'dog',Грызуны:'paw',Птицы:'bird',Рыбы:'fish',Рептилии:'reptile',Уход:'leaf'};
+ return guideIcon(byCategory[article.category]||'book');
+}
+
 function renderGuideMemos(){
  const grid=$('guideMemoGrid');
  if(!grid)return;
@@ -2332,8 +2396,8 @@ function renderGuideMemos(){
  $('guideMemoFilter').textContent=guideMemoFavoritesOnly?'Показать все':'Только сохранённые';
  grid.innerHTML=items.length?items.map(item=>`
   <button class="guide-memo-card" onclick="openGuideMemo('${item.id}')">
-   <span class="guide-memo-icon">${item.icon}</span>
-   <span class="guide-memo-star">${guideMemoFavorites.includes(item.id)?'♥':'♡'}</span>
+   <span class="guide-memo-icon">${guideIcon(({'vet-kit':'medical','new-home':'home','daily-care':'care',travel:'travel'})[item.id])}</span>
+   <span class="guide-memo-star">${guideHeartIcon(guideMemoFavorites.includes(item.id))}</span>
    <strong>${safe(item.title)}</strong><small>${safe(item.desc)}</small>
   </button>`).join(''):'<div class="guide-empty">Пока нет сохранённых памяток.</div>';
 }
@@ -2357,7 +2421,7 @@ function openGuideMemo(id){
  }[id]||memo.desc;
  openModal(memo.title,`
   <div class="guide-memo-hero">
-   <div class="guide-memo-art">${memo.icon}</div>
+   <div class="guide-memo-art">${guideIcon(({'vet-kit':'medical','new-home':'home','daily-care':'care',travel:'travel'})[memo.id])}</div>
    <div class="guide-memo-hero-copy">
     <small>CLAW MOBILE · ПАМЯТКА</small>
     <strong>${safe(memo.title)}</strong>
@@ -2437,7 +2501,7 @@ function openGuideArticle(id){
 
  openModal(article.title,`
   <div class="guide-meta">${safe(article.category)}</div>
-  <div class="guide-reading-time">◷ Примерно ${readingTime} мин. чтения</div>
+  <div class="guide-reading-time">${guideIcon('book')} Примерно ${readingTime} мин. чтения</div>
   <div class="guide-article-body" style="margin-top:15px">
    ${body}
   </div>
@@ -2455,7 +2519,7 @@ function openGuideArticle(id){
    <div class="guide-related">
     <h3>Читайте также</h3>
     <div class="guide-related-list">
-     ${related.map(item=>`<button class="guide-related-item" onclick="openGuideArticle(${item.id})"><span>${item.icon}</span><span>${safe(item.title)}</span><span>›</span></button>`).join('')}
+     ${related.map(item=>`<button class="guide-related-item" onclick="openGuideArticle(${item.id})"><span>${guideIcon(({'vet-kit':'medical','new-home':'home','daily-care':'care',travel:'travel'})[item.id])}</span><span>${safe(item.title)}</span><span>›</span></button>`).join('')}
     </div>
    </div>
   `:''}
@@ -2510,7 +2574,7 @@ function renderGuide(){
  }
  list.innerHTML=filtered.map(article=>`
   <article class="guide-card" onclick="openGuideArticle(${article.id})">
-   <div class="guide-cover">${article.icon}</div>
+   <div class="guide-cover">${articleGuideIcon(article)}</div>
    <div class="guide-card-main">
     <strong>${safe(article.title)}</strong>
     <p>${safe(article.description)}</p>
@@ -2519,7 +2583,7 @@ function renderGuide(){
    <button class="guide-favorite"
     aria-label="Добавить в избранное"
     onclick="toggleGuideFavorite(${article.id},event)">
-    ${guideFavorites.includes(article.id)?'♥':'♡'}
+    ${guideHeartIcon(guideFavorites.includes(article.id))}
    </button>
   </article>
  `).join('');
