@@ -416,6 +416,171 @@ button{cursor:pointer}
  .app{padding-top:28px}
  .bottom-nav{bottom:12px;border-radius:25px}
 }
+
+/* Claw Mobile — визуальное обновление v1 */
+:root{
+ --bg:#f7f4f1;
+ --surface:#fffdfb;
+ --card:#f1e9e6;
+ --card2:#f8f1ee;
+ --text:#302b2d;
+ --muted:#817579;
+ --accent:#aa777e;
+ --accent2:#dfc2c3;
+ --border:#e9ddda;
+ --shadow:0 8px 24px #4d33300b;
+}
+body.dark{
+ --bg:#242328;
+ --surface:#302e34;
+ --card:#403b43;
+ --card2:#37333b;
+ --text:#f7f1ef;
+ --muted:#c4b8bd;
+ --accent:#d5a0a5;
+ --accent2:#72545c;
+ --border:#514951;
+ --shadow:0 8px 24px #00000020;
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 12% 0%,#eadbd72b 0,transparent 34%),
+  var(--bg);
+ letter-spacing:-.12px;
+ -webkit-font-smoothing:antialiased;
+}
+.app{padding:22px 18px 112px}
+.header{gap:11px;padding:5px 3px 20px}
+.logo-paw{width:36px;height:36px}
+.logo{font-size:25px;letter-spacing:-1.15px;font-weight:800}
+.icon-btn{
+ width:39px;height:39px;border-radius:13px;
+ background:var(--surface);border:1px solid var(--border);
+ box-shadow:0 3px 10px #4d333008;
+}
+.icon-btn span{display:flex;align-items:center;justify-content:center}
+.icon-btn svg{width:20px;height:20px}
+.hero{
+ height:218px;border-radius:25px;
+ box-shadow:0 12px 30px #4d333014;
+}
+.hero:after{
+ background:linear-gradient(90deg,#f3e7e4f5 0%,#f3e7e4df 43%,#f3e7e400 100%);
+}
+.dark .hero:after{
+ background:linear-gradient(90deg,#39353def 0%,#39353dcc 48%,#39353d00 100%);
+}
+.hero-copy{max-width:68%}
+.hero h1{font-size:29px;line-height:1.12;letter-spacing:-1.2px;margin-bottom:10px}
+.hero p{font-size:15px;line-height:1.55;font-weight:550}
+.hero p span{font-size:20px}
+.section{margin-top:30px}
+.section-head{margin:0 2px 13px}
+.section-head h2{font-size:19px;font-weight:760;letter-spacing:-.65px}
+.text-link{font-weight:650;color:var(--accent)}
+.pet-card{
+ border-radius:20px;
+ box-shadow:0 5px 18px #4d33300c;
+ transition:transform .2s ease,box-shadow .2s ease;
+}
+.pet-photo{height:178px}
+.pet-info{padding:13px 13px 15px}
+.pet-info strong{font-size:17px;font-weight:760}
+.pet-chip{border-radius:9px;font-size:10px}
+.event{
+ border-radius:16px;padding:13px 14px;
+ box-shadow:none;background:var(--surface);
+}
+.event-icon{width:36px;height:36px;border-radius:12px;background:var(--card2)}
+.event-icon svg{width:22px;height:22px}
+.event-copy strong{font-size:14px;font-weight:700}
+.tip{
+ min-height:112px;border-radius:19px;
+ background:linear-gradient(115deg,var(--card),var(--surface));
+}
+.tip-text{font-size:14px;font-weight:560;line-height:1.5}
+.bottom-nav{
+ bottom:calc(8px + env(safe-area-inset-bottom));
+ width:min(496px,calc(100% - 24px));
+ border:1px solid var(--border);
+ border-radius:23px;
+ padding:8px 7px calc(8px + env(safe-area-inset-bottom));
+ background:color-mix(in srgb,var(--surface) 94%,transparent);
+ -webkit-backdrop-filter:blur(18px);
+ backdrop-filter:blur(18px);
+ box-shadow:0 8px 30px #30232618;
+}
+.nav-item{gap:4px;padding:6px 1px;font-size:10px;font-weight:560}
+.nav-icon,.nav-icon svg{width:23px;height:23px}
+.nav-item.active{font-weight:760}
+.page-title{
+ font-size:25px;font-weight:800;letter-spacing:-.9px;
+ margin:9px 2px 17px;
+}
+.panel{
+ border-radius:18px;padding:16px;
+ box-shadow:0 5px 18px #4d333008;
+}
+.primary{
+ border-radius:13px;padding:13px 17px;
+ box-shadow:0 5px 12px color-mix(in srgb,var(--accent) 18%,transparent);
+ transition:transform .15s ease,filter .15s ease;
+}
+.primary:active{transform:scale(.985);filter:brightness(.97)}
+.secondary,.small-btn{border-radius:12px}
+.form-field input,.form-field select,.form-field textarea,
+.care-tools input,.care-tools select,.guide-search{
+ border-radius:13px;
+ transition:border-color .15s ease,box-shadow .15s ease;
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus,
+.care-tools input:focus,.care-tools select:focus,.guide-search:focus{
+ outline:none;border-color:var(--accent);
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent);
+}
+.care-tab,.category-option,.guide-category,.guide-filter,.guide-check-tab{
+ transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.stats-grid{gap:9px}
+.stat{border-radius:15px;background:var(--surface);padding:13px 8px}
+.stat strong{font-size:22px;letter-spacing:-.7px}
+.calendar-box{border-radius:18px;box-shadow:0 4px 16px #4d333008}
+.guide-intro{
+ border-radius:17px;padding:15px 16px;
+ background:linear-gradient(130deg,var(--card),var(--surface));
+ font-size:13px;
+}
+.guide-tools{border-radius:18px;padding:15px;box-shadow:0 5px 18px #4d333008}
+.guide-memo-card,.guide-card{
+ border-radius:17px;box-shadow:0 4px 15px #4d333008;
+ transition:transform .16s ease,border-color .16s ease;
+}
+.guide-memo-card:active,.guide-card:active{transform:scale(.99)}
+.guide-cover{border-radius:15px;background:linear-gradient(145deg,var(--card),var(--card2))}
+.guide-memo-hero{border-radius:19px}
+.guide-memo-point{border:1px solid color-mix(in srgb,var(--border) 65%,transparent)}
+.guide-article-note{border-radius:13px}
+.modal{backdrop-filter:blur(5px)}
+.modal-box{
+ border-radius:25px 25px 0 0;
+ box-shadow:0 -12px 40px #1e15151a;
+ padding:22px 20px calc(24px + env(safe-area-inset-bottom));
+}
+button{-webkit-tap-highlight-color:transparent}
+button:focus-visible{
+ outline:2px solid var(--accent);outline-offset:3px;
+}
+@media(max-width:370px){
+ .app{padding-left:13px;padding-right:13px}
+ .hero{height:200px}
+ .hero h1{font-size:26px}
+ .bottom-nav{width:calc(100% - 16px)}
+}
+@media(min-width:700px){
+ .bottom-nav{bottom:12px;padding-bottom:8px}
+}
+
 </style>
 </head>
 <body>
