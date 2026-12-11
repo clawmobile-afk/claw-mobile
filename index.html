@@ -1312,6 +1312,28 @@ function addExpense(event){
  expenses.push({id:uid(),petId:d.get('petId'),category:d.get('category'),amount:Number(d.get('amount')),date:d.get('date'),comment:d.get('comment')});
  persist();closeModal();renderExpenses();
 }
+function openEditExpenseForm(id){
+ const expense=expenses.find(e=>String(e.id)===String(id));
+ if(!expense)return;
+ const categories=['Корм и лакомства','Игрушки и аксессуары','Ветеринар','Лекарства','Груминг','Другое'];
+ openModal('Редактировать расход',`
+ <form onsubmit="saveExpenseEdit(event,'${safe(expense.id)}')">
+  <label class="form-field"><span>Питомец</span><select name="petId"><option value="">Общий расход</option>${pets.map(p=>`<option value="${safe(p.id)}" ${String(p.id)===String(expense.petId)?'selected':''}>${safe(p.name)}</option>`).join('')}</select></label>
+  <label class="form-field"><span>Категория</span><select name="category">${categories.map(c=>`<option ${c===(expense.category||'Другое')?'selected':''}>${c}</option>`).join('')}${categories.includes(expense.category)?'':`<option selected>${safe(expense.category)}</option>`}</select></label>
+  <label class="form-field"><span>Сумма, ₽</span><input name="amount" type="number" min="0.01" step="0.01" required value="${Number(expense.amount)||''}"></label>
+  <label class="form-field"><span>Дата</span><input type="date" name="date" required value="${safe(expense.date||today())}"></label>
+  <label class="form-field"><span>Комментарий</span><textarea name="comment">${safe(expense.comment||'')}</textarea></label>
+  <button class="primary" type="submit">Сохранить изменения</button>
+ </form>`);
+}
+function saveExpenseEdit(event,id){
+ event.preventDefault();
+ const expense=expenses.find(e=>String(e.id)===String(id));
+ if(!expense)return;
+ const d=new FormData(event.target);
+ expense.petId=d.get('petId');expense.category=d.get('category');expense.amount=Number(d.get('amount'));expense.date=d.get('date');expense.comment=d.get('comment');
+ persist();closeModal();renderExpenses();
+}
 function deleteExpense(id){
  if(!confirm('Удалить эту запись о расходе?'))return;
  expenses=expenses.filter(e=>String(e.id)!==String(id));
@@ -1345,7 +1367,10 @@ function renderExpenses(){
    <div><strong>${safe(e.category||'Другое')}</strong><div style="font-size:12px;color:var(--muted);margin-top:5px">${safe(e.date||'Дата не указана')} · ${safe(e.petId?petName(e.petId):'Общий расход')}</div></div>
    <div style="text-align:right;flex-shrink:0">
    <strong style="font-size:18px;white-space:nowrap;display:block">${(Number(e.amount)||0).toLocaleString('ru-RU')} ₽</strong>
-   <button type="button" class="secondary" onclick="deleteExpense('${safe(e.id)}')" style="margin-top:8px;padding:6px 10px;font-size:12px">Удалить</button>
+   <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px">
+    <button type="button" class="secondary" onclick="openEditExpenseForm('${safe(e.id)}')" style="padding:6px 10px;font-size:12px">Изменить</button>
+    <button type="button" class="secondary" onclick="deleteExpense('${safe(e.id)}')" style="padding:6px 10px;font-size:12px">Удалить</button>
+   </div>
   </div>
   </div>
   ${e.comment?`<p style="margin:10px 0 0;color:var(--muted);font-size:13px">${safe(e.comment)}</p>`:''}
