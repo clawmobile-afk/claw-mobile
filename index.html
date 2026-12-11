@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Claw Mobile — забота о питомцах</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f7f5ef;
+      color: #29372e;
+    }
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fffefa;
+    }
+    .logo { font-size: 23px; font-weight: 800; }
+    .logo span { color: #78977b; }
+    .menu { color: #647568; font-size: 14px; }
+    main { max-width: 1050px; margin: auto; padding: 45px 7%; }
+    .hero {
+      background: #e8eee4;
+      border-radius: 28px;
+      padding: 48px 30px;
+      text-align: center;
+    }
+    .paw { font-size: 38px; }
+    h1 { font-size: clamp(32px, 7vw, 52px); margin: 15px 0; }
+    .hero p { color: #657568; line-height: 1.7; max-width: 490px; margin: auto; }
+    .button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 25px;
+      background: #718d73;
+      color: white;
+      text-decoration: none;
+      border-radius: 14px;
+      font-weight: 600;
+    }
+    h2 { margin-top: 48px; font-size: 25px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .card {
+      background: #fffefa;
+      padding: 24px 12px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid #eeece4;
+    }
+    .card div { font-size: 34px; margin-bottom: 10px; }
+    .card strong { font-size: 15px; }
+    .about {
+      margin-top: 35px;
+      padding: 28px;
+      background: #fffefa;
+      border-radius: 22px;
+      line-height: 1.7;
+      color: #657568;
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #89958a;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Claw <span>Mobile</span> 🐾</div>
+    <div class="menu">Пространство для питомцев</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="paw">🐾</div>
+      <h1>Всё для счастья<br>твоего питомца</h1>
+      <p>
+        Удобное пространство, где можно заботиться о любимцах,
+        следить за их здоровьем и сохранять самые важные моменты.
+      </p>
+      <a class="button" href="#pets">Познакомиться с нами</a>
+    </section>
+
+    <section id="pets">
+      <h2>Для каждого любимца</h2>
+      <div class="cards">
+        <div class="card"><div>🐱</div><strong>Кошки</strong></div>
+        <div class="card"><div>🐶</div><strong>Собаки</strong></div>
+        <div class="card"><div>🐰</div><strong>Грызуны</strong></div>
+        <div class="card"><div>🦜</div><strong>Птицы</strong></div>
+        <div class="card"><div>🐢</div><strong>Рептилии</strong></div>
+        <div class="card"><div>🐠</div><strong>Другие</strong></div>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2 style="margin-top:0">Забота в одном месте</h2>
+      Здесь появятся профили питомцев, календарь прививок,
+      напоминания об уходе, история посещений ветеринара,
+      учёт расходов и сообщество владельцев животных.
+    </section>
+  </main>
+
+  <footer>Claw Mobile © 2026 · Создано с любовью к питомцам</footer>
+</body>
+</html>
