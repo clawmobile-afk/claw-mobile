@@ -1277,7 +1277,7 @@ function openPet(id){
  const upcomingHtml=upcoming?'<div class="medical-upcoming"><small>Ближайшая процедура</small><strong>'+safe(upcoming.title)+'</strong><span>'+formatMedicalDate(upcoming.nextDate)+'</span></div>':'';
  openModal(p.name,photo+
  '<div class="panel" style="margin-top:13px"><p><b>Вид:</b> '+safe(p.species||p.type)+'</p><p><b>Порода:</b> '+safe(p.breed||'Не указана')+'</p><p><b>Возраст:</b> '+safe(p.age||'Не указан')+'</p><p><b>Вес:</b> '+safe(p.weight||'Не указан')+'</p></div>'+
- '<section class="medical-passport"><div class="medical-passport-head"><div><span class="medical-eyebrow">CLAW MOBILE · ЗДОРОВЬЕ</span><h3>Ветеринарный паспорт</h3><small>'+recordCount+' записей</small></div><span class="medical-passport-icon">＋</span></div>'+
+ '<section class="medical-passport"><div class="medical-passport-head"><div><span class="medical-eyebrow">CLAW MOBILE · ЗДОРОВЬЕ</span><h3>Ветеринарный паспорт</h3><small>'+recordCount+' '+medicalCountLabel(recordCount)</small></div><span class="medical-passport-icon">＋</span></div>'+
  upcomingHtml+
  '<button class="primary medical-add" onclick="openMedicalRecordForm(\''+safe(p.id)+'\')">＋ Добавить запись</button>'+
  '<div class="medical-records">'+recordHtml+'</div>'+
