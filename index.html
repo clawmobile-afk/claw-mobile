@@ -1243,10 +1243,17 @@ function renderPets(){
 function toggleFavorite(id){const p=pets.find(x=>String(x.id)===String(id));if(p){p.favorite=!p.favorite;persist();renderPets()}}
 function openPet(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
- openModal(p.name,\`\${p.photo?\`<img src="\${p.photo}" style="width:100%;height:210px;object-fit:cover;border-radius:16px">\`:'<div class="empty">🐾</div>'}
- <div class="panel" style="margin-top:13px"><p><b>Вид:</b> \${safe(p.species||p.type)}</p><p><b>Порода:</b> \${safe(p.breed||'Не указана')}</p><p><b>Возраст:</b> \${safe(p.age||'Не указан')}</p><p><b>Вес:</b> \${safe(p.weight||'Не указан')}</p></div>
- <button class="secondary" onclick="editPetPhoto('\${safe(p.id)}')">Изменить фото</button>
- <button class="secondary" onclick="deletePet('\${safe(p.id)}')">Удалить питомца</button>\`);
+ const photo=p.photo
+  ? '<img src="'+safe(p.photo)+'" style="width:100%;height:210px;object-fit:cover;border-radius:16px">'
+  : '<div class="empty">🐾</div>';
+ const details='<div class="panel" style="margin-top:13px">'+
+  '<p><b>Вид:</b> '+safe(p.species||p.type)+'</p>'+
+  '<p><b>Порода:</b> '+safe(p.breed||'Не указана')+'</p>'+
+  '<p><b>Возраст:</b> '+safe(p.age||'Не указан')+'</p>'+
+  '<p><b>Вес:</b> '+safe(p.weight||'Не указан')+'</p></div>';
+ const actions='<button class="secondary" onclick="editPetPhoto(\''+safe(p.id)+'\')">Изменить фото</button>'+
+  '<button class="secondary" onclick="deletePet(\''+safe(p.id)+'\')">Удалить питомца</button>';
+ openModal(p.name,photo+details+actions);
 }
 function editPetPhoto(id){
  openModal('Изменить фотографию',`<label class="form-field"><span>Выбери новое фото</span><input type="file" accept="image/*" id="newPetPhoto"></label><button class="primary" onclick="savePetPhoto('${safe(id)}')">Сохранить фото</button>`);
