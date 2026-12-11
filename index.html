@@ -1312,6 +1312,11 @@ function addExpense(event){
  expenses.push({id:uid(),petId:d.get('petId'),category:d.get('category'),amount:Number(d.get('amount')),date:d.get('date'),comment:d.get('comment')});
  persist();closeModal();renderExpenses();
 }
+function deleteExpense(id){
+ if(!confirm('Удалить эту запись о расходе?'))return;
+ expenses=expenses.filter(e=>String(e.id)!==String(id));
+ persist();renderExpenses();
+}
 function renderExpenses(){
  const total=expenses.reduce((s,e)=>s+(Number(e.amount)||0),0);
  $('totalExpenses').textContent=total.toLocaleString('ru-RU')+' ₽';
@@ -1338,7 +1343,10 @@ function renderExpenses(){
  <div class="panel" style="margin-bottom:10px">
   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
    <div><strong>${safe(e.category||'Другое')}</strong><div style="font-size:12px;color:var(--muted);margin-top:5px">${safe(e.date||'Дата не указана')} · ${safe(e.petId?petName(e.petId):'Общий расход')}</div></div>
-   <strong style="font-size:18px;white-space:nowrap">${(Number(e.amount)||0).toLocaleString('ru-RU')} ₽</strong>
+   <div style="text-align:right;flex-shrink:0">
+   <strong style="font-size:18px;white-space:nowrap;display:block">${(Number(e.amount)||0).toLocaleString('ru-RU')} ₽</strong>
+   <button type="button" class="secondary" onclick="deleteExpense('${safe(e.id)}')" style="margin-top:8px;padding:6px 10px;font-size:12px">Удалить</button>
+  </div>
   </div>
   ${e.comment?`<p style="margin:10px 0 0;color:var(--muted);font-size:13px">${safe(e.comment)}</p>`:''}
  </div>`).join(''):'<div class="empty">Пока нет расходов. Добавь первую запись, чтобы вести историю затрат.</div>';
