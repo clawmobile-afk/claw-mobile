@@ -853,6 +853,20 @@ input:disabled,select:disabled,textarea:disabled{
 }
 
 
+
+/* Аккуратный профиль питомца */
+.pet-profile-photo,.pet-profile-placeholder{width:100%;height:220px;object-fit:cover;display:block;border-radius:17px;background:var(--card2)}
+.pet-profile-placeholder{display:grid;place-items:center;font-size:48px;color:var(--muted)}
+.pet-profile-heading{display:flex;flex-direction:column;gap:4px;padding:13px 2px 2px}
+.pet-profile-heading span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.pet-profile-heading strong{font-size:21px;letter-spacing:-.4px}
+.pet-profile-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.pet-profile-details>div{display:flex;flex-direction:column;gap:5px;padding:12px;border-radius:13px;background:var(--card2);min-width:0}
+.pet-profile-details span{font-size:11px;color:var(--muted)}
+.pet-profile-details strong{font-size:13px;overflow-wrap:anywhere}
+.pet-profile-actions{display:grid;gap:8px;margin-top:8px}
+.pet-delete-action{border:0;background:transparent;color:#b56d76;padding:10px;font-size:13px}
+@media(max-width:380px){.pet-photo{height:150px}.pet-info{padding:11px}.pet-info strong{font-size:16px}.pet-profile-photo,.pet-profile-placeholder{height:190px}}
 </style>
 </head>
 <body>
@@ -1253,16 +1267,37 @@ function toggleFavorite(id){const p=pets.find(x=>String(x.id)===String(id));if(p
 function openPet(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const photo=p.photo
-  ? '<img src="'+safe(p.photo)+'" style="width:100%;height:210px;object-fit:cover;border-radius:16px">'
-  : '<div class="empty">🐾</div>';
- const details='<div class="panel" style="margin-top:13px">'+
-  '<p><b>Вид:</b> '+safe(p.species||p.type)+'</p>'+
-  '<p><b>Порода:</b> '+safe(p.breed||'Не указана')+'</p>'+
-  '<p><b>Возраст:</b> '+safe(p.age||'Не указан')+'</p>'+
-  '<p><b>Вес:</b> '+safe(p.weight||'Не указан')+'</p></div>';
- const actions='<button class="secondary" onclick="editPetPhoto(\''+safe(p.id)+'\')">Изменить фото</button>'+
-  '<button class="secondary" onclick="deletePet(\''+safe(p.id)+'\')">Удалить питомца</button>';
- openModal(p.name,photo+details+actions);
+  ? '<img class="pet-profile-photo" src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">'
+  : '<div class="pet-profile-placeholder">🐾</div>';
+ const details='<div class="pet-profile-details">'+
+  '<div><span>Вид</span><strong>'+safe(p.species||p.type||'Не указан')+'</strong></div>'+
+  '<div><span>Порода</span><strong>'+safe(p.breed||'Не указана')+'</strong></div>'+
+  '<div><span>Возраст</span><strong>'+safe(p.age||'Не указан')+'</strong></div>'+
+  '<div><span>Вес</span><strong>'+safe(p.weight||'Не указан')+'</strong></div></div>';
+ const actions='<div class="pet-profile-actions">'+
+  '<button class="primary" onclick="editPet(\''+safe(p.id)+'\')">Редактировать данные</button>'+
+  '<button class="secondary" onclick="editPetPhoto(\''+safe(p.id)+'\')">Изменить фото</button>'+
+  '<button class="pet-delete-action" onclick="deletePet(\''+safe(p.id)+'\')">Удалить питомца</button></div>';
+ openModal(p.name,photo+'<div class="pet-profile-heading"><span>'+safe(p.species||p.type||'Питомец')+'</span><strong>'+safe(p.name)+'</strong></div>'+details+actions);
+}
+function editPet(id){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ openModal('Редактировать питомца',`
+  <form onsubmit="updatePet(event,'${safe(p.id)}')">
+   <label class="form-field"><span>Имя</span><input name="name" required value="${safe(p.name)}"></label>
+   <label class="form-field"><span>Вид животного</span><select name="species">${['Кошка','Собака','Птица','Грызун','Рептилия','Рыба','Другое'].map(x=>'<option '+((p.species||p.type)===x?'selected':'')+'>'+x+'</option>').join('')}</select></label>
+   <label class="form-field"><span>Порода</span><input name="breed" value="${safe(p.breed||'')}"></label>
+   <label class="form-field"><span>Возраст</span><input name="age" value="${safe(p.age||'')}" placeholder="Например, 3 года"></label>
+   <label class="form-field"><span>Вес</span><input name="weight" value="${safe(p.weight||'')}" placeholder="Например, 4 кг"></label>
+   <button class="primary" type="submit">Сохранить изменения</button>
+  </form>`);
+}
+function updatePet(event,id){
+ event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ const d=new FormData(event.target);
+ p.name=d.get('name').trim();p.species=d.get('species');p.type=p.species;
+ p.breed=d.get('breed').trim();p.age=d.get('age').trim();p.weight=d.get('weight').trim();
+ persist();closeModal();render();openPet(id);
 }
 function editPetPhoto(id){
  openModal('Изменить фотографию',`<label class="form-field"><span>Выбери новое фото</span><input type="file" accept="image/*" id="newPetPhoto"></label><button class="primary" onclick="savePetPhoto('${safe(id)}')">Сохранить фото</button>`);
