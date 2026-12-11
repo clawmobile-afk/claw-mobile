@@ -3,486 +3,663 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f4f0">
+<meta name="theme-color" content="#f8f1f1">
 <title>Claw Mobile</title>
 <style>
 :root{
- --bg:#f7f4f0;--card:#fff;--text:#302e32;--muted:#929096;
- --accent:#c58d9c;--accent2:#a9b9ce;--soft:#f3e8eb;
- --line:#eee9e6;--shadow:0 5px 22px #42333b0b;
+  --bg:#faf5f5;--surface:#fffafa;--card:#f3e7e8;
+  --card2:#f7eeee;--text:#29252b;--muted:#746b72;
+  --accent:#b98286;--accent2:#dcb9bb;--border:#ead9dc;
+  --shadow:0 5px 18px #5b3b3b0d;
 }
 body.dark{
- --bg:#25232a;--card:#302d35;--text:#f5f0f2;--muted:#aaa4ae;
- --accent:#d2a0b0;--accent2:#9eafc9;--soft:#403641;
- --line:#45404a;--shadow:0 5px 22px #0003;
+  --bg:#29272d;--surface:#302e35;--card:#49454e;
+  --card2:#3d3942;--text:#faf5f5;--muted:#c9c0c8;
+  --accent:#d7a5a8;--accent2:#edc1c1;--border:#5b555f;
+  --shadow:0 5px 18px #00000020;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-transition:.2s}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  transition:background .2s,color .2s;
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:90px}
-header{padding:22px 19px 12px;display:flex;align-items:center;
-justify-content:space-between}
-.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.app{max-width:520px;min-height:100vh;margin:auto;padding:20px 17px 100px}
+.header{display:flex;align-items:center;gap:12px;padding:4px 3px 17px}
+.logo-paw{font-size:42px;line-height:1;color:var(--accent)}
+.logo{font-size:27px;font-weight:750;letter-spacing:-1px;flex:1}
 .logo span{color:var(--accent)}
-.iconbtn{border:0;background:var(--card);color:var(--text);
-border-radius:15px;width:43px;height:43px;font-size:19px;
-box-shadow:var(--shadow)}
-main{padding:10px 17px}
-h1{font-size:27px;margin:8px 0}
-h2{font-size:20px;margin:22px 0 13px}
-h3{margin:0 0 7px;font-size:16px}
-p{line-height:1.5}
-.muted{color:var(--muted);font-size:13px}
-.hero{background:linear-gradient(120deg,#ead9df,#e5e9f0);
-border-radius:25px;padding:24px;margin:10px 0 22px;color:#403941}
-.hero h1{max-width:280px;font-size:27px}
-.hero p{font-size:14px;max-width:280px}
-.card{background:var(--card);border-radius:21px;padding:17px;
-box-shadow:var(--shadow);margin-bottom:13px}
-.row{display:flex;align-items:center;gap:12px}
-.between{justify-content:space-between}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.petphoto{width:100%;height:125px;object-fit:cover;border-radius:15px;
-background:var(--soft)}
-.petcard{padding:10px;cursor:pointer}
-.petcard h3{margin:10px 2px 3px}
-.pill{display:inline-block;background:var(--soft);color:var(--text);
-border-radius:30px;padding:6px 10px;font-size:12px}
-.primary{border:0;background:var(--accent);color:white;
-padding:13px 17px;border-radius:14px;font-weight:650}
-.secondary{border:1px solid var(--line);background:var(--card);
-color:var(--text);padding:11px 15px;border-radius:13px}
-.full{width:100%}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:10;
-background:var(--card);border-top:1px solid var(--line);
-display:flex;justify-content:center;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}
-.nav{width:100%;max-width:760px;display:flex;justify-content:space-around}
-.nav button{border:0;background:none;color:var(--muted);
-font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.nav button b{font-size:21px;font-weight:400}
-.nav button.active{color:var(--accent);font-weight:700}
-input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);
-border-radius:13px;background:var(--bg);color:var(--text);margin:6px 0 13px}
-label{font-size:13px;color:var(--muted)}
-.formgroup{margin-top:10px}
-.item{padding:13px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border:0}
-.hidden{display:none!important}
-.tag{font-size:11px;color:var(--muted)}
-.avatar{width:45px;height:45px;border-radius:15px;object-fit:cover;
-background:var(--soft);display:grid;place-items:center;font-size:23px}
-.notice{background:var(--soft);padding:14px;border-radius:15px;font-size:13px}
-.sectiontitle{display:flex;align-items:center;justify-content:space-between}
-.empty{text-align:center;padding:30px 12px;color:var(--muted)}
-.article{cursor:pointer}
-textarea{min-height:90px;resize:vertical}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.icon-btn{
+  border:0;background:transparent;color:var(--text);
+  font-size:25px;padding:7px;line-height:1
+}
+.hero{
+  min-height:205px;border-radius:27px;overflow:hidden;
+  position:relative;display:flex;align-items:center;
+  padding:25px;background:#d9c6c5;
+  background-image:linear-gradient(90deg,#f0dfe0 0%,#f0dfe0dd 38%,#f0dfe000 78%),
+  url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1100&q=85");
+  background-size:cover;background-position:center;
+}
+.dark .hero{
+  background-image:linear-gradient(90deg,#454149ed 0%,#454149b8 45%,#45414900 100%),
+  url("https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1100&q=85");
+}
+.hero-copy{position:relative;z-index:1;max-width:58%}
+.hero h1{font-size:31px;margin:0 0 12px;font-weight:750;letter-spacing:-1px}
+.hero p{font-size:18px;line-height:1.45;margin:0}
+.hero p span{color:var(--accent);font-size:22px}
+.section{margin-top:27px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 4px 15px}
+.section-head h2{font-size:23px;margin:0;font-weight:700;letter-spacing:-.5px}
+.text-link{border:0;background:none;color:var(--muted);font-size:15px;padding:5px}
+.pets-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.pet-card{
+  border:1px solid var(--border);border-radius:21px;overflow:hidden;
+  background:var(--card);box-shadow:var(--shadow);position:relative;
+}
+.pet-photo{height:150px;background:#ded4d3;position:relative}
+.pet-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.favorite{
+  position:absolute;right:9px;top:8px;border:0;background:#ffffffa8;
+  color:#986c70;border-radius:50%;width:32px;height:32px;font-size:20px
+}
+.pet-info{padding:11px 13px 13px}
+.pet-info strong{display:block;font-size:18px;margin-bottom:3px}
+.pet-info small{font-size:14px;color:var(--muted)}
+.event{
+  display:flex;align-items:center;gap:15px;padding:15px 17px;
+  border-radius:23px;background:var(--card);border:1px solid var(--border);
+  box-shadow:var(--shadow)
+}
+.event-icon{font-size:37px;color:var(--muted)}
+.event-copy{flex:1;min-width:0}
+.event-copy strong{font-size:18px;display:block}
+.event-copy small{font-size:15px;color:var(--muted)}
+.event-tag{background:var(--accent2);color:#4d3437;padding:12px 15px;border-radius:17px;font-size:14px;white-space:nowrap}
+.dark .event-tag{color:#35282b}
+.tip{
+  display:flex;align-items:center;gap:13px;min-height:108px;
+  border-radius:22px;overflow:hidden;padding:15px;
+  background:linear-gradient(90deg,var(--card),var(--card2));
+  border:1px solid var(--border);position:relative
+}
+.tip-icon{font-size:37px;flex-shrink:0}
+.tip-text{font-size:16px;line-height:1.35;max-width:65%;z-index:1}
+.tip img{position:absolute;right:0;bottom:0;width:39%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);
+  padding:10px 7px max(12px,env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(16px);border:1px solid var(--border);
+  border-radius:28px 28px 0 0;z-index:20;box-shadow:0 -5px 20px #0000000a
+}
+.nav-item{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 1px;font-size:12px}
+.nav-item .nav-icon{font-size:25px;line-height:1.2}
+.nav-item.active{color:var(--accent);font-weight:700}
+.nav-item.active .nav-icon{transform:translateY(-1px)}
+.page{display:none}.page.active{display:block}
+.page-title{font-size:27px;margin:10px 2px 20px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:17px;margin-bottom:13px}
+.primary{
+  border:0;background:var(--accent);color:white;border-radius:15px;
+  padding:13px 18px;font-weight:650
+}
+.secondary{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;padding:11px 15px}
+.empty{text-align:center;color:var(--muted);padding:24px 12px}
+.form-field{display:block;margin:13px 0}
+.form-field span{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+.form-field input,.form-field select,.form-field textarea{
+  width:100%;border:1px solid var(--border);border-radius:13px;
+  background:var(--surface);color:var(--text);padding:12px
+}
+.form-field textarea{min-height:75px;resize:vertical}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:50;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal-box{background:var(--bg);color:var(--text);width:min(520px,100%);max-height:90vh;overflow:auto;border-radius:25px 25px 0 0;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal-head h2{margin:0;font-size:22px}
+.close{border:0;background:none;color:var(--text);font-size:27px}
+.preview{width:100%;height:160px;object-fit:cover;border-radius:16px;display:none;margin-top:8px}
+@media(min-width:700px){.app{padding-top:28px}.bottom-nav{bottom:12px;border-radius:25px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header>
- <div class="logo">claw<span>mobile</span></div>
- <button class="iconbtn" onclick="toggleTheme()" aria-label="Тема">☾</button>
-</header>
-<main id="screen"></main>
+  <header class="header">
+    <div class="logo-paw">🐾</div>
+    <div class="logo">Claw <span>Mobile</span></div>
+    <button class="icon-btn" onclick="showNotifications()" aria-label="Уведомления">♧</button>
+    <button class="icon-btn" onclick="showMenu()" aria-label="Меню">☰</button>
+  </header>
+
+  <main>
+    <section class="page active" id="homePage">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Привет! 🐾</h1>
+          <p>Забота о питомцах<br>всегда рядом <span>♥</span></p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Мои питомцы</h2>
+          <button class="text-link" onclick="navigate('pets')">Все питомцы →</button>
+        </div>
+        <div class="pets-grid" id="homePets"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Ближайшие события</h2>
+          <button class="text-link" onclick="navigate('care')">Все →</button>
+        </div>
+        <div id="homeEvents"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Полезные советы</h2>
+          <button class="text-link" onclick="navigate('more')">Все →</button>
+        </div>
+        <div class="tip">
+          <div class="tip-icon">♧</div>
+          <div class="tip-text">Как помочь питомцу адаптироваться к смене сезона?</div>
+          <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=500&q=80" alt="Собака">
+        </div>
+      </section>
+    </section>
+        <section class="page" id="petsPage">
+      <h1 class="page-title">Мои питомцы 🐾</h1>
+      <button class="primary" onclick="openPetForm()">＋ Добавить питомца</button>
+      <div class="pets-grid" id="allPets" style="margin-top:18px"></div>
+    </section>
+
+    <section class="page" id="carePage">
+      <h1 class="page-title">Уход и напоминания</h1>
+      <button class="primary" onclick="openTaskForm()">＋ Добавить напоминание</button>
+      <div id="allEvents" style="margin-top:18px"></div>
+    </section>
+
+    <section class="page" id="expensesPage">
+      <h1 class="page-title">Расходы</h1>
+      <div class="panel">
+        <div style="color:var(--muted)">Расходы за всё время</div>
+        <div id="totalExpenses" style="font-size:30px;font-weight:750;margin-top:8px">0 ₽</div>
+      </div>
+      <button class="primary" onclick="openExpenseForm()">＋ Добавить расход</button>
+      <div id="allExpenses" style="margin-top:18px"></div>
+    </section>
+
+    <section class="page" id="profilePage">
+      <h1 class="page-title">Профиль</h1>
+      <div class="panel">
+        <h2 style="margin-top:0">Настройки</h2>
+        <p style="color:var(--muted)">Настрой приложение под себя.</p>
+        <button class="secondary" onclick="toggleTheme()">☾ Переключить тему</button>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Резервная копия</h3>
+        <p style="color:var(--muted)">Сохрани свои данные или восстанови их из файла.</p>
+        <button class="secondary" onclick="exportData()">Скачать резервную копию</button>
+        <label class="secondary" style="display:inline-block;margin-top:10px">
+          Восстановить из файла
+          <input type="file" accept=".json,application/json" onchange="importData(event)" hidden>
+        </label>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Claw Mobile</h3>
+        <p style="color:var(--muted)">Приложение для заботы о питомцах.</p>
+      </div>
+    </section>
+
+    <section class="page" id="morePage">
+      <h1 class="page-title">Полезное</h1>
+      <div class="panel">
+        <h3 style="margin-top:0">База знаний</h3>
+        <p style="color:var(--muted)">Статьи и советы по уходу за питомцами.</p>
+        <button class="secondary" onclick="alert('База знаний будет добавлена следующим этапом.')">Открыть</button>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Сообщество</h3>
+        <p style="color:var(--muted)">Общение владельцев питомцев.</p>
+        <button class="secondary" onclick="alert('Сообщество подключим на следующем этапе.')">Открыть</button>
+      </div>
+    </section>
+  </main>
 </div>
-<nav class="bottom">
- <div class="nav">
-  <button class="active" onclick="go('home',this)"><b>⌂</b>Главная</button>
-  <button onclick="go('pets',this)"><b>♡</b>Питомцы</button>
-  <button onclick="go('care',this)"><b>◷</b>Уход</button>
-  <button onclick="go('community',this)"><b>◎</b>Сообщество</button>
-  <button onclick="go('more',this)"><b>•••</b>Ещё</button>
- </div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home" onclick="navigate('home')">
+    <span class="nav-icon">⌂</span>Главная
+  </button>
+  <button class="nav-item" data-page="pets" onclick="navigate('pets')">
+    <span class="nav-icon">🐾</span>Питомцы
+  </button>
+  <button class="nav-item" data-page="care" onclick="navigate('care')">
+    <span class="nav-icon">▦</span>Уход
+  </button>
+  <button class="nav-item" data-page="expenses" onclick="navigate('expenses')">
+    <span class="nav-icon">▤</span>Расходы
+  </button>
+  <button class="nav-item" data-page="profile" onclick="navigate('profile')">
+    <span class="nav-icon">♙</span>Профиль
+  </button>
 </nav>
-<script>
-const $=s=>document.querySelector(s);
-const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let pets=read('clawPets'),tasks=read('clawTasks'),expenses=read('clawExpenses');
-let posts=read('clawPosts'),favorites=read('clawFavorites');
-let history=read('clawHistory'),screen='home',selectedPet=null;
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toggleTheme(){document.body.classList.toggle('dark');localStorage.setItem('clawTheme',document.body.classList.contains('dark')?'dark':'light')}
-if(localStorage.getItem('clawTheme')==='dark')document.body.classList.add('dark');
-function go(page,btn){
- screen=page;
- document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
- if(btn)btn.classList.add('active');
- render();
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modalTitle">Добавить</h2>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+ <script>
+const $ = id => document.getElementById(id);
+const read = (key, fallback=[]) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+};
+const save = (key,value) => localStorage.setItem(key,JSON.stringify(value));
+
+let pets = read('clawPets');
+let tasks = read('clawTasks');
+let expenses = read('clawExpenses');
+
+function persist(){
+  save('clawPets',pets);
+  save('clawTasks',tasks);
+  save('clawExpenses',expenses);
 }
+
+function uid(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+}
+
+function safe(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function petName(id){
+  const pet=pets.find(p=>String(p.id)===String(id));
+  return pet?.name || 'Питомец';
+}
+
+function petPhoto(pet){
+  return pet.photo || '';
+}
+
+function navigate(page){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  const target=$(page+'Page');
+  if(target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(el=>{
+    el.classList.toggle('active',el.dataset.page===page);
+  });
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function render(){
- const s=$('#screen');
- if(screen==='home')home(s);
- else if(screen==='pets')petsPage(s);
- else if(screen==='care')carePage(s);
- else if(screen==='community')communityPage(s);
- else if(screen==='more')morePage(s);
- else if(screen==='pet')petPage(s);
- else if(screen==='addpet')addPetPage(s);
- else if(screen==='addtask')addTaskPage(s);
- else if(screen==='expenses')expensesPage(s);
- else if(screen==='knowledge')knowledgePage(s);
- else if(screen==='profile')profilePage(s);
- else if(screen==='article')articlePage(s);
+  renderPets();
+  renderTasks();
+  renderExpenses();
 }
-function petName(id){return pets.find(p=>p.id==id)?.name||'Питомец'}
-function petImage(p){return p.image||''}
-function home(s){
- const upcoming=tasks.filter(t=>!t.done).slice(0,3);
- s.innerHTML=`
- <div class="hero"><span class="pill">Ваш мир заботы</span>
- <h1>Забота начинается с любви ♡</h1>
- <p>Всё важное о ваших любимцах — в одном месте.</p></div>
- <div class="sectiontitle"><h2>Мои питомцы</h2>
- <button class="secondary" onclick="screen='addpet';render()">＋ Добавить</button></div>
- <div class="grid">${pets.slice(0,4).map(p=>`
- <div class="card petcard" onclick="openPet('${p.id}')">
- ${p.image?`<img class="petphoto" src="${p.image}">`:`<div class="petphoto" style="display:grid;place-items:center;font-size:42px">🐾</div>`}
- <h3>${esc(p.name)}</h3><span class="tag">${esc(p.type||'Питомец')}</span>
- </div>`).join('')||'<div class="card empty">Добавьте первого питомца ♡</div>'}</div>
- <h2>Ближайшие напоминания</h2>
- <div class="card">${upcoming.map(t=>`<div class="item row between">
- <div><b>${esc(t.title)}</b><div class="muted">${esc(petName(t.petId||t.pet))} · ${esc(t.date||'')}</div></div>
- <span>◷</span></div>`).join('')||'<div class="empty">Пока нет напоминаний</div>'}
- <button class="secondary full" onclick="screen='addtask';render()">＋ Создать напоминание</button></div>
- <div class="card"><h3>Маленький совет ♡</h3>
- <p class="muted">Регулярно записывайте изменения веса, питания и поведения питомца. Это поможет замечать важные изменения.</p></div>`;
+
+function renderPets(){
+  const cards=pets.map(p=>`
+    <article class="pet-card" onclick="openPet('${safe(p.id)}')">
+      <div class="pet-photo">
+        ${p.photo?`<img src="${p.photo}" alt="${safe(p.name)}">`:
+        `<div class="empty">🐾</div>`}
+        <button class="favorite" onclick="event.stopPropagation();toggleFavorite('${safe(p.id)}')">
+          ${p.favorite?'♥':'♡'}
+        </button>
+      </div>
+      <div class="pet-info">
+        <strong>${safe(p.name)}</strong>
+        <small>${safe(p.species||p.type||'Питомец')} • ${safe(p.age||'Возраст не указан')}</small>
+      </div>
+    </article>
+  `).join('');
+
+  $('homePets').innerHTML=cards||'<div class="empty" style="grid-column:1/-1">Пока нет питомцев. Добавь первого! 🐾</div>';
+  $('allPets').innerHTML=cards||'<div class="empty" style="grid-column:1/-1">Здесь появятся твои питомцы.</div>';
 }
-function petsPage(s){
- s.innerHTML=`<div class="sectiontitle"><h1>Мои питомцы</h1>
- <button class="primary" onclick="screen='addpet';render()">＋</button></div>
- <p class="muted">Личные карточки ваших любимцев</p>
- <div class="grid">${pets.map(p=>`<div class="card petcard" onclick="openPet('${p.id}')">
- ${p.image?`<img class="petphoto" src="${p.image}">`:`<div class="petphoto" style="display:grid;place-items:center;font-size:42px">🐾</div>`}
- <h3>${esc(p.name)}</h3><span class="tag">${esc(p.type||'')} · ${esc(p.age||'')}</span>
- </div>`).join('')||'<div class="card empty">Здесь появятся ваши питомцы.</div>'}</div>`;
+
+function toggleFavorite(id){
+  const p=pets.find(x=>String(x.id)===String(id));
+  if(!p)return;
+  p.favorite=!p.favorite;
+  persist();renderPets();
 }
-function openPet(id){selectedPet=id;screen='pet';render()}
-function addPetPage(s){
- s.innerHTML=`<h1>Новый питомец</h1><div class="card">
- <form onsubmit="addPet(event)">
- <label>Фотография</label><input id="petimage" type="file" accept="image/*">
- <label>Имя</label><input id="pname" required placeholder="Например, Барсик">
- <label>Вид животного</label><select id="ptype"><option>Кошка</option><option>Собака</option><option>Птица</option><option>Грызун</option><option>Рептилия</option><option>Рыба</option><option>Другое</option></select>
- <label>Порода</label><input id="pbreed" placeholder="Порода">
- <label>Возраст</label><input id="page" placeholder="Например, 3 года">
- <label>Вес</label><input id="pweight" placeholder="Например, 4.5 кг">
- <label>Аллергии</label><textarea id="pallergy" placeholder="Если есть"></textarea>
- <label>Питание и ограничения</label><textarea id="pdiet"></textarea>
- <label>Заметки</label><textarea id="pnotes"></textarea>
- <button class="primary full">Сохранить питомца</button>
- </form></div><button class="secondary" onclick="go('pets')">Назад</button>`;
+
+function openPetForm(){
+  $('modalTitle').textContent='Новый питомец';
+  $('modalContent').innerHTML=`
+    <form onsubmit="addPet(event)">
+      <label class="form-field">
+        <span>Фотография питомца</span>
+        <input id="petPhotoInput" type="file" accept="image/*" onchange="previewPhoto(event)">
+        <img id="photoPreview" class="preview" alt="Предпросмотр">
+      </label>
+      <label class="form-field"><span>Имя</span><input name="name" required placeholder="Например, Муся"></label>
+      <label class="form-field"><span>Вид животного</span>
+        <select name="species">
+          <option>Кошка</option><option>Собака</option><option>Птица</option>
+          <option>Грызун</option><option>Рептилия</option><option>Рыба</option><option>Другое</option>
+        </select>
+      </label>
+      <label class="form-field"><span>Порода</span><input name="breed" placeholder="Порода"></label>
+      <label class="form-field"><span>Возраст</span><input name="age" placeholder="Например, 3 года"></label>
+      <label class="form-field"><span>Вес</span><input name="weight" placeholder="Например, 4 кг"></label>
+      <button class="primary" type="submit">Сохранить питомца</button>
+    </form>`;
+  $('modal').classList.add('open');
 }
-async function addPet(e){
- e.preventDefault();
- const file=$('#petimage').files[0];
- let image='';
- if(file)image=await compressImage(file);
- const p={id:Date.now(),name:$('#pname').value,type:$('#ptype').value,
- breed:$('#pbreed').value,age:$('#page').value,weight:$('#pweight').value,
- allergy:$('#pallergy').value,diet:$('#pdiet').value,
- notes:$('#pnotes').value,image,weightHistory:[],history:[]};
- pets.push(p);save('clawPets',pets);go('pets');
+
+function previewPhoto(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  if(!file.type.startsWith('image/')){
+    alert('Выбери изображение.');
+    return;
+  }
+  if(file.size>8*1024*1024){
+    alert('Фото слишком большое. Выбери изображение до 8 МБ.');
+    return;
+  }
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=$('photoPreview');
+    img.src=reader.result;
+    img.style.display='block';
+  };
+  reader.readAsDataURL(file);
 }
-function compressImage(file){
- return new Promise(resolve=>{
- const r=new FileReader();r.onload=()=>{
- const img=new Image();img.onload=()=>{
- const c=document.createElement('canvas'),scale=Math.min(1,900/img.width);
- c.width=img.width*scale;c.height=img.height*scale;
- c.getContext('2d').drawImage(img,0,0,c.width,c.height);
- resolve(c.toDataURL('image/jpeg',.72));
- };img.src=r.result;};r.readAsDataURL(file);
- });
+
+function compressImage(data){
+  return new Promise(resolve=>{
+    const img=new Image();
+    img.onload=()=>{
+      const canvas=document.createElement('canvas');
+      const scale=Math.min(1,700/Math.max(img.width,img.height));
+      canvas.width=Math.round(img.width*scale);
+      canvas.height=Math.round(img.height*scale);
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      resolve(canvas.toDataURL('image/jpeg',.72));
+    };
+    img.onerror=()=>resolve(data);
+    img.src=data;
+  });
 }
-function petPage(s){
- const p=pets.find(x=>x.id==selectedPet);
- if(!p){go('pets');return}
- s.innerHTML=`<button class="secondary" onclick="go('pets')">← Назад</button>
- <h1>${esc(p.name)}</h1>
- <div class="card">
- ${p.image?`<img class="petphoto" src="${p.image}">`:'<div class="empty">🐾</div>'}
- <p class="muted">${esc(p.type)} · ${esc(p.breed||'Порода не указана')}</p>
- <p>Возраст: ${esc(p.age||'Не указан')}</p>
- <p>Вес: ${esc(p.weight||'Не указан')}</p>
- <p>Аллергии: ${esc(p.allergy||'Не указаны')}</p>
- <p>Питание: ${esc(p.diet||'Не указано')}</p>
- <p>Заметки: ${esc(p.notes||'Нет')}</p>
- <button class="secondary full" onclick="editPet('${p.id}')">Редактировать профиль</button>
- </div>
- <h2>История ухода</h2>
- <div class="card">${(p.history||[]).map(h=>`<div class="item"><b>${esc(h.title)}</b><div class="muted">${esc(h.date||'')} · ${esc(h.note||'')}</div></div>`).join('')||'<div class="empty">История пока пуста</div>'}
- <button class="secondary full" onclick="addHistory('${p.id}')">＋ Добавить запись</button></div>
- <h2>История веса</h2><div class="card">
- ${(p.weightHistory||[]).map(w=>`<div class="item">${esc(w.weight)} · ${esc(w.date)}</div>`).join('')||'<p class="muted">Записей пока нет</p>'}
- <button class="secondary full" onclick="addWeight('${p.id}')">＋ Записать вес</button></div>
- <button class="secondary full" onclick="deletePet('${p.id}')">Удалить питомца</button>`;
+
+async function addPet(event){
+  event.preventDefault();
+  const form=event.target;
+  const data=new FormData(form);
+  let photo='';
+  const file=$('petPhotoInput').files[0];
+
+  if(file){
+    const reader=await new Promise((resolve,reject)=>{
+      const r=new FileReader();
+      r.onload=()=>resolve(r.result);
+      r.onerror=reject;
+      r.readAsDataURL(file);
+    });
+    photo=await compressImage(reader);
+  }
+
+  pets.push({
+    id:uid(),
+    name:data.get('name').trim(),
+    species:data.get('species'),
+    type:data.get('species'),
+    breed:data.get('breed').trim(),
+    age:data.get('age').trim(),
+    weight:data.get('weight').trim(),
+    photo,
+    favorite:false
+  });
+
+  persist();
+  closeModal();
+  render();
 }
-function editPet(id){
- const p=pets.find(x=>x.id==id);
- const name=prompt('Имя питомца',p.name);if(name===null)return;
- p.name=name;
- p.age=prompt('Возраст',p.age||'')??p.age;
- p.weight=prompt('Вес',p.weight||'')??p.weight;
- p.allergy=prompt('Аллергии',p.allergy||'')??p.allergy;
- p.diet=prompt('Питание',p.diet||'')??p.diet;
- p.notes=prompt('Заметки',p.notes||'')??p.notes;
- save('clawPets',pets);render();
+
+function openPet(id){
+  const p=pets.find(x=>String(x.id)===String(id));
+  if(!p)return;
+
+  $('modalTitle').textContent=p.name;
+  $('modalContent').innerHTML=`
+    ${p.photo?`<img src="${p.photo}" style="width:100%;height:210px;object-fit:cover;border-radius:17px">`:'<div class="empty">🐾</div>'}
+    <div class="panel" style="margin-top:14px">
+      <p><b>Вид:</b> ${safe(p.species||p.type)}</p>
+      <p><b>Порода:</b> ${safe(p.breed||'Не указана')}</p>
+      <p><b>Возраст:</b> ${safe(p.age||'Не указан')}</p>
+      <p><b>Вес:</b> ${safe(p.weight||'Не указан')}</p>
+    </div>
+    <button class="secondary" onclick="editPetPhoto('${safe(p.id)}')">Изменить фото</button>
+    <button class="secondary" onclick="deletePet('${safe(p.id)}')">Удалить питомца</button>
+  `;
+  $('modal').classList.add('open');
 }
+
+function editPetPhoto(id){
+  $('modalTitle').textContent='Изменить фотографию';
+  $('modalContent').innerHTML=`
+    <label class="form-field"><span>Выбери новое фото</span>
+      <input type="file" accept="image/*" id="newPetPhoto">
+    </label>
+    <button class="primary" onclick="savePetPhoto('${safe(id)}')">Сохранить фото</button>`;
+}
+
+async function savePetPhoto(id){
+  const file=$('newPetPhoto').files[0];
+  if(!file){alert('Сначала выбери фото.');return;}
+  if(file.size>8*1024*1024){alert('Файл больше 8 МБ.');return;}
+  const data=await new Promise(resolve=>{
+    const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file);
+  });
+  const photo=await compressImage(data);
+  const p=pets.find(x=>String(x.id)===String(id));
+  if(p){p.photo=photo;persist();render();openPet(id);}
+}
+
 function deletePet(id){
- if(!confirm('Удалить профиль питомца?'))return;
- pets=pets.filter(p=>p.id!=id);save('clawPets',pets);go('pets');
+  if(!confirm('Удалить этого питомца?'))return;
+  pets=pets.filter(p=>String(p.id)!==String(id));
+  persist();closeModal();render();
 }
-function addHistory(id){
- const title=prompt('Что произошло?');if(!title)return;
- const note=prompt('Комментарий (необязательно)')||'';
- const p=pets.find(x=>x.id==id);
- p.history=p.history||[];
- p.history.unshift({title,note,date:new Date().toLocaleDateString('ru-RU')});
- save('clawPets',pets);render();
+
+function openTaskForm(){
+  if(!pets.length){alert('Сначала добавь питомца.');navigate('pets');return;}
+  $('modalTitle').textContent='Новое напоминание';
+  $('modalContent').innerHTML=`
+    <form onsubmit="addTask(event)">
+      <label class="form-field"><span>Питомец</span>
+        <select name="petId">${pets.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join('')}</select>
+      </label>
+      <label class="form-field"><span>Категория</span>
+        <select name="category">
+          <option>Ветеринар</option><option>Прививки</option><option>Лекарства</option>
+          <option>Обработка от паразитов</option><option>Купание</option>
+          <option>Груминг</option><option>Кормление</option><option>Прогулки</option>
+          <option>Своё напоминание</option>
+        </select>
+      </label>
+      <label class="form-field"><span>Название</span><input name="title" required placeholder="Например, сделать прививку"></label>
+      <label class="form-field"><span>Дата</span><input type="date" name="date" required></label>
+      <label class="form-field"><span>Время</span><input type="time" name="time"></label>
+      <label class="form-field"><span>Повторение</span>
+        <select name="repeat"><option value="once">Один раз</option><option value="daily">Каждый день</option></select>
+      </label>
+      <button class="primary" type="submit">Сохранить</button>
+    </form>`;
+  $('modal').classList.add('open');
 }
-function addWeight(id){
- const weight=prompt('Новый вес питомца');if(!weight)return;
- const p=pets.find(x=>x.id==id);
- p.weight=weight;p.weightHistory=p.weightHistory||[];
- p.weightHistory.unshift({weight,date:new Date().toLocaleDateString('ru-RU')});
- save('clawPets',pets);render();
+
+function addTask(event){
+  event.preventDefault();
+  const d=new FormData(event.target);
+  tasks.push({
+    id:uid(),petId:d.get('petId'),category:d.get('category'),
+    title:d.get('title').trim(),date:d.get('date'),time:d.get('time'),
+    repeat:d.get('repeat'),done:false
+  });
+  persist();closeModal();render();
 }
-function carePage(s){
- const active=tasks.filter(t=>!t.done);
- const done=tasks.filter(t=>t.done);
- s.innerHTML=`<h1>Уход и напоминания</h1>
- <button class="primary full" onclick="screen='addtask';render()">＋ Новое напоминание</button>
- <h2>Предстоящие</h2><div class="card">
- ${active.map(t=>`<div class="item row between">
- <div><b>${esc(t.title)}</b><div class="muted">${esc(petName(t.petId||t.pet))} · ${esc(t.date||'')} ${esc(t.time||'')}</div><span class="tag">${esc(t.category||'Напоминание')}</span></div>
- <button class="secondary" onclick="completeTask('${t.id}')">✓</button>
- </div>`).join('')||'<div class="empty">Нет активных напоминаний</div>'}</div>
- <h2>Выполнено</h2><div class="card">
- ${done.slice(0,15).map(t=>`<div class="item"><b>${esc(t.title)}</b><div class="muted">${esc(petName(t.petId||t.pet))} · ${esc(t.completed||t.date||'')}</div></div>`).join('')||'<div class="empty">Пока ничего не выполнено</div>'}</div>`;
+
+function renderTasks(){
+  const today=new Date().toISOString().slice(0,10);
+  const sorted=[...tasks].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  const html=sorted.map(t=>{
+    const pet=t.petId?petName(t.petId):safe(t.pet||'Питомец');
+    const done=t.done===true;
+    return `<div class="event" style="margin-bottom:10px">
+      <div class="event-icon">▦</div>
+      <div class="event-copy">
+        <strong>${safe(t.title||t.category||'Напоминание')}</strong>
+        <small>${safe(pet)} · ${safe(t.date||'Дата не указана')} ${safe(t.time||'')}</small>
+      </div>
+      ${done?'<span class="event-tag">Готово</span>':
+      `<button class="secondary" onclick="completeTask('${safe(t.id)}')">Выполнено</button>`}
+    </div>`;
+  }).join('');
+
+  $('homeEvents').innerHTML=sorted.length?
+    `<div class="event">
+      <div class="event-icon">▦</div>
+      <div class="event-copy"><strong>${safe(sorted[0].title||sorted[0].category||'Напоминание')}</strong>
+      <small>${safe(sorted[0].date||'')}</small></div>
+      <span class="event-tag">${sorted[0].date===today?'Сегодня':'Запланировано'}</span>
+    </div>`:
+    '<div class="empty">Пока нет запланированных событий.</div>';
+  $('allEvents').innerHTML=html||'<div class="empty">Добавь первое напоминание.</div>';
 }
-function addTaskPage(s){
- s.innerHTML=`<h1>Новое напоминание</h1><div class="card">
- <form onsubmit="addTask(event)">
- <label>Для кого</label><select id="taskpet" required>
- ${pets.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
- <label>Название</label><input id="tasktitle" required placeholder="Например, дать лекарство">
- <label>Категория</label><select id="taskcat">
- ${['Ветеринар','Прививки','Лекарства','Обработка от паразитов','Купание','Груминг','Кормление','Прогулки','Своё напоминание'].map(x=>`<option>${x}</option>`).join('')}
- </select>
- <label>Дата</label><input id="taskdate" type="date" required>
- <label>Время</label><input id="tasktime" type="time">
- <label>Повторение</label><select id="taskrepeat"><option value="once">Один раз</option><option value="daily">Каждый день</option></select>
- <label>Комментарий</label><textarea id="tasknote"></textarea>
- <button class="primary full">Сохранить</button>
- </form></div><button class="secondary" onclick="go('care')">Назад</button>`;
- if(!pets.length)alert('Сначала добавьте питомца.');
-}
-function addTask(e){
- e.preventDefault();
- const t={id:Date.now(),petId:$('#taskpet').value,title:$('#tasktitle').value,
- category:$('#taskcat').value,date:$('#taskdate').value,
- time:$('#tasktime').value,repeat:$('#taskrepeat').value,
- note:$('#tasknote').value,done:false};
- tasks.push(t);save('clawTasks',tasks);go('care');
-}
+
 function completeTask(id){
- const t=tasks.find(x=>x.id==id);if(!t)return;
- t.done=true;t.completed=new Date().toLocaleDateString('ru-RU');
- const p=pets.find(x=>x.id==(t.petId||t.pet));
- if(p){p.history=p.history||[];p.history.unshift({
- title:t.title,type:t.category,date:t.completed,note:'Выполнено'
- });save('clawPets',pets)}
- if(t.repeat==='daily'){
- const next=new Date(t.date+'T12:00:00');next.setDate(next.getDate()+1);
- tasks.push({...t,id:Date.now(),date:next.toISOString().slice(0,10),done:false,completed:''});
- }
- save('clawTasks',tasks);render();
+  const t=tasks.find(x=>String(x.id)===String(id));
+  if(!t)return;
+  if(t.repeat==='daily'){
+    const next=new Date((t.date||new Date().toISOString().slice(0,10))+'T12:00:00');
+    next.setDate(next.getDate()+1);
+    t.date=next.toISOString().slice(0,10);
+    t.done=false;
+  }else{
+    t.done=true;
+  }
+  persist();renderTasks();
 }
- function expensesPage(s){
- s.innerHTML=`<h1>Расходы</h1>
- <button class="primary full" onclick="addExpense()">＋ Добавить расход</button>
- <div class="card"><div class="muted">Всего за этот месяц</div>
- <h1>${expenses.filter(x=>new Date(x.date).getMonth()===new Date().getMonth()).reduce((a,x)=>a+Number(x.amount||0),0).toLocaleString('ru-RU')} ₽</h1></div>
- <h2>История расходов</h2><div class="card">
- ${expenses.slice().reverse().map(x=>`<div class="item row between">
- <div><b>${esc(x.title)}</b><div class="muted">${esc(petName(x.petId))} · ${esc(x.category)} · ${esc(x.date)}</div></div>
- <b>${esc(x.amount)} ₽</b></div>`).join('')||'<div class="empty">Расходов пока нет</div>'}</div>`;
+
+function openExpenseForm(){
+  $('modalTitle').textContent='Новый расход';
+  $('modalContent').innerHTML=`
+    <form onsubmit="addExpense(event)">
+      <label class="form-field"><span>Питомец</span>
+        <select name="petId"><option value="">Общий расход</option>
+        ${pets.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join('')}</select>
+      </label>
+      <label class="form-field"><span>Категория</span>
+        <select name="category">
+          <option>Корм и лакомства</option><option>Игрушки и аксессуары</option>
+          <option>Ветеринар</option><option>Лекарства</option>
+          <option>Груминг</option><option>Другое</option>
+        </select>
+      </label>
+      <label class="form-field"><span>Сумма, ₽</span><input name="amount" type="number" min="0" step="0.01" required></label>
+      <label class="form-field"><span>Дата</span><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></label>
+      <label class="form-field"><span>Комментарий</span><textarea name="comment"></textarea></label>
+      <button class="primary" type="submit">Сохранить расход</button>
+    </form>`;
+  $('modal').classList.add('open');
 }
-function addExpense(){
- if(!pets.length){alert('Сначала добавьте питомца');return}
- const petId=prompt('Введите имя питомца:\n'+pets.map(p=>p.name).join(', '),pets[0].name);
- if(!petId)return;
- const p=pets.find(x=>x.name.toLowerCase()===petId.toLowerCase());
- if(!p){alert('Питомец не найден');return}
- const title=prompt('На что потратили?');if(!title)return;
- const amount=prompt('Сумма в рублях');if(!amount||isNaN(Number(amount)))return;
- const category=prompt('Категория: Корм / Игрушки / Ветеринар / Лекарства / Груминг / Другое','Другое')||'Другое';
- expenses.push({id:Date.now(),petId:p.id,title,amount:Number(amount),category,date:new Date().toISOString().slice(0,10)});
- save('clawExpenses',expenses);render();
+
+function addExpense(event){
+  event.preventDefault();
+  const d=new FormData(event.target);
+  expenses.push({
+    id:uid(),petId:d.get('petId'),category:d.get('category'),
+    amount:Number(d.get('amount')),date:d.get('date'),
+    comment:d.get('comment')
+  });
+  persist();closeModal();renderExpenses();
 }
-function communityPage(s){
- s.innerHTML=`<h1>Сообщество</h1>
- <div class="notice">Здесь владельцы питомцев смогут делиться историями и фотографиями. Сейчас публикации сохраняются только на этом устройстве.</div>
- <div class="card"><textarea id="posttext" placeholder="Расскажите о своём любимце..."></textarea>
- <label>Фотография</label><input id="postimage" type="file" accept="image/*">
- <button class="primary full" onclick="addPost()">Опубликовать</button></div>
- <div class="row" style="gap:7px;flex-wrap:wrap;margin:15px 0">
- ${['Все','Кошки','Собаки','Птицы','Грызуны','Другие'].map(c=>`<button class="secondary" onclick="filterPosts('${c}')">${c}</button>`).join('')}
- </div><div id="postlist">${renderPosts('Все')}</div>`;
+
+function renderExpenses(){
+  const total=expenses.reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+  $('totalExpenses').textContent=total.toLocaleString('ru-RU')+' ₽';
+  $('allExpenses').innerHTML=expenses.length?
+    [...expenses].reverse().map(e=>`
+      <div class="panel">
+        <strong>${safe(e.category)}</strong>
+        <div style="font-size:22px;font-weight:700;margin:7px 0">${(Number(e.amount)||0).toLocaleString('ru-RU')} ₽</div>
+        <small style="color:var(--muted)">${safe(e.date)} · ${safe(e.petId?petName(e.petId):'Общий расход')}</small>
+        ${e.comment?`<p>${safe(e.comment)}</p>`:''}
+      </div>`).join(''):
+    '<div class="empty">Пока нет расходов.</div>';
 }
-function renderPosts(filter){
- return posts.slice().reverse().filter(p=>filter==='Все'||p.type===filter).map(p=>`
- <div class="card">${p.image?`<img class="petphoto" src="${p.image}">`:''}
- <p>${esc(p.text)}</p><div class="muted">${esc(p.date)}</div>
- <button class="secondary" onclick="likePost('${p.id}')">♡ ${p.likes||0}</button>
- <button class="secondary" onclick="commentPost('${p.id}')">Ответить</button>
- ${p.comments?.map(c=>`<div class="item muted">${esc(c)}</div>`).join('')||''}</div>`).join('')||'<div class="card empty">Пока нет публикаций.</div>';
+
+function closeModal(){$('modal').classList.remove('open');}
+
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  localStorage.setItem('clawTheme',document.body.classList.contains('dark')?'dark':'light');
 }
-function filterPosts(filter){$('#postlist').innerHTML=renderPosts(filter)}
-async function addPost(){
- const text=$('#posttext').value.trim(),file=$('#postimage').files[0];
- if(!text&&!file){alert('Добавьте текст или фотографию');return}
- let image='';if(file)image=await compressImage(file);
- posts.push({id:Date.now(),text,image,type:'Все',date:new Date().toLocaleDateString('ru-RU'),likes:0,comments:[]});
- save('clawPosts',posts);render();
+
+function showNotifications(){
+  navigate('care');
 }
-function likePost(id){
- const p=posts.find(x=>x.id==id);if(!p)return;
- p.likes=(p.likes||0)+1;save('clawPosts',posts);render();
+
+function showMenu(){
+  navigate('profile');
 }
-function commentPost(id){
- const c=prompt('Ваш комментарий');if(!c)return;
- const p=posts.find(x=>x.id==id);p.comments=p.comments||[];p.comments.push(c);
- save('clawPosts',posts);render();
+
+function exportData(){
+  const data={pets,tasks,expenses,theme:localStorage.getItem('clawTheme')||'light'};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='claw-mobile-backup.json';a.click();
+  URL.revokeObjectURL(url);
 }
-const articles=[
- {id:1,category:'Кошки',title:'Как подготовить дом к появлению котёнка',body:'Подготовьте безопасное место для отдыха, миски с водой и кормом, лоток и когтеточку. Уберите провода и мелкие предметы. Первые дни дайте котёнку спокойно освоиться.'},
- {id:2,category:'Собаки',title:'Ежедневный уход за собакой',body:'Следите за чистотой мисок, доступом к воде, состоянием шерсти, ушей и лап. Подбирайте нагрузку и прогулки по возрасту и состоянию собаки.'},
- {id:3,category:'Птицы',title:'Безопасная среда для домашней птицы',body:'Избегайте сквозняков, дыма и токсичных испарений. Обеспечьте просторную клетку, чистую воду и подходящее питание.'},
- {id:4,category:'Грызуны',title:'Основы ухода за грызунами',body:'Важно подобрать подходящий видовой рацион, безопасную подстилку, укрытия и достаточное пространство для активности.'},
- {id:5,category:'Рептилии',title:'Условия содержания рептилий',body:'Температура, влажность, освещение и рацион зависят от вида. Изучите потребности конкретного животного до покупки.'},
- {id:6,category:'Рыбы',title:'Чистота и баланс аквариума',body:'Не перекармливайте рыб, следите за качеством воды и постепенно заселяйте аквариум. Резкие изменения параметров могут навредить.'}
-];
-function knowledgePage(s){
- s.innerHTML=`<h1>База знаний</h1>
- <input id="articleSearch" placeholder="Поиск статей..." oninput="searchArticles()">
- <div class="row" style="flex-wrap:wrap;gap:7px">
- ${['Все','Кошки','Собаки','Птицы','Грызуны','Рептилии','Рыбы'].map(c=>`<button class="secondary" onclick="showArticles('${c}')">${c}</button>`).join('')}
- </div><div id="articles">${articleList('Все')}</div>`;
+
+function importData(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(!Array.isArray(data.pets)||!Array.isArray(data.tasks)||!Array.isArray(data.expenses)){
+        throw new Error('Неверный формат');
+      }
+      pets=data.pets;tasks=data.tasks;expenses=data.expenses;
+      persist();
+      if(data.theme)localStorage.setItem('clawTheme',data.theme);
+      document.body.classList.toggle('dark',data.theme==='dark');
+      render();
+      alert('Резервная копия восстановлена.');
+    }catch(e){alert('Не удалось прочитать файл резервной копии.');}
+  };
+  reader.readAsText(file);
 }
-function articleList(cat,query=''){
- return articles.filter(a=>(cat==='Все'||a.category===cat)&&a.title.toLowerCase().includes(query.toLowerCase())).map(a=>`
- <div class="card article" onclick="openArticle(${a.id})">
- <span class="pill">${a.category}</span><h3 style="margin-top:10px">${a.title}</h3>
- <p class="muted">${a.body.slice(0,100)}...</p></div>`).join('')||'<div class="empty">Ничего не найдено</div>';
-}
-function showArticles(cat){$('#articles').innerHTML=articleList(cat,$('#articleSearch')?.value||'')}
-function searchArticles(){$('#articles').innerHTML=articleList('Все',$('#articleSearch').value)}
-function openArticle(id){selectedPet=id;screen='article';render()}
-function articlePage(s){
- const a=articles.find(x=>x.id===selectedPet);if(!a){go('more');return}
- s.innerHTML=`<button class="secondary" onclick="go('more')">← Назад</button>
- <div class="card"><span class="pill">${a.category}</span><h1>${a.title}</h1>
- <p>${a.body}</p><p class="muted">Материал для ознакомления. При вопросах о здоровье питомца обратитесь к ветеринарному врачу.</p>
- <button class="primary full" onclick="favoriteArticle(${a.id})">${favorites.includes(a.id)?'★ В избранном':'☆ В избранное'}</button></div>`;
-}
-function favoriteArticle(id){
- if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);else favorites.push(id);
- save('clawFavorites',favorites);render();
-}
- function morePage(s){
- s.innerHTML=`<h1>Ещё</h1>
- <div class="card">
- <div class="item row" onclick="go('expenses')"><span>💰</span><b>Расходы</b></div>
- <div class="item row" onclick="go('knowledge')"><span>📚</span><b>База знаний</b></div>
- <div class="item row" onclick="go('profile')"><span>👤</span><b>Профиль и настройки</b></div>
- <div class="item row" onclick="showFavorites()"><span>♡</span><b>Избранное</b></div>
- <div class="item row" onclick="premiumPage()"><span>✦</span><b>Premium</b></div>
- <div class="item row" onclick="backupData()"><span>💾</span><b>Резервная копия</b></div>
- </div>
- <div class="card"><h3>Claw Mobile</h3><p class="muted">Пространство заботы о любимцах.</p><span class="tag">Первая версия · 1.0</span></div>`;
-}
-function profilePage(s){
- s.innerHTML=`<h1>Настройки</h1>
- <div class="card">
- <h3>Оформление</h3>
- <button class="secondary full" onclick="toggleTheme()">Переключить светлую / тёмную тему</button>
- <h3 style="margin-top:20px">Язык</h3>
- <select id="language" onchange="changeLanguage(this.value)">
- <option value="ru">Русский</option><option value="en">English</option></select>
- </div>
- <div class="card"><h3>Данные приложения</h3>
- <p class="muted">Информация хранится в памяти браузера на этом устройстве.</p>
- <button class="secondary full" onclick="backupData()">Экспортировать резервную копию</button>
- <label style="display:block;margin-top:18px">Восстановить из копии JSON</label>
- <input type="file" accept=".json,application/json" onchange="restoreData(event)">
- </div>
- <div class="card"><h3>О приложении</h3>
- <p class="muted">Claw Mobile помогает хранить информацию о питомцах, уходе и расходах.</p></div>`;
-}
-function changeLanguage(lang){
- localStorage.setItem('clawLanguage',lang);
- alert(lang==='en'?'The English interface is planned for a future update.':'Язык интерфейса: русский.');
-}
-function showFavorites(){
- screen='favorites';render();
-}
-function favoritesPage(s){
- const items=articles.filter(a=>favorites.includes(a.id));
- s.innerHTML=`<button class="secondary" onclick="go('more')">← Назад</button>
- <h1>Избранное</h1>${items.map(a=>`<div class="card article" onclick="openArticle(${a.id})"><h3>${a.title}</h3><span class="muted">${a.category}</span></div>`).join('')||'<div class="card empty">Пока ничего не сохранено</div>'}`;
-}
-function premiumPage(){
- alert('Premium — будущий раздел расширенных возможностей. Сейчас приложение бесплатно.');
-}
-function backupData(){
- const data={pets,tasks,expenses,posts,favorites,exportedAt:new Date().toISOString()};
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download='claw-mobile-backup.json';a.click();
- URL.revokeObjectURL(url);
-}
-function restoreData(e){
- const file=e.target.files[0];if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
- try{
- const d=JSON.parse(reader.result);
- if(!confirm('Заменить текущие данные данными из копии?'))return;
- pets=d.pets||[];tasks=d.tasks||[];expenses=d.expenses||[];
- posts=d.posts||[];favorites=d.favorites||[];
- save('clawPets',pets);save('clawTasks',tasks);
- save('clawExpenses',expenses);save('clawPosts',posts);
- save('clawFavorites',favorites);
- alert('Резервная копия восстановлена.');go('home');
- }catch(err){alert('Не удалось прочитать файл резервной копии.')}
- };
- reader.readAsText(file);
-}
-function render(){
- const s=$('#screen');
- if(screen==='home')home(s);
- else if(screen==='pets')petsPage(s);
- else if(screen==='care')carePage(s);
- else if(screen==='community')communityPage(s);
- else if(screen==='more')morePage(s);
- else if(screen==='pet')petPage(s);
- else if(screen==='addpet')addPetPage(s);
- else if(screen==='addtask')addTaskPage(s);
- else if(screen==='expenses')expensesPage(s);
- else if(screen==='knowledge')knowledgePage(s);
- else if(screen==='profile')profilePage(s);
- else if(screen==='article')articlePage(s);
- else if(screen==='favorites')favoritesPage(s);
+
+if(localStorage.getItem('clawTheme')==='dark'){
+  document.body.classList.add('dark');
 }
 render();
 </script>
 </body>
 </html>
- 
