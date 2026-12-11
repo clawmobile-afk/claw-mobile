@@ -657,6 +657,14 @@ button:focus-visible{
 
 /* Главная: компактная панель обзора */
 .home-overview{margin-top:17px}
+.home-today{display:flex;align-items:center;gap:12px;padding:13px 14px;margin:0 0 10px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.home-today-mark{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:var(--card);display:grid;place-items:center;color:var(--accent)}
+.home-today-mark svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.home-today-copy{min-width:0;flex:1}
+.home-today-copy strong{display:block;font-size:12px;font-weight:750}
+.home-today-copy small{display:block;margin-top:3px;color:var(--muted);font-size:10px;line-height:1.4}
+.home-today-progress{width:48px;height:4px;flex:0 0 48px;overflow:hidden;border-radius:9px;background:var(--card)}
+.home-today-progress span{display:block;height:100%;border-radius:9px;background:var(--accent);transition:width .2s ease}
 .home-date{font-size:12px;color:var(--muted);font-weight:650;margin:0 3px 10px;text-transform:capitalize}
 .home-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .home-stat{min-width:0;padding:13px 10px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:0 4px 14px #4d333008}
@@ -867,6 +875,7 @@ input:disabled,select:disabled,textarea:disabled{
  </div>
  <section class="home-overview" aria-label="Обзор">
   <div class="home-date" id="homeDate"></div>
+  <div class="home-today" id="homeTodaySummary" aria-live="polite"></div>
   <div class="home-stats" id="homeStats"></div>
   <div class="home-quick">
    <button onclick="navigate('pets')"><span>＋</span><b>Добавить питомца</b></button>
@@ -2600,6 +2609,14 @@ function renderHomeDashboard(){
  const date=$('homeDate'),stats=$('homeStats'),events=$('homeEvents');
  if(!date||!stats||!events)return;
  date.textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ const todayTasks=tasks.filter(t=>occursOn(t,today()));
+ const todayDone=todayTasks.filter(t=>t.done).length;
+ const todayLeft=todayTasks.length-todayDone;
+ const todayPercent=todayTasks.length?Math.round(todayDone/todayTasks.length*100):0;
+ const todayTitle=todayTasks.length===0?'На сегодня планов нет':todayLeft===0?'Все дела на сегодня выполнены':'План на сегодня';
+ const todayText=todayTasks.length===0?'Можно добавить напоминание, чтобы ничего не забыть.':todayLeft===0?'Отлично! Сегодня всё запланированное сделано.':`Выполнено ${todayDone} из ${todayTasks.length}. Осталось: ${todayLeft}.`;
+ const todaySummary=$('homeTodaySummary');
+ if(todaySummary)todaySummary.innerHTML='<div class="home-today-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div><div class="home-today-copy"><strong>'+todayTitle+'</strong><small>'+todayText+'</small></div>'+(todayTasks.length?'<div class="home-today-progress" aria-label="Выполнено '+todayPercent+'%"><span style="width:'+todayPercent+'%"></span></div>':'');
  const pending=tasks.filter(t=>!t.done).length;
  const total=expenses.reduce((sum,e)=>sum+(Number(e.amount)||0),0);
  stats.innerHTML=`
