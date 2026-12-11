@@ -1284,6 +1284,7 @@ function openPet(id){
  '<p class="medical-disclaimer">Храни здесь историю прививок, обработок, осмотров и других процедур. Записи помогают не забывать даты, но не заменяют официальный ветеринарный паспорт и рекомендации врача.</p></section>'+
  '<div class="pet-detail-actions"><button class="secondary" onclick="editPetPhoto(\''+safe(p.id)+'\')">Изменить фото</button><button class="secondary" onclick="deletePet(\''+safe(p.id)+'\')">Удалить питомца</button></div>');
 }
+function medicalCountLabel(n){return n%10===1&&n%100!==11?'запись':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'записи':'записей'}
 function formatMedicalDate(value){
  if(!value)return 'Дата не указана';
  const d=new Date(value+'T12:00:00');
