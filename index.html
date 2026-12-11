@@ -627,6 +627,29 @@ button:focus-visible{
 .pets-grid.single .pet-photo-type{left:13px;bottom:13px;font-size:11px}
 @media(max-width:370px){.pet-photo{height:158px}.pet-info{padding:11px 10px 12px}.pet-info strong{font-size:15px}.pet-open{font-size:9px;padding:5px 6px}}
 
+
+/* Аналитика расходов */
+.expense-analytics{display:grid;gap:12px;margin:14px 0}
+.expense-analytics-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:14px;box-shadow:0 4px 14px #4d333008;min-width:0}
+.expense-analytics-title{font-size:14px;font-weight:750;margin:0 0 5px}
+.expense-analytics-sub{font-size:11px;color:var(--muted);line-height:1.4}
+.expense-compare{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.expense-compare-value{font-size:22px;font-weight:800;letter-spacing:-.6px}
+.expense-change{font-size:11px;font-weight:700;padding:7px 9px;border-radius:10px;background:var(--card);color:var(--accent);text-align:right}
+.expense-chart{height:142px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;align-items:end;margin-top:15px}
+.expense-chart-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+.expense-chart-value{font-size:9px;color:var(--muted);white-space:nowrap;max-width:100%;overflow:hidden}
+.expense-chart-track{height:96px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.expense-chart-bar{width:min(25px,75%);min-height:3px;border-radius:7px 7px 3px 3px;background:var(--accent);opacity:.78}
+.expense-chart-bar.current{opacity:1;box-shadow:0 3px 9px color-mix(in srgb,var(--accent) 25%,transparent)}
+.expense-chart-label{font-size:10px;color:var(--muted);white-space:nowrap}
+.expense-top-list{display:grid;gap:11px;margin-top:13px}
+.expense-top-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center;font-size:12px}
+.expense-top-row strong{font-size:12px;white-space:nowrap}
+.expense-top-track{grid-column:1/-1;height:6px;background:var(--card);border-radius:10px;overflow:hidden}
+.expense-top-fill{height:100%;background:var(--accent);border-radius:10px}
+@media(max-width:370px){.expense-analytics-card{padding:12px}.expense-chart{gap:4px}.expense-chart-value{font-size:8px}.expense-chart-label{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -776,6 +799,23 @@ button:focus-visible{
   <div id="expenseMonthTotal" style="font-size:26px;font-weight:750;margin-top:12px">0 ₽</div>
   <div style="font-size:12px;color:var(--muted)">Потрачено за выбранный месяц</div>
   <div id="expenseCategories" style="margin-top:18px"></div>
+ </div>
+ <div class="expense-analytics">
+  <div class="expense-analytics-card">
+   <div class="expense-analytics-title">Сравнение с прошлым месяцем</div>
+   <div class="expense-analytics-sub" id="expenseCompareLabel">Изменение расходов</div>
+   <div class="expense-compare"><strong class="expense-compare-value" id="expenseCompareValue">—</strong><span class="expense-change" id="expenseCompareChange">—</span></div>
+  </div>
+  <div class="expense-analytics-card">
+   <div class="expense-analytics-title">Расходы по месяцам</div>
+   <div class="expense-analytics-sub">Последние шесть месяцев</div>
+   <div class="expense-chart" id="expenseChart"></div>
+  </div>
+  <div class="expense-analytics-card">
+   <div class="expense-analytics-title">На что уходит больше всего</div>
+   <div class="expense-analytics-sub">Три самые затратные категории за выбранный месяц</div>
+   <div class="expense-top-list" id="expenseTopCategories"></div>
+  </div>
  </div>
  <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px">
   <h3 style="margin:0">История расходов</h3><span id="expenseHistoryCount" style="font-size:12px;color:var(--muted)"></span>
@@ -1359,6 +1399,28 @@ function renderExpenses(){
    <div style="height:7px;background:var(--card);border-radius:20px;overflow:hidden"><div style="height:100%;width:${percent}%;background:var(--accent);border-radius:20px"></div></div>
   </div>`;
  }).join(''):'<div class="empty" style="padding:14px">За этот месяц расходов пока нет.</div>';
+ const previousDate=new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-2,1);
+ const previousKey=previousDate.getFullYear()+'-'+String(previousDate.getMonth()+1).padStart(2,'0');
+ const previousTotal=expenses.filter(e=>(e.date||'').slice(0,7)===previousKey).reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+ $('expenseCompareLabel').textContent=new Intl.DateTimeFormat('ru-RU',{month:'long'}).format(previousDate)+' → '+new Intl.DateTimeFormat('ru-RU',{month:'long'}).format(new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-1,1));
+ $('expenseCompareValue').textContent=monthTotal.toLocaleString('ru-RU')+' ₽';
+ const changeEl=$('expenseCompareChange');
+ if(previousTotal>0){
+  const delta=monthTotal-previousTotal,percent=Math.round(Math.abs(delta)/previousTotal*100);
+  changeEl.textContent=delta>0?'↑ '+percent+'% к прошлому месяцу':delta<0?'↓ '+percent+'% к прошлому месяцу':'Без изменений';
+ }else{
+  changeEl.textContent=monthTotal>0?'Нет данных за прошлый месяц':'Нет расходов';
+ }
+ const chartMonths=[];
+ for(let i=5;i>=0;i--){
+  const d=new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-1-i,1);
+  const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  const value=expenses.filter(e=>(e.date||'').slice(0,7)===key).reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+  chartMonths.push({key,label:new Intl.DateTimeFormat('ru-RU',{month:'short'}).format(d).replace('.',''),value});
+ }
+ const maxChart=Math.max(1,...chartMonths.map(x=>x.value));
+ $('expenseChart').innerHTML=chartMonths.map(x=>'<div class="expense-chart-col"><span class="expense-chart-value">'+(x.value?x.value.toLocaleString('ru-RU')+' ₽':'')+'</span><div class="expense-chart-track"><div class="expense-chart-bar '+(x.key===month?'current':'')+'" style="height:'+(x.value?Math.max(5,Math.round(x.value/maxChart*100)):3)+'%"></div></div><span class="expense-chart-label">'+safe(x.label)+'</span></div>').join('');
+ $('expenseTopCategories').innerHTML=groupRows.length?groupRows.slice(0,3).map(([name,value])=>'<div class="expense-top-row"><span>'+safe(name)+'</span><strong>'+value.toLocaleString('ru-RU')+' ₽</strong><div class="expense-top-track"><div class="expense-top-fill" style="width:'+(monthTotal?Math.round(value/monthTotal*100):0)+'%"></div></div></div>').join(''):'<div class="empty" style="padding:8px">Пока нет данных за этот месяц.</div>';
  const sorted=[...expenses].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  $('expenseHistoryCount').textContent=expenses.length+' всего';
  $('allExpenses').innerHTML=sorted.length?sorted.map(e=>`
