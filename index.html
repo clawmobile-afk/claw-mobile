@@ -1745,10 +1745,41 @@ const iconSVG={
 };
 document.querySelectorAll('[data-icon]').forEach(el=>{if(iconSVG[el.dataset.icon])el.innerHTML=iconSVG[el.dataset.icon]});
 
-const read=(key,fallback=[])=>{
- try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
-};
-const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+/* Единая точка доступа к локальному хранилищу.
+   Гостевой адаптер сохраняет прежние ключи localStorage без миграции.
+   Облачные методы описывают будущий контракт и честно сообщают,
+   что сервер ещё не подключён. */
+const ClawMobileStorage=(()=>{
+ const unavailable=()=>Promise.resolve({ok:false,code:'not_configured',message:'Облачное хранилище ещё не подключено.'});
+ const guest=Object.freeze({
+  mode:'guest',
+  read(key,fallback=null){
+   try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+  },
+  write(key,value){localStorage.setItem(key,JSON.stringify(value));return true},
+  remove(key){localStorage.removeItem(key);return true}
+ });
+ const account=Object.freeze({
+  mode:'account',
+  load:unavailable,
+  save:unavailable,
+  merge:unavailable,
+  transferFromGuest:unavailable
+ });
+ let active=guest;
+ function getStatus(){
+  return {mode:active.mode,localAvailable:true,accountAvailable:false,cloudSync:'not_configured',accountConnected:false};
+ }
+ return Object.freeze({
+  getStatus,guest,account,
+  read:(key,fallback)=>active.read(key,fallback),
+  write:(key,value)=>active.write(key,value),
+  remove:key=>active.remove(key)
+ });
+})();
+window.ClawMobileStorage=ClawMobileStorage;
+const read=(key,fallback=[])=>ClawMobileStorage.read(key,fallback);
+const save=(key,value)=>ClawMobileStorage.write(key,value);
 let pets=read('clawPets');
 let tasks=read('clawTasks');
 let expenses=read('clawExpenses');
@@ -2481,7 +2512,7 @@ function checkCareNotifications(){
 const ClawMobileData=(()=>{
  const SCHEMA_VERSION=3;
  function getStatus(){
-  return {mode:'guest',schemaVersion:SCHEMA_VERSION,cloudSync:'not_configured',accountConnected:false};
+  return {...ClawMobileStorage.getStatus(),schemaVersion:SCHEMA_VERSION};
  }
  function createSnapshot(){
   return {
