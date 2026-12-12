@@ -2244,6 +2244,36 @@ function navigate(page){
  revealPageIcons(page);
  window.scrollTo({top:0,behavior:'smooth'});
 }
+
+/* Свайп между основными разделами */
+(function enablePageSwipe(){
+ const order=['home','pets','care','guide','expenses','profile'];
+ const surface=document.querySelector('main');
+ if(!surface)return;
+ let startX=0,startY=0,startTarget=null;
+ surface.addEventListener('touchstart',event=>{
+  if(event.touches.length!==1)return;
+  const target=event.target;
+  if(target.closest('input,textarea,select,[contenteditable="true"],.guide-rail,.calendar-grid,.weekday-picks,[data-swipe-ignore]'))return;
+  if($('modal')?.classList.contains('open')||$('welcomeOverlay')?.classList.contains('open'))return;
+  startX=event.touches[0].clientX;
+  startY=event.touches[0].clientY;
+  startTarget=target;
+ },{passive:true});
+ surface.addEventListener('touchend',event=>{
+  if(!startTarget||!event.changedTouches.length){startTarget=null;return}
+  const dx=event.changedTouches[0].clientX-startX;
+  const dy=event.changedTouches[0].clientY-startY;
+  startTarget=null;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.35)return;
+  const active=document.querySelector('.page.active');
+  if(!active)return;
+  const current=order.findIndex(page=>active.id===page+'Page');
+  if(current<0)return;
+  const next=order[current+(dx<0?1:-1)];
+  if(next)navigate(next);
+ },{passive:true});
+})();
 function dismissWelcome(){
  ClawMobileStorage.setText('clawWelcomeSeen','1');
  $('welcomeOverlay').classList.remove('open');
