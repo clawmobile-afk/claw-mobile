@@ -900,11 +900,12 @@ input:disabled,select:disabled,textarea:disabled{
 
 /* Мягкое последовательное появление иконок при смене раздела */
 @keyframes iconReveal{
- from{opacity:0;transform:translateY(7px) scale(.92)}
- to{opacity:1;transform:translateY(0) scale(1)}
+ 0%{opacity:0;transform:scale(.84);filter:blur(2px)}
+ 65%{opacity:1;transform:scale(1.035);filter:blur(0)}
+ 100%{opacity:1;transform:scale(1);filter:blur(0)}
 }
-.icon-reveal{animation:iconReveal .42s cubic-bezier(.2,.7,.25,1) both;will-change:transform,opacity}
-@media(prefers-reduced-motion:reduce){.icon-reveal{animation:none!important;opacity:1!important;transform:none!important}}
+.icon-reveal{animation:iconReveal .68s cubic-bezier(.22,.75,.25,1) both;will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){.icon-reveal{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 </style>
 </head>
 <body>
@@ -1226,15 +1227,15 @@ function persistAndRender(){persist();render()}
 function revealPageIcons(page){
  const target=$(page+'Page');
  if(!target)return;
- const candidates=[...target.querySelectorAll('svg,.home-stat-icon,.guide-memo-icon,.guide-memo-art,.empty-care .illustration,.tip-icon,.event-icon,.nav-icon')];
- const icons=candidates.filter(el=>!el.querySelector('svg'));
+ const candidates=[...target.querySelectorAll('.nav-icon,.home-stat-icon,.guide-memo-icon,.guide-memo-art,.empty-care .illustration,.tip-icon,.event-icon,.category-svg,.guide-cover,.guide-favorite svg,.guide-memo-star svg,.guide-related-item span:first-child svg,svg')];
+ const icons=[...new Set(candidates)].filter(el=>!el.querySelector('.icon-reveal'));
  const activeNav=document.querySelector('.nav-item.active .nav-icon');
- if(activeNav)icons.push(activeNav);
+ if(activeNav)icons.unshift(activeNav);
  icons.forEach((icon,index)=>{
   icon.classList.remove('icon-reveal');
   icon.style.animationDelay='0ms';
   void icon.offsetWidth;
-  icon.style.animationDelay=Math.min(index*42,380)+'ms';
+  icon.style.animationDelay=Math.min(index*58,520)+'ms';
   icon.classList.add('icon-reveal');
  });
 }
