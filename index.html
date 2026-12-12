@@ -545,22 +545,11 @@ button{cursor:pointer}
  padding:13px 17px;margin:0 1px 10px;border:1px solid var(--border);
  border-radius:16px;background:linear-gradient(112deg,var(--card),var(--surface));
 }
-#guidePage .guide-cover-banner:before,#guidePage .guide-cover-banner:after{
- content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none
-}
-#guidePage .guide-cover-banner:before{width:118px;height:118px;right:5px;top:-48px;background:var(--accent);opacity:.10}
-#guidePage .guide-cover-banner:after{width:72px;height:72px;right:53px;bottom:-48px;border:1px solid var(--accent);opacity:.25}
+#guidePage .guide-cover-banner:before{content:"";position:absolute;z-index:-1;width:122px;height:122px;right:0;top:-62px;border-radius:50%;background:var(--accent);opacity:.08;pointer-events:none}
 #guidePage .guide-cover-kicker{font-size:8px;letter-spacing:.13em;font-weight:800;color:var(--accent);margin-bottom:5px}
 #guidePage .guide-cover-banner>strong{font-size:13px;line-height:1.3;font-weight:750;max-width:70%}
 #guidePage .guide-cover-caption{font-size:10px;color:var(--muted);margin-top:4px}
-#guidePage .guide-cover-art{position:absolute;width:105px;height:78px;right:9px;bottom:0;opacity:.72}
-#guidePage .guide-cover-art:before,#guidePage .guide-cover-art:after{content:"";position:absolute;border:1px solid var(--accent);border-radius:50%}
-#guidePage .guide-cover-art:before{width:55px;height:55px;right:14px;top:8px;opacity:.5}
-#guidePage .guide-cover-art:after{width:34px;height:34px;right:25px;top:19px;opacity:.35}
-#guidePage .guide-cover-art i,#guidePage .guide-cover-art b,#guidePage .guide-cover-art em{position:absolute;display:block;font-style:normal}
-#guidePage .guide-cover-art i{width:45px;height:1px;background:var(--accent);right:27px;top:39px;transform:rotate(-35deg);opacity:.65}
-#guidePage .guide-cover-art b{width:19px;height:19px;border:1px solid var(--accent);border-radius:5px 13px 5px 13px;right:65px;top:20px;transform:rotate(28deg);opacity:.6}
-#guidePage .guide-cover-art em{width:12px;height:12px;border:1px solid var(--accent);border-radius:50%;right:5px;top:52px;opacity:.5}
+#guidePage .guide-cover-illustration{position:absolute;width:104px;height:82px;right:12px;bottom:2px;color:var(--accent);opacity:.78;filter:drop-shadow(0 2px 2px #29252b0a)}
 #guidePage .guide-cover-cats{background:linear-gradient(112deg,#f1e4e6,var(--surface) 72%)}
 #guidePage .guide-cover-dogs{background:linear-gradient(112deg,#eee7dc,var(--surface) 72%)}
 #guidePage .guide-cover-small{background:linear-gradient(112deg,#e9eee2,var(--surface) 72%)}
@@ -570,7 +559,7 @@ button{cursor:pointer}
 #guidePage .guide-cover-care{background:linear-gradient(112deg,#e9eee6,var(--surface) 72%)}
 #guidePage .guide-cover-saved{background:linear-gradient(112deg,var(--card),var(--surface) 72%)}
 body.dark #guidePage .guide-cover-banner{background:linear-gradient(112deg,var(--card),var(--surface) 78%)}
-@media(max-width:360px){#guidePage .guide-cover-banner{min-height:84px;padding:11px 13px}#guidePage .guide-cover-art{right:0;opacity:.55}}
+@media(max-width:360px){#guidePage .guide-cover-banner{min-height:84px;padding:11px 13px}#guidePage .guide-cover-illustration{right:2px;width:91px;opacity:.62}}
 
 /* Цветовые палитры */
 body:not(.dark)[data-palette="lavender"]{--bg:#f7f5fb;--surface:#fdfcff;--card:#ebe7f5;--card2:#f2eff8;--text:#302b3b;--muted:#746d83;--accent:#8e83b8;--accent2:#c9c1e2;--border:#ded8eb;--shadow:0 5px 18px #463b650d;--important:#927fb9;--ordinary:#b5aacb}
@@ -2748,6 +2737,20 @@ function openGuideArticle(id){
   </button>
  `);
 }
+function guideCoverArt(category){
+ const drawings={
+  'Кошки':'<path d="M25 57V31l10-13 12 10 12-10 10 13v26c0 10-10 16-22 16S25 67 25 57Z"/><path d="M36 48h.5M57 48h.5M42 59q5 4 10 0M16 66q8-11 17-8M65 58q10-3 17 8"/>',
+  'Собаки':'<path d="M28 34q-10-12-15 0-3 12 13 19l7-7M68 34q10-12 15 0 3 12-13 19l-7-7M28 35q2-17 20-17t20 17v22q-2 17-20 17T28 57Z"/><path d="M39 48h.5M57 48h.5M43 59q5 5 10 0M48 59v5"/>',
+  'Грызуны':'<path d="M25 49q-2-22 19-25 21-2 26 18 5 22-18 29-24 5-27-22Z"/><circle cx="31" cy="27" r="10"/><circle cx="62" cy="27" r="10"/><path d="M40 49h.5M56 49h.5M45 57q4 4 8 0M24 55q-12-4-15 4M69 56q11-4 15 3"/>',
+  'Птицы':'<path d="M17 56q13-27 35-30 16-2 25 12-14-2-23 8-11 13-27 10l-10 0Z"/><path d="M39 48q8-17 25-16-8 9-10 21M73 38l10 3-9 4M27 57l-4 12m14-12 2 12M18 69h22"/>',
+  'Рыбы':'<path d="M15 46q18-25 43-12 10 5 17 12-7 8-17 12-25 13-43-12Z"/><path d="m74 46 13-13v26L74 46ZM41 38q9 8 0 16M28 44h.5"/><path d="M15 46H8m8-7-7-5m7 24-7 5"/>',
+  'Рептилии':'<path d="M14 51q8-18 27-16l12 7 15-8 13 7-10 12-18 1-13 10-15-2-11-11Z"/><path d="m34 38-5-10 12 5m15 7 8-10 3 12M37 64l-7 9m29-11 8 9M76 46l10-4M23 49h.5"/>',
+  'Уход':'<path d="M48 72V39M48 53Q20 51 20 25q25-2 28 28ZM49 46q1-27 27-30 2 27-27 30Z"/><path d="M48 72q-8-10-17-10m17 10q8-10 17-10"/>',
+  'Избранное':'<path d="M48 69 19 42Q5 28 19 16q13-10 29 7 16-17 29-7 14 12 0 26L48 69Z"/><path d="M27 43h13l6-12 9 23 6-11h9"/>'
+ };
+ const drawing=drawings[category]||'<path d="M18 56q13-32 30-32t30 32M28 56h40M48 24v-9"/>';
+ return '<svg class="guide-cover-illustration" viewBox="0 0 96 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</svg>';
+}
 function renderGuide(){
  renderGuideMemos();
  renderGuideChecklists();
@@ -2782,7 +2785,7 @@ function renderGuide(){
     <span class="guide-cover-kicker">CLAW MOBILE · ГИД</span>
     <strong>${safe(group.name==='Избранное'?'Сохранённые материалы':'Забота с вниманием')}</strong>
     <span class="guide-cover-caption">${group.items.length} полезных ${group.items.length===1?'материал':group.items.length<5?'материала':'материалов'}</span>
-    <span class="guide-cover-art" aria-hidden="true"><i></i><b></b><em></em></span>
+    ${guideCoverArt(group.name)}
    </div>
    <div class="guide-rail">
     ${group.items.map(article=>`
