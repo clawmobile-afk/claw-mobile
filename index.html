@@ -638,8 +638,13 @@ body.dark[data-palette="cream"]{--accent:#dfbd8b;--accent2:#92744d;--border:#695
 
 /* Профиль пользователя */
 .profile-hero{position:relative;display:flex;align-items:center;gap:14px;padding:19px;border:1px solid var(--border);border-radius:22px;background:linear-gradient(130deg,var(--card),var(--surface));overflow:hidden;margin-bottom:23px}
-.profile-avatar{width:58px;height:58px;display:grid;place-items:center;flex-shrink:0;border-radius:19px;background:var(--surface);color:var(--accent)}
+.profile-avatar{position:relative;width:68px;height:68px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;overflow:hidden;background:var(--surface);color:var(--accent);border:2px solid var(--border)}
 .profile-avatar svg{width:31px;height:31px}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-photo-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.profile-photo-actions{display:flex;align-items:center;gap:10px;margin-top:4px}
+.profile-photo-actions button{border:0;background:none;padding:2px 0;color:var(--accent);font:inherit;font-size:10px;font-weight:700;cursor:pointer}
+.profile-photo-actions button[hidden]{display:none}
 .profile-hero-copy{min-width:0;display:grid;gap:3px}
 .profile-kicker{font-size:9px;letter-spacing:.13em;font-weight:800;color:var(--accent)}
 .profile-hero-copy strong{font-size:19px;line-height:1.25}
@@ -1603,7 +1608,7 @@ input:disabled,select:disabled,textarea:disabled{
 
 <section class="page" id="profilePage">
  <h1 class="page-title">Профиль</h1>
- <div class="profile-hero"><div class="profile-avatar"><span data-icon="profile"></span></div><div class="profile-hero-copy"><span class="profile-kicker">CLAW MOBILE</span><strong id="profileGreeting">Мой профиль</strong><small>Личное пространство заботы</small></div><span class="profile-edit-mark">✦</span></div>
+ <div class="profile-hero"><label class="profile-avatar" for="profilePhotoInput" aria-label="Добавить или изменить фотографию профиля"><span data-icon="profile" id="profileAvatarIcon"></span><img id="profileAvatarImage" alt="Фото профиля" hidden></label><input class="profile-photo-input" id="profilePhotoInput" type="file" accept="image/*" onchange="saveProfilePhoto(event)"><div class="profile-hero-copy"><span class="profile-kicker">CLAW MOBILE</span><strong id="profileGreeting">Мой профиль</strong><small>Личное пространство заботы</small><div class="profile-photo-actions"><label for="profilePhotoInput" style="color:var(--accent);font-size:10px;font-weight:700;cursor:pointer">Изменить фото</label><button id="removeProfilePhotoButton" type="button" onclick="removeProfilePhoto()" hidden>Удалить</button></div></div><span class="profile-edit-mark">✦</span></div>
  <div class="profile-section-title">О тебе</div>
  <div class="profile-card"><label class="form-field profile-name-field"><span>Как к тебе обращаться</span><input id="profileNameInput" type="text" maxlength="40" placeholder="Например, Анна" autocomplete="nickname"></label><button class="primary" type="button" onclick="saveProfileName()" style="width:100%">Сохранить имя</button></div>
  <div class="profile-section-title">Твоё пространство</div>
@@ -1849,6 +1854,10 @@ function renderProfile(){
  const input=$('profileNameInput'),greeting=$('profileGreeting');
  if(input&&input.value!==name)input.value=name;
  if(greeting)greeting.textContent=name||'Мой профиль';
+ const photo=ClawMobileStorage.getText('clawProfilePhoto')||'',avatar=$('profileAvatarImage'),avatarIcon=$('profileAvatarIcon'),removePhoto=$('removeProfilePhotoButton');
+ if(avatar){avatar.hidden=!photo;if(photo)avatar.src=photo;else avatar.removeAttribute('src')}
+ if(avatarIcon)avatarIcon.hidden=!!photo;
+ if(removePhoto)removePhoto.hidden=!photo;
  const a=$('profilePetsCount'),b=$('profileTasksCount'),c=$('profileExpensesCount');
  if(a)a.textContent=pets.length;
  if(b)b.textContent=tasks.length;
@@ -1860,6 +1869,14 @@ function saveProfileName(){
  if(name)ClawMobileStorage.setText('clawProfileName',name);else ClawMobileStorage.remove('clawProfileName');
  renderProfile();
 }
+async function saveProfilePhoto(event){
+ const input=event.target,file=input.files&&input.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')){alert('Выбери изображение.');input.value='';return}
+ if(file.size>12*1024*1024){alert('Фото должно быть меньше 12 МБ.');input.value='';return}
+ try{const photo=await compressImage(await readImage(file));ClawMobileStorage.setText('clawProfilePhoto',photo);renderProfile()}
+ catch(e){alert('Не удалось сохранить фото. Попробуй другое изображение.')}finally{input.value=''}
+}
+function removeProfilePhoto(){ClawMobileStorage.remove('clawProfilePhoto');renderProfile()}
 function navigate(page){
  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  const target=$(page+'Page');if(!target)return;
@@ -2551,6 +2568,7 @@ const ClawMobileData=(()=>{
     heroPhoto:ClawMobileStorage.getText('clawHeroPhoto')||'',
     guideFavorites:read('clawGuideFavorites',[]),
     profileName:ClawMobileStorage.getText('clawProfileName')||'',
+    profilePhoto:ClawMobileStorage.getText('clawProfilePhoto')||'',
     welcomeSeen:ClawMobileStorage.getText('clawWelcomeSeen')==='1'
    }
   };
@@ -2603,6 +2621,9 @@ function importData(event){
    if(typeof p.profileName==='string'){
     if(p.profileName.trim())ClawMobileStorage.setText('clawProfileName',p.profileName.trim().slice(0,40));
     else ClawMobileStorage.remove('clawProfileName');
+   }
+   if(typeof p.profilePhoto==='string'){
+    if(p.profilePhoto)ClawMobileStorage.setText('clawProfilePhoto',p.profilePhoto);else ClawMobileStorage.remove('clawProfilePhoto');
    }
    if(typeof p.welcomeSeen==='boolean')ClawMobileStorage.setText('clawWelcomeSeen',p.welcomeSeen?'1':'0');
    persist();
