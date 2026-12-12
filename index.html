@@ -2900,8 +2900,25 @@ function ensureDefaultChecklistPlans(){
  });
  if(changed)persist();
 }
-function checklistTemplateOptions(){
- return Object.entries(checklistTemplates).map(([key,t])=>'<option value="'+key+'">'+safe(t.label)+'</option>').join('');
+function checklistSpeciesKey(species){
+ if(species==='hamster')return'rodent';
+ if(species==='parrot')return'bird';
+ if(species==='rabbit')return'rabbit';
+ return checklistTemplates[species]?species:'basic';
+}
+function checklistTemplateOptions(petId='all'){
+ const selected=petId==='all'?pets:pets.filter(p=>String(p.id)===String(petId));
+ const species=[...new Set(selected.map(p=>checklistSpeciesKey(p.species)))];
+ const keys=species.length===1?[species[0]]:species.length===0?['basic']:['basic'];
+ if(!keys.includes('basic')&&species.length===1)keys.push('basic');
+ return keys.map(key=>'<option value="'+key+'">'+safe(checklistTemplates[key].label)+'</option>').join('');
+}
+function updateChecklistTemplateOptions(petId){
+ const select=$('checklistTemplateSelect');if(!select)return;
+ const previous=select.value;
+ select.innerHTML='<option value="">Выбрать подходящий шаблон…</option>'+checklistTemplateOptions(petId);
+ if([...select.options].some(o=>o.value===previous))select.value=previous;
+ else select.value='';
 }
 function applyChecklistTemplate(key){
  const t=checklistTemplates[key];if(!t)return;
@@ -2916,9 +2933,9 @@ function openChecklistPlanForm(id=null){
  const itemLines=(plan?.items||[]).map(x=>x.title+(x.time?'|'+x.time:'')).join('\n');
  openModal(plan?'Настроить план':'Новый чек-лист',`
   <form onsubmit="saveChecklistPlan(event,'${plan?safe(plan.id):''}')">
-   <label class="form-field"><span>Для кого этот план</span><select name="petId"><option value="all" ${!plan||plan.petId==='all'?'selected':''}>Все питомцы</option>${pets.map(p=>'<option value="'+safe(p.id)+'" '+(String(plan?.petId)===String(p.id)?'selected':'')+'>'+safe(p.name)+'</option>').join('')}</select></label>
+   <label class="form-field"><span>Для кого этот план</span><select name="petId" onchange="updateChecklistTemplateOptions(this.value)"><option value="all" ${!plan||plan.petId==='all'?'selected':''}>Все питомцы</option>${pets.map(p=>'<option value="'+safe(p.id)+'" '+(String(plan?.petId)===String(p.id)?'selected':'')+'>'+safe(p.name)+'</option>').join('')}</select></label>
    <label class="form-field"><span>Название плана</span><input id="checklistPlanTitle" name="title" required maxlength="45" value="${safe(plan?.title||'Ежедневный уход')}" placeholder="Например, Мой ежедневный план"></label>
-   <label class="form-field"><span>Готовый шаблон</span><select onchange="applyChecklistTemplate(this.value)"><option value="">Выбрать шаблон…</option>${checklistTemplateOptions()}</select><small class="checklist-template-note">Это заготовки, а не нормы ухода. Выбери конкретного питомца и настрой пункты под его вид, возраст, рацион и рекомендации специалиста. Время можно добавить вручную.</small></label>
+   <label class="form-field"><span>Готовый шаблон</span><select id="checklistTemplateSelect" onchange="applyChecklistTemplate(this.value)"><option value="">Выбрать подходящий шаблон…</option>${checklistTemplateOptions(plan?.petId||'all')}</select><small class="checklist-template-note">Это заготовки, а не нормы ухода. Выбери конкретного питомца и настрой пункты под его вид, возраст, рацион и рекомендации специалиста. Время можно добавить вручную.</small></label>
    <label class="form-field"><span>Задачи — по одной на строку</span><textarea id="checklistPlanItems" name="items" rows="7" required placeholder="Утреннее кормление|08:00&#10;Поменять воду|09:00&#10;Вечернее кормление|19:00">${safe(itemLines)}</textarea><small class="checklist-template-note">Время необязательно. Формат: название задачи | время. Например: Утреннее кормление | 08:00.</small></label>
    <button class="primary" type="submit">${plan?'Сохранить план':'Создать чек-лист'}</button>
   </form>`);
