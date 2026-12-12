@@ -514,6 +514,29 @@ button{cursor:pointer}
 #guidePage .guide-check-item{font-size:12px}
 #guidePage .guide-empty{border-radius:10px;background:var(--card);font-size:12px}
 
+/* Тематические блоки гида в стиле компактной ленты */
+#guidePage .guide-categories{display:none}
+#guidePage .guide-filter-row{margin:8px 1px 17px}
+#guidePage .guide-topic{margin:0 0 23px;min-width:0}
+#guidePage .guide-topic-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 1px 10px}
+#guidePage .guide-topic-head h2{margin:0;font-size:15px;line-height:1.3;font-weight:750}
+#guidePage .guide-topic-head span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+#guidePage .guide-topic-head button{border:0;background:transparent;color:var(--accent);font-size:12px;padding:6px 0}
+#guidePage .guide-topic-head button span{display:inline;color:inherit;font-size:15px;margin:0 0 0 2px}
+#guidePage .guide-rail{display:flex;gap:10px;overflow-x:auto;padding:1px 1px 9px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#guidePage .guide-rail::-webkit-scrollbar{display:none}
+#guidePage .guide-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;flex:0 0  min(74vw,228px);min-height:164px;padding:13px;border:1px solid var(--border);border-radius:16px;background:var(--surface);scroll-snap-align:start;cursor:pointer;box-shadow:none}
+#guidePage .guide-tile-top{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+#guidePage .guide-tile-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:var(--card);color:var(--accent)}
+#guidePage .guide-tile-icon svg{width:17px;height:17px}
+#guidePage .guide-tile .guide-favorite{width:27px;height:27px;padding:5px}
+#guidePage .guide-tile .guide-favorite svg{width:16px;height:16px}
+#guidePage .guide-tile>strong{font-size:12px;line-height:1.4;font-weight:700}
+#guidePage .guide-tile>p{font-size:10px;line-height:1.45;color:var(--muted);margin:5px 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#guidePage .guide-tile-more{margin-top:auto;color:var(--accent);font-size:10px;font-weight:700}
+#guidePage .guide-tile-more span{margin-left:3px}
+@media(min-width:600px){#guidePage .guide-tile{flex-basis:210px}}
+
 /* Цветовые палитры */
 body:not(.dark)[data-palette="lavender"]{--bg:#f7f5fb;--surface:#fdfcff;--card:#ebe7f5;--card2:#f2eff8;--text:#302b3b;--muted:#746d83;--accent:#8e83b8;--accent2:#c9c1e2;--border:#ded8eb;--shadow:0 5px 18px #463b650d;--important:#927fb9;--ordinary:#b5aacb}
 body:not(.dark)[data-palette="mint"]{--bg:#f3f8f5;--surface:#fbfefc;--card:#e5f0e9;--card2:#edf5f0;--text:#29352f;--muted:#6d7b73;--accent:#729d85;--accent2:#b8d5c3;--border:#d4e5da;--shadow:0 5px 18px #345d430d;--important:#6d9a7e;--ordinary:#a8c4b1}
@@ -2621,10 +2644,12 @@ function showGuideCategory(category){
 }
 function showGuideAll(){
  guideFavoritesOnly=false;
+ guideCategory='Все';
  renderGuide();
 }
 function showGuideFavorites(){
  guideFavoritesOnly=true;
+ guideCategory='Все';
  renderGuide();
 }
 function toggleGuideFavorite(id,event){
@@ -2691,60 +2716,44 @@ function openGuideArticle(id){
 function renderGuide(){
  renderGuideMemos();
  renderGuideChecklists();
- const categories=$('guideCategories');
  const list=$('guideList');
- if(!categories||!list)return;
-
- categories.innerHTML=guideCategories.map(category=>`
-  <button class="guide-category ${guideCategory===category&&!guideFavoritesOnly?'active':''}"
-   onclick="showGuideCategory('${category}')">
-   ${category}
-  </button>
- `).join('');
-
+ if(!list)return;
+ const categories=$('guideCategories');
+ if(categories)categories.innerHTML='';
  $('guideAllFilter').classList.toggle('active',!guideFavoritesOnly);
  $('guideFavFilter').classList.toggle('active',guideFavoritesOnly);
-
  const search=$('guideSearch').value.trim().toLowerCase();
-
  const filtered=guideArticles.filter(article=>{
   const categoryMatch=guideCategory==='Все'||article.category===guideCategory;
   const favoriteMatch=!guideFavoritesOnly||guideFavorites.includes(article.id);
-  const searchText=[
-   article.title,
-   article.description,
-   article.category,
-   ...article.body
-  ].join(' ').toLowerCase();
-  const searchMatch=!search||searchText.includes(search);
-
-  return categoryMatch&&favoriteMatch&&searchMatch;
+  const searchText=[article.title,article.description,article.category,...article.body].join(' ').toLowerCase();
+  return categoryMatch&&favoriteMatch&&(!search||searchText.includes(search));
  });
-
  $('guideCount').textContent=filtered.length+' статей';
-
  if(!filtered.length){
-  list.innerHTML=`
-   <div class="guide-empty">
-    ${guideFavoritesOnly?'В избранном пока нет статей.':'Статьи не найдены.'}
-    <p>Попробуй изменить поиск или категорию.</p>
-   </div>`;
+  list.innerHTML='<div class="guide-empty">'+(guideFavoritesOnly?'В избранном пока нет статей.':'Статьи не найдены.')+'<p>Попробуй изменить поиск или категорию.</p></div>';
   return;
  }
- list.innerHTML=filtered.map(article=>`
-  <article class="guide-card" onclick="openGuideArticle(${article.id})">
-   <div class="guide-cover">${articleGuideIcon(article)}</div>
-   <div class="guide-card-main">
-    <strong>${safe(article.title)}</strong>
-    <p>${safe(article.description)}</p>
-    <div class="guide-meta">${safe(article.category)}</div>
+ const groups=guideFavoritesOnly||guideCategory!=='Все'
+  ?[{name:guideFavoritesOnly?'Избранное':guideCategory,items:filtered}]
+  :guideCategories.filter(c=>c!=='Все').map(c=>({name:c,items:filtered.filter(a=>a.category===c)})).filter(g=>g.items.length);
+ list.innerHTML=groups.map(group=>`
+  <section class="guide-topic">
+   <div class="guide-topic-head">
+    <div><h2>${safe(group.name)}</h2><span>${group.items.length} ${group.items.length===1?'материал':group.items.length<5?'материала':'материалов'}</span></div>
+    ${!guideFavoritesOnly&&guideCategory==='Все'?'<button onclick="showGuideCategory(\''+safe(group.name)+'\')">Все <span>›</span></button>':''}
    </div>
-   <button class="guide-favorite"
-    aria-label="Добавить в избранное"
-    onclick="toggleGuideFavorite(${article.id},event)">
-    ${guideHeartIcon(guideFavorites.includes(article.id))}
-   </button>
-  </article>
+   <div class="guide-rail">
+    ${group.items.map(article=>`
+     <article class="guide-tile" onclick="openGuideArticle(${article.id})">
+      <div class="guide-tile-top"><span class="guide-tile-icon">${articleGuideIcon(article)}</span><button class="guide-favorite" aria-label="Добавить в избранное" onclick="toggleGuideFavorite(${article.id},event)">${guideHeartIcon(guideFavorites.includes(article.id))}</button></div>
+      <strong>${safe(article.title)}</strong>
+      <p>${safe(article.description)}</p>
+      <span class="guide-tile-more">Читать <span>→</span></span>
+     </article>
+    `).join('')}
+   </div>
+  </section>
  `).join('');
 }
 function renderHomeDashboard(){
