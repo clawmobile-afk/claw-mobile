@@ -36,6 +36,7 @@ button{cursor:pointer}
 .header{display:flex;align-items:center;gap:10px;padding:4px 3px 17px}
 .logo-paw{width:38px;height:38px;color:var(--accent)}
 .logo{font-size:26px;font-weight:750;flex:1;letter-spacing:-1px}
+.logo-link{border:0;background:transparent;color:inherit;padding:0;text-align:left;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .logo span{color:var(--accent)}
 .icon-btn{
  border:0;background:none;color:var(--text);
@@ -1768,7 +1769,7 @@ input:disabled,select:disabled,textarea:disabled{
 <div class="app">
 <header class="header">
  <div class="logo-paw" data-icon="paw"></div>
- <div class="logo">Claw <span>Mobile</span></div>
+ <button type="button" class="logo logo-link" onclick="navigate('home')" aria-label="Claw Mobile — на главную">Claw <span>Mobile</span></button>
  <button class="icon-btn" onclick="openGlobalSearch()" aria-label="Поиск по приложению" title="Поиск"><span data-icon="search"></span></button>
  <button class="icon-btn" onclick="navigate('care')" aria-label="Уход"><span data-icon="care"></span></button>
  <button class="icon-btn" onclick="navigate('profile')" aria-label="Профиль"><span data-icon="profile"></span></button>
