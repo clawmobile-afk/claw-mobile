@@ -170,6 +170,11 @@ button{cursor:pointer}
 .nav-item.active{color:var(--accent);font-weight:700}
 .page{display:none}
 .page.active{display:block}
+.page.page-enter-left{animation:pageEnterLeft .28s cubic-bezier(.22,.75,.25,1) both}
+.page.page-enter-right{animation:pageEnterRight .28s cubic-bezier(.22,.75,.25,1) both}
+@keyframes pageEnterLeft{from{opacity:.55;transform:translateX(26px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pageEnterRight{from{opacity:.55;transform:translateX(-26px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.page.page-enter-left,.page.page-enter-right{animation:none}}
 .page-title{font-size:26px;margin:10px 2px 20px}
 .panel{
  background:var(--card);border:1px solid var(--border);
@@ -2233,16 +2238,18 @@ async function saveProfilePhoto(event){
  catch(e){alert('Не удалось сохранить фото. Попробуй другое изображение.')}finally{input.value=''}
 }
 function removeProfilePhoto(){ClawMobileStorage.remove('clawProfilePhoto');renderProfile()}
-function navigate(page){
+function navigate(page,transition='none'){
  if(page==='pets'&&$('petProfileView')&&$('petsListView'))backToPets();
- document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  const target=$(page+'Page');if(!target)return;
+ document.querySelectorAll('.page').forEach(x=>{x.classList.remove('active','page-enter-left','page-enter-right')});
  target.classList.add('active');
+ if(transition==='left')target.classList.add('page-enter-left');
+ else if(transition==='right')target.classList.add('page-enter-right');
  document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
  render();
  if(page==='profile')renderProfile();
  revealPageIcons(page);
- window.scrollTo({top:0,behavior:'smooth'});
+ window.scrollTo({top:0,behavior:'instant'});
 }
 
 /* Свайп между основными разделами */
@@ -2271,7 +2278,7 @@ function navigate(page){
   const current=order.findIndex(page=>active.id===page+'Page');
   if(current<0)return;
   const next=order[current+(dx<0?1:-1)];
-  if(next)navigate(next);
+  if(next)navigate(next,dx<0?'left':'right');
  },{passive:true});
 })();
 function dismissWelcome(){
