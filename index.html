@@ -75,8 +75,15 @@ button{cursor:pointer}
  position:relative;cursor:pointer;transition:transform .18s ease
 }
 .pet-card:active{transform:scale(.985)}
-.pet-photo{height:185px;background:var(--card2);position:relative;overflow:hidden}
-.pet-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pet-photo{height:190px;background:var(--card2);position:relative;overflow:hidden}
+.pet-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.pet-info{padding:15px 15px 16px}
+.pet-name-row{margin-bottom:11px}
+.pet-info strong{font-size:20px;font-weight:800;letter-spacing:-.55px}
+.pet-open{font-size:19px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--card2)}
+.pet-chip{padding:7px 10px;border-radius:999px;background:var(--card2);font-size:11px;font-weight:700}
+.pet-card{border-radius:25px}
+.pets-grid{gap:13px}
 .pet-photo .empty{
  width:100%;height:100%;display:flex;align-items:center;
  justify-content:center;font-size:43px;
@@ -1210,6 +1217,13 @@ input:disabled,select:disabled,textarea:disabled{
 
 /* Аккуратный профиль питомца */
 .pet-profile-photo,.pet-profile-placeholder{width:100%;height:220px;object-fit:cover;display:block;border-radius:17px;background:var(--card2)}
+.pet-photo-editor-preview{width:100%;height:220px;object-fit:cover;display:block;border-radius:18px;background:var(--card2);border:1px solid var(--border)}
+.photo-editor-note{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 2px 15px}
+.photo-editor-control{display:grid;grid-template-columns:78px 1fr 34px;gap:10px;align-items:center;margin:14px 0}
+.photo-editor-control label{font-size:12px;font-weight:700;color:var(--text)}
+.photo-editor-control input{width:100%;accent-color:var(--accent)}
+.photo-editor-value{font-size:11px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.pet-photo-editor-preview-wrap{padding:7px;border-radius:23px;background:var(--card2);border:1px solid var(--border)}
 .pet-profile-placeholder{display:grid;place-items:center;font-size:48px;color:var(--muted)}
 .pet-profile-heading{display:flex;flex-direction:column;gap:4px;padding:13px 2px 2px}
 .pet-profile-heading span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
@@ -2062,7 +2076,7 @@ function renderPets(){
  const makeCards=list=>list.map(p=>`
  <article class="pet-card" onclick="openPet('${safe(p.id)}')">
   <div class="pet-photo">
-   ${p.photo?`<img src="${p.photo}" alt="${safe(p.name)}">`:'<div class="empty">🐾</div>'}
+   ${p.photo?`<img src="${p.photo}" alt="${safe(p.name)}" style="object-position:${Number(p.photoPosition?.x??50)}% ${Number(p.photoPosition?.y??50)}%">`:'<div class="empty">🐾</div>'}
    <button class="favorite ${p.favorite?'active':''}" aria-label="Избранное" onclick="event.stopPropagation();toggleFavorite('${safe(p.id)}')">${p.favorite?'♥':'♡'}</button>
   </div>
   <div class="pet-info">
@@ -2084,7 +2098,7 @@ function toggleFavorite(id){const p=pets.find(x=>String(x.id)===String(id));if(p
 function openPet(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const photo=p.photo
-  ? '<img class="pet-profile-photo" src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">'
+  ? '<img class="pet-profile-photo" style="object-position:'+Number(p.photoPosition?.x??50)+'% '+Number(p.photoPosition?.y??50)+'%" src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">'
   : '<div class="pet-profile-placeholder">🐾</div>';
  const details='<div class="pet-profile-details">'+
   '<div><span>Возраст</span><strong>'+safe(p.age||'Не указан')+'</strong></div>'+
@@ -2112,12 +2126,42 @@ function updatePet(event,id){
  persist();closeModal();render();openPet(id);
 }
 function editPetPhoto(id){
- openModal('Изменить фотографию',`<label class="form-field"><span>Выбери новое фото</span><input type="file" accept="image/*" id="newPetPhoto"></label><button class="primary" onclick="savePetPhoto('${safe(id)}')">Сохранить фото</button>`);
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ const x=Number(p.photoPosition?.x??50),y=Number(p.photoPosition?.y??50);
+ const preview=p.photo?'<img id="petPhotoCropPreview" class="pet-photo-editor-preview" src="'+safe(p.photo)+'" style="object-position:'+x+'% '+y+'%" alt="Предпросмотр фото">':'<div id="petPhotoCropPreview" class="pet-profile-placeholder">🐾</div>';
+ openModal('Настроить фотографию',`
+  <div class="pet-photo-editor-preview-wrap">${preview}</div>
+  <p class="photo-editor-note">Выбери фото или настрой кадрирование текущего. Перемещай изображение, чтобы выбрать самое удачное положение.</p>
+  <label class="form-field"><span>Новое фото (необязательно)</span><input type="file" accept="image/*" id="newPetPhoto" onchange="previewPetPhotoCrop(event)"></label>
+  <div class="photo-editor-control"><label for="petPhotoX">По горизонтали</label><input id="petPhotoX" type="range" min="0" max="100" value="${x}" oninput="updatePetPhotoCrop()"><span class="photo-editor-value" id="petPhotoXValue">${x}%</span></div>
+  <div class="photo-editor-control"><label for="petPhotoY">По вертикали</label><input id="petPhotoY" type="range" min="0" max="100" value="${y}" oninput="updatePetPhotoCrop()"><span class="photo-editor-value" id="petPhotoYValue">${y}%</span></div>
+  <button class="primary" onclick="savePetPhoto('${safe(id)}')">Сохранить положение</button>`);
+}
+function updatePetPhotoCrop(){
+ const x=Number($('petPhotoX')?.value??50),y=Number($('petPhotoY')?.value??50),img=$('petPhotoCropPreview');
+ if(img&&img.tagName==='IMG')img.style.objectPosition=x+'% '+y+'%';
+ if($('petPhotoXValue'))$('petPhotoXValue').textContent=x+'%';
+ if($('petPhotoYValue'))$('petPhotoYValue').textContent=y+'%';
+}
+async function previewPetPhotoCrop(event){
+ const file=event.target.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')){alert('Выбери изображение.');event.target.value='';return}
+ if(file.size>12*1024*1024){alert('Фото должно быть меньше 12 МБ.');event.target.value='';return}
+ try{
+  const data=await readImage(file),img=$('petPhotoCropPreview');
+  if(img){if(img.tagName==='IMG')img.src=data;else img.outerHTML='<img id="petPhotoCropPreview" class="pet-photo-editor-preview" src="'+data+'" alt="Предпросмотр фото">'}
+  updatePetPhotoCrop();
+ }catch(e){alert('Не удалось открыть фото.')}
 }
 async function savePetPhoto(id){
- const file=$('newPetPhoto').files[0];if(!file){alert('Сначала выбери фото.');return}
- if(file.size>12*1024*1024){alert('Фото должно быть меньше 12 МБ.');return}
- try{const photo=await compressImage(await readImage(file));const p=pets.find(x=>String(x.id)===String(id));if(p){p.photo=photo;persist();render();openPet(id)}}catch(e){alert('Не удалось сохранить фото.')}
+ const file=$('newPetPhoto').files[0],p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ if(file&&(!file.type.startsWith('image/')||file.size>12*1024*1024)){alert('Выбери изображение размером меньше 12 МБ.');return}
+ if(!p.photo&&!file){alert('Сначала выбери фото.');return}
+ try{
+  if(file)p.photo=await compressImage(await readImage(file));
+  p.photoPosition={x:Number($('petPhotoX').value),y:Number($('petPhotoY').value)};
+  persist();render();openPet(id);
+ }catch(e){alert('Не удалось сохранить фото.')}
 }
 function deletePet(id){
  if(!confirm('Удалить этого питомца?'))return;
