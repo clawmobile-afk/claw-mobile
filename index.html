@@ -2461,7 +2461,7 @@ function openPetWeightEditor(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  openModal('Новое измерение · '+p.name,`
   <form class="pet-weight-editor" onsubmit="addPetWeight(event,'${safe(id)}')">
-   <label class="form-field"><span>Вес, кг</span><input name="weight" type="number" min="0.01" step="0.01" required placeholder="Например, 4.5" autofocus></label>
+   <label class="form-field"><span>Вес, кг</span><input name="weight" type="text" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" oninput="this.value=this.value.replace(/[^0-9.,]/g,'').replace(/([.,].*)[.,]/g,'$1')" required placeholder="Например, 4.5" autofocus></label>
    <label class="form-field"><span>Дата измерения</span><input name="date" type="date" required value="${today()}"></label>
    <button class="primary" type="submit">Сохранить измерение</button>
   </form>`);
@@ -2581,7 +2581,7 @@ function savePetHealth(event,id){
 }
 function addPetWeight(event,id){
  event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
- const d=new FormData(event.target),weight=Number(d.get('weight')),date=String(d.get('date')||today());if(!Number.isFinite(weight)||weight<=0)return;
+ const d=new FormData(event.target),rawWeight=normalizePetWeight(d.get('weight')),weight=Number(rawWeight),date=String(d.get('date')||today());if(!rawWeight||!Number.isFinite(weight)||weight<=0){alert('Укажи вес только цифрами. Например, 4.5');return;}
  if(!Array.isArray(p.weightHistory))p.weightHistory=[];
  p.weightHistory.push({id:'w'+Date.now(),weight:weight,date});p.weight=weight;
  persist();renderPetProfile(id);openPetWeightPage(id);
