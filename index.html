@@ -3057,7 +3057,7 @@ function openChecklistTaskPicker(petId){
  const pet=pets.find(p=>String(p.id)===String(petId));if(!pet)return;
  const groups=checklistTaskCatalog[checklistSpeciesKey(pet.species)]||checklistTaskCatalog.basic;
  const html=groups.map(g=>'<section class="checklist-catalog-group"><div class="checklist-catalog-heading"><span>'+g[1]+'</span><strong>'+safe(g[0])+'</strong></div>'+g[2].map(name=>'<button type="button" class="checklist-catalog-task" onclick="openChecklistTaskEditor(\''+safe(pet.id)+'\',\''+safe(name)+'\')"><span class="checklist-catalog-task-copy"><strong>'+safe(name)+'</strong><small>'+safe(checklistTaskDescription(name))+'</small></span><span class="checklist-catalog-plus">＋</span></button>').join('')+'</section>').join('');
- openModal('Добавить задачу · '+pet.name,'<div class="checklist-catalog-intro">Выбери, о чём нужно позаботиться</div><div class="checklist-catalog">'+html+'</div><button class="secondary checklist-custom-btn" type="button" onclick="openChecklistTaskEditor(\''+safe(pet.id)+'\',\'\')">＋ Своя задача</button>');
+ openModal('Добавить задачу · '+pet.name,'<div class="checklist-catalog-intro">Готовые идеи задач для '+safe(pet.name)+'. Добавляй только то, что подходит твоему питомцу.</div><div class="checklist-catalog">'+html+'</div><button class="secondary checklist-custom-btn" type="button" onclick="openChecklistTaskEditor(\''+safe(pet.id)+'\',\'\')">＋ Своя задача</button>');
 }
 function checklistTaskDescription(name){
  const descriptions={'Покормить':'Питание по привычному рациону','Обновить воду':'Свежая вода','Дать лекарство':'По назначению специалиста','Взвесить питомца':'Контроль динамики веса','Проверить параметры воды':'По графику конкретного аквариума','Проверить температуру':'По требованиям конкретного вида','Проверить влажность':'По требованиям конкретного вида','Прогуляться':'По привычному расписанию','Убрать лоток':'Поддерживать чистоту'};
@@ -3065,29 +3065,26 @@ function checklistTaskDescription(name){
 }
 function openChecklistTaskEditor(petId,title){
  const pet=pets.find(p=>String(p.id)===String(petId));if(!pet)return;
- const html='<form onsubmit="saveChecklistTask(event,\''+safe(petId)+'\')"><label class="form-field"><span>Название задачи</span><input name="title" required maxlength="90" value="'+safe(title)+'" placeholder="Например, проверить воду"></label><label class="form-field"><span>Как часто?</span><select name="frequency" required><option value="" selected disabled>Выбрать частоту</option><option value="daily">Ежедневно</option><option value="weekly">Раз в неделю</option><option value="schedule">По своему графику</option><option value="asNeeded">По необходимости</option></select></label><label class="form-field"><span>Время · необязательно</span><input name="time" type="time"></label><p class="checklist-template-note">Частоту и время можно будет изменить позже. Выбирай режим, подходящий именно твоему питомцу.</p><button class="primary" type="submit">Добавить в уход</button></form>';
+ const html='<form onsubmit="saveChecklistTask(event,\''+safe(petId)+'\')"><label class="form-field"><span>Название задачи</span><input name="title" required maxlength="90" value="'+safe(title)+'" placeholder="Например, проверить воду"></label><p class="checklist-template-note">Добавь в план только те задачи, которые нужны именно твоему питомцу.</p><button class="primary" type="submit">Добавить в план</button></form>';
  openModal(title?'Настроить задачу':'Своя задача',html);
 }
 function saveChecklistTask(event,petId){
- event.preventDefault();const d=new FormData(event.target),title=String(d.get('title')||'').trim(),frequency=String(d.get('frequency')||'');if(!title||!frequency){alert('Выбери частоту задачи.');return;}
+ event.preventDefault();const d=new FormData(event.target),title=String(d.get('title')||'').trim();if(!title)return;
  const pet=pets.find(p=>String(p.id)===String(petId));if(!pet)return;
- const plan=checklistPlanForPet(pet);plan.items.push({id:uid(),title:title.slice(0,90),time:/^([01]\d|2[0-3]):[0-5]\d$/.test(String(d.get('time')||''))?String(d.get('time')):'',frequency:frequency});
+ const plan=checklistPlanForPet(pet);plan.items.push({id:uid(),title:title.slice(0,90)});
  persist();closeModal();renderChecklist();
 }
 function openChecklistItemEditor(planId,itemId){
  const plan=checklistPlans.find(p=>String(p.id)===String(planId)),item=plan?.items?.find(x=>String(x.id)===String(itemId));if(!plan||!item)return;
  openModal('Изменить задачу',`<form onsubmit="saveChecklistItemEdit(event,'${safe(planId)}','${safe(itemId)}')">
   <label class="form-field"><span>Название задачи</span><input name="title" required maxlength="90" value="${safe(item.title)}"></label>
-  <label class="form-field"><span>Как часто?</span><select name="frequency"><option value="daily" ${(item.frequency||'daily')==='daily'?'selected':''}>Ежедневно</option><option value="weekly" ${item.frequency==='weekly'?'selected':''}>Раз в неделю</option><option value="schedule" ${item.frequency==='schedule'?'selected':''}>По своему графику</option><option value="asNeeded" ${item.frequency==='asNeeded'?'selected':''}>По необходимости</option></select></label>
-  <label class="form-field"><span>Время · необязательно</span><input name="time" type="time" value="${safe(item.time||'')}"></label>
   <button class="primary" type="submit">Сохранить</button>
  </form>`);
 }
 function saveChecklistItemEdit(event,planId,itemId){
  event.preventDefault();const plan=checklistPlans.find(p=>String(p.id)===String(planId)),item=plan?.items?.find(x=>String(x.id)===String(itemId));if(!plan||!item)return;
  const d=new FormData(event.target),title=String(d.get('title')||'').trim();if(!title)return;
- item.title=title.slice(0,90);item.frequency=String(d.get('frequency')||'daily');item.time=/^([01]\d|2[0-3]):[0-5]\d$/.test(String(d.get('time')||''))?String(d.get('time')):'';
- persist();closeModal();renderChecklist();
+ item.title=title.slice(0,90);persist();closeModal();renderChecklist();
 }
 function deleteChecklistItem(planId,itemId){
  const plan=checklistPlans.find(p=>String(p.id)===String(planId));if(!plan)return;
@@ -3096,27 +3093,23 @@ function deleteChecklistItem(planId,itemId){
  plan.items=plan.items.filter(x=>String(x.id)!==String(itemId));persist();renderChecklist();
 }
 function renderChecklist(){
- ensureDefaultChecklistPlans();
  const select=$('checklistPetFilter');if(!select)return;
+ let migrated=false;
+ checklistPlans=checklistPlans.filter(plan=>{if(plan.isDefault){migrated=true;return false}return true});
+ if(migrated)persist();
  const previous=select.value||'all';select.innerHTML='<option value="all">Все питомцы</option>'+pets.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name)+'</option>').join('');
  select.value=[...select.options].some(o=>o.value===previous)?previous:'all';
  const chosen=select.value,content=$('checklistContent');
- if(!pets.length){content.innerHTML='<div class="checklist-empty"><div style="font-size:28px">🐾</div><strong>Сначала добавь питомца</strong><p>После этого можно будет настроить его уход.</p><button class="primary" onclick="navigate(\'pets\')">Добавить питомца</button></div>';return}
+ if(!pets.length){content.innerHTML='<div class="checklist-empty"><div style="font-size:28px">🐾</div><strong>Сначала добавь питомца</strong><p>После этого можно будет собрать для него собственный список задач.</p><button class="primary" onclick="navigate(\'pets\')">Добавить питомца</button></div>';return}
  const visiblePets=chosen==='all'?pets:pets.filter(p=>String(p.id)===chosen);
- const cards=visiblePets.map(p=>{
-  const plans=checklistPlans.filter(plan=>String(plan.petId)===String(p.id)||plan.petId==='all');
-  let total=0,completed=0;
+ content.innerHTML=visiblePets.map(p=>{
+  const plans=checklistPlans.filter(plan=>String(plan.petId)===String(p.id));
   const rows=plans.map(plan=>{
-   const items=plan.items.map(item=>{
-    const checked=!!checklistCompletions[checklistCompletionKey(plan,item,p.id,today())];total++;if(checked)completed++;
-    return '<div class="checklist-item-row"><button type="button" class="checklist-item '+(checked?'done':'')+'" aria-pressed="'+checked+'" onclick="toggleChecklistItem(\''+safe(plan.id)+'\',\''+safe(item.id)+'\',\''+safe(p.id)+'\')"><span class="checklist-check">'+(checked?'✓':'')+'</span><span class="checklist-item-title">'+safe(item.title)+'</span><span class="checklist-item-meta">'+(item.time?safe(item.time)+' · ':'')+safe(checklistFrequencyLabel(item.frequency||checklistFrequencyForTitle(item.title)))+'</span></button><span class="checklist-item-actions"><button type="button" aria-label="Изменить задачу" onclick="openChecklistItemEditor(\''+safe(plan.id)+'\',\''+safe(item.id)+'\')">✎</button><button type="button" aria-label="Удалить задачу" onclick="deleteChecklistItem(\''+safe(plan.id)+'\',\''+safe(item.id)+'\')">×</button></span></div>';
-   }).join('');
-   return '<div class="checklist-plan"><div class="checklist-plan-head"><strong>'+safe(plan.title||'План ухода')+'</strong><span class="checklist-plan-actions"><button type="button" onclick="openChecklistPlanForm(\''+safe(plan.id)+'\')">Настроить</button></span></div>'+items+'</div>';
+   const items=(plan.items||[]).map(item=>'<div class="checklist-item-row"><div class="checklist-item"><span class="checklist-item-title">'+safe(item.title)+'</span></div><span class="checklist-item-actions"><button type="button" aria-label="Изменить задачу" onclick="openChecklistItemEditor(\''+safe(plan.id)+'\',\''+safe(item.id)+'\')">✎</button><button type="button" aria-label="Удалить задачу" onclick="deleteChecklistItem(\''+safe(plan.id)+'\',\''+safe(item.id)+'\')">×</button></span></div>').join('');
+   return '<div class="checklist-plan"><div class="checklist-plan-head"><strong>'+safe(plan.title||'Мой план')+'</strong></div>'+(items||'<p class="checklist-template-note">Пока здесь нет задач.</p>')+'</div>';
   }).join('');
-  const percent=total?Math.round(completed/total*100):0;
-  return '<section class="checklist-day"><div class="checklist-pet-head"><div class="checklist-pet-title"><strong>Уход за '+safe(p.name)+'</strong><span>План заботы на сегодня</span></div><span class="checklist-progress">'+completed+' из '+total+'</span></div><div class="checklist-progress-track"><div class="checklist-progress-fill" style="width:'+percent+'%"></div></div>'+(rows||'<div class="checklist-empty"><strong>Пока нет задач</strong><p>Добавь первые пункты ухода для '+safe(p.name)+'.</p></div>')+'<button class="checklist-add-task" type="button" onclick="openChecklistTaskPicker(\''+safe(p.id)+'\')"><span>＋</span> Добавить задачу</button></section>';
+  return '<section class="checklist-day"><div class="checklist-pet-head"><div class="checklist-pet-title"><strong>План для '+safe(p.name)+'</strong><span>Составь свой список заботы</span></div></div>'+(rows||'<div class="checklist-empty"><strong>План пока пуст</strong><p>Выбери подходящие задачи из списка и добавь их сюда.</p></div>')+'<button class="checklist-add-task" type="button" onclick="openChecklistTaskPicker(\''+safe(p.id)+'\')"><span>＋</span> Добавить задачу</button></section>';
  }).join('');
- content.innerHTML=cards;
 }
 function showCareTab(tab){
  careTab=tab;
