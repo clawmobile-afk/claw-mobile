@@ -1535,7 +1535,6 @@ input:disabled,select:disabled,textarea:disabled{
    </div>
    <div class="calendar-grid" id="calendarGrid"></div>
   </div>
-  <div class="day-title" id="selectedDayTitle"></div>
   <div id="selectedDayEvents"></div>
   <section class="section">
    <div class="section-head"><h2>Расписание кормления</h2></div>
@@ -2324,21 +2323,15 @@ function changeMonth(n){
 function selectCalendarDay(date){selectedDate=date;renderCare()}
 function renderSelectedDay(){
  const d=dateObj(selectedDate);
- $('selectedDayTitle').textContent=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',weekday:'long'}).format(d);
  const list=filteredTasks().filter(t=>occursOn(t,selectedDate)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
  if(!list.length){
   $('selectedDayEvents').innerHTML=`<div class="empty-care"><div class="illustration">🐾</div><b>Пока нет запланированных событий</b><p>На этот день ничего не запланировано.</p><button class="primary" onclick="openTaskForm()">＋ Добавить событие</button></div>`;
   return;
  }
  const completed=list.filter(t=>t.done),upcoming=list.filter(t=>!t.done);
- const summary=`<div class="care-day-summary">
-  <div><strong>${list.length}</strong><span>Всего</span></div>
-  <div><strong>${upcoming.length}</strong><span>Предстоит</span></div>
-  <div><strong>${completed.length}</strong><span>Выполнено</span></div>
- </div>`;
  const pendingHtml=upcoming.length?`<div class="care-list-heading"><strong>Предстоит</strong><span>${upcoming.length}</span></div>`+upcoming.map(t=>eventCard(t,selectedDate)).join():'';
  const doneHtml=completed.length?`<div class="care-list-heading completed"><strong>Выполнено</strong><span>${completed.length}</span></div>`+completed.map(t=>eventCard(t,selectedDate)).join():'';
- $('selectedDayEvents').innerHTML=summary+pendingHtml+doneHtml;
+ $('selectedDayEvents').innerHTML=pendingHtml+doneHtml;
 }
 function renderTodayOverview(){
  const date=today(),items=tasks.filter(t=>occursOn(t,date)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
