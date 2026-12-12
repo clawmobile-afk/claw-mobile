@@ -2264,6 +2264,7 @@ function readImage(file){
   /* Питомцы */
 function defaultPetArt(species,profile=false){
  if(species==='cat')return `<img class="${profile?'pet-profile-photo':'pet-default-cat'}" src="assets/claw-cat-default.png?v=20261212" alt="Кошка">`;
+ if(species==='dog')return `<img class="${profile?'pet-profile-photo':'pet-default-cat'}" src="assets/claw-dog-default.jpeg?v=20261212" alt="Собака">`;
  if(species==='rodent'||species==='rabbit')return `<img class="${profile?'pet-profile-photo':'pet-default-cat'}" src="assets/claw-rodent-default.png?v=20261212" alt="Грызун">`;
  const positions={dog:'50% 0%',hamster:'0% 100%',parrot:'50% 100%'};
  const position=positions[species];
