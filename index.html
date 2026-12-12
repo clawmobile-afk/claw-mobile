@@ -208,28 +208,34 @@ button{cursor:pointer}
 .care-tools .search{grid-column:1/-1}
 
 .care-today-card{
- position:relative;overflow:hidden;margin:2px 0 15px;padding:16px;
- border:1px solid var(--border);border-radius:20px;
- background:linear-gradient(125deg,var(--card),var(--surface));
- box-shadow:var(--shadow)
+ position:relative;overflow:hidden;margin:2px 0 18px;padding:19px;
+ border:1px solid color-mix(in srgb,var(--accent2) 42%,var(--border));
+ border-radius:25px;
+ background:linear-gradient(135deg,var(--surface) 0%,var(--card) 100%);
+ box-shadow:0 12px 30px #5b3b3b12, inset 0 1px 0 #ffffff80
 }
 .care-today-card:after{
- content:"";position:absolute;width:118px;height:118px;right:-42px;top:-48px;
- border-radius:50%;background:var(--accent);opacity:.07;pointer-events:none
+ content:"";position:absolute;width:154px;height:154px;right:-58px;top:-76px;
+ border-radius:50%;border:1px solid var(--accent2);
+ box-shadow:0 0 0 14px color-mix(in srgb,var(--accent2) 12%,transparent),
+ 0 0 0 29px color-mix(in srgb,var(--accent2) 7%,transparent);
+ opacity:.55;pointer-events:none
 }
-.care-today-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.care-today-kicker{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--accent)}
-.care-today-date{font-size:11px;color:var(--muted);text-transform:capitalize}
-.care-today-main{display:flex;align-items:center;gap:12px;margin-top:14px}
-.care-today-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;
- border-radius:14px;background:var(--card2);color:var(--accent);font-size:25px}
-.care-today-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
-.care-today-copy strong{font-size:17px;line-height:1.25;color:var(--text)}
-.care-today-copy span{font-size:12px;line-height:1.45;color:var(--muted)}
-.care-today-foot{margin:13px 0 0 54px;padding-top:10px;border-top:1px solid var(--border);
- font-size:12px;line-height:1.4;color:var(--accent);font-weight:650}
+.care-today-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.care-today-kicker{font-size:9px;font-weight:850;letter-spacing:1.55px;color:var(--accent)}
+.care-today-date{font-size:11px;color:var(--muted);text-transform:capitalize;font-weight:650}
+.care-today-main{display:flex;align-items:center;gap:13px;margin-top:17px;position:relative;z-index:1}
+.care-today-mark{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;
+ border:1px solid color-mix(in srgb,var(--accent2) 55%,transparent);
+ border-radius:16px;background:color-mix(in srgb,var(--surface) 76%,var(--accent2));
+ color:var(--accent);font-size:27px;box-shadow:0 5px 13px #5b3b3b0d}
+.care-today-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.care-today-copy strong{font-size:18px;line-height:1.2;color:var(--text);letter-spacing:-.45px}
+.care-today-copy span{font-size:12px;line-height:1.5;color:var(--muted)}
+.care-today-foot{margin:15px 0 0 59px;padding-top:11px;border-top:1px solid color-mix(in srgb,var(--accent2) 38%,var(--border));
+ font-size:11px;line-height:1.45;color:var(--accent);font-weight:750}
 .care-today-foot:empty{display:none}
-@media(max-width:390px){.care-today-card{padding:14px}.care-today-date{font-size:10px}}
+@media(max-width:390px){.care-today-card{padding:16px}.care-today-date{font-size:10px}}
 
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 18px}
 .stat{
@@ -239,44 +245,61 @@ button{cursor:pointer}
 .stat strong{display:block;font-size:21px}
 .stat small{font-size:10px;color:var(--muted);line-height:1.3}
 .calendar-box{
- background:var(--surface);border:1px solid var(--border);
- border-radius:20px;padding:13px;margin-bottom:14px
+ position:relative;overflow:hidden;
+ background:linear-gradient(155deg,var(--surface) 0%,var(--card) 150%);
+ border:1px solid color-mix(in srgb,var(--accent2) 35%,var(--border));
+ border-radius:26px;padding:17px 14px 15px;margin-bottom:18px;
+ box-shadow:0 12px 30px #5b3b3b10,inset 0 1px 0 #ffffff90
 }
-.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
-.calendar-head strong{font-size:16px}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px;padding:0 1px}
+.calendar-head strong{font-size:19px;font-weight:800;letter-spacing:-.65px;text-transform:capitalize}
 .calendar-head button{
- border:1px solid var(--border);background:var(--card2);
- color:var(--text);border-radius:10px;width:34px;height:34px;font-size:18px
+ display:grid;place-items:center;border:1px solid var(--border);
+ background:var(--surface);color:var(--text);border-radius:13px;
+ width:36px;height:36px;font-size:22px;line-height:1;
+ box-shadow:0 3px 9px #5b3b3b0a;transition:background .18s,border-color .18s,transform .18s
 }
-.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.weekday{text-align:center;color:var(--muted);font-size:11px;padding:5px 0}
+.calendar-head button:active{transform:scale(.94);background:var(--card)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekday{text-align:center;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.65px;padding:5px 0 9px;text-transform:uppercase}
 .calendar-day{
- border:0;background:transparent;color:var(--text);border-radius:11px;
- min-height:55px;padding:5px 1px;display:flex;flex-direction:column;
- align-items:center;justify-content:center;gap:5px;font-size:13px
+ position:relative;border:1px solid transparent;background:transparent;color:var(--text);
+ border-radius:15px;min-height:61px;padding:7px 1px 6px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:6px;font-size:13px;font-weight:650;transition:background .18s,border-color .18s,box-shadow .18s
 }
-.calendar-day.muted{opacity:.3}
-.calendar-day.selected{background:var(--card);outline:1px solid var(--accent)}
-.calendar-day.today:not(.selected){border:1px solid var(--accent2)}
+.calendar-day.muted{opacity:.28}
+.calendar-day.selected{
+ color:#fff;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 78%,#8d626a));
+ border-color:color-mix(in srgb,var(--accent) 70%,#fff);
+ box-shadow:0 5px 13px color-mix(in srgb,var(--accent) 30%,transparent)
+}
+.calendar-day.today:not(.selected){
+ color:var(--accent);background:color-mix(in srgb,var(--accent2) 18%,transparent);
+ border-color:color-mix(in srgb,var(--accent) 52%,transparent);font-weight:850
+}
 .day-event-icons{
- min-height:17px;max-width:100%;display:flex;align-items:center;
+ min-height:18px;max-width:100%;display:flex;align-items:center;
  justify-content:center;gap:3px;overflow:hidden
 }
 .day-event-icon{
- width:17px;height:17px;display:flex;align-items:center;justify-content:center;
- flex:0 0 17px;color:var(--accent);border-radius:5px;background:var(--card2)
+ width:18px;height:18px;display:flex;align-items:center;justify-content:center;
+ flex:0 0 18px;color:var(--accent);border-radius:6px;
+ background:color-mix(in srgb,var(--accent2) 24%,var(--surface))
 }
-.day-event-icon.important{color:var(--important);background:var(--card)}
+.day-event-icon.important{color:var(--important);background:color-mix(in srgb,var(--important) 12%,var(--surface))}
 .day-event-icon svg{width:13px;height:13px;display:block}
+.calendar-day.selected .day-event-icon{color:#fff;background:#ffffff28}
+.calendar-day.selected .day-event-icon.important{color:#fff;background:#ffffff32}
 .day-event-more{
  display:inline-flex;align-items:center;justify-content:center;
- min-width:22px;height:17px;padding:0 5px;box-sizing:border-box;
- border:1px solid var(--accent2);border-radius:7px;
- background:var(--card);color:var(--accent);
- font-size:10px;line-height:1;font-weight:800;letter-spacing:-.2px;
- white-space:nowrap
+ min-width:23px;height:18px;padding:0 6px;box-sizing:border-box;
+ border:1px solid color-mix(in srgb,var(--accent2) 75%,transparent);border-radius:7px;
+ background:color-mix(in srgb,var(--accent2) 24%,var(--surface));color:var(--accent);
+ font-size:10px;line-height:1;font-weight:850;letter-spacing:-.2px;white-space:nowrap
 }
-.day-title{font-size:16px;font-weight:700;margin:17px 2px 11px}
+.calendar-day.selected .day-event-more{color:#fff;background:#ffffff25;border-color:#ffffff55}
+.day-title{font-size:16px;font-weight:800;letter-spacing:-.35px;margin:20px 3px 11px}
 .care-day-summary{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
  padding:12px;background:var(--surface);border:1px solid var(--border);
@@ -287,26 +310,33 @@ button{cursor:pointer}
 .care-day-summary span{font-size:11px;color:var(--muted)}
 .care-list-heading{
  display:flex;align-items:center;justify-content:space-between;
- margin:15px 2px 8px;font-size:13px;color:var(--text)
+ margin:18px 3px 9px;font-size:13px;color:var(--text)
 }
 .care-list-heading span{
- min-width:22px;padding:3px 7px;text-align:center;border-radius:20px;
- background:var(--card);color:var(--muted);font-size:11px
+ min-width:24px;padding:4px 8px;text-align:center;border-radius:20px;
+ background:var(--card);color:var(--accent);font-size:11px;font-weight:800
 }
 .care-list-heading.completed{color:var(--muted)}
 #selectedDayEvents .event{
  background:var(--surface);border:1px solid var(--border);
- border-radius:15px;padding:12px;margin-bottom:8px;box-shadow:none
+ border-radius:18px;padding:14px;margin-bottom:9px;box-shadow:0 5px 16px #5b3b3b09
 }
 #selectedDayEvents .event-copy{min-width:0}
-#selectedDayEvents .event-copy strong{font-size:14px;line-height:1.35}
-#selectedDayEvents .event-copy small{line-height:1.4}
+#selectedDayEvents .event-copy strong{font-size:14px;line-height:1.4}
+#selectedDayEvents .event-copy small{line-height:1.45}
 #selectedDayEvents .event-actions{gap:5px}
 @media(max-width:390px){
+ .calendar-box{padding:15px 10px 13px;border-radius:23px}
+ .calendar-grid{gap:3px}
+ .calendar-day{min-height:56px;border-radius:13px;font-size:12px;gap:5px}
+ .weekday{font-size:9px;letter-spacing:.35px}
+ .day-event-icon{width:16px;height:16px;flex-basis:16px}
+ .day-event-icon svg{width:12px;height:12px}
  .care-day-summary{gap:4px;padding:10px 6px}
  .care-day-summary strong{font-size:17px}
  .care-day-summary span{font-size:10px}
 }
+
 .category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .category-option{
  border:1px solid var(--border);background:var(--surface);
