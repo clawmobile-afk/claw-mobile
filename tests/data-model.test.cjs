@@ -231,3 +231,32 @@ test('accepts an empty guest profile and produces an empty snapshot', () => {
   });
   assert.equal(snapshot.storage.mode, 'guest');
 });
+
+test('restores application preferences together with guest data', () => {
+  const payload = {
+    ...valid,
+    preferences: {
+      monthlyExpenseBudget: 4200,
+      theme: 'dark',
+      palette: 'lavender',
+      profileName: 'Мой профиль',
+      welcomeSeen: true,
+      guideFavorites: [2, 7],
+      heroPhoto: 'data:image/jpeg;base64,HERO'
+    }
+  };
+  const { context, calls } = loadImportHandler({ payload });
+  context.importData({ target: { files: [{ name: 'full-backup.json' }] } });
+
+  assert.equal(context.monthlyExpenseBudget, 4200);
+  assert.equal(context.document.body.dataset.palette, 'lavender');
+  assert.ok(calls.some(call => call[0] === 'save' && call[1] === 'clawGuideFavorites' && JSON.stringify(call[2]) === '[2,7]'));
+  assert.ok(calls.some(call => call[0] === 'setText' && call[1] === 'clawMonthlyExpenseBudget' && call[2] === '4200'));
+  assert.ok(calls.some(call => call[0] === 'setText' && call[1] === 'clawProfileName' && call[2] === 'Мой профиль'));
+  assert.ok(calls.some(call => call[0] === 'setText' && call[1] === 'clawWelcomeSeen' && call[2] === '1'));
+  assert.ok(calls.some(call => call[0] === 'setText' && call[1] === 'clawTheme' && call[2] === 'dark'));
+  assert.ok(calls.some(call => call[0] === 'setText' && call[1] === 'clawPalette' && call[2] === 'lavender'));
+  assert.ok(calls.some(call => call[0] === 'setText' && call[1] === 'clawHeroPhoto' && call[2] === 'data:image/jpeg;base64,HERO'));
+  assert.ok(calls.some(call => call[0] === 'renderThemeSettings'));
+  assert.ok(calls.some(call => call[0] === 'renderPaletteSettings'));
+});
