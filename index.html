@@ -2207,7 +2207,7 @@ function openExpenseForm(){
  openModal('Новый расход',`
  <form onsubmit="addExpense(event)">
   <label class="form-field"><span>Питомец</span><select name="petId"><option value="">Общий расход</option>${pets.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join('')}</select></label>
-  <label class="form-field"><span>Категория</span><select name="category"><option>Корм и лакомства</option><option>Игрушки и аксессуары</option><option>Ветеринар</option><option>Лекарства</option><option>Груминг</option><option>Другое</option></select></label>
+  <label class="form-field"><span>Категория</span><select name="category"><option>Корм</option><option>Лакомства</option><option>Игрушки</option><option>Аксессуары</option><option>Гигиена</option><option>Ветеринария</option><option>Лекарства</option><option>Другое</option></select></label>
   <label class="form-field"><span>Сумма, ₽</span><input name="amount" type="number" min="0.01" step="0.01" required></label>
   <label class="form-field"><span>Дата</span><input type="date" name="date" required value="${today()}"></label>
   <label class="form-field"><span>Комментарий</span><textarea name="comment"></textarea></label>
@@ -2222,7 +2222,7 @@ function addExpense(event){
 function openEditExpenseForm(id){
  const expense=expenses.find(e=>String(e.id)===String(id));
  if(!expense)return;
- const categories=['Корм и лакомства','Игрушки и аксессуары','Ветеринар','Лекарства','Груминг','Другое'];
+ const categories=['Корм','Лакомства','Игрушки','Аксессуары','Гигиена','Ветеринария','Лекарства','Другое'];
  openModal('Редактировать расход',`
  <form onsubmit="saveExpenseEdit(event,'${safe(expense.id)}')">
   <label class="form-field"><span>Питомец</span><select name="petId"><option value="">Общий расход</option>${pets.map(p=>`<option value="${safe(p.id)}" ${String(p.id)===String(expense.petId)?'selected':''}>${safe(p.name)}</option>`).join('')}</select></label>
