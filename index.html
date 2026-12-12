@@ -380,8 +380,8 @@ button{cursor:pointer}
  border:1px solid var(--border);background:var(--surface);
  color:var(--text);border-radius:12px;padding:10px;font-size:12px
 }
-.guide-related-item span:first-child{font-size:18px}
-.guide-related-item span:last-child{flex:1}
+.guide-related-item span:first-child{font-size:10px}
+.guide-related-item span:nth-child(2){flex:1}
 .guide-tools{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;margin:0 0 15px;box-shadow:var(--shadow)}
 .guide-memos{margin:0 0 16px}
 .guide-memos-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
@@ -473,8 +473,7 @@ button{cursor:pointer}
 .guide-favorite{width:30px;height:30px;display:grid;place-items:center;padding:5px}
 .guide-favorite svg{width:17px;height:17px}
 .guide-related-item{border-radius:10px;padding:10px}
-.guide-related-item span:first-child{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:var(--card);color:var(--accent);font-size:0}
-.guide-related-item span:first-child svg{width:16px;height:16px}
+.guide-related-item .guide-category-tag{min-width:0}
 .guide-reading-time svg{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
 
 /* Чистая минималистичная компоновка гида */
@@ -527,8 +526,11 @@ button{cursor:pointer}
 #guidePage .guide-rail::-webkit-scrollbar{display:none}
 #guidePage .guide-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;flex:0 0  min(74vw,228px);min-height:164px;padding:13px;border:1px solid var(--border);border-radius:16px;background:var(--surface);scroll-snap-align:start;cursor:pointer;box-shadow:none}
 #guidePage .guide-tile-top{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
-#guidePage .guide-tile-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:var(--card);color:var(--accent)}
-#guidePage .guide-tile-icon svg{width:17px;height:17px}
+#guidePage .guide-category-tag,.guide-related-item .guide-category-tag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:5px 9px;border-radius:8px;background:var(--card2);color:var(--accent);font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
+#guidePage .guide-tile-top .guide-category-tag{min-height:26px;padding:0 9px}
+.guide-related-item .guide-category-tag{font-size:9px;padding:5px 7px}
+.guide-related-item span:nth-child(2){flex:1}
+.guide-related-item span:last-child{flex:0 0 auto;color:var(--muted)}
 #guidePage .guide-tile .guide-favorite{width:27px;height:27px;padding:5px}
 #guidePage .guide-tile .guide-favorite svg{width:16px;height:16px}
 #guidePage .guide-tile>strong{font-size:12px;line-height:1.4;font-weight:700}
@@ -2703,7 +2705,7 @@ function openGuideArticle(id){
    <div class="guide-related">
     <h3>Читайте также</h3>
     <div class="guide-related-list">
-     ${related.map(item=>`<button class="guide-related-item" onclick="openGuideArticle(${item.id})"><span>${articleGuideIcon(item)}</span><span>${safe(item.title)}</span><span>›</span></button>`).join('')}
+     ${related.map(item=>`<button class="guide-related-item" onclick="openGuideArticle(${item.id})"><span class="guide-category-tag">${safe(item.category)}</span><span>${safe(item.title)}</span><span>›</span></button>`).join('')}
     </div>
    </div>
   `:''}
@@ -2746,7 +2748,7 @@ function renderGuide(){
    <div class="guide-rail">
     ${group.items.map(article=>`
      <article class="guide-tile" onclick="openGuideArticle(${article.id})">
-      <div class="guide-tile-top"><span class="guide-tile-icon">${articleGuideIcon(article)}</span><button class="guide-favorite" aria-label="Добавить в избранное" onclick="toggleGuideFavorite(${article.id},event)">${guideHeartIcon(guideFavorites.includes(article.id))}</button></div>
+      <div class="guide-tile-top"><span class="guide-category-tag">${safe(article.category)}</span><button class="guide-favorite" aria-label="Добавить в избранное" onclick="toggleGuideFavorite(${article.id},event)">${guideHeartIcon(guideFavorites.includes(article.id))}</button></div>
       <strong>${safe(article.title)}</strong>
       <p>${safe(article.description)}</p>
       <span class="guide-tile-more">Читать <span>→</span></span>
