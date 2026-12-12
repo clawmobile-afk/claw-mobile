@@ -1369,7 +1369,8 @@ input:disabled,select:disabled,textarea:disabled{
 .checklist-catalog{max-height:min(62vh,560px);overflow:auto;padding:0 2px 4px;-webkit-overflow-scrolling:touch}
 .checklist-catalog-group{padding:12px 0;border-bottom:1px solid var(--border)}
 .checklist-catalog-heading{display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:13px;font-weight:700}
-.checklist-catalog-heading>span{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:10px;background:var(--card2);font-size:15px}
+.checklist-catalog-heading>span{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:10px;background:var(--card2);color:var(--accent)}
+.checklist-catalog-heading>span svg{width:20px;height:20px;display:block}
 .checklist-catalog-task{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 5px;border:0;border-radius:0;background:transparent!important;color:var(--text)!important;text-align:left;box-shadow:none!important;white-space:normal;line-height:1.3;-webkit-appearance:none;appearance:none}
 .checklist-catalog-task-copy{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:3px}
 .checklist-catalog-task-copy strong{display:block;font-size:13px;line-height:1.3;font-weight:700}
@@ -3056,13 +3057,13 @@ function deleteChecklistPlan(id){
  persist();renderChecklist();
 }
 const checklistTaskCatalog={
- cat:[['Питание','🍽️',['Покормить','Обновить воду','Проверить лакомства']],['Гигиена и уход','🫧',['Убрать лоток','Расчесать шерсть','Проверить когти','Почистить миски']],['Активность и внимание','🎾',['Поиграть','Провести время вместе','Обновить игрушки']],['Здоровье','♡',['Дать лекарство','Взвесить питомца','Записать наблюдения']]],
- dog:[['Питание','🍽️',['Покормить','Обновить воду','Проверить лакомства']],['Гигиена и уход','🫧',['Проверить чистоту лап','Расчесать шерсть','Уход за шерстью','Почистить миски']],['Прогулки и активность','🐾',['Прогуляться','Поиграть','Потренироваться']],['Здоровье','♡',['Дать лекарство','Взвесить питомца','Записать наблюдения']]],
- rabbit:[['Питание','🍽️',['Проверить сено','Обновить воду','Подготовить корм']],['Гигиена и уход','🫧',['Убрать туалетную зону','Проверить жилище','Расчесать шерсть']],['Активность и внимание','🐾',['Организовать активность','Поиграть']],['Здоровье','♡',['Дать лекарство','Взвесить питомца','Записать наблюдения']]],
- rodent:[['Питание','🍽️',['Проверить корм','Обновить воду','Подготовить свежие продукты']],['Гигиена и уход','🫧',['Проверить чистоту жилища','Проверить подстилку','Осмотреть запасы']],['Активность и внимание','🐾',['Добавить занятие','Проверить безопасный выгул']],['Здоровье','♡',['Дать лекарство','Взвесить питомца','Записать наблюдения']]],
- bird:[['Питание','🍽️',['Обновить корм','Обновить воду','Проверить кормушки']],['Гигиена и уход','🫧',['Проверить чистоту клетки','Проверить жердочки','Подготовить купание']],['Активность и внимание','🐾',['Пообщаться с птицей','Предложить занятие']],['Здоровье','♡',['Дать лекарство','Записать наблюдения']]],
+ cat:[['Питание','bowl',['Покормить','Обновить воду','Проверить лакомства']],['Гигиена и уход','drops',['Убрать лоток','Расчесать шерсть','Проверить когти','Почистить миски']],['Активность и внимание','pawIcon',['Поиграть','Провести время вместе','Обновить игрушки']],['Здоровье','medical',['Дать лекарство','Взвесить питомца','Записать наблюдения']]],
+ dog:[['Питание','bowl',['Покормить','Обновить воду','Проверить лакомства']],['Гигиена и уход','drops',['Проверить чистоту лап','Расчесать шерсть','Уход за шерстью','Почистить миски']],['Прогулки и активность','pawIcon',['Прогуляться','Поиграть','Потренироваться']],['Здоровье','medical',['Дать лекарство','Взвесить питомца','Записать наблюдения']]],
+ rabbit:[['Питание','bowl',['Проверить сено','Обновить воду','Подготовить корм']],['Гигиена и уход','drops',['Убрать туалетную зону','Проверить жилище','Расчесать шерсть']],['Активность и внимание','pawIcon',['Организовать активность','Поиграть']],['Здоровье','medical',['Дать лекарство','Взвесить питомца','Записать наблюдения']]],
+ rodent:[['Питание','bowl',['Проверить корм','Обновить воду','Подготовить свежие продукты']],['Гигиена и уход','drops',['Проверить чистоту жилища','Проверить подстилку','Осмотреть запасы']],['Активность и внимание','pawIcon',['Добавить занятие','Проверить безопасный выгул']],['Здоровье','medical',['Дать лекарство','Взвесить питомца','Записать наблюдения']]],
+ bird:[['Питание','bowl',['Обновить корм','Обновить воду','Проверить кормушки']],['Гигиена и уход','drops',['Проверить чистоту клетки','Проверить жердочки','Подготовить купание']],['Активность и внимание','pawIcon',['Пообщаться с птицей','Предложить занятие']],['Здоровье','medical',['Дать лекарство','Записать наблюдения']]],
  fish:[['Аквариум','🐠',['Проверить рыб','Проверить оборудование','Проверить параметры воды','Проверить чистоту','Покормить']]],
- reptile:[['Террариум','🌿',['Проверить температуру','Проверить влажность','Обновить воду','Проверить оборудование']],['Питание','🍽️',['Покормить']],['Здоровье и наблюдение','♡',['Осмотреть питомца','Проверить условия содержания','Записать наблюдения']]],
+ reptile:[['Террариум','🌿',['Проверить температуру','Проверить влажность','Обновить воду','Проверить оборудование']],['Питание','bowl',['Покормить']],['Здоровье и наблюдение','medical',['Осмотреть питомца','Проверить условия содержания','Записать наблюдения']]],
  basic:[['Ежедневная забота','♡',['Проверить питание','Обновить воду','Проверить чистоту','Провести время вместе','Записать наблюдения']]]
 };
 function checklistPlanForPet(pet){
@@ -3073,7 +3074,7 @@ function checklistPlanForPet(pet){
 function openChecklistTaskPicker(petId){
  const pet=pets.find(p=>String(p.id)===String(petId));if(!pet)return;
  const groups=checklistTaskCatalog[checklistSpeciesKey(pet.species)]||checklistTaskCatalog.basic;
- const html=groups.map(g=>'<section class="checklist-catalog-group"><div class="checklist-catalog-heading"><span>'+g[1]+'</span><strong>'+safe(g[0])+'</strong></div>'+g[2].map(name=>'<button type="button" class="checklist-catalog-task" onclick="openChecklistTaskEditor(\''+safe(pet.id)+'\',\''+safe(name)+'\')"><span class="checklist-catalog-task-copy"><strong>'+safe(name)+'</strong><small>'+safe(checklistTaskDescription(name))+'</small></span><span class="checklist-catalog-plus">＋</span></button>').join('')+'</section>').join('');
+ const html=groups.map(g=>'<section class="checklist-catalog-group"><div class="checklist-catalog-heading"><span>'+iconSVG[g[1]]+'</span><strong>'+safe(g[0])+'</strong></div>'+g[2].map(name=>'<button type="button" class="checklist-catalog-task" onclick="openChecklistTaskEditor(\''+safe(pet.id)+'\',\''+safe(name)+'\')"><span class="checklist-catalog-task-copy"><strong>'+safe(name)+'</strong><small>'+safe(checklistTaskDescription(name))+'</small></span><span class="checklist-catalog-plus">＋</span></button>').join('')+'</section>').join('');
  openModal('Добавить задачу · '+pet.name,'<div class="checklist-catalog-intro">Готовые идеи задач для '+safe(pet.name)+'. Добавляй только то, что подходит твоему питомцу.</div><div class="checklist-catalog">'+html+'</div><button class="secondary checklist-custom-btn" type="button" onclick="openChecklistTaskEditor(\''+safe(pet.id)+'\',\'\')">＋ Своя задача</button>');
 }
 function checklistTaskDescription(name){
