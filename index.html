@@ -206,6 +206,31 @@ button{cursor:pointer}
  border-radius:12px;background:var(--surface);color:var(--text)
 }
 .care-tools .search{grid-column:1/-1}
+
+.care-today-card{
+ position:relative;overflow:hidden;margin:2px 0 15px;padding:16px;
+ border:1px solid var(--border);border-radius:20px;
+ background:linear-gradient(125deg,var(--card),var(--surface));
+ box-shadow:var(--shadow)
+}
+.care-today-card:after{
+ content:"";position:absolute;width:118px;height:118px;right:-42px;top:-48px;
+ border-radius:50%;background:var(--accent);opacity:.07;pointer-events:none
+}
+.care-today-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.care-today-kicker{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--accent)}
+.care-today-date{font-size:11px;color:var(--muted);text-transform:capitalize}
+.care-today-main{display:flex;align-items:center;gap:12px;margin-top:14px}
+.care-today-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;
+ border-radius:14px;background:var(--card2);color:var(--accent);font-size:25px}
+.care-today-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.care-today-copy strong{font-size:17px;line-height:1.25;color:var(--text)}
+.care-today-copy span{font-size:12px;line-height:1.45;color:var(--muted)}
+.care-today-foot{margin:13px 0 0 54px;padding-top:10px;border-top:1px solid var(--border);
+ font-size:12px;line-height:1.4;color:var(--accent);font-weight:650}
+.care-today-foot:empty{display:none}
+@media(max-width:390px){.care-today-card{padding:14px}.care-today-date{font-size:10px}}
+
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 18px}
 .stat{
  background:var(--card);border:1px solid var(--border);
@@ -1490,6 +1515,11 @@ input:disabled,select:disabled,textarea:disabled{
   <button class="care-tab" id="historyTab" onclick="showCareTab('history')">История ухода</button>
  </div>
  <div id="calendarView">
+  <section class="care-today-card" aria-live="polite">
+   <div class="care-today-top"><span class="care-today-kicker">ВАШ ПЛАН НА ДЕНЬ</span><span class="care-today-date" id="careTodayDate"></span></div>
+   <div class="care-today-main"><div class="care-today-mark" aria-hidden="true">♡</div><div class="care-today-copy"><strong id="careTodayHeadline">Сегодня</strong><span id="careTodayDetail">Загрузка событий…</span></div></div>
+   <div class="care-today-foot" id="careTodayNext"></div>
+  </section>
   <div class="stats-grid" id="careStats"></div>
   <div class="care-tools">
    <select id="petFilter" onchange="renderCare()"><option value="all">Все питомцы</option></select>
@@ -2321,8 +2351,23 @@ function renderSelectedDay(){
  const doneHtml=completed.length?`<div class="care-list-heading completed"><strong>Выполнено</strong><span>${completed.length}</span></div>`+completed.map(t=>eventCard(t,selectedDate)).join():'';
  $('selectedDayEvents').innerHTML=summary+pendingHtml+doneHtml;
 }
+function renderTodayOverview(){
+ const date=today(),items=tasks.filter(t=>occursOn(t,date)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ const dateLabel=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(dateObj(date));
+ $('careTodayDate').textContent=dateLabel;
+ const count=items.length;
+ $('careTodayHeadline').textContent=count?count+' '+(count===1?'дело':count<5?'дела':'дел')+' запланировано':'День свободен';
+ if(!count){
+  $('careTodayDetail').textContent='На сегодня пока нет запланированных событий. Можно спокойно выдохнуть.';
+  $('careTodayNext').textContent='';
+  return;
+ }
+ const next=items.find(t=>t.time);
+ $('careTodayDetail').textContent=count===1?'Сегодня запланировано одно событие.': 'Сегодня запланировано '+count+' события. Всё важное собрано в календаре.';
+ $('careTodayNext').textContent=next?'Ближайшее: '+(next.time||'')+' · '+(next.title||next.category):'Открой календарь ниже, чтобы посмотреть план на день.';
+}
 function renderCare(){
- fillPetFilters();renderStats();renderCalendar();renderSelectedDay();renderFeeding();
+ fillPetFilters();renderTodayOverview();renderStats();renderCalendar();renderSelectedDay();renderFeeding();
 }
 function renderHistory(){
  fillPetFilters();
