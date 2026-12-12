@@ -2931,20 +2931,20 @@ function checklistFrequencyLabel(frequency){
 function applyChecklistTemplate(key){
  const t=checklistTemplates[key];if(!t)return;
  const items=$('checklistPlanItems'),title=$('checklistPlanTitle');
- if(items)items.value=t.items.map(name=>name+'||'+checklistFrequencyForTitle(name)).join('\\n');
+ if(items)items.value=t.items.map(name=>name+'||'+checklistFrequencyLabel(checklistFrequencyForTitle(name))).join('\\n');
  if(title&&!title.value.trim())title.value=t.label.replace(/ · (базовый уход|уход за аквариумом|уход за террариумом)$/,'');
 }
 function openChecklistPlanForm(id=null){
  if(!pets.length){alert('Сначала добавь питомца.');navigate('pets');return}
  const plan=id?checklistPlans.find(p=>String(p.id)===String(id)):null;
  if(id&&!plan)return;
- const itemLines=(plan?.items||[]).map(x=>x.title+'|'+(x.time||'')+'|'+(x.frequency||checklistFrequencyForTitle(x.title))).join('\\n');
+ const itemLines=(plan?.items||[]).map(x=>x.title+'|'+(x.time||'')+'|'+checklistFrequencyLabel(x.frequency||checklistFrequencyForTitle(x.title))).join('\\n');
  openModal(plan?'Настроить план':'Новый чек-лист',`
   <form onsubmit="saveChecklistPlan(event,'${plan?safe(plan.id):''}')">
    <label class="form-field"><span>Для кого этот план</span><select name="petId" onchange="updateChecklistTemplateOptions(this.value)"><option value="all" ${!plan||plan.petId==='all'?'selected':''}>Все питомцы</option>${pets.map(p=>'<option value="'+safe(p.id)+'" '+(String(plan?.petId)===String(p.id)?'selected':'')+'>'+safe(p.name)+'</option>').join('')}</select></label>
    <label class="form-field"><span>Название плана</span><input id="checklistPlanTitle" name="title" required maxlength="45" value="${safe(plan?.title||'Ежедневный уход')}" placeholder="Например, Мой ежедневный план"></label>
    <label class="form-field"><span>Готовый шаблон</span><select id="checklistTemplateSelect" onchange="applyChecklistTemplate(this.value)"><option value="">Выбрать подходящий шаблон…</option>${checklistTemplateOptions(plan?.petId||'all')}</select><small class="checklist-template-note">Это заготовки, а не нормы ухода. Выбери конкретного питомца и настрой пункты под его вид, возраст, рацион и рекомендации специалиста. Время можно добавить вручную.</small></label>
-   <label class="form-field"><span>Задачи — по одной на строку</span><textarea id="checklistPlanItems" name="items" rows="7" required placeholder="Обновить воду||daily&#10;Проверить фильтр||weekly&#10;Процедура по графику||schedule">${safe(itemLines)}</textarea><small class="checklist-template-note">Формат: задача | время (необязательно) | периодичность. daily — ежедневно, weekly — раз в неделю, schedule — по своему графику, asNeeded — по необходимости.</small></label>
+   <label class="form-field"><span>Задачи — по одной на строку</span><textarea id="checklistPlanItems" name="items" rows="7" required placeholder="Обновить воду||Ежедневно&#10;Проверить фильтр||Раз в неделю&#10;Процедура||По своему графику">${safe(itemLines)}</textarea><small class="checklist-template-note">Формат: задача | время (необязательно) | периодичность. Варианты: Ежедневно, Раз в неделю, По своему графику, По необходимости.</small></label>
    <button class="primary" type="submit">${plan?'Сохранить план':'Создать чек-лист'}</button>
   </form>`);
 }
@@ -2953,7 +2953,7 @@ function saveChecklistPlan(event,id){
  const d=new FormData(event.target),title=String(d.get('title')||'').trim();
  const items=String(d.get('items')||'').split('\\n').map(line=>line.trim()).filter(Boolean).map((line,index)=>{
   const parts=line.split('|'),name=(parts[0]||'').trim(),rawTime=(parts[1]||'').trim(),rawFrequency=(parts[2]||'daily').trim();
-  const frequency=['daily','weekly','schedule','asNeeded'].includes(rawFrequency)?rawFrequency:'daily';
+  const frequency=({'Ежедневно':'daily','Раз в неделю':'weekly','По своему графику':'schedule','По необходимости':'asNeeded',daily:'daily',weekly:'weekly',schedule:'schedule',asNeeded:'asNeeded'})[rawFrequency]||'daily';
   const old=id?checklistPlans.find(p=>String(p.id)===String(id))?.items?.[index]:null;
   return {id:old?.id||uid(),title:name.slice(0,90),time:/^([01]\\d|2[0-3]):[0-5]\\d$/.test(rawTime)?rawTime:'',frequency};
  }).filter(x=>x.title);
