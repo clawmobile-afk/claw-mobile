@@ -2423,7 +2423,7 @@ function renderPetProfile(id){
     <div class="pet-profile-cover">${photo}<button class="pet-profile-photo-edit" onclick="editPetPhoto('${safe(id)}')">▧ Фото</button></div>
     <div class="pet-profile-hero-copy">
      <div class="pet-profile-title-row">
-      <div style="min-width:0"><h2>${safe(p.name)}</h2><div class="pet-profile-subtitle">${safe(p.species||'Питомец')}</div></div>
+      <div style="min-width:0"><h2>${safe(p.name)}</h2></div>
       <button class="pet-profile-edit-icon" onclick="editPet('${safe(id)}')" aria-label="Редактировать данные" title="Редактировать">✎</button>
      </div>
      <div class="pet-profile-stats">
