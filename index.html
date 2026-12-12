@@ -2313,11 +2313,6 @@ function renderPets(){
   </div>
   <div class="pet-info">
    <div class="pet-name-row"><strong>${safe(p.name)}</strong><span class="pet-open" aria-label="Открыть профиль" title="Открыть профиль">›</span></div>
-   <div class="pet-meta">
-    ${p.age?`<span class="pet-chip">♡ ${safe(p.age)}</span>`:''}
-    ${p.weight?`<span class="pet-chip">⚖ ${safe(p.weight)} кг</span>`:''}
-    ${!p.age&&!p.weight?'<span class="pet-card-hint">Нажми, чтобы посмотреть профиль</span>':''}
-   </div>
   </div>
  </article>`).join('');
  const hp=pets.slice(0,2);
