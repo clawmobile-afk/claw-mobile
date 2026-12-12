@@ -1039,18 +1039,6 @@ input:disabled,select:disabled,textarea:disabled{
 .icon-reveal{animation:iconReveal .68s cubic-bezier(.22,.75,.25,1) both;will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){.icon-reveal{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 
-/* Фотообложки материалов в ленте Гида */
-#guidePage .guide-tile{display:flex;flex-direction:column;align-items:stretch;flex:0 0 min(76vw,232px);min-height:0;padding:0;overflow:hidden;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 3px 12px #29252b08}
-#guidePage .guide-tile-photo{height:88px;position:relative;overflow:hidden;background:var(--card)}
-#guidePage .guide-tile-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#17151a35)}
-#guidePage .guide-tile-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
-#guidePage .guide-tile-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:11px 12px 12px;min-height:154px}
-#guidePage .guide-tile-top{margin-bottom:9px}
-#guidePage .guide-tile>strong{font-size:12px;line-height:1.4}
-#guidePage .guide-tile>p{font-size:10px;line-height:1.45;margin:6px 0 10px;-webkit-line-clamp:2}
-#guidePage .guide-tile-more{font-size:10px}
-@media(hover:hover){#guidePage .guide-tile:hover .guide-tile-photo img{transform:scale(1.045)}}
-@media(min-width:600px){#guidePage .guide-tile{flex-basis:220px}}
 </style>
 </head>
 <body>
@@ -2839,13 +2827,10 @@ function renderGuide(){
    <div class="guide-rail">
     ${group.items.map(article=>`
      <article class="guide-tile" onclick="openGuideArticle(${article.id})">
-      <div class="guide-tile-photo"><img src="${guideCoverPhotos[article.category]||guideCoverPhotos['Кошки']}" alt="" loading="lazy"></div>
-      <div class="guide-tile-content">
-       <div class="guide-tile-top"><span class="guide-reading-meta">${Math.max(1,Math.ceil(article.body.join(' ').trim().split(/\s+/).filter(Boolean).length/180))} мин. чтения</span><button class="guide-favorite" aria-label="Добавить в избранное" onclick="toggleGuideFavorite(${article.id},event)">${guideHeartIcon(guideFavorites.includes(article.id))}</button></div>
-       <strong>${safe(article.title)}</strong>
-       <p>${safe(article.description)}</p>
-       <span class="guide-tile-more">Читать <span>→</span></span>
-      </div>
+      <div class="guide-tile-top"><span class="guide-reading-meta">${Math.max(1,Math.ceil(article.body.join(' ').trim().split(/\s+/).filter(Boolean).length/180))} мин. чтения</span><button class="guide-favorite" aria-label="Добавить в избранное" onclick="toggleGuideFavorite(${article.id},event)">${guideHeartIcon(guideFavorites.includes(article.id))}</button></div>
+      <strong>${safe(article.title)}</strong>
+      <p>${safe(article.description)}</p>
+      <span class="guide-tile-more">Читать <span>→</span></span>
      </article>
     `).join('')}
    </div>
