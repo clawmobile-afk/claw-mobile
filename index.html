@@ -1780,8 +1780,6 @@ function openPetForm(){
  <form onsubmit="addPet(event)">
   <label class="form-field"><span>Фотография питомца</span><input id="petPhotoInput" type="file" accept="image/*" onchange="previewPhoto(event)"><img id="photoPreview" class="preview" alt="Предпросмотр"></label>
   <label class="form-field"><span>Имя</span><input name="name" required placeholder="Например, Муся"></label>
-  <label class="form-field"><span>Вид животного</span><select name="species"><option>Кошка</option><option>Собака</option><option>Птица</option><option>Грызун</option><option>Рептилия</option><option>Рыба</option><option>Другое</option></select></label>
-  <label class="form-field"><span>Порода</span><input name="breed"></label>
   <label class="form-field"><span>Возраст</span><input name="age" placeholder="Например, 3 года"></label>
   <label class="form-field"><span>Вес</span><input name="weight" placeholder="Например, 4 кг"></label>
   <button class="primary" type="submit">Сохранить питомца</button>
@@ -1797,7 +1795,7 @@ async function addPet(event){
  event.preventDefault();const f=event.target,d=new FormData(f);let photo='';
  try{
   const file=$('petPhotoInput').files[0];if(file)photo=await compressImage(await readImage(file));
-  pets.push({id:uid(),name:d.get('name').trim(),species:d.get('species'),type:d.get('species'),breed:d.get('breed').trim(),age:d.get('age').trim(),weight:d.get('weight').trim(),photo,favorite:false});
+  pets.push({id:uid(),name:d.get('name').trim(),age:d.get('age').trim(),weight:d.get('weight').trim(),photo,favorite:false});
   persist();closeModal();render();
  }catch(e){alert('Не удалось обработать фотографию. Попробуй другое фото.')}
 }
@@ -1832,23 +1830,19 @@ function openPet(id){
   ? '<img class="pet-profile-photo" src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">'
   : '<div class="pet-profile-placeholder">🐾</div>';
  const details='<div class="pet-profile-details">'+
-  '<div><span>Вид</span><strong>'+safe(p.species||p.type||'Не указан')+'</strong></div>'+
-  '<div><span>Порода</span><strong>'+safe(p.breed||'Не указана')+'</strong></div>'+
   '<div><span>Возраст</span><strong>'+safe(p.age||'Не указан')+'</strong></div>'+
   '<div><span>Вес</span><strong>'+safe(p.weight||'Не указан')+'</strong></div></div>';
  const actions='<div class="pet-profile-actions">'+
   '<button class="primary" onclick="editPet(\''+safe(p.id)+'\')">Редактировать данные</button>'+
   '<button class="secondary" onclick="editPetPhoto(\''+safe(p.id)+'\')">Изменить фото</button>'+
   '<button class="pet-delete-action" onclick="deletePet(\''+safe(p.id)+'\')">Удалить питомца</button></div>';
- openModal(p.name,photo+'<div class="pet-profile-heading"><span>'+safe(p.species||p.type||'Питомец')+'</span><strong>'+safe(p.name)+'</strong></div>'+details+actions);
+ openModal(p.name,photo+'<div class="pet-profile-heading"><strong>'+safe(p.name)+'</strong></div>'+details+actions);
 }
 function editPet(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  openModal('Редактировать питомца',`
   <form onsubmit="updatePet(event,'${safe(p.id)}')">
    <label class="form-field"><span>Имя</span><input name="name" required value="${safe(p.name)}"></label>
-   <label class="form-field"><span>Вид животного</span><select name="species">${['Кошка','Собака','Птица','Грызун','Рептилия','Рыба','Другое'].map(x=>'<option '+((p.species||p.type)===x?'selected':'')+'>'+x+'</option>').join('')}</select></label>
-   <label class="form-field"><span>Порода</span><input name="breed" value="${safe(p.breed||'')}"></label>
    <label class="form-field"><span>Возраст</span><input name="age" value="${safe(p.age||'')}" placeholder="Например, 3 года"></label>
    <label class="form-field"><span>Вес</span><input name="weight" value="${safe(p.weight||'')}" placeholder="Например, 4 кг"></label>
    <button class="primary" type="submit">Сохранить изменения</button>
@@ -1857,8 +1851,7 @@ function editPet(id){
 function updatePet(event,id){
  event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const d=new FormData(event.target);
- p.name=d.get('name').trim();p.species=d.get('species');p.type=p.species;
- p.breed=d.get('breed').trim();p.age=d.get('age').trim();p.weight=d.get('weight').trim();
+ p.name=d.get('name').trim();p.age=d.get('age').trim();p.weight=d.get('weight').trim();
  persist();closeModal();render();openPet(id);
 }
 function editPetPhoto(id){
