@@ -609,6 +609,17 @@ body.dark #guidePage .guide-cover-banner:after{
  #guidePage .guide-cover-banner>strong{max-width:72%}
 }
 
+
+/* Гид: спокойные текстовые баннеры без фотографий и декоративных векторов */
+#guidePage .guide-cover-banner{min-height:94px;padding:15px 17px;background:linear-gradient(115deg,var(--card),var(--surface) 88%);border:1px solid var(--border)}
+#guidePage .guide-cover-banner:before,#guidePage .guide-cover-banner:after{display:none}
+#guidePage .guide-cover-banner>strong{max-width:100%;font-size:15px;line-height:1.35;color:var(--text);font-weight:800}
+#guidePage .guide-cover-kicker{font-size:8px;letter-spacing:.14em;color:var(--accent);font-weight:800}
+#guidePage .guide-cover-caption{font-size:10px;color:var(--muted)}
+#guidePage .guide-extras{margin:8px 0 17px;gap:7px}
+#guidePage .guide-filter-switch{display:flex;flex-wrap:wrap;gap:6px}
+#guidePage .guide-filter{white-space:nowrap}
+
 /* Цветовые палитры */
 body:not(.dark)[data-palette="lavender"]{--bg:#f7f5fb;--surface:#fdfcff;--card:#ebe7f5;--card2:#f2eff8;--text:#302b3b;--muted:#746d83;--accent:#8e83b8;--accent2:#c9c1e2;--border:#ded8eb;--shadow:0 5px 18px #463b650d;--important:#927fb9;--ordinary:#b5aacb}
 body:not(.dark)[data-palette="mint"]{--bg:#f3f8f5;--surface:#fbfefc;--card:#e5f0e9;--card2:#edf5f0;--text:#29352f;--muted:#6d7b73;--accent:#729d85;--accent2:#b8d5c3;--border:#d4e5da;--shadow:0 5px 18px #345d430d;--important:#6d9a7e;--ordinary:#a8c4b1}
@@ -1482,10 +1493,10 @@ input:disabled,select:disabled,textarea:disabled{
   <div class="guide-filter-switch">
    <button class="guide-filter active" id="guideAllFilter" onclick="showGuideAll()">Все статьи</button>
    <button class="guide-filter" id="guideFavFilter" onclick="showGuideFavorites()">Избранное</button>
+   <button class="guide-filter" id="guidePremiumFilter" onclick="showGuidePremium()">✦ Премиум</button>
   </div>
   <span class="guide-count" id="guideCount"></span>
  </div>
- <div class="guide-list" id="guideList"></div>
  <div class="guide-extras">
   <details class="guide-accordion">
    <summary><span>Чек-листы</span><span class="guide-accordion-note" id="guideChecklistProgress">0 из 5</span></summary>
@@ -1507,6 +1518,7 @@ input:disabled,select:disabled,textarea:disabled{
    </div>
   </details>
  </div>
+ <div class="guide-list" id="guideList"></div>
 </section>
 
 <section class="page" id="expensesPage">
@@ -3233,6 +3245,7 @@ const guideChecklists=[
 ];
 let guideCategory='Все';
 let guideFavoritesOnly=false;
+let guidePremiumOnly=false;
 
 const guideCategories=[
  'Все','Кошки','Собаки','Грызуны',
@@ -3337,11 +3350,19 @@ function showGuideCategory(category){
 }
 function showGuideAll(){
  guideFavoritesOnly=false;
+ guidePremiumOnly=false;
  guideCategory='Все';
  renderGuide();
 }
 function showGuideFavorites(){
  guideFavoritesOnly=true;
+ guidePremiumOnly=false;
+ guideCategory='Все';
+ renderGuide();
+}
+function showGuidePremium(){
+ guideFavoritesOnly=false;
+ guidePremiumOnly=true;
  guideCategory='Все';
  renderGuide();
 }
@@ -3434,31 +3455,24 @@ function renderGuide(){
  if(!list)return;
  const categories=$('guideCategories');
  if(categories)categories.innerHTML='';
- $('guideAllFilter').classList.toggle('active',!guideFavoritesOnly);
+ $('guideAllFilter').classList.toggle('active',!guideFavoritesOnly&&!guidePremiumOnly);
  $('guideFavFilter').classList.toggle('active',guideFavoritesOnly);
+ $('guidePremiumFilter').classList.toggle('active',guidePremiumOnly);
  const search=$('guideSearch').value.trim().toLowerCase();
  const filtered=guideArticles.filter(article=>{
-  const categoryMatch=guideCategory==='Все'||article.category===guideCategory;
+  const categoryMatch=guidePremiumOnly?!!article.premium:(guideCategory==='Все'||article.category===guideCategory);
   const favoriteMatch=!guideFavoritesOnly||guideFavorites.includes(article.id);
   const searchText=[article.title,article.description,article.category,...article.body].join(' ').toLowerCase();
   return categoryMatch&&favoriteMatch&&(!search||searchText.includes(search));
  });
  $('guideCount').textContent=filtered.length+' статей';
  if(!filtered.length){
-  list.innerHTML='<div class="guide-empty">'+(guideFavoritesOnly?'В избранном пока нет статей.':'Статьи не найдены.')+'<p>Попробуй изменить поиск или категорию.</p></div>';
+  list.innerHTML='<div class="guide-empty">'+(guidePremiumOnly?'Премиум-статьи скоро появятся.':guideFavoritesOnly?'В избранном пока нет статей.':'Статьи не найдены.')+'<p>Попробуй изменить поиск или категорию.</p></div>';
   return;
  }
- const groups=guideFavoritesOnly||guideCategory!=='Все'
-  ?[{name:guideFavoritesOnly?'Избранное':guideCategory,items:filtered}]
+ const groups=guideFavoritesOnly||guidePremiumOnly||guideCategory!=='Все'
+  ?[{name:guidePremiumOnly?'Премиум':guideFavoritesOnly?'Избранное':guideCategory,items:filtered}]
   :guideCategories.filter(c=>c!=='Все').map(c=>({name:c,items:filtered.filter(a=>a.category===c)})).filter(g=>g.items.length);
- const guideCoverPhotos={
-  'Кошки':'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=85',
-  'Собаки':'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=85',
-  'Грызуны':'https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=1000&q=85',
-  'Птицы':'https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1000&q=85',
-  'Рыбы':'https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=1000&q=85',
-  'Рептилии':'https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=1000&q=85'
- };
  list.innerHTML=groups.map(group=>`
   <section class="guide-topic">
    <div class="guide-topic-head">
@@ -3469,7 +3483,6 @@ function renderGuide(){
     <span class="guide-cover-kicker">CLAW MOBILE · ГИД</span>
     <strong>${safe(group.name==='Кошки'?'Питание, здоровье и поведение':group.name==='Избранное'?'Сохранённые материалы':'Забота с вниманием')}</strong>
     <span class="guide-cover-caption">${group.items.length} полезных ${group.items.length===1?'материал':group.items.length<5?'материала':'материалов'}</span>
-    ${guideCoverPhotos[group.name]?'<img class="guide-cover-photo" src="'+guideCoverPhotos[group.name]+'" alt="" loading="lazy">':''}
    </div>
    <div class="guide-rail">
     ${group.items.map(article=>`
