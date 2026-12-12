@@ -1008,7 +1008,10 @@ button:focus-visible{
 .home-event-empty button{display:block;margin-top:9px;border:0;background:none;color:var(--accent);font-weight:700;padding:3px 0}
 .home-events-list{display:grid;gap:8px}
 .home-event{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
-.home-event-date{width:43px;min-height:43px;flex-shrink:0;border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--accent);font-weight:750}
+.home-event-button{width:100%;text-align:left;color:var(--text);font:inherit;cursor:pointer}
+.home-reminders{margin-top:20px}
+.home-reminders .section-head{margin-bottom:10px}
+ .home-event-date{width:43px;min-height:43px;flex-shrink:0;border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--accent);font-weight:750}
 .home-event-date strong{font-size:16px;line-height:1.1}
 .home-event-date small{font-size:9px;text-transform:uppercase}
 .home-event-copy{min-width:0;flex:1}
@@ -1791,6 +1794,11 @@ input:disabled,select:disabled,textarea:disabled{
    <button class="text-link" onclick="navigate('pets')">Все питомцы →</button>
   </div>
   <div class="pets-grid" id="homePets"></div>
+ </section>
+
+ <section class="home-reminders section" aria-live="polite">
+  <div class="section-head"><h2>Ближайшая забота</h2><button class="text-link" onclick="navigate('care')">Все напоминания →</button></div>
+  <div id="homeEvents" class="home-events-list"></div>
  </section>
  
  <section class="section">
@@ -4225,17 +4233,25 @@ function renderGuide(){
  `).join('');
 }
 function renderHomeDashboard(){
- const date=$('homeDate'),events=$('homeEvents');
- if(date)date.textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ const events=$('homeEvents');
  if(!events)return;
  const upcoming=[];
- for(let offset=0;offset<30;offset++){
+ for(let offset=0;offset<90;offset++){
   const day=addDays(today(),offset);
   tasks.filter(t=>occursOn(t,day)).forEach(t=>upcoming.push({task:t,date:day}));
  }
  upcoming.sort((a,b)=>a.date.localeCompare(b.date)||(a.task.time||'').localeCompare(b.task.time||''));
- const next=upcoming.slice(0,3);
- events.innerHTML=next.length?next.map(({task,date})=>`<div class="home-event"><strong>${safe(task.title)}</strong><small>${safe(petName(task.petId))} · ${safe(date)}</small></div>`).join(''):'';
+ const next=upcoming[0];
+ if(!next){
+  events.innerHTML='<div class="home-event-empty">Пока нет запланированных дел. Самое время добавить заботу о питомце.<button onclick="navigate(\'care\')">＋ Добавить напоминание</button></div>';
+  return;
+ }
+ const dateLabel=next.date===today()?'Сегодня':next.date===addDays(today(),1)?'Завтра':new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long'}).format(dateObj(next.date));
+ events.innerHTML=`<button type="button" class="home-event home-event-button" onclick="navigate('care')" aria-label="Открыть напоминания">
+  <span class="home-event-date"><strong>${safe(dateObj(next.date).getDate())}</strong><small>${safe(new Intl.DateTimeFormat('ru-RU',{month:'short'}).format(dateObj(next.date)).replace('.',''))}</small></span>
+  <span class="home-event-copy"><strong>${safe(next.task.title)}</strong><small>${safe(petName(next.task.petId))} · ${safe(dateLabel)}${next.task.time?' · '+safe(next.task.time):''}</small></span>
+  <span class="home-event-tag">Посмотреть&nbsp; ›</span>
+ </button>`;
 }
 function renderHomeEditorial(){
  const featured=$('homeFeaturedArticles'),premium=$('homePremium');
