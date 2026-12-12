@@ -2475,21 +2475,54 @@ function checkCareNotifications(){
   }catch(e){}
  });
 }
-function buildGuestDataSnapshot(){
- return {
-  app:'Claw Mobile',schemaVersion:2,exportedAt:new Date().toISOString(),
-  data:{pets,tasks,expenses,history,feeding},
-  preferences:{
-   monthlyExpenseBudget,
-   theme:localStorage.getItem('clawTheme')||'light',
-   palette:document.body.dataset.palette||'rose',
-   heroPhoto:localStorage.getItem('clawHeroPhoto')||'',
-   guideFavorites:read('clawGuideFavorites',[]),
-   profileName:localStorage.getItem('clawProfileName')||'',
-   welcomeSeen:localStorage.getItem('clawWelcomeSeen')==='1'
-  }
- };
-}
+/* Контракт хранения данных Claw Mobile.
+   Сейчас активен только локальный гостевой адаптер. Серверный адаптер
+   можно будет подключить отдельно, не меняя формат данных приложения. */
+const ClawMobileData=(()=>{
+ const SCHEMA_VERSION=3;
+ function getStatus(){
+  return {mode:'guest',schemaVersion:SCHEMA_VERSION,cloudSync:'not_configured',accountConnected:false};
+ }
+ function createSnapshot(){
+  return {
+   app:'Claw Mobile',schemaVersion:SCHEMA_VERSION,exportedAt:new Date().toISOString(),
+   storage:{mode:'guest'},
+   data:{pets,tasks,expenses,history,feeding},
+   preferences:{
+    monthlyExpenseBudget,
+    theme:localStorage.getItem('clawTheme')||'light',
+    palette:document.body.dataset.palette||'rose',
+    heroPhoto:localStorage.getItem('clawHeroPhoto')||'',
+    guideFavorites:read('clawGuideFavorites',[]),
+    profileName:localStorage.getItem('clawProfileName')||'',
+    welcomeSeen:localStorage.getItem('clawWelcomeSeen')==='1'
+   }
+  };
+ }
+ function normalizeSnapshot(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Некорректный файл');
+  const version=Number(raw.schemaVersion||1);
+  if(version>SCHEMA_VERSION)throw Error('Файл создан более новой версией приложения');
+  const data=raw.data&&typeof raw.data==='object'&&!Array.isArray(raw.data)?raw.data:raw;
+  const preferences=raw.preferences&&typeof raw.preferences==='object'?raw.preferences:{};
+  const merged={...data,...preferences};
+  if(!Array.isArray(merged.pets)||!Array.isArray(merged.tasks)||!Array.isArray(merged.expenses))throw Error('В файле не найдены основные данные');
+  if(merged.history!==undefined&&!Array.isArray(merged.history))throw Error('Повреждена история');
+  if(merged.feeding!==undefined&&(!merged.feeding||typeof merged.feeding!=='object'||Array.isArray(merged.feeding)))throw Error('Повреждены данные кормления');
+  if(merged.guideFavorites!==undefined&&!Array.isArray(merged.guideFavorites))throw Error('Повреждено избранное');
+  if(merged.monthlyExpenseBudget!==undefined&&(!Number.isFinite(Number(merged.monthlyExpenseBudget))||Number(merged.monthlyExpenseBudget)<0))throw Error('Некорректный бюджет');
+  if(merged.theme!==undefined&&!['light','dark'].includes(merged.theme))throw Error('Некорректная тема');
+  if(merged.palette!==undefined&&!Object.prototype.hasOwnProperty.call(paletteNames,merged.palette))throw Error('Неизвестная цветовая палитра');
+  return {
+   schemaVersion:SCHEMA_VERSION,
+   data:{pets:merged.pets,tasks:merged.tasks,expenses:merged.expenses,history:Array.isArray(merged.history)?merged.history:[],feeding:merged.feeding&&typeof merged.feeding==='object'?merged.feeding:{}},
+   preferences:merged
+  };
+ }
+ return Object.freeze({schemaVersion:SCHEMA_VERSION,getStatus,createSnapshot,normalizeSnapshot});
+})();
+window.ClawMobileData=ClawMobileData;
+function buildGuestDataSnapshot(){return ClawMobileData.createSnapshot()}
 function exportData(){
  const data=buildGuestDataSnapshot();
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
@@ -2501,35 +2534,32 @@ function importData(event){
  const reader=new FileReader();
  reader.onload=()=>{
   try{
-   const raw=JSON.parse(reader.result);
-   const d=raw.data&&typeof raw.data==='object'?{...raw.data,...(raw.preferences||{}),schemaVersion:raw.schemaVersion}:raw;
-   if(!Array.isArray(d.pets)||!Array.isArray(d.tasks)||!Array.isArray(d.expenses))throw Error();
-   pets=d.pets;tasks=d.tasks;expenses=d.expenses;
-   history=Array.isArray(d.history)?d.history:[];
-   feeding=d.feeding&&typeof d.feeding==='object'?d.feeding:{};
-   if(Array.isArray(d.guideFavorites))save('clawGuideFavorites',d.guideFavorites);
-   if(Number.isFinite(Number(d.monthlyExpenseBudget))&&Object.prototype.hasOwnProperty.call(d,'monthlyExpenseBudget')){
-    monthlyExpenseBudget=Math.max(0,Number(d.monthlyExpenseBudget));
+   const normalized=ClawMobileData.normalizeSnapshot(JSON.parse(reader.result));
+   const d=normalized.data,p=normalized.preferences;
+   pets=d.pets;tasks=d.tasks;expenses=d.expenses;history=d.history;feeding=d.feeding;
+   if(Array.isArray(p.guideFavorites))save('clawGuideFavorites',p.guideFavorites);
+   if(Object.prototype.hasOwnProperty.call(p,'monthlyExpenseBudget')){
+    monthlyExpenseBudget=Math.max(0,Number(p.monthlyExpenseBudget));
     if(monthlyExpenseBudget>0)localStorage.setItem('clawMonthlyExpenseBudget',String(monthlyExpenseBudget));
     else localStorage.removeItem('clawMonthlyExpenseBudget');
    }
-   if(typeof d.profileName==='string'){
-    if(d.profileName.trim())localStorage.setItem('clawProfileName',d.profileName.trim().slice(0,40));
+   if(typeof p.profileName==='string'){
+    if(p.profileName.trim())localStorage.setItem('clawProfileName',p.profileName.trim().slice(0,40));
     else localStorage.removeItem('clawProfileName');
    }
-   if(typeof d.welcomeSeen==='boolean')localStorage.setItem('clawWelcomeSeen',d.welcomeSeen?'1':'0');
+   if(typeof p.welcomeSeen==='boolean')localStorage.setItem('clawWelcomeSeen',p.welcomeSeen?'1':'0');
    persist();
-   if(d.theme==='dark'||d.theme==='light')localStorage.setItem('clawTheme',d.theme);
-   if(d.palette&&Object.prototype.hasOwnProperty.call(paletteNames,d.palette)){
-    localStorage.setItem('clawPalette',d.palette);document.body.dataset.palette=d.palette;
+   if(p.theme==='dark'||p.theme==='light')localStorage.setItem('clawTheme',p.theme);
+   if(p.palette&&Object.prototype.hasOwnProperty.call(paletteNames,p.palette)){
+    localStorage.setItem('clawPalette',p.palette);document.body.dataset.palette=p.palette;
    }
-   if(typeof d.heroPhoto==='string'){
-    if(d.heroPhoto)localStorage.setItem('clawHeroPhoto',d.heroPhoto);else localStorage.removeItem('clawHeroPhoto');
+   if(typeof p.heroPhoto==='string'){
+    if(p.heroPhoto)localStorage.setItem('clawHeroPhoto',p.heroPhoto);else localStorage.removeItem('clawHeroPhoto');
    }
-   document.body.classList.toggle('dark',d.theme==='dark');
+   document.body.classList.toggle('dark',p.theme==='dark');
    applyHeroPhoto();render();renderProfile();renderThemeSettings();renderPaletteSettings();
    alert('Резервная копия восстановлена.');
-  }catch(e){alert('Не удалось прочитать резервную копию.')}
+  }catch(e){alert('Не удалось восстановить копию: '+(e.message||'проверь файл'))}
  };
  reader.readAsText(file);
 }
