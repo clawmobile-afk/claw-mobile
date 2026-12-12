@@ -2285,9 +2285,9 @@ function renderCalendar(){
  for(let day=1;day<=days;day++){
   const date=localDate(new Date(y,m,day,12));
   const items=filteredTasks().filter(t=>occursOn(t,date)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-  const visible=items.slice(0,3);
-  const eventIcons=visible.map(t=>`<span class="day-event-icon ${t.priority==='important'?'important':''}" title="${safe(t.title||t.category)} · ${safe(t.category)}" aria-label="${safe(t.title||t.category)}"><span>${categoryIcon(t.category)}</span></span>`).join('');
-  const more=items.length>visible.length?`<span class="day-event-more">+${items.length-visible.length}</span>`:'';
+  const showIcons=items.length<=2;
+  const eventIcons=showIcons?items.map(t=>`<span class="day-event-icon ${t.priority==='important'?'important':''}" title="${safe(t.title||t.category)} · ${safe(t.category)}" aria-label="${safe(t.title||t.category)}"><span>${categoryIcon(t.category)}</span></span>`).join(''):'';
+  const more=items.length>2?`<span class="day-event-more">+${items.length}</span>`:'';
   const eventLabel=items.length?items.map(t=>t.title||t.category).join(', '):'Нет событий';
   html+=`<button class="calendar-day ${date===selectedDate?'selected':''} ${date===today()?'today':''}" onclick="selectCalendarDay('${date}')" aria-label="${date}. ${safe(eventLabel)}" title="${safe(eventLabel)}">${day}<span class="day-event-icons">${eventIcons}${more}</span></button>`;
  }
