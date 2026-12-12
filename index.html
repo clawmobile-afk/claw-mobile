@@ -145,7 +145,7 @@ button{cursor:pointer}
 }
 .bottom-nav{
  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
- width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);
+ width:min(520px,100%);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
  padding:10px 7px max(12px,env(safe-area-inset-bottom));
  background:var(--surface);border:1px solid var(--border);
  border-radius:25px 25px 0 0;z-index:20;box-shadow:0 -5px 20px #0000000a
@@ -1587,7 +1587,7 @@ input:disabled,select:disabled,textarea:disabled{
  <div class="profile-card"><label class="form-field profile-name-field"><span>Как к тебе обращаться</span><input id="profileNameInput" type="text" maxlength="40" placeholder="Например, Анна" autocomplete="nickname"></label><button class="primary" type="button" onclick="saveProfileName()" style="width:100%">Сохранить имя</button></div>
  <div class="profile-section-title">Твоё пространство</div>
  <div class="profile-stats"><div><strong id="profilePetsCount">0</strong><span>Питомцев</span></div><div><strong id="profileTasksCount">0</strong><span>Записей ухода</span></div><div><strong id="profileExpensesCount">0</strong><span>Расходов</span></div></div>
- <div class="profile-account-card"><div class="profile-account-icon">♡</div><div><strong>Гостевой режим</strong><span>Данные пока хранятся на этом устройстве. Регистрация и синхронизация появятся позже.</span></div></div>
+ <div class="profile-account-card"><div class="profile-account-icon">♡</div><div><strong>Гостевой режим</strong><span>Данные хранятся на этом устройстве. Резервная копия включает основные записи и настройки — её можно будет использовать для переноса данных при появлении аккаунта. Регистрация и синхронизация пока не подключены.</span></div></div>
  <button class="profile-settings-button" type="button" onclick="navigate('settings')"><span class="profile-settings-icon">⚙</span><span><strong>Настройки приложения</strong><small>Тема, цвет, уведомления и резервная копия</small></span><b>›</b></button>
  <div class="settings-footer"><strong>Claw Mobile</strong><span>Пространство заботы о питомцах</span></div>
 </section>
@@ -2475,9 +2475,24 @@ function checkCareNotifications(){
   }catch(e){}
  });
 }
+function buildGuestDataSnapshot(){
+ return {
+  app:'Claw Mobile',schemaVersion:2,exportedAt:new Date().toISOString(),
+  data:{pets,tasks,expenses,history,feeding},
+  preferences:{
+   monthlyExpenseBudget,
+   theme:localStorage.getItem('clawTheme')||'light',
+   palette:document.body.dataset.palette||'rose',
+   heroPhoto:localStorage.getItem('clawHeroPhoto')||'',
+   guideFavorites:read('clawGuideFavorites',[]),
+   profileName:localStorage.getItem('clawProfileName')||'',
+   welcomeSeen:localStorage.getItem('clawWelcomeSeen')==='1'
+  }
+ };
+}
 function exportData(){
- const data={pets,tasks,expenses,history,feeding,theme:localStorage.getItem('clawTheme')||'light',heroPhoto:localStorage.getItem('clawHeroPhoto')||'',guideFavorites:read('clawGuideFavorites',[])};
- const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+ const data=buildGuestDataSnapshot();
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='claw-mobile-backup.json';a.click();URL.revokeObjectURL(url);
 }
@@ -2486,17 +2501,34 @@ function importData(event){
  const reader=new FileReader();
  reader.onload=()=>{
   try{
-   const d=JSON.parse(reader.result);
+   const raw=JSON.parse(reader.result);
+   const d=raw.data&&typeof raw.data==='object'?{...raw.data,...(raw.preferences||{}),schemaVersion:raw.schemaVersion}:raw;
    if(!Array.isArray(d.pets)||!Array.isArray(d.tasks)||!Array.isArray(d.expenses))throw Error();
    pets=d.pets;tasks=d.tasks;expenses=d.expenses;
    history=Array.isArray(d.history)?d.history:[];
    feeding=d.feeding&&typeof d.feeding==='object'?d.feeding:{};
    if(Array.isArray(d.guideFavorites))save('clawGuideFavorites',d.guideFavorites);
+   if(Number.isFinite(Number(d.monthlyExpenseBudget))&&Object.prototype.hasOwnProperty.call(d,'monthlyExpenseBudget')){
+    monthlyExpenseBudget=Math.max(0,Number(d.monthlyExpenseBudget));
+    if(monthlyExpenseBudget>0)localStorage.setItem('clawMonthlyExpenseBudget',String(monthlyExpenseBudget));
+    else localStorage.removeItem('clawMonthlyExpenseBudget');
+   }
+   if(typeof d.profileName==='string'){
+    if(d.profileName.trim())localStorage.setItem('clawProfileName',d.profileName.trim().slice(0,40));
+    else localStorage.removeItem('clawProfileName');
+   }
+   if(typeof d.welcomeSeen==='boolean')localStorage.setItem('clawWelcomeSeen',d.welcomeSeen?'1':'0');
    persist();
-   if(d.theme)localStorage.setItem('clawTheme',d.theme);
-   if(d.heroPhoto)localStorage.setItem('clawHeroPhoto',d.heroPhoto);else localStorage.removeItem('clawHeroPhoto');
+   if(d.theme==='dark'||d.theme==='light')localStorage.setItem('clawTheme',d.theme);
+   if(d.palette&&Object.prototype.hasOwnProperty.call(paletteNames,d.palette)){
+    localStorage.setItem('clawPalette',d.palette);document.body.dataset.palette=d.palette;
+   }
+   if(typeof d.heroPhoto==='string'){
+    if(d.heroPhoto)localStorage.setItem('clawHeroPhoto',d.heroPhoto);else localStorage.removeItem('clawHeroPhoto');
+   }
    document.body.classList.toggle('dark',d.theme==='dark');
-   applyHeroPhoto();render();alert('Резервная копия восстановлена.');
+   applyHeroPhoto();render();renderProfile();renderThemeSettings();renderPaletteSettings();
+   alert('Резервная копия восстановлена.');
   }catch(e){alert('Не удалось прочитать резервную копию.')}
  };
  reader.readAsText(file);
