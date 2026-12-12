@@ -145,7 +145,7 @@ button{cursor:pointer}
 }
 .bottom-nav{
  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
- width:min(520px,100%);display:grid;grid-template-columns:repeat(6,1fr);
+ width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);
  padding:10px 7px max(12px,env(safe-area-inset-bottom));
  background:var(--surface);border:1px solid var(--border);
  border-radius:25px 25px 0 0;z-index:20;box-shadow:0 -5px 20px #0000000a
@@ -624,6 +624,35 @@ body.dark[data-palette="cream"]{--accent:#dfbd8b;--accent2:#92744d;--border:#695
 .swatch-lavender{background:linear-gradient(135deg,#8e83b8 0 50%,#ebe7f5 50%)}
 .swatch-mint{background:linear-gradient(135deg,#729d85 0 50%,#e5f0e9 50%)}
 .swatch-cream{background:linear-gradient(135deg,#aa8758 0 50%,#f1eadb 50%)}
+
+/* Профиль пользователя */
+.profile-hero{position:relative;display:flex;align-items:center;gap:14px;padding:19px;border:1px solid var(--border);border-radius:22px;background:linear-gradient(130deg,var(--card),var(--surface));overflow:hidden;margin-bottom:23px}
+.profile-avatar{width:58px;height:58px;display:grid;place-items:center;flex-shrink:0;border-radius:19px;background:var(--surface);color:var(--accent)}
+.profile-avatar svg{width:31px;height:31px}
+.profile-hero-copy{min-width:0;display:grid;gap:3px}
+.profile-kicker{font-size:9px;letter-spacing:.13em;font-weight:800;color:var(--accent)}
+.profile-hero-copy strong{font-size:19px;line-height:1.25}
+.profile-hero-copy small{font-size:11px;color:var(--muted)}
+.profile-edit-mark{position:absolute;right:17px;top:14px;color:var(--accent);opacity:.6}
+.profile-section-title{font-size:13px;font-weight:750;margin:20px 3px 9px}
+.profile-card{padding:15px;background:var(--surface);border:1px solid var(--border);border-radius:19px;box-shadow:var(--shadow)}
+.profile-name-field{margin:0 0 13px}
+.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.profile-stats>div{display:grid;gap:4px;text-align:center;padding:13px 5px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
+.profile-stats strong{font-size:20px;color:var(--accent)}
+.profile-stats span{font-size:10px;color:var(--muted)}
+.profile-account-card{display:flex;align-items:flex-start;gap:11px;padding:14px;margin-top:17px;border:1px solid var(--border);border-radius:17px;background:var(--card)}
+.profile-account-icon{width:34px;height:34px;display:grid;place-items:center;flex-shrink:0;border-radius:11px;background:var(--surface);color:var(--accent);font-size:20px}
+.profile-account-card strong,.profile-account-card span{display:block}
+.profile-account-card strong{font-size:13px}
+.profile-account-card span{font-size:11px;line-height:1.5;color:var(--muted);margin-top:4px}
+.profile-settings-button{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:14px;margin-top:11px;border:1px solid var(--border);border-radius:17px;background:var(--surface);color:var(--text)}
+.profile-settings-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:var(--card);color:var(--accent);font-size:18px}
+.profile-settings-button>span:nth-child(2){flex:1;min-width:0}
+.profile-settings-button strong,.profile-settings-button small{display:block}
+.profile-settings-button strong{font-size:13px}
+.profile-settings-button small{font-size:10px;color:var(--muted);margin-top:3px}
+.profile-settings-button>b{font-size:22px;color:var(--accent);font-weight:500}
 
 /* Настройки */
 .settings-intro{display:flex;align-items:center;gap:13px;padding:17px;margin:0 0 23px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(135deg,var(--card),var(--surface))}
@@ -1355,7 +1384,7 @@ input:disabled,select:disabled,textarea:disabled{
  <div class="logo">Claw <span>Mobile</span></div>
  <button class="icon-btn" onclick="openGlobalSearch()" aria-label="Поиск по приложению" title="Поиск"><span data-icon="search"></span></button>
  <button class="icon-btn" onclick="navigate('care')" aria-label="Уход"><span data-icon="care"></span></button>
- <button class="icon-btn" onclick="navigate('settings')" aria-label="Настройки"><span data-icon="settings"></span></button>
+ <button class="icon-btn" onclick="navigate('profile')" aria-label="Профиль"><span data-icon="profile"></span></button>
 </header>
 
 <main>
@@ -1644,7 +1673,7 @@ input:disabled,select:disabled,textarea:disabled{
  <button class="nav-item" data-page="care" onclick="navigate('care')"><span class="nav-icon" data-icon="care"></span>Уход</button>
  <button class="nav-item" data-page="guide" onclick="navigate('guide')"><span class="nav-icon" data-icon="book"></span>Гид</button>
  <button class="nav-item" data-page="expenses" onclick="navigate('expenses')"><span class="nav-icon" data-icon="expenses"></span>Расходы</button>
- <button class="nav-item" data-page="settings" onclick="navigate('settings')"><span class="nav-icon" data-icon="settings"></span>Настройки</button>
+ <button class="nav-item" data-page="profile" onclick="navigate('profile')"><span class="nav-icon" data-icon="profile"></span>Профиль</button>
 </nav>
 
 <div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -1697,6 +1726,7 @@ const iconSVG={
  book:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.2 4 3 4.5v14c3.3-.5 6.5.2 9 2"/><path d="M12 6.5C14.5 4.7 17.8 4 21 4.5v14c-3.3-.5-6.5.2-9 2"/><path d="M12 6.5v14"/></svg>`,
  expenses:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="9" cy="6" rx="6" ry="2.8"/><path d="M3 6v4c0 1.5 2.7 2.8 6 2.8M3 10v4c0 1.5 2.7 2.8 6 2.8M3 14v4c0 1.5 2.7 2.8 6 2.8"/><ellipse cx="17" cy="15" rx="4" ry="2"/><path d="M13 15v4c0 1.1 1.8 2 4 2s4-.9 4-2v-4"/></svg>`,
  settings:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.5 2.6-1.4-.6a8 8 0 0 1-1.7 1l-.2 1.5h-3l-.2-1.5a8 8 0 0 1-1.7-1l-1.4.6-1.5-2.6 1.1-.9a7 7 0 0 1 0-2l-1.1-.9 1.5-2.6 1.4.6a8 8 0 0 1 1.7-1l.2-1.5h3l.2 1.5a8 8 0 0 1 1.7 1l1.4-.6 1.5 2.6-1.1.9a7 7 0 0 1-.1 2Z" transform="translate(-1 -1)"/></svg>`,
+ profile:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-3.6 3.4-5.5 7.5-5.5s6.8 1.9 7.5 5.5"/></svg>`,
  heart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.4Z"/></svg>`,
  search:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>`
 };
@@ -1745,12 +1775,29 @@ function revealPageIcons(page){
   icon.classList.add('icon-reveal');
  });
 }
+function renderProfile(){
+ const name=localStorage.getItem('clawProfileName')||'';
+ const input=$('profileNameInput'),greeting=$('profileGreeting');
+ if(input&&input.value!==name)input.value=name;
+ if(greeting)greeting.textContent=name||'Мой профиль';
+ const a=$('profilePetsCount'),b=$('profileTasksCount'),c=$('profileExpensesCount');
+ if(a)a.textContent=pets.length;
+ if(b)b.textContent=tasks.length;
+ if(c)c.textContent=expenses.length;
+}
+function saveProfileName(){
+ const input=$('profileNameInput');if(!input)return;
+ const name=input.value.trim().slice(0,40);
+ if(name)localStorage.setItem('clawProfileName',name);else localStorage.removeItem('clawProfileName');
+ renderProfile();
+}
 function navigate(page){
  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  const target=$(page+'Page');if(!target)return;
  target.classList.add('active');
  document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
  render();
+ if(page==='profile')renderProfile();
  revealPageIcons(page);
  window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -3397,6 +3444,7 @@ function openGlobalSearchSection(page){closeModal();navigate(page)}
 /* Общий запуск */
 function render(){
  renderPets();renderCare();renderHistory();renderExpenses();renderGuide();renderHomeDashboard();renderHomeEditorial();
+ if($('profilePage')?.classList.contains('active'))renderProfile();
 }
 if(localStorage.getItem('clawTheme')==='dark')document.body.classList.add('dark');
 const savedPalette=localStorage.getItem('clawPalette');
