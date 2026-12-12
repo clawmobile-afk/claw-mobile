@@ -561,6 +561,14 @@ button{cursor:pointer}
 #guidePage .guide-cover-art i{width:45px;height:1px;background:var(--accent);right:27px;top:39px;transform:rotate(-35deg);opacity:.65}
 #guidePage .guide-cover-art b{width:19px;height:19px;border:1px solid var(--accent);border-radius:5px 13px 5px 13px;right:65px;top:20px;transform:rotate(28deg);opacity:.6}
 #guidePage .guide-cover-art em{width:12px;height:12px;border:1px solid var(--accent);border-radius:50%;right:5px;top:52px;opacity:.5}
+#guidePage .guide-cover-cats{min-height:88px}
+#guidePage .guide-cover-cats .guide-cover-art{width:116px;height:66px;right:12px;bottom:9px;opacity:.68}
+#guidePage .guide-cover-cats .guide-cover-art:before,
+#guidePage .guide-cover-cats .guide-cover-art:after{display:none}
+#guidePage .guide-cover-whiskers{display:block;width:100%;height:100%;overflow:visible}
+#guidePage .guide-cover-whiskers path{fill:none;stroke:var(--accent);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+#guidePage .guide-cover-whiskers .nose{fill:var(--accent);stroke:none;opacity:.72}
+#guidePage .guide-cover-cats>strong{max-width:66%;font-size:13px;line-height:1.35}
 #guidePage .guide-cover-cats{background:linear-gradient(112deg,#f1e4e6,var(--surface) 72%)}
 #guidePage .guide-cover-dogs{background:linear-gradient(112deg,#eee7dc,var(--surface) 72%)}
 #guidePage .guide-cover-small{background:linear-gradient(112deg,#e9eee2,var(--surface) 72%)}
@@ -2780,9 +2788,9 @@ function renderGuide(){
    </div>
    <div class="guide-cover-banner guide-cover-${({'Кошки':'cats','Собаки':'dogs','Грызуны':'small','Птицы':'birds','Рыбы':'fish','Рептилии':'reptiles','Уход':'care','Избранное':'saved'})[group.name]||'general'}">
     <span class="guide-cover-kicker">CLAW MOBILE · ГИД</span>
-    <strong>${safe(group.name==='Избранное'?'Сохранённые материалы':'Забота с вниманием')}</strong>
+    <strong>${safe(group.name==='Кошки'?'Питание, здоровье и поведение':group.name==='Избранное'?'Сохранённые материалы':'Забота с вниманием')}</strong>
     <span class="guide-cover-caption">${group.items.length} полезных ${group.items.length===1?'материал':group.items.length<5?'материала':'материалов'}</span>
-    <span class="guide-cover-art" aria-hidden="true"><i></i><b></b><em></em></span>
+    ${group.name==='Кошки'?'<span class="guide-cover-art" aria-hidden="true"><svg class="guide-cover-whiskers" viewBox="0 0 116 66"><path d="M51 31 C39 23 26 18 10 16 M50 34 C36 33 23 34 8 38 M51 37 C39 43 28 49 14 54 M65 31 C77 23 90 18 106 16 M66 34 C80 33 93 34 108 38 M65 37 C77 43 88 49 102 54"/><path class="nose" d="M58 31 L62 34 L58 37 L54 34 Z"/></svg></span>':'<span class="guide-cover-art" aria-hidden="true"><i></i><b></b><em></em></span>'}
    </div>
    <div class="guide-rail">
     ${group.items.map(article=>`
