@@ -1297,6 +1297,34 @@ input:disabled,select:disabled,textarea:disabled{
 .guide-source-link:active{opacity:.75}
 .guide-premium-modal{margin:10px 0 4px}
 
+
+/* Редакционное оформление большого гида по питанию кошек */
+.guide-nutrition-hero{position:relative;overflow:hidden;margin:13px 0 12px;border:1px solid var(--border);border-radius:19px;background:var(--card);box-shadow:var(--shadow)}
+.guide-nutrition-hero>img{display:block;width:100%;height:205px;object-fit:cover;object-position:center 45%}
+.guide-nutrition-hero:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(180deg,transparent,rgba(24,20,24,.76));pointer-events:none}
+.guide-nutrition-hero-copy{position:absolute;z-index:1;left:15px;right:15px;bottom:14px;display:flex;flex-direction:column;gap:4px;color:#fff;text-shadow:0 1px 8px #0008}
+.guide-nutrition-hero-copy span{font-size:8px;letter-spacing:.14em;font-weight:800;opacity:.92}
+.guide-nutrition-hero-copy strong{font-size:18px;line-height:1.2;font-weight:800}
+.guide-nutrition-hero-copy small{font-size:10px;line-height:1.4;opacity:.94}
+.guide-nutrition-intro{margin:10px 0 12px;padding:12px 14px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:13px;background:var(--surface);font-size:13px;line-height:1.65;color:var(--text)}
+.guide-nutrition-body{font-size:13.5px;line-height:1.82;letter-spacing:.002em}
+.guide-nutrition-body p{margin:0 0 14px}
+.guide-nutrition-body .guide-rich-heading{position:relative;margin:26px 0 12px!important;padding:0 0 9px;border:0;color:var(--accent);font-size:16px;line-height:1.38;font-weight:850;letter-spacing:-.025em}
+.guide-nutrition-body .guide-rich-heading:after{content:"";position:absolute;left:0;bottom:0;width:42px;height:3px;border-radius:4px;background:var(--accent);opacity:.72}
+.guide-rich-strong{font-weight:850;color:var(--accent)}
+.guide-rich-list-item{position:relative;padding:8px 11px 8px 25px!important;margin:6px 0!important;border-radius:11px;background:var(--surface);border:1px solid var(--border);font-size:12.5px}
+.guide-rich-list-item:before{content:"";position:absolute;left:11px;top:17px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.guide-nutrition-body .guide-rich-check{padding:11px 13px!important;border:1px solid rgba(95,157,119,.18);border-left:3px solid #78a98a;border-radius:13px;background:rgba(95,157,119,.10);margin:9px 0 13px!important}
+.guide-nutrition-body .guide-rich-warning{padding:12px 14px!important;border:1px solid rgba(207,151,78,.2);border-left:3px solid #c99148;border-radius:13px;background:rgba(207,151,78,.12);margin:12px 0!important}
+.guide-nutrition-body .guide-rich-info{padding:12px 14px!important;border:1px solid rgba(104,145,190,.18);border-left:3px solid #7d9fc6;border-radius:13px;background:rgba(104,145,190,.11);margin:12px 0!important}
+.guide-nutrition-photo{margin:13px 0 16px;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.guide-nutrition-photo img{display:block;width:100%;height:190px;object-fit:cover}
+.guide-nutrition-photo figcaption{padding:8px 11px;font-size:10px;line-height:1.45;color:var(--muted)}
+.guide-nutrition-photo figcaption a{color:var(--accent);font-weight:750;text-decoration:none}
+.guide-nutrition-body .guide-rich-heading:first-child{margin-top:17px!important}
+@media(max-width:390px){.guide-nutrition-hero>img{height:178px}.guide-nutrition-photo img{height:165px}.guide-nutrition-hero-copy strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.guide-nutrition-hero,.guide-nutrition-photo{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -3159,23 +3187,53 @@ function openGuideArticle(id){
  const article=guideArticles.find(x=>x.id===id);
  if(!article)return;
 
+ const nutritionArticle=article.id===31;
+ const photoMap={
+  1:{src:'https://images.unsplash.com/photo-1764576504536-dbdfa4cb1d9a?auto=format&fit=crop&w=1400&q=85',alt:'Кошка ест корм из керамической миски',caption:'Повседневное кормление — часть заботы о питомце.'},
+  3:{src:'https://images.unsplash.com/photo-1558993457-4bc6ec2c3734?auto=format&fit=crop&w=1400&q=85',alt:'Кошка рядом с миской с кормом',caption:'Сравнивай не только упаковку, но и назначение продукта.'},
+  8:{src:'https://images.unsplash.com/photo-1765110278353-3ef4d7af67f6?auto=format&fit=crop&w=1400&q=85',alt:'Кошка пьёт воду из миски дома',caption:'Свежая вода должна быть доступна постоянно.'},
+  9:{src:'https://images.unsplash.com/photo-1750660938078-b3ba33ae9409?auto=format&fit=crop&w=1400&q=85',alt:'Взрослая белая кошка и рыжий котёнок у окна',caption:'Потребности в питании меняются с возрастом.'},
+  14:{src:'https://images.unsplash.com/photo-1702591185810-6e4402a53ca7?auto=format&fit=crop&w=1400&q=85',alt:'Сиамская кошка отдыхает на мягком пледе',caption:'Новый рацион вводят постепенно и наблюдают за самочувствием.'}
+ };
+ const emphasis=[
+  'Главная мысль:','не существует одного лучшего корма для всех кошек',
+  'Полнорационный корм','Дополнительный корм','не гарантирует полноценность питания',
+  'свежая вода','не является рейтингом качества','не заменяет консультацию ветеринарного врача',
+  'не следует резко менять рацион','постепенно','индивидуальной переносимости',
+  'ветеринарные диеты','не назначай лечебный рацион самостоятельно',
+  'сравнивай стоимость суточной порции','не только цену упаковки'
+ ];
+ const richText=value=>{
+  let html=safe(value);
+  if(nutritionArticle){
+   emphasis.forEach(phrase=>{
+    const escaped=phrase.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    html=html.replace(new RegExp(escaped,'gi'),match=>'<strong class="guide-rich-strong">'+match+'</strong>');
+   });
+  }
+  return html;
+ };
+ const photoHtml=(photo)=>'<figure class="guide-nutrition-photo"><img src="'+photo.src+'" alt="'+safe(photo.alt)+'" loading="lazy" decoding="async"><figcaption>'+safe(photo.caption)+' <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Фото: Unsplash</a></figcaption></figure>';
  const body=article.body.map(line=>{
   if(line.startsWith('## ')){
-   return `<h3 class="guide-rich-heading">${safe(line.slice(3))}</h3>`;
+   const heading=line.slice(3);
+   const match=heading.match(/^(\d+)\./);
+   const photo=nutritionArticle&&match?photoMap[Number(match[1])]:null;
+   return '<h3 class="guide-rich-heading">'+safe(heading)+'</h3>'+(photo?photoHtml(photo):'');
   }
   if(line.startsWith('✓ ')){
-   return `<p class="guide-rich-check">${safe(line.slice(2))}</p>`;
+   return '<p class="guide-rich-check">'+richText(line.slice(2))+'</p>';
   }
   if(line.startsWith('! ')){
-   return `<p class="guide-rich-warning">${safe(line.slice(2))}</p>`;
+   return '<p class="guide-rich-warning">'+richText(line.slice(2))+'</p>';
   }
   if(line.startsWith('i ')){
-   return `<p class="guide-rich-info">${safe(line.slice(2))}</p>`;
+   return '<p class="guide-rich-info">'+richText(line.slice(2))+'</p>';
   }
   if(line.startsWith('•')){
-   return `<p style="padding-left:8px;margin-bottom:7px">${safe(line)}</p>`;
+   return '<p class="guide-rich-list-item">'+richText(line.slice(1).trim())+'</p>';
   }
-  return `<p>${safe(line)}</p>`;
+  return '<p>'+richText(line)+'</p>';
  }).join('');
 
  const wordCount=article.body.join(' ').trim().split(/\s+/).filter(Boolean).length;
@@ -3185,12 +3243,15 @@ function openGuideArticle(id){
   .slice(0,3);
  const importantText='Советы в этой статье нужно адаптировать под вид, возраст и особенности конкретного питомца. Если есть сомнения или изменения в самочувствии, уточни дальнейшие действия у ветеринарного врача.';
  const isFavorite=guideFavorites.includes(article.id);
+ const nutritionHero=nutritionArticle?'<div class="guide-nutrition-hero"><img src="https://images.unsplash.com/photo-1768198566500-9ec0160d88ec?auto=format&fit=crop&w=1500&q=88" alt="Пушистая кошка в уютном домашнем интерьере" loading="eager" decoding="async"><div class="guide-nutrition-hero-copy"><span>CLAW MOBILE · ГИД ПО ПИТАНИЮ</span><strong>Забота начинается с понимания</strong><small>Спокойно разбираемся в кормах и потребностях кошек</small></div></div>':'';
 
  openModal(article.title,`
   <div class="guide-meta">${safe(article.category)}</div>
   ${article.premium?'<div class="guide-premium-label guide-premium-modal">✦ PREMIUM · расширенный материал</div>':''}
+  ${nutritionHero}
+  ${nutritionArticle?'<p class="guide-nutrition-intro">'+safe(article.description)+'</p>':''}
   <div class="guide-reading-time">${guideIcon('book')} Примерно ${readingTime} мин. чтения</div>
-  <div class="guide-article-body" style="margin-top:15px">
+  <div class="guide-article-body ${nutritionArticle?'guide-nutrition-body':''}" style="margin-top:15px">
    ${body}
   </div>
   <div class="guide-important">
