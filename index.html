@@ -850,6 +850,41 @@ button:focus-visible{
 .home-event-tag{font-size:10px;color:var(--accent);background:var(--card2);padding:6px 7px;border-radius:9px;white-space:nowrap}
 @media(max-width:370px){.home-stat{padding:11px 8px}.home-stat strong{font-size:19px}.home-quick button{min-height:62px}.home-quick button b{font-size:9px}}
 
+
+.home-editorial-banner{position:relative;display:flex;align-items:center;min-height:190px;overflow:hidden;padding:20px 16px 18px 19px;border:1px solid var(--border);border-radius:23px;background:linear-gradient(120deg,#f3e3e3 0%,#f8eeee 58%,#ead6d7 100%);box-shadow:var(--shadow);isolation:isolate}
+.dark .home-editorial-banner{background:linear-gradient(120deg,#454149 0%,#51474f 58%,#59474e 100%)}
+.home-editorial-copy{position:relative;z-index:2;width:67%}
+.home-editorial-kicker{display:block;color:#9c7078;font-size:9px;font-weight:800;letter-spacing:.12em;margin-bottom:9px}
+.dark .home-editorial-kicker{color:#e5b7bc}
+.home-editorial-copy h2{font-size:20px;line-height:1.18;letter-spacing:-.55px;margin:0 0 8px;max-width:230px}
+.home-editorial-copy p{font-size:11px;line-height:1.5;color:#74636a;margin:0 0 13px;max-width:220px}
+.dark .home-editorial-copy p{color:#e0d4dc}
+.home-editorial-copy button{border:0;border-radius:11px;background:#b98286;color:white;padding:9px 12px;font-size:11px;font-weight:750}
+.home-editorial-copy button span{margin-left:5px}
+.home-editorial-art{position:absolute;right:-8px;bottom:-4px;width:48%;max-width:220px;z-index:1}
+.home-editorial-art svg{display:block;width:100%;height:auto}
+.home-featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-featured-card{position:relative;min-width:0;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;text-align:left;border:1px solid var(--border);border-radius:18px;padding:13px;background:linear-gradient(145deg,var(--surface),var(--card));color:var(--text);box-shadow:var(--shadow)}
+.home-featured-card:before{content:"";position:absolute;width:110px;height:110px;right:-24px;top:-30px;border-radius:50%;background:var(--accent);opacity:.11}
+.home-featured-card:after{content:"";position:absolute;width:65px;height:65px;right:35px;top:15px;border:1px solid var(--accent);border-radius:50%;opacity:.18}
+.home-featured-card .home-featured-category{position:relative;z-index:1;font-size:9px;color:var(--accent);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.home-featured-card strong{position:relative;z-index:1;font-size:13px;line-height:1.35}
+.home-featured-card small{position:relative;z-index:1;color:var(--muted);font-size:10px;line-height:1.4;margin-top:6px}
+.home-featured-card.premium{background:linear-gradient(145deg,var(--card),var(--surface))}
+.home-featured-card.premium .home-featured-category:before{content:"✦ ";color:var(--accent)}
+.tip{min-height:100px}
+.tip-art{position:absolute;right:12px;bottom:-13px;width:105px;height:105px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--surface),var(--card2));color:var(--accent);font-size:54px}
+.tip-art i{position:absolute;right:15px;top:12px;font-size:17px;font-style:normal}
+.home-premium{display:flex;align-items:center;gap:11px;padding:14px;margin:22px 0 4px;border:1px solid var(--border);border-radius:19px;background:linear-gradient(115deg,var(--card),var(--surface));box-shadow:var(--shadow)}
+.home-premium-mark{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:12px;background:var(--surface);color:var(--accent);font-size:19px}
+.home-premium-copy{flex:1;min-width:0}
+.home-premium-copy span{display:block;font-size:8px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin-bottom:4px}
+.home-premium-copy strong{display:block;font-size:12px;line-height:1.3}
+.home-premium-copy p{font-size:10px;line-height:1.4;color:var(--muted);margin:4px 0 0}
+.home-premium>button{flex:0 0 auto;border:0;background:transparent;color:var(--accent);font-size:10px;font-weight:800;padding:7px 0 7px 5px}
+.home-premium>button span{font-size:14px}
+@media(max-width:370px){.home-editorial-banner{min-height:180px;padding-left:15px}.home-editorial-copy{width:72%}.home-editorial-copy h2{font-size:18px}.home-editorial-art{right:-16px;width:47%}.home-featured-card{min-height:160px;padding:11px}.home-premium{gap:8px;padding:11px}}
+
 /* Карточки питомцев — более выразительная фотография и аккуратные метки */
 .pet-card{border-radius:22px;border:1px solid color-mix(in srgb,var(--border) 80%,transparent);overflow:hidden;background:var(--surface);box-shadow:0 7px 22px #4936380d}
 .pet-photo{height:184px;position:relative;isolation:isolate}
@@ -1318,10 +1353,6 @@ input:disabled,select:disabled,textarea:disabled{
    <p>Забота о питомцах<br>всегда рядом <span>♥</span></p>
   </div>
  </div>
- <section class="home-overview" aria-label="Обзор">
-  <div class="home-date" id="homeDate"></div>
-  <div class="home-today" id="homeTodaySummary" aria-live="polite"></div>
- </section>
  <section class="section">
   <div class="section-head">
    <h2>Мои питомцы</h2>
@@ -1329,17 +1360,45 @@ input:disabled,select:disabled,textarea:disabled{
   </div>
   <div class="pets-grid" id="homePets"></div>
  </section>
+ <section class="home-editorial-banner" aria-label="Тематическая подборка Claw Mobile">
+  <div class="home-editorial-copy">
+   <span class="home-editorial-kicker">CLAW MOBILE · С ЗАБОТОЙ</span>
+   <h2>Маленькие привычки. Большая забота.</h2>
+   <p>Понятные материалы, которые помогают лучше понимать своего питомца.</p>
+   <button onclick="navigate('guide')">Открыть гид <span>→</span></button>
+  </div>
+  <div class="home-editorial-art" aria-hidden="true">
+   <svg viewBox="0 0 220 190" role="img">
+    <ellipse cx="123" cy="166" rx="82" ry="12" fill="#9c7777" opacity=".13"/>
+    <path d="M37 145c-9-24 0-51 20-65 13-9 31-10 45-3 15-15 41-18 60-7 23 13 32 41 22 65-10 25-35 39-71 39H79c-19 0-34-10-42-29Z" fill="#f8eeee"/>
+    <path d="M66 83 55 42c-2-8 7-13 13-7l29 27M145 64l28-28c6-6 15-1 13 7l-10 43" fill="#d7a9a9" stroke="#9e747b" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M63 103c0-23 19-41 43-41h22c25 0 44 18 44 41v25c0 25-20 43-48 43h-15c-27 0-46-18-46-43Z" fill="#fffafa" stroke="#c89b9e" stroke-width="3"/>
+    <path d="M92 111h2m34 0h2" stroke="#765b61" stroke-width="5" stroke-linecap="round"/>
+    <path d="M108 124q8 8 16 0" fill="none" stroke="#a97880" stroke-width="3" stroke-linecap="round"/>
+    <path d="M108 131q8 7 16 0" fill="none" stroke="#d7a9a9" stroke-width="2"/>
+    <path d="M45 154c-15-9-18-25-10-38 12 4 20 17 10 38Zm5 3c-3-17 7-29 22-32 4 14-5 28-22 32Z" fill="#9eb3a0"/>
+    <path d="M183 150c-4-18 5-31 20-35 6 14-1 29-20 35Zm-5 7c-12-13-10-29 2-39 11 10 11 26-2 39Z" fill="#9eb3a0"/>
+    <path d="M108 38c4-7 13-8 18-2 5 6 1 14-8 19-9-5-14-11-10-17Z" fill="#c98f99"/>
+    <circle cx="181" cy="50" r="5" fill="#d7a9a9"/><circle cx="42" cy="58" r="4" fill="#d7a9a9"/>
+   </svg>
+  </div>
+ </section>
  <section class="section">
-  <div class="section-head"><h2>Ближайшие события</h2><button class="text-link" onclick="navigate('care')">Все →</button></div>
-  <div id="homeEvents"></div>
+  <div class="section-head"><h2>Интересное в Гиде</h2><button class="text-link" onclick="navigate('guide')">Все материалы →</button></div>
+  <div class="home-featured-grid" id="homeFeaturedArticles"></div>
  </section>
  <section class="section">
   <div class="section-head"><h2>Полезные советы</h2></div>
   <div class="tip">
    <div class="tip-icon" data-icon="heart"></div>
    <div class="tip-text">Забота начинается с маленьких ежедневных привычек.</div>
-   <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=500&q=80" alt="Собака">
+   <div class="tip-art" aria-hidden="true"><span>♡</span><i>✦</i></div>
   </div>
+ </section>
+ <section class="home-premium" id="homePremium">
+  <div class="home-premium-mark">✦</div>
+  <div class="home-premium-copy"><span>CLAW MOBILE · PREMIUM</span><strong>Больше глубины в заботе</strong><p>Экспертные материалы и практические инструменты — в отдельной подборке.</p></div>
+  <button onclick="navigate('guide')">Посмотреть <span>→</span></button>
  </section>
 </section>
 
@@ -3285,16 +3344,8 @@ function renderGuide(){
 }
 function renderHomeDashboard(){
  const date=$('homeDate'),events=$('homeEvents');
- if(!date||!events)return;
- date.textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
- const todayTasks=tasks.filter(t=>occursOn(t,today()));
- const todayDone=todayTasks.filter(t=>t.done).length;
- const todayLeft=todayTasks.length-todayDone;
- const todayPercent=todayTasks.length?Math.round(todayDone/todayTasks.length*100):0;
- const todayTitle=todayTasks.length===0?'На сегодня планов нет':todayLeft===0?'Все дела на сегодня выполнены':'План на сегодня';
- const todayText=todayTasks.length===0?'Можно добавить напоминание, чтобы ничего не забыть.':todayLeft===0?'Отлично! Сегодня всё запланированное сделано.':`Выполнено ${todayDone} из ${todayTasks.length}. Осталось: ${todayLeft}.`;
- const todaySummary=$('homeTodaySummary');
- if(todaySummary)todaySummary.innerHTML='<div class="home-today-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div><div class="home-today-copy"><strong>'+todayTitle+'</strong><small>'+todayText+'</small></div>'+(todayTasks.length?'<div class="home-today-progress" aria-label="Выполнено '+todayPercent+'%"><span style="width:'+todayPercent+'%"></span></div>':'');
+ if(date)date.textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ if(!events)return;
  const upcoming=[];
  for(let offset=0;offset<30;offset++){
   const day=addDays(today(),offset);
@@ -3302,19 +3353,23 @@ function renderHomeDashboard(){
  }
  upcoming.sort((a,b)=>a.date.localeCompare(b.date)||(a.task.time||'').localeCompare(b.task.time||''));
  const next=upcoming.slice(0,3);
- events.innerHTML=next.length?`<div class="home-events-list">${next.map(({task,date})=>{
-  const d=dateObj(date),isToday=date===today(),isTomorrow=date===addDays(today(),1);
-  const label=isToday?'Сегодня':isTomorrow?'Завтра':new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short'}).format(d);
-  return `<div class="home-event">
-   <div class="home-event-date"><strong>${d.getDate()}</strong><small>${new Intl.DateTimeFormat('ru-RU',{month:'short'}).format(d).replace('.','')}</small></div>
-   <div class="home-event-copy"><strong>${safe(task.title)}</strong><small>${safe(petName(task.petId))} · ${label}${task.time?' · '+safe(task.time):''}</small></div>
-   ${task.priority==='important'?'<span class="home-event-tag">Важное</span>':''}
-  </div>`;
- }).join('')}</div>`:'<div class="home-event-empty">Пока нет ближайших событий. Можно спокойно добавить напоминание об уходе.<button onclick="openTaskForm()">＋ Добавить событие</button></div>';
+ events.innerHTML=next.length?next.map(({task,date})=>`<div class="home-event"><strong>${safe(task.title)}</strong><small>${safe(petName(task.petId))} · ${safe(date)}</small></div>`).join(''):'';
+}
+function renderHomeEditorial(){
+ const featured=$('homeFeaturedArticles'),premium=$('homePremium');
+ if(!featured)return;
+ const free=guideArticles.filter(article=>!article.premium).slice(0,2);
+ featured.innerHTML=free.length?free.map(article=>`
+  <button class="home-featured-card" onclick="openGuideArticle(${article.id})">
+   <span class="home-featured-category">${safe(article.category)}</span>
+   <strong>${safe(article.title)}</strong>
+   <small>${safe(article.description)}</small>
+  </button>`).join(''):'<div class="guide-empty">Материалы скоро появятся.</div>';
+ if(premium)premium.style.display=guideArticles.some(article=>article.premium)?'flex':'none';
 }
 /* Общий запуск */
 function render(){
- renderPets();renderCare();renderHistory();renderExpenses();renderGuide();renderHomeDashboard();
+ renderPets();renderCare();renderHistory();renderExpenses();renderGuide();renderHomeDashboard();renderHomeEditorial();
 }
 if(localStorage.getItem('clawTheme')==='dark')document.body.classList.add('dark');
 const savedPalette=localStorage.getItem('clawPalette');
