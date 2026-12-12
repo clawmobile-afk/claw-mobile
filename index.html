@@ -4369,7 +4369,7 @@ function quickAddWeight(){
  if(pets.length===1){closeModal();openPetWeightEditor(pets[0].id);return}
  openModal('Для кого записать вес',`
   <p class="quick-actions-caption">Выбери питомца, для которого нужно сохранить новое измерение.</p>
-  <div class="quick-actions-list">${pets.map(p=>`<button type="button" class="quick-action-item" onclick="openPetWeightEditor('${safe(p.id)}')"><span class="quick-action-icon">♡</span><span class="quick-action-copy"><strong>${safe(p.name)}</strong><small>${safe(p.species||'Питомец')}</small></span><span class="quick-action-arrow">›</span></button>`).join('')}</div>`);
+  <div class="quick-actions-list">${pets.map(p=>`<button type="button" class="quick-action-item" onclick="openPetWeightEditor('${safe(p.id)}')"><span class="quick-action-icon">♡</span><span class="quick-action-copy"><strong>${safe(p.name)}</strong></span><span class="quick-action-arrow">›</span></button>`).join('')}</div>`);
 }
 function openGlobalSearch(){
  openModal('Поиск по Claw Mobile','<p class="global-search-hint">Найди статью, питомца, запись ухода или расход по названию и описанию.</p><input class="global-search-input" id="globalSearchInput" type="search" placeholder="Например, питание, прививка или корм…" autocomplete="off" oninput="renderGlobalSearch(this.value)"><div class="global-search-results" id="globalSearchResults"><div class="global-search-empty">Начни вводить запрос — покажу подходящие результаты.</div></div>');
