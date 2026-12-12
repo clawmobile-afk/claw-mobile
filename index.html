@@ -1217,7 +1217,8 @@ input:disabled,select:disabled,textarea:disabled{
 
 /* Аккуратный профиль питомца */
 .pet-profile-photo,.pet-profile-placeholder{width:100%;height:220px;object-fit:cover;display:block;border-radius:17px;background:var(--card2)}
-.pet-photo-editor-preview{width:100%;height:220px;object-fit:cover;display:block;border-radius:18px;background:var(--card2);border:1px solid var(--border)}
+.pet-photo-editor-preview{width:100%;height:220px;object-fit:cover;object-position:center;display:block;border-radius:18px;background:var(--card2);border:1px solid var(--border);touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none}
+.pet-photo-editor-preview:active{cursor:grabbing}
 .photo-editor-note{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 2px 15px}
 .photo-editor-control{display:grid;grid-template-columns:78px 1fr 34px;gap:10px;align-items:center;margin:14px 0}
 .photo-editor-control label{font-size:12px;font-weight:700;color:var(--text)}
@@ -2128,10 +2129,10 @@ function updatePet(event,id){
 function editPetPhoto(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const x=Number(p.photoPosition?.x??50),y=Number(p.photoPosition?.y??50);
- const preview=p.photo?'<img id="petPhotoCropPreview" class="pet-photo-editor-preview" src="'+safe(p.photo)+'" style="object-position:'+x+'% '+y+'%" alt="Предпросмотр фото">':'<div id="petPhotoCropPreview" class="pet-profile-placeholder">🐾</div>';
+ const preview=p.photo?'<img id="petPhotoCropPreview" onpointerdown="startPetPhotoDrag(event)" class="pet-photo-editor-preview" src="'+safe(p.photo)+'" style="object-position:'+x+'% '+y+'%" alt="Предпросмотр фото">':'<div id="petPhotoCropPreview" class="pet-profile-placeholder">🐾</div>';
  openModal('Настроить фотографию',`
   <div class="pet-photo-editor-preview-wrap">${preview}</div>
-  <p class="photo-editor-note">Выбери фото или настрой кадрирование текущего. Перемещай изображение, чтобы выбрать самое удачное положение.</p>
+  <p class="photo-editor-note">Проведи пальцем по фотографии, чтобы сдвинуть кадр. Или используй ползунки ниже для точной настройки.</p>
   <label class="form-field"><span>Новое фото (необязательно)</span><input type="file" accept="image/*" id="newPetPhoto" onchange="previewPetPhotoCrop(event)"></label>
   <div class="photo-editor-control"><label for="petPhotoX">По горизонтали</label><input id="petPhotoX" type="range" min="0" max="100" value="${x}" oninput="updatePetPhotoCrop()"><span class="photo-editor-value" id="petPhotoXValue">${x}%</span></div>
   <div class="photo-editor-control"><label for="petPhotoY">По вертикали</label><input id="petPhotoY" type="range" min="0" max="100" value="${y}" oninput="updatePetPhotoCrop()"><span class="photo-editor-value" id="petPhotoYValue">${y}%</span></div>
@@ -2143,13 +2144,33 @@ function updatePetPhotoCrop(){
  if($('petPhotoXValue'))$('petPhotoXValue').textContent=x+'%';
  if($('petPhotoYValue'))$('petPhotoYValue').textContent=y+'%';
 }
+function startPetPhotoDrag(event){
+ const img=$('petPhotoCropPreview');if(!img||img.tagName!=='IMG')return;
+ event.preventDefault();
+ const startX=event.clientX,startY=event.clientY;
+ const baseX=Number($('petPhotoX').value),baseY=Number($('petPhotoY').value);
+ const rect=img.getBoundingClientRect();
+ const move=e=>{
+  $('petPhotoX').value=Math.max(0,Math.min(100,baseX+(e.clientX-startX)*100/Math.max(1,rect.width)));
+  $('petPhotoY').value=Math.max(0,Math.min(100,baseY+(e.clientY-startY)*100/Math.max(1,rect.height)));
+  updatePetPhotoCrop();
+ };
+ const stop=()=>{
+  document.removeEventListener('pointermove',move);
+  document.removeEventListener('pointerup',stop);
+  document.removeEventListener('pointercancel',stop);
+ };
+ document.addEventListener('pointermove',move);
+ document.addEventListener('pointerup',stop);
+ document.addEventListener('pointercancel',stop);
+}
 async function previewPetPhotoCrop(event){
  const file=event.target.files[0];if(!file)return;
  if(!file.type.startsWith('image/')){alert('Выбери изображение.');event.target.value='';return}
  if(file.size>12*1024*1024){alert('Фото должно быть меньше 12 МБ.');event.target.value='';return}
  try{
   const data=await readImage(file),img=$('petPhotoCropPreview');
-  if(img){if(img.tagName==='IMG')img.src=data;else img.outerHTML='<img id="petPhotoCropPreview" class="pet-photo-editor-preview" src="'+data+'" alt="Предпросмотр фото">'}
+  if(img){if(img.tagName==='IMG')img.src=data;else img.outerHTML='<img id="petPhotoCropPreview" onpointerdown="startPetPhotoDrag(event)" class="pet-photo-editor-preview" src="'+data+'" alt="Предпросмотр фото">'}
   updatePetPhotoCrop();
  }catch(e){alert('Не удалось открыть фото.')}
 }
