@@ -2164,7 +2164,7 @@ function normalizePetMeasurements(){
  pets.forEach(p=>{
   p.age=normalizePetAge(p.age);
   p.weight=normalizePetWeight(p.weight);
-  if(Array.isArray(p.weightHistory))p.weightHistory.forEach(w=>{w.weight=normalizePetWeight(w.weight)});
+  if(Array.isArray(p.weightHistory))p.weightHistory=p.weightHistory.map(w=>({...w,weight:normalizePetWeight(w.weight)})).filter(w=>w.weight!=='');
  });
 }
 function persist(){
@@ -4278,6 +4278,7 @@ function render(){
  if($('profilePage')?.classList.contains('active'))renderProfile();
 }
 normalizePetMeasurements();
+persist();
 if(ClawMobileStorage.getText('clawTheme')==='dark')document.body.classList.add('dark');
 const savedPalette=ClawMobileStorage.getText('clawPalette');
 document.body.dataset.palette=Object.prototype.hasOwnProperty.call(paletteNames,savedPalette)?savedPalette:'rose';
