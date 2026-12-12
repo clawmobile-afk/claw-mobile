@@ -1351,6 +1351,28 @@ input:disabled,select:disabled,textarea:disabled{
 #carePage .care-tabs{display:flex;gap:6px;padding:5px;margin:17px 0 15px;background:var(--card2);border:1px solid var(--border);border-radius:14px}
 #carePage .care-tab{flex:1;min-height:39px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:12px;font-weight:650;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
 #carePage .care-tab.active{background:var(--surface);color:var(--accent);box-shadow:0 2px 8px #29252b0d}
+#carePage .checklist-toolbar{display:flex;gap:9px;align-items:center;margin:14px 0}
+#carePage .checklist-toolbar select{flex:1;min-width:0;padding:12px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text)}
+#carePage .checklist-day{padding:17px;border:1px solid var(--border);border-radius:19px;background:var(--surface);margin-bottom:13px;box-shadow:var(--shadow)}
+#carePage .checklist-pet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#carePage .checklist-pet-head strong{font-size:15px}
+#carePage .checklist-progress{font-size:11px;color:var(--muted);white-space:nowrap}
+#carePage .checklist-progress-track{height:6px;border-radius:99px;background:var(--card2);overflow:hidden;margin:0 0 13px}
+#carePage .checklist-progress-fill{height:100%;border-radius:99px;background:var(--accent);transition:width .2s ease}
+#carePage .checklist-plan{padding-top:11px;margin-top:11px;border-top:1px solid var(--border)}
+#carePage .checklist-plan-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+#carePage .checklist-plan-head strong{font-size:13px}
+#carePage .checklist-plan-actions{display:flex;gap:3px}
+#carePage .checklist-plan-actions button{border:0;background:transparent;color:var(--muted);padding:5px 7px;border-radius:8px}
+#carePage .checklist-item{width:100%;display:flex;align-items:center;gap:10px;padding:10px 0;border:0;background:transparent;color:var(--text);text-align:left}
+#carePage .checklist-check{width:23px;height:23px;flex:0 0 23px;border:1.5px solid var(--border);border-radius:8px;display:grid;place-items:center;color:white;font-size:14px}
+#carePage .checklist-item.done .checklist-check{background:var(--accent);border-color:var(--accent)}
+#carePage .checklist-item.done .checklist-item-title{text-decoration:line-through;color:var(--muted)}
+#carePage .checklist-item-title{font-size:13px;font-weight:600;flex:1}
+#carePage .checklist-item-time{font-size:11px;color:var(--muted)}
+#carePage .checklist-empty{padding:25px 18px;text-align:center;border:1px dashed var(--border);border-radius:18px;color:var(--muted);background:var(--surface)}
+#carePage .checklist-empty strong{display:block;color:var(--text);margin:7px 0}
+#carePage .checklist-template-note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:6px}
 #carePage .care-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
 #carePage .care-tools .search{grid-column:1/-1;width:100%}
 #carePage .calendar-box{padding:13px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
@@ -1881,6 +1903,7 @@ input:disabled,select:disabled,textarea:disabled{
  <button class="primary" onclick="openTaskForm()">＋ Добавить событие</button>
  <div class="care-tabs">
   <button class="care-tab active" id="calendarTab" onclick="showCareTab('calendar')">Календарь</button>
+  <button class="care-tab" id="checklistTab" onclick="showCareTab('checklist')">Чек-лист</button>
   <button class="care-tab" id="historyTab" onclick="showCareTab('history')">История ухода</button>
  </div>
  <div id="calendarView">
@@ -1906,6 +1929,13 @@ input:disabled,select:disabled,textarea:disabled{
   </div>
   <div id="selectedDayEvents"></div>
 </div>
+ <div id="checklistView" style="display:none">
+  <div class="checklist-toolbar">
+   <select id="checklistPetFilter" aria-label="Выбрать питомца" onchange="renderChecklist()"><option value="all">Все питомцы</option></select>
+   <button class="primary" type="button" onclick="openChecklistPlanForm()">＋ План</button>
+  </div>
+  <div id="checklistContent"></div>
+ </div>
  <div id="historyView" style="display:none">
   <div class="care-tools">
    <select id="historyPetFilter" onchange="renderHistory()"><option value="all">Все питомцы</option></select>
@@ -2212,6 +2242,8 @@ let expenses=read('clawExpenses');
 let monthlyExpenseBudget=Math.max(0,Number(ClawMobileStorage.getText('clawMonthlyExpenseBudget'))||0);
 let history=read('clawHistory');
 let feeding=read('clawFeeding',{});
+let checklistPlans=read('clawChecklistPlans',[]);
+let checklistCompletions=read('clawChecklistCompletions',{});
 let careTab='calendar';
 let calendarDate=new Date();
 let selectedDate=localDate(new Date());
@@ -2228,6 +2260,7 @@ function normalizePetMeasurements(){
 function persist(){
  save('clawPets',pets);save('clawTasks',tasks);save('clawExpenses',expenses);
  save('clawHistory',history);save('clawFeeding',feeding);
+ save('clawChecklistPlans',checklistPlans);save('clawChecklistCompletions',checklistCompletions);
 }
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -2836,13 +2869,108 @@ function categoryIcon(cat){
  const key=icons[cat]||'pawIcon';
  return iconSVG[key];
 }
+
+/* Ежедневный настраиваемый чек-лист ухода */
+const checklistTemplates={
+ cat:{label:'Кошка · базовый уход',items:['Утреннее кормление|08:00','Поменять воду|09:00','Проверить чистоту лотка|10:00','Вечернее кормление|19:00','Поиграть с питомцем|20:00']},
+ dog:{label:'Собака · базовый уход',items:['Утреннее кормление|08:00','Утренняя прогулка|08:30','Поменять воду|12:00','Вечерняя прогулка|18:00','Вечернее кормление|19:00']},
+ rodent:{label:'Грызун · базовый уход',items:['Проверить корм|09:00','Поменять воду|09:00','Проверить чистоту клетки|18:00','Добавить сено или свежий корм|19:00']},
+ rabbit:{label:'Кролик · базовый уход',items:['Проверить сено и корм|08:00','Поменять воду|09:00','Убрать загрязнения|18:00','Вечерняя порция корма|19:00']},
+ bird:{label:'Птица · базовый уход',items:['Обновить корм|08:00','Поменять воду|08:00','Проверить чистоту клетки|18:00','Вечерняя проверка|20:00']},
+ fish:{label:'Рыбка · базовый уход',items:['Проверить состояние рыбок|09:00','Покормить по режиму|10:00','Проверить оборудование|18:00']},
+ reptile:{label:'Рептилия · базовый уход',items:['Проверить температуру и влажность|09:00','Проверить воду|09:00','Проверить состояние питомца|19:00']},
+ basic:{label:'Универсальный уход',items:['Кормление утром|08:00','Обновить воду|09:00','Кормление вечером|19:00']}
+};
+function checklistTemplateOptions(){
+ return Object.entries(checklistTemplates).map(([key,t])=>'<option value="'+key+'">'+safe(t.label)+'</option>').join('');
+}
+function applyChecklistTemplate(key){
+ const t=checklistTemplates[key];if(!t)return;
+ const items=$('checklistPlanItems'),title=$('checklistPlanTitle');
+ if(items)items.value=t.items.join('\n');
+ if(title&&!title.value.trim())title.value=t.label.replace(' · базовый уход','');
+}
+function openChecklistPlanForm(id=null){
+ if(!pets.length){alert('Сначала добавь питомца.');navigate('pets');return}
+ const plan=id?checklistPlans.find(p=>String(p.id)===String(id)):null;
+ if(id&&!plan)return;
+ const itemLines=(plan?.items||[]).map(x=>x.title+(x.time?'|'+x.time:'')).join('\n');
+ openModal(plan?'Настроить план':'Новый чек-лист',`
+  <form onsubmit="saveChecklistPlan(event,'${plan?safe(plan.id):''}')">
+   <label class="form-field"><span>Для кого этот план</span><select name="petId"><option value="all" ${!plan||plan.petId==='all'?'selected':''}>Все питомцы</option>${pets.map(p=>'<option value="'+safe(p.id)+'" '+(String(plan?.petId)===String(p.id)?'selected':'')+'>'+safe(p.name)+'</option>').join('')}</select></label>
+   <label class="form-field"><span>Название плана</span><input id="checklistPlanTitle" name="title" required maxlength="45" value="${safe(plan?.title||'Ежедневный уход')}" placeholder="Например, Мой ежедневный план"></label>
+   <label class="form-field"><span>Готовый шаблон</span><select onchange="applyChecklistTemplate(this.value)"><option value="">Выбрать шаблон…</option>${checklistTemplateOptions()}</select><small class="checklist-template-note">Шаблон заполнит список ниже. После этого можно изменить любые пункты и время.</small></label>
+   <label class="form-field"><span>Задачи — по одной на строку</span><textarea id="checklistPlanItems" name="items" rows="7" required placeholder="Утреннее кормление|08:00&#10;Поменять воду|09:00&#10;Вечернее кормление|19:00">${safe(itemLines)}</textarea><small class="checklist-template-note">Время необязательно. Формат: название задачи | время. Например: Утреннее кормление | 08:00.</small></label>
+   <button class="primary" type="submit">${plan?'Сохранить план':'Создать чек-лист'}</button>
+  </form>`);
+}
+function saveChecklistPlan(event,id){
+ event.preventDefault();
+ const d=new FormData(event.target),title=String(d.get('title')||'').trim();
+ const items=String(d.get('items')||'').split('\n').map(line=>line.trim()).filter(Boolean).map((line,index)=>{
+  const parts=line.split('|'),name=(parts.shift()||'').trim(),time=(parts.join('|')||'').trim();
+  const old=id?checklistPlans.find(p=>String(p.id)===String(id))?.items?.[index]:null;
+  return {id:old?.id||uid(),title:name.slice(0,90),time:/^([01]\d|2[0-3]):[0-5]\d$/.test(time)?time:''};
+ }).filter(x=>x.title);
+ if(!title||!items.length){alert('Добавь хотя бы один пункт чек-листа.');return}
+ const petId=d.get('petId')||'all';
+ if(id){
+  const plan=checklistPlans.find(p=>String(p.id)===String(id));
+  if(plan){plan.title=title;plan.petId=petId;plan.items=items;}
+ }else checklistPlans.push({id:uid(),title,petId,items,createdAt:today()});
+ persist();closeModal();renderChecklist();
+}
+function checklistCompletionKey(plan,item,petId,date){
+ return [date,plan.id,item.id,petId].join('::');
+}
+function toggleChecklistItem(planId,itemId,petId){
+ const plan=checklistPlans.find(p=>String(p.id)===String(planId)),item=plan?.items?.find(x=>String(x.id)===String(itemId));
+ if(!plan||!item)return;
+ const key=checklistCompletionKey(plan,item,petId,today());
+ if(checklistCompletions[key])delete checklistCompletions[key];else checklistCompletions[key]={date:today(),planId,itemId,petId,completedAt:new Date().toISOString()};
+ persist();renderChecklist();
+}
+function deleteChecklistPlan(id){
+ const plan=checklistPlans.find(p=>String(p.id)===String(id));if(!plan)return;
+ if(!confirm('Удалить план «'+plan.title+'»? История выполненных пунктов за прошлые дни останется сохранённой.'))return;
+ checklistPlans=checklistPlans.filter(p=>String(p.id)!==String(id));
+ persist();renderChecklist();
+}
+function renderChecklist(){
+ const select=$('checklistPetFilter');if(!select)return;
+ const previous=select.value||'all';
+ select.innerHTML='<option value="all">Все питомцы</option>'+pets.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name)+'</option>').join('');
+ select.value=[...select.options].some(o=>o.value===previous)?previous:'all';
+ const chosen=select.value,content=$('checklistContent');
+ if(!pets.length){content.innerHTML='<div class="checklist-empty"><div style="font-size:28px">🐾</div><strong>Сначала добавь питомца</strong><p>После этого можно будет настроить его ежедневный план.</p><button class="primary" onclick="navigate(\'pets\')">Добавить питомца</button></div>';return}
+ const visiblePets=chosen==='all'?pets:pets.filter(p=>String(p.id)===chosen);
+ let total=0,done=0;
+ const cards=visiblePets.map(p=>{
+  const plans=checklistPlans.filter(plan=>plan.petId==='all'||String(plan.petId)===String(p.id));
+  const rows=plans.map(plan=>{
+   const items=plan.items.map(item=>{
+    const checked=!!checklistCompletions[checklistCompletionKey(plan,item,p.id,today())];
+    total++;if(checked)done++;
+    return '<button type="button" class="checklist-item '+(checked?'done':'')+'" aria-pressed="'+checked+'" onclick="toggleChecklistItem(\''+safe(plan.id)+'\',\''+safe(item.id)+'\',\''+safe(p.id)+'\')"><span class="checklist-check">'+(checked?'✓':'')+'</span><span class="checklist-item-title">'+safe(item.title)+'</span>'+(item.time?'<span class="checklist-item-time">'+safe(item.time)+'</span>':'')+'</button>';
+   }).join('');
+   return '<div class="checklist-plan"><div class="checklist-plan-head"><strong>'+safe(plan.title)+'</strong><span class="checklist-plan-actions"><button type="button" onclick="openChecklistPlanForm(\''+safe(plan.id)+'\')" aria-label="Изменить план">Изменить</button><button type="button" onclick="deleteChecklistPlan(\''+safe(plan.id)+'\')" aria-label="Удалить план">Удалить</button></span></div>'+items+'</div>';
+  }).join('');
+  const count=plans.reduce((n,plan)=>n+plan.items.length,0);
+  const completed=plans.reduce((n,plan)=>n+plan.items.filter(item=>checklistCompletions[checklistCompletionKey(plan,item,p.id,today())]).length,0);
+  const percent=count?Math.round(completed/count*100):0;
+  return '<section class="checklist-day"><div class="checklist-pet-head"><strong>🐾 '+safe(p.name)+'</strong><span class="checklist-progress">'+completed+' из '+count+' выполнено</span></div><div class="checklist-progress-track"><div class="checklist-progress-fill" style="width:'+percent+'%"></div></div>'+(rows||'<div class="checklist-empty"><strong>План ещё не создан</strong><p>Добавь собственные задачи или начни с готового шаблона.</p><button class="secondary" onclick="openChecklistPlanForm()">Создать план</button></div>')+'</section>';
+ }).join('');
+ content.innerHTML=cards+(total?'<p style="text-align:center;color:var(--muted);font-size:11px;margin:4px 0 16px">Отметки сохраняются отдельно для каждого питомца и каждого дня.</p>':'');
+}
 function showCareTab(tab){
  careTab=tab;
  $('calendarView').style.display=tab==='calendar'?'block':'none';
+ $('checklistView').style.display=tab==='checklist'?'block':'none';
  $('historyView').style.display=tab==='history'?'block':'none';
  $('calendarTab').classList.toggle('active',tab==='calendar');
+ $('checklistTab').classList.toggle('active',tab==='checklist');
  $('historyTab').classList.toggle('active',tab==='history');
- if(tab==='history')renderHistory();else renderCare();
+ if(tab==='history')renderHistory();else if(tab==='checklist')renderChecklist();else renderCare();
 }
  function fillPetFilters(){
  ['petFilter','historyPetFilter'].forEach(id=>{
@@ -3300,7 +3428,7 @@ function checkCareNotifications(){
    Сейчас активен только локальный гостевой адаптер. Серверный адаптер
    можно будет подключить отдельно, не меняя формат данных приложения. */
 const ClawMobileData=(()=>{
- const SCHEMA_VERSION=3;
+ const SCHEMA_VERSION=4;
  function getStatus(){
   return {...ClawMobileStorage.getStatus(),schemaVersion:SCHEMA_VERSION};
  }
@@ -3308,7 +3436,7 @@ const ClawMobileData=(()=>{
   return {
    app:'Claw Mobile',schemaVersion:SCHEMA_VERSION,exportedAt:new Date().toISOString(),
    storage:{mode:'guest'},
-   data:{pets,tasks,expenses,history,feeding},
+   data:{pets,tasks,expenses,history,feeding,checklistPlans,checklistCompletions},
    preferences:{
     monthlyExpenseBudget,
     theme:ClawMobileStorage.getText('clawTheme')||'light',
@@ -3332,13 +3460,15 @@ const ClawMobileData=(()=>{
   if(!Array.isArray(merged.pets)||!Array.isArray(merged.tasks)||!Array.isArray(merged.expenses))throw Error('В файле не найдены основные данные');
   if(merged.history!==undefined&&!Array.isArray(merged.history))throw Error('Повреждена история');
   if(merged.feeding!==undefined&&(!merged.feeding||typeof merged.feeding!=='object'||Array.isArray(merged.feeding)))throw Error('Повреждены данные кормления');
+  if(merged.checklistPlans!==undefined&&!Array.isArray(merged.checklistPlans))throw Error('Повреждены планы чек-листов');
+  if(merged.checklistCompletions!==undefined&&(!merged.checklistCompletions||typeof merged.checklistCompletions!=='object'||Array.isArray(merged.checklistCompletions)))throw Error('Повреждены отметки чек-листов');
   if(merged.guideFavorites!==undefined&&!Array.isArray(merged.guideFavorites))throw Error('Повреждено избранное');
   if(merged.monthlyExpenseBudget!==undefined&&(!Number.isFinite(Number(merged.monthlyExpenseBudget))||Number(merged.monthlyExpenseBudget)<0))throw Error('Некорректный бюджет');
   if(merged.theme!==undefined&&!['light','dark'].includes(merged.theme))throw Error('Некорректная тема');
   if(merged.palette!==undefined&&!Object.prototype.hasOwnProperty.call(paletteNames,merged.palette))throw Error('Неизвестная цветовая палитра');
   return {
    schemaVersion:SCHEMA_VERSION,
-   data:{pets:merged.pets,tasks:merged.tasks,expenses:merged.expenses,history:Array.isArray(merged.history)?merged.history:[],feeding:merged.feeding&&typeof merged.feeding==='object'?merged.feeding:{}},
+   data:{pets:merged.pets,tasks:merged.tasks,expenses:merged.expenses,history:Array.isArray(merged.history)?merged.history:[],feeding:merged.feeding&&typeof merged.feeding==='object'?merged.feeding:{},checklistPlans:Array.isArray(merged.checklistPlans)?merged.checklistPlans:[],checklistCompletions:merged.checklistCompletions&&typeof merged.checklistCompletions==='object'?merged.checklistCompletions:{}},
    preferences:merged
   };
  }
@@ -3359,7 +3489,7 @@ function importData(event){
   try{
    const normalized=ClawMobileData.normalizeSnapshot(JSON.parse(reader.result));
    const d=normalized.data,p=normalized.preferences;
-   pets=d.pets;tasks=d.tasks;expenses=d.expenses;history=d.history;feeding=d.feeding;
+   pets=d.pets;tasks=d.tasks;expenses=d.expenses;history=d.history;feeding=d.feeding;checklistPlans=d.checklistPlans;checklistCompletions=d.checklistCompletions;
    if(Array.isArray(p.guideFavorites))save('clawGuideFavorites',p.guideFavorites);
    if(Object.prototype.hasOwnProperty.call(p,'monthlyExpenseBudget')){
     monthlyExpenseBudget=Math.max(0,Number(p.monthlyExpenseBudget));
@@ -4394,7 +4524,7 @@ function openGlobalSearchSection(page){closeModal();navigate(page)}
 
 /* Общий запуск */
 function render(){
- renderPets();renderCare();renderHistory();renderExpenses();renderGuide();renderHomeDashboard();renderHomeEditorial();
+ renderPets();renderCare();renderChecklist();renderHistory();renderExpenses();renderGuide();renderHomeDashboard();renderHomeEditorial();
  if($('profilePage')?.classList.contains('active'))renderProfile();
 }
 normalizePetMeasurements();
