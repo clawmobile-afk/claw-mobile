@@ -77,6 +77,7 @@ button{cursor:pointer}
 }
 .pet-card:active{transform:scale(.985)}
 .pet-photo{height:190px;background:var(--card2);position:relative;overflow:hidden}
+.pet-default-art{width:100%;height:100%;background-image:url('assets/claw-pet-defaults.webp?v=20261212');background-size:300% 200%;background-repeat:no-repeat}
 .pet-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .pet-info{padding:15px 15px 16px}
 .pet-name-row{margin-bottom:11px}
@@ -2261,9 +2262,15 @@ function readImage(file){
  });
 }
   /* Питомцы */
+function defaultPetArt(species,profile=false){
+ const positions={cat:'0% 0%',dog:'50% 0%',rabbit:'100% 0%',hamster:'0% 100%',parrot:'50% 100%'};
+ const position=positions[species];
+ return position?`<div class="${profile?'pet-profile-placeholder ':''}pet-default-art" style="background-position:${position}"></div>`:`<div class="${profile?'pet-profile-placeholder empty':'empty'}">🐾</div>`;
+}
 function openPetForm(){
  openModal('Новый питомец',`
  <form onsubmit="addPet(event)">
+  <label class="form-field"><span>Вид питомца</span><select name="species"><option value="cat">Кошка</option><option value="dog">Собака</option><option value="rabbit">Кролик</option><option value="hamster">Хомяк</option><option value="parrot">Попугай</option></select></label>
   <label class="form-field"><span>Фотография питомца</span><input id="petPhotoInput" type="file" accept="image/*" onchange="previewPhoto(event)"><img id="photoPreview" class="preview" alt="Предпросмотр"></label>
   <label class="form-field"><span>Имя</span><input name="name" required placeholder="Например, Муся"></label>
   <label class="form-field"><span>Возраст</span><input name="age" placeholder="Например, 3 года"></label>
@@ -2281,7 +2288,7 @@ async function addPet(event){
  event.preventDefault();const f=event.target,d=new FormData(f);let photo='';
  try{
   const file=$('petPhotoInput').files[0];if(file)photo=await compressImage(await readImage(file));
-  pets.push({id:uid(),name:d.get('name').trim(),age:d.get('age').trim(),weight:d.get('weight').trim(),photo,favorite:false});
+  pets.push({id:uid(),name:d.get('name').trim(),age:d.get('age').trim(),weight:d.get('weight').trim(),species:d.get('species')||'cat',photo,favorite:false});
   persist();closeModal();render();
  }catch(e){alert('Не удалось обработать фотографию. Попробуй другое фото.')}
 }
@@ -2289,7 +2296,7 @@ function renderPets(){
  const makeCards=list=>list.map(p=>`
  <article class="pet-card" onclick="openPet('${safe(p.id)}')">
   <div class="pet-photo">
-   ${p.photo?`<img src="${p.photo}" alt="${safe(p.name)}" style="object-position:${Number(p.photoPosition?.x??50)}% ${Number(p.photoPosition?.y??50)}%">`:'<div class="empty">🐾</div>'}
+   ${p.photo?`<img src="${p.photo}" alt="${safe(p.name)}" style="object-position:${Number(p.photoPosition?.x??50)}% ${Number(p.photoPosition?.y??50)}%">`:defaultPetArt(p.species)}
    <button class="favorite ${p.favorite?'active':''}" aria-label="Избранное" onclick="event.stopPropagation();toggleFavorite('${safe(p.id)}')">${p.favorite?'♥':'♡'}</button>
   </div>
   <div class="pet-info">
@@ -2321,7 +2328,7 @@ function renderPetProfile(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const photo=p.photo
   ? '<img style="object-position:'+Number(p.photoPosition?.x??50)+'% '+Number(p.photoPosition?.y??50)+'%" src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">'
-  : '<div class="pet-profile-placeholder">🐾</div>';
+  : defaultPetArt(p.species,true);
  const petTasks=tasks.filter(t=>String(t.petId)===String(id));
  const upcoming=petTasks.filter(t=>!t.done).length;
  const petHistory=history.filter(h=>String(h.petId)===String(id)).length;
@@ -2599,6 +2606,7 @@ function editPet(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  openModal('Редактировать питомца',`
   <form onsubmit="updatePet(event,'${safe(p.id)}')">
+   <label class="form-field"><span>Вид питомца</span><select name="species"><option value="cat" ${p.species==='cat'?'selected':''}>Кошка</option><option value="dog" ${p.species==='dog'?'selected':''}>Собака</option><option value="rabbit" ${p.species==='rabbit'?'selected':''}>Кролик</option><option value="hamster" ${p.species==='hamster'?'selected':''}>Хомяк</option><option value="parrot" ${p.species==='parrot'?'selected':''}>Попугай</option></select></label>
    <label class="form-field"><span>Имя</span><input name="name" required value="${safe(p.name)}"></label>
    <label class="form-field"><span>Возраст</span><input name="age" value="${safe(p.age||'')}" placeholder="Например, 3 года"></label>
    <label class="form-field"><span>Вес</span><input name="weight" value="${safe(p.weight||'')}" placeholder="Например, 4 кг"></label>
@@ -2608,7 +2616,7 @@ function editPet(id){
 function updatePet(event,id){
  event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const d=new FormData(event.target);
- p.name=d.get('name').trim();p.age=d.get('age').trim();p.weight=d.get('weight').trim();
+ p.name=d.get('name').trim();p.age=d.get('age').trim();p.weight=d.get('weight').trim();p.species=d.get('species')||p.species||'cat';
  persist();closeModal();render();renderPetProfile(id);
 }
 function editPetPhoto(id){
