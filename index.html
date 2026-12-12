@@ -1428,6 +1428,12 @@ input:disabled,select:disabled,textarea:disabled{
 #carePage .checklist-item-title{font-size:13px;font-weight:600;flex:1}
 #carePage .checklist-item-time{font-size:11px;color:var(--muted)}
 #carePage .checklist-empty{padding:25px 18px;text-align:center;border:1px dashed var(--border);border-radius:18px;color:var(--muted);background:var(--surface)}
+/* Softer checklist borders */
+#carePage .checklist-day{border-color:color-mix(in srgb,var(--border) 58%,var(--surface))}
+#carePage .checklist-plan{border-top-color:color-mix(in srgb,var(--border) 48%,var(--surface))}
+#carePage .checklist-item-row{border-bottom-color:color-mix(in srgb,var(--border) 42%,var(--surface))}
+#carePage .checklist-empty{border-color:color-mix(in srgb,var(--border) 62%,var(--surface))}
+
 #carePage .checklist-empty strong{display:block;color:var(--text);margin:7px 0}
 #carePage .checklist-template-note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:6px}
 #carePage .care-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
