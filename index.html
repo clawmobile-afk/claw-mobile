@@ -2502,6 +2502,7 @@ const ClawMobileData=(()=>{
  function normalizeSnapshot(raw){
   if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Некорректный файл');
   const version=Number(raw.schemaVersion||1);
+  if(!Number.isInteger(version)||version<1)throw Error('Некорректная версия файла');
   if(version>SCHEMA_VERSION)throw Error('Файл создан более новой версией приложения');
   const data=raw.data&&typeof raw.data==='object'&&!Array.isArray(raw.data)?raw.data:raw;
   const preferences=raw.preferences&&typeof raw.preferences==='object'?raw.preferences:{};
