@@ -1526,6 +1526,36 @@ input:disabled,select:disabled,textarea:disabled{
 .global-search-result-copy strong{display:block;font-size:13px;line-height:1.35}
 .global-search-result-copy small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.35}
 .global-search-empty{padding:22px 12px;text-align:center;color:var(--muted);background:var(--card);border-radius:14px;font-size:13px}
+/* Быстрые действия */
+.quick-add-fab{
+ position:fixed;z-index:30;right:max(18px,calc((100vw - 520px)/2 + 18px));
+ bottom:calc(88px + env(safe-area-inset-bottom));
+ width:58px;height:58px;border:0;border-radius:50%;
+ display:grid;place-items:center;background:var(--accent);color:#fff;
+ font-size:32px;font-weight:400;line-height:1;
+ box-shadow:0 7px 22px color-mix(in srgb,var(--accent) 32%,transparent),0 2px 6px #00000012;
+ transition:transform .2s,box-shadow .2s
+}
+.quick-add-fab:active{transform:scale(.92)}
+.quick-add-fab span{display:block;transform:translateY(-1px)}
+.quick-actions-list{display:grid;gap:9px}
+.quick-action-item{
+ width:100%;display:flex;align-items:center;gap:12px;padding:13px;
+ border:1px solid var(--border);border-radius:16px;background:var(--surface);
+ color:var(--text);text-align:left
+}
+.quick-action-item:active{background:var(--card)}
+.quick-action-icon{
+ width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;
+ border-radius:13px;background:var(--card);color:var(--accent);font-size:21px
+}
+.quick-action-copy{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.quick-action-copy strong{font-size:14px}
+.quick-action-copy small{font-size:11px;color:var(--muted)}
+.quick-action-arrow{font-size:21px;color:var(--accent)}
+.quick-actions-caption{margin:0 2px 13px;color:var(--muted);font-size:12px;line-height:1.45}
+@media(max-width:390px){.quick-add-fab{width:54px;height:54px;right:15px;bottom:calc(84px + env(safe-area-inset-bottom))}}
+
 
 
 
@@ -2117,6 +2147,8 @@ input:disabled,select:disabled,textarea:disabled{
   <div id="modalContent"></div>
  </div>
 </div>
+
+<button class="quick-add-fab" type="button" aria-label="Быстрое действие" aria-haspopup="dialog" onclick="openQuickActions()"><span>＋</span></button>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -4322,6 +4354,23 @@ function renderHomeEditorial(){
  if(premium)premium.style.display=guideArticles.some(article=>article.premium)?'flex':'none';
 }
 /* Глобальный поиск по уже существующим данным приложения */
+function openQuickActions(){
+ openModal('Быстрое действие',`
+  <p class="quick-actions-caption">Что хочешь добавить? Выбери действие — сразу откроется нужная форма.</p>
+  <div class="quick-actions-list">
+   <button type="button" class="quick-action-item" onclick="closeModal();openPetForm()"><span class="quick-action-icon">♡</span><span class="quick-action-copy"><strong>Добавить питомца</strong><small>Создать новый профиль</small></span><span class="quick-action-arrow">›</span></button>
+   <button type="button" class="quick-action-item" onclick="closeModal();openTaskForm()"><span class="quick-action-icon">▣</span><span class="quick-action-copy"><strong>Напоминание</strong><small>Запланировать заботу</small></span><span class="quick-action-arrow">›</span></button>
+   <button type="button" class="quick-action-item" onclick="quickAddWeight()"><span class="quick-action-icon">⌁</span><span class="quick-action-copy"><strong>Записать вес</strong><small>Добавить измерение питомца</small></span><span class="quick-action-arrow">›</span></button>
+   <button type="button" class="quick-action-item" onclick="closeModal();openExpenseForm()"><span class="quick-action-icon">₽</span><span class="quick-action-copy"><strong>Добавить расход</strong><small>Записать покупку или оплату</small></span><span class="quick-action-arrow">›</span></button>
+  </div>`);
+}
+function quickAddWeight(){
+ if(!pets.length){closeModal();alert('Сначала добавь питомца.');openPetForm();return}
+ if(pets.length===1){closeModal();openPetWeightEditor(pets[0].id);return}
+ openModal('Для кого записать вес',`
+  <p class="quick-actions-caption">Выбери питомца, для которого нужно сохранить новое измерение.</p>
+  <div class="quick-actions-list">${pets.map(p=>`<button type="button" class="quick-action-item" onclick="openPetWeightEditor('${safe(p.id)}')"><span class="quick-action-icon">♡</span><span class="quick-action-copy"><strong>${safe(p.name)}</strong><small>${safe(p.species||'Питомец')}</small></span><span class="quick-action-arrow">›</span></button>`).join('')}</div>`);
+}
 function openGlobalSearch(){
  openModal('Поиск по Claw Mobile','<p class="global-search-hint">Найди статью, питомца, запись ухода или расход по названию и описанию.</p><input class="global-search-input" id="globalSearchInput" type="search" placeholder="Например, питание, прививка или корм…" autocomplete="off" oninput="renderGlobalSearch(this.value)"><div class="global-search-results" id="globalSearchResults"><div class="global-search-empty">Начни вводить запрос — покажу подходящие результаты.</div></div>');
 }
