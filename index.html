@@ -1204,6 +1204,75 @@ input:disabled,select:disabled,textarea:disabled{
  .page:not(#homePage) *{scroll-behavior:auto!important;transition:none!important}
 }
 
+
+/* Приветственное знакомство */
+.welcome-overlay{
+ position:fixed;inset:0;z-index:100;background:#29232b88;
+ display:none;align-items:center;justify-content:center;
+ padding:20px;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)
+}
+.welcome-overlay.open{display:flex;animation:welcomeFade .28s ease both}
+.welcome-card{
+ width:min(440px,100%);max-height:calc(100vh - 40px);overflow:auto;
+ background:var(--surface);color:var(--text);border:1px solid var(--border);
+ border-radius:28px;box-shadow:0 24px 80px #21151b35;
+ padding:22px
+}
+.welcome-art{
+ min-height:145px;border-radius:21px;position:relative;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 50% 45%,#fffaf5 0 17%,transparent 18%),
+ linear-gradient(135deg,#f3e3e3,#ead9d5 52%,#e6d9e8)
+}
+.welcome-art:before,.welcome-art:after{
+ content:"";position:absolute;border-radius:50%;background:#fff9; 
+}
+.welcome-art:before{width:125px;height:125px;left:-32px;bottom:-62px}
+.welcome-art:after{width:105px;height:105px;right:-24px;top:-43px}
+.welcome-paw{
+ width:68px;height:68px;color:#b98286;position:relative;z-index:1;
+ filter:drop-shadow(0 5px 9px #8f626322)
+}
+.welcome-spark{position:absolute;color:#b98286;font-size:19px;z-index:1}
+.welcome-spark.one{top:23px;left:25%}.welcome-spark.two{right:23%;bottom:20px;font-size:14px}
+.welcome-copy{text-align:center;padding:20px 4px 5px}
+.welcome-copy h2{font-size:25px;line-height:1.2;letter-spacing:-.7px;margin:0 0 10px}
+.welcome-copy p{font-size:13px;line-height:1.65;color:var(--muted);margin:0 auto;max-width:340px}
+.welcome-features{display:grid;gap:9px;margin:17px 0}
+.welcome-feature{
+ display:flex;align-items:center;gap:11px;padding:10px 12px;
+ border:1px solid var(--border);border-radius:14px;background:var(--bg);
+ font-size:12px;line-height:1.4
+}
+.welcome-feature-icon{
+ width:30px;height:30px;flex-shrink:0;border-radius:10px;
+ display:flex;align-items:center;justify-content:center;
+ background:var(--card);color:var(--accent);font-size:15px
+}
+.welcome-prompt{
+ border-radius:16px;background:var(--card);padding:14px;
+ text-align:center;margin:15px 0 12px
+}
+.welcome-prompt strong{display:block;font-size:14px;margin-bottom:4px}
+.welcome-prompt span{font-size:12px;color:var(--muted);line-height:1.45}
+.welcome-actions{display:grid;gap:8px}
+.welcome-actions .primary{width:100%;padding:14px}
+.welcome-skip{
+ border:0;background:transparent;color:var(--muted);
+ padding:10px;font-size:12px
+}
+@keyframes welcomeFade{from{opacity:0}to{opacity:1}}
+@media(max-width:390px){
+ .welcome-overlay{padding:12px}
+ .welcome-card{padding:16px;border-radius:23px;max-height:calc(100vh - 24px)}
+ .welcome-art{min-height:120px}
+ .welcome-copy{padding-top:16px}
+ .welcome-copy h2{font-size:22px}
+ .welcome-features{gap:7px;margin:13px 0}
+ .welcome-feature{padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){.welcome-overlay.open{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1470,6 +1539,39 @@ input:disabled,select:disabled,textarea:disabled{
  <button class="nav-item" data-page="settings" onclick="navigate('settings')"><span class="nav-icon" data-icon="settings"></span>Настройки</button>
 </nav>
 
+<div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+ <div class="welcome-card">
+  <div class="welcome-art" aria-hidden="true">
+   <span class="welcome-spark one">✦</span>
+   <span class="welcome-spark two">✧</span>
+   <svg class="welcome-paw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="12" cy="15.5" rx="5.2" ry="4.1"/>
+    <ellipse cx="5.8" cy="9" rx="2" ry="2.7"/>
+    <ellipse cx="10" cy="5.8" rx="2" ry="2.7"/>
+    <ellipse cx="15" cy="5.8" rx="2" ry="2.7"/>
+    <ellipse cx="18.2" cy="9" rx="2" ry="2.7"/>
+   </svg>
+  </div>
+  <div class="welcome-copy">
+   <h2 id="welcomeTitle">Добро пожаловать в Claw Mobile!</h2>
+   <p>Всё необходимое для заботы о питомце — в одном уютном пространстве.</p>
+  </div>
+  <div class="welcome-features">
+   <div class="welcome-feature"><span class="welcome-feature-icon">♡</span><span>Храните информацию о своих питомцах в личных профилях.</span></div>
+   <div class="welcome-feature"><span class="welcome-feature-icon">◷</span><span>Следите за уходом и важными событиями.</span></div>
+   <div class="welcome-feature"><span class="welcome-feature-icon">＋</span><span>Учитывайте расходы и находите полезные советы.</span></div>
+  </div>
+  <div class="welcome-prompt">
+   <strong>Начните с малого — добавьте своего питомца</strong>
+   <span>Для него появится личная страничка с важной информацией.</span>
+  </div>
+  <div class="welcome-actions">
+   <button class="primary" type="button" onclick="welcomeAddPet()">Добавить питомца</button>
+   <button class="welcome-skip" type="button" onclick="dismissWelcome()">Пока просто посмотреть</button>
+  </div>
+ </div>
+</div>
+
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
  <div class="modal-box">
   <div class="modal-head"><h2 id="modalTitle">Добавить</h2><button class="close" onclick="closeModal()">×</button></div>
@@ -1542,6 +1644,18 @@ function navigate(page){
  render();
  revealPageIcons(page);
  window.scrollTo({top:0,behavior:'smooth'});
+}
+function dismissWelcome(){
+ localStorage.setItem('clawWelcomeSeen','1');
+ $('welcomeOverlay').classList.remove('open');
+}
+function welcomeAddPet(){
+ dismissWelcome();
+ openPetForm();
+}
+function showWelcome(){
+ if(localStorage.getItem('clawWelcomeSeen')==='1')return;
+ $('welcomeOverlay').classList.add('open');
 }
 function closeModal(){$('modal').classList.remove('open')}
 function openModal(title,html){
@@ -3043,6 +3157,7 @@ renderThemeSettings();
 renderPaletteSettings();
 renderNotificationSettings();
 applyHeroPhoto();
+showWelcome();
 checkCareNotifications();
 setInterval(checkCareNotifications,30000);
 document.addEventListener("visibilitychange",checkCareNotifications);
