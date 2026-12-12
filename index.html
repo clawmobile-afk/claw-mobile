@@ -897,6 +897,14 @@ input:disabled,select:disabled,textarea:disabled{
 .pet-profile-actions{display:grid;gap:8px;margin-top:8px}
 .pet-delete-action{border:0;background:transparent;color:#b56d76;padding:10px;font-size:13px}
 @media(max-width:380px){.pet-photo{height:150px}.pet-info{padding:11px}.pet-info strong{font-size:16px}.pet-profile-photo,.pet-profile-placeholder{height:190px}}
+
+/* Мягкое последовательное появление иконок при смене раздела */
+@keyframes iconReveal{
+ from{opacity:0;transform:translateY(7px) scale(.92)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.icon-reveal{animation:iconReveal .42s cubic-bezier(.2,.7,.25,1) both;will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){.icon-reveal{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -1215,12 +1223,29 @@ function addDays(s,n){const d=dateObj(s);d.setDate(d.getDate()+n);return localDa
 function today(){return localDate(new Date())}
 function petName(id){return pets.find(p=>String(p.id)===String(id))?.name||'Питомец'}
 function persistAndRender(){persist();render()}
+function revealPageIcons(page){
+ const target=$(page+'Page');
+ if(!target)return;
+ const candidates=[...target.querySelectorAll('svg,.home-stat-icon,.guide-memo-icon,.guide-memo-art,.empty-care .illustration,.tip-icon,.event-icon,.nav-icon')];
+ const icons=candidates.filter(el=>!el.querySelector('svg'));
+ const activeNav=document.querySelector('.nav-item.active .nav-icon');
+ if(activeNav)icons.push(activeNav);
+ icons.forEach((icon,index)=>{
+  icon.classList.remove('icon-reveal');
+  icon.style.animationDelay='0ms';
+  void icon.offsetWidth;
+  icon.style.animationDelay=Math.min(index*42,380)+'ms';
+  icon.classList.add('icon-reveal');
+ });
+}
 function navigate(page){
  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  const target=$(page+'Page');if(!target)return;
  target.classList.add('active');
  document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
- render();window.scrollTo({top:0,behavior:'smooth'});
+ render();
+ revealPageIcons(page);
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 function closeModal(){$('modal').classList.remove('open')}
 function openModal(title,html){
