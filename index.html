@@ -2273,7 +2273,7 @@ function defaultPetArt(species,profile=false){
 function openPetForm(){
  openModal('Новый питомец',`
  <form onsubmit="addPet(event)">
-  <label class="form-field"><span>Вид питомца</span><select name="species"><option value="cat">Кошка</option><option value="dog">Собака</option><option value="rodent">Грызун</option><option value="fish">Рыбка</option><option value="bird">Птица</option></select></label>
+  <label class="form-field"><span>Вид питомца</span><select name="species"><option value="cat">Кошка</option><option value="dog">Собака</option><option value="rodent">Грызун</option><option value="fish">Рыбка</option><option value="bird">Птица</option><option value="reptile">Рептилия</option></select></label>
   <label class="form-field"><span>Фотография питомца</span><input id="petPhotoInput" type="file" accept="image/*" onchange="previewPhoto(event)"><img id="photoPreview" class="preview" alt="Предпросмотр"></label>
   <label class="form-field"><span>Имя</span><input name="name" required placeholder="Например, Муся"></label>
   <label class="form-field"><span>Возраст</span><input name="age" placeholder="Например, 3 года"></label>
@@ -2609,7 +2609,7 @@ function editPet(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  openModal('Редактировать питомца',`
   <form onsubmit="updatePet(event,'${safe(p.id)}')">
-   <label class="form-field"><span>Вид питомца</span><select name="species"><option value="cat" ${p.species==='cat'?'selected':''}>Кошка</option><option value="dog" ${p.species==='dog'?'selected':''}>Собака</option><option value="rodent" ${p.species==='rodent'||p.species==='rabbit'?'selected':''}>Грызун</option><option value="fish" ${p.species==='fish'||p.species==='hamster'?'selected':''}>Рыбка</option><option value="bird" ${p.species==='bird'||p.species==='parrot'?'selected':''}>Птица</option></select></label>
+   <label class="form-field"><span>Вид питомца</span><select name="species"><option value="cat" ${p.species==='cat'?'selected':''}>Кошка</option><option value="dog" ${p.species==='dog'?'selected':''}>Собака</option><option value="rodent" ${p.species==='rodent'||p.species==='rabbit'?'selected':''}>Грызун</option><option value="fish" ${p.species==='fish'||p.species==='hamster'?'selected':''}>Рыбка</option><option value="bird" ${p.species==='bird'||p.species==='parrot'?'selected':''}>Птица</option><option value="reptile" ${p.species==='reptile'?'selected':''}>Рептилия</option></select></label>
    <label class="form-field"><span>Имя</span><input name="name" required value="${safe(p.name)}"></label>
    <label class="form-field"><span>Возраст</span><input name="age" value="${safe(p.age||'')}" placeholder="Например, 3 года"></label>
    <label class="form-field"><span>Вес</span><input name="weight" value="${safe(p.weight||'')}" placeholder="Например, 4 кг"></label>
