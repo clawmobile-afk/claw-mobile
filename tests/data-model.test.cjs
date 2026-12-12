@@ -195,3 +195,39 @@ test('does not replace existing data when backup validation fails', () => {
   assert.ok(!calls.some(call => call[0] === 'persist'));
   assert.ok(calls.some(call => call[0] === 'alert' && call[1].includes('Не удалось восстановить')));
 });
+
+
+test('preserves photos, repeat rules and expenses not linked to a pet', () => {
+  const { api } = loadModule();
+  const backup = {
+    schemaVersion: 3,
+    data: {
+      pets: [{ id: 'photo-pet', name: 'Ириска', photo: 'data:image/png;base64,IMAGE_DATA' }],
+      tasks: [{ id: 'repeat-task', petId: '', repeatRule: { type: 'monthly', day: 15 } }],
+      expenses: [
+        { id: 'general-expense', petId: '', amount: 80 },
+        { id: 'pet-expense', petId: 'photo-pet', amount: 240 }
+      ],
+      history: [],
+      feeding: {}
+    },
+    preferences: {}
+  };
+  const original = JSON.parse(JSON.stringify(backup));
+  const result = api.normalizeSnapshot(backup);
+  assert.equal(result.data.pets[0].photo, 'data:image/png;base64,IMAGE_DATA');
+  assert.equal(result.data.tasks[0].petId, '');
+  assert.deepEqual(JSON.parse(JSON.stringify(result.data.tasks[0].repeatRule)), { type: 'monthly', day: 15 });
+  assert.equal(result.data.expenses[0].petId, '');
+  assert.equal(result.data.expenses[1].petId, 'photo-pet');
+  assert.deepEqual(backup, original, 'normalization must not mutate the source backup');
+});
+
+test('accepts an empty guest profile and produces an empty snapshot', () => {
+  const { api } = loadModule();
+  const snapshot = api.createSnapshot();
+  assert.deepEqual(JSON.parse(JSON.stringify(snapshot.data)), {
+    pets: [], tasks: [], expenses: [], history: [], feeding: {}
+  });
+  assert.equal(snapshot.storage.mode, 'guest');
+});
