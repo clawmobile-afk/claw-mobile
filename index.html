@@ -2424,7 +2424,20 @@ function openPetWeightPage(id){
  if(weights.length>=2){
   const values=weights.map(w=>Number(w.weight)).filter(Number.isFinite),min=Math.min(...values),max=Math.max(...values),range=Math.max(.2,max-min),low=min-range*.18,high=max+range*.18;
   const points=weights.map((w,i)=>({x:18+i*(264/Math.max(1,weights.length-1)),y:104-(Number(w.weight)-low)/(high-low)*78,v:Number(w.weight)}));
-  const path=points.map((pt,i)=>(i?'L':'M')+pt.x.toFixed(1)+' '+pt.y.toFixed(1)).join(' ');
+  const path=(()=>{
+   if(points.length===2)return 'M '+points[0].x.toFixed(1)+' '+points[0].y.toFixed(1)+' L '+points[1].x.toFixed(1)+' '+points[1].y.toFixed(1);
+   let d='M '+points[0].x.toFixed(1)+' '+points[0].y.toFixed(1);
+   for(let i=0;i<points.length-1;i++){
+    const a=points[i],b=points[i+1],prev=points[Math.max(0,i-1)],next=points[Math.min(points.length-1,i+2)];
+    const dx=b.x-a.x,span=Math.max(1,next.x-prev.x);
+    const slopeA=(b.y-a.y)/Math.max(1,dx),slopePrev=(b.y-prev.y)/Math.max(1,b.x-prev.x),slopeNext=(next.y-a.y)/span;
+    const m1=i===0?slopeA:(slopePrev+slopeA)/2,m2=i===points.length-2?slopeA:(slopeA+slopeNext)/2;
+    const lo=Math.min(a.y,b.y),hi=Math.max(a.y,b.y);
+    const c1=Math.max(lo,Math.min(hi,a.y+m1*dx/3)),c2=Math.max(lo,Math.min(hi,b.y-m2*dx/3));
+    d+=' C '+(a.x+dx/3).toFixed(1)+' '+c1.toFixed(1)+', '+(b.x-dx/3).toFixed(1)+' '+c2.toFixed(1)+', '+b.x.toFixed(1)+' '+b.y.toFixed(1);
+   }
+   return d;
+  })();
   const area=path+' L '+points[points.length-1].x.toFixed(1)+' 108 L '+points[0].x.toFixed(1)+' 108 Z';
   chart='<div class="pet-health-chart-wrap pet-weight-chart"><svg class="pet-health-chart" viewBox="0 0 300 128" role="img" aria-label="График изменения веса"><defs><linearGradient id="petWeightFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity=".22"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs><line x1="18" y1="104" x2="282" y2="104" class="pet-health-chart-axis"/><line x1="18" y1="65" x2="282" y2="65" class="pet-health-chart-grid"/><line x1="18" y1="26" x2="282" y2="26" class="pet-health-chart-grid"/><path d="'+area+'" class="pet-weight-chart-area"/><path d="'+path+'" class="pet-health-chart-line"/>'+points.map(pt=>'<circle cx="'+pt.x.toFixed(1)+'" cy="'+pt.y.toFixed(1)+'" r="4" class="pet-health-chart-point"><title>'+pt.v+' кг</title></circle>').join('')+'<text x="18" y="121" class="pet-health-chart-label">'+safe(weights[0].date||'')+'</text><text x="282" y="121" text-anchor="end" class="pet-health-chart-label">'+safe(weights[weights.length-1].date||'')+'</text></svg></div>';
  }else chart='<div class="pet-health-empty">'+(weights.length?'Для графика добавь ещё одно измерение веса.':'Добавь первое измерение — здесь начнёт отображаться динамика.')+'</div>';
