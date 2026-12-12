@@ -477,6 +477,43 @@ button{cursor:pointer}
 .guide-related-item span:first-child svg{width:16px;height:16px}
 .guide-reading-time svg{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
 
+/* Чистая минималистичная компоновка гида */
+#guidePage .page-title{margin-bottom:5px}
+#guidePage .guide-intro{border:0;padding:0;margin:0 0 17px;color:var(--muted);font-size:13px;line-height:1.5}
+#guidePage .guide-search{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--surface);border-color:var(--border);font-size:13px}
+#guidePage .guide-categories{gap:6px;padding:1px 0 10px}
+#guidePage .guide-category{padding:7px 11px;border-radius:9px;font-size:11px;background:transparent}
+#guidePage .guide-category.active{background:var(--card);border-color:var(--accent);color:var(--accent);font-weight:700}
+#guidePage .guide-filter-row{margin:2px 1px 8px;align-items:center}
+#guidePage .guide-filter-switch{display:flex;gap:5px}
+#guidePage .guide-filter{border:0;background:transparent;padding:7px 9px;border-radius:8px;font-size:12px}
+#guidePage .guide-filter.active{background:var(--card);color:var(--accent)}
+#guidePage .guide-count{font-size:11px}
+#guidePage .guide-list{display:block}
+#guidePage .guide-card{gap:10px;padding:13px 2px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent}
+#guidePage .guide-card:first-child{border-top:1px solid var(--border)}
+#guidePage .guide-cover{display:none}
+#guidePage .guide-card-main strong{font-size:13px;font-weight:700}
+#guidePage .guide-card-main p{font-size:11px;margin:3px 0 5px;line-height:1.45}
+#guidePage .guide-meta{font-size:10px;font-weight:600}
+#guidePage .guide-favorite{color:var(--muted)}
+#guidePage .guide-extras{display:grid;gap:8px;margin-top:22px}
+#guidePage .guide-accordion{border-bottom:1px solid var(--border)}
+#guidePage .guide-accordion:first-child{border-top:1px solid var(--border)}
+#guidePage .guide-accordion summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 2px;cursor:pointer;font-size:13px;font-weight:700}
+#guidePage .guide-accordion summary::-webkit-details-marker{display:none}
+#guidePage .guide-accordion summary:after{content:'＋';color:var(--muted);font-size:17px;font-weight:400}
+#guidePage .guide-accordion[open] summary:after{content:'−'}
+#guidePage .guide-accordion-note{margin-left:auto;color:var(--muted);font-size:10px;font-weight:500}
+#guidePage .guide-accordion-content{padding:0 0 14px}
+#guidePage .guide-accordion .guide-tools{margin:0;padding:0;border:0;background:transparent}
+#guidePage .guide-accordion .guide-memos{margin:0}
+#guidePage .guide-accordion .guide-memos-head{margin:0 0 9px}
+#guidePage .guide-accordion .guide-memos-head strong{display:none}
+#guidePage .guide-memo-card{background:var(--surface)}
+#guidePage .guide-check-item{font-size:12px}
+#guidePage .guide-empty{border-radius:10px;background:var(--card);font-size:12px}
+
 /* Цветовые палитры */
 body:not(.dark)[data-palette="lavender"]{--bg:#f7f5fb;--surface:#fdfcff;--card:#ebe7f5;--card2:#f2eff8;--text:#302b3b;--muted:#746d83;--accent:#8e83b8;--accent2:#c9c1e2;--border:#ded8eb;--shadow:0 5px 18px #463b650d;--important:#927fb9;--ordinary:#b5aacb}
 body:not(.dark)[data-palette="mint"]{--bg:#f3f8f5;--surface:#fbfefc;--card:#e5f0e9;--card2:#edf5f0;--text:#29352f;--muted:#6d7b73;--accent:#729d85;--accent2:#b8d5c3;--border:#d4e5da;--shadow:0 5px 18px #345d430d;--important:#6d9a7e;--ordinary:#a8c4b1}
@@ -1009,35 +1046,38 @@ input:disabled,select:disabled,textarea:disabled{
 
 <section class="page" id="guidePage">
  <h1 class="page-title">Гид</h1>
- <div class="guide-intro">
-  Полезные статьи, рекомендации и инструкции
-  для заботы о питомцах. Выбирай категорию, ищи нужную
-  информацию и сохраняй понравившиеся материалы в избранное.
- </div>
- <div class="guide-tools">
-  <div class="guide-tools-head"><strong>Чек-листы</strong><span id="guideChecklistProgress">0 из 5</span></div>
-  <div class="guide-check-tabs" id="guideChecklistTabs"></div>
-  <div class="guide-progress"><div class="guide-progress-fill" id="guideChecklistBar" style="width:0%"></div></div>
-  <div class="guide-check-list" id="guideChecklistItems"></div>
-  <button class="guide-check-reset" onclick="resetGuideChecklist()">Сбросить отметки</button>
- </div>
- <div class="guide-memos">
-  <div class="guide-memos-head">
-   <strong>Библиотека памяток</strong>
-   <button id="guideMemoFilter" onclick="toggleGuideMemoFavorites()">Только сохранённые</button>
-  </div>
-  <div class="guide-memo-grid" id="guideMemoGrid"></div>
- </div>
- <input class="guide-search" id="guideSearch"
-  placeholder="⌕ Поиск по статьям..."
-  oninput="renderGuide()">
+ <p class="guide-intro">Коротко и понятно о заботе и содержании питомцев.</p>
+ <input class="guide-search" id="guideSearch" placeholder="Поиск по статьям" oninput="renderGuide()">
  <div class="guide-categories" id="guideCategories"></div>
  <div class="guide-filter-row">
-  <button class="guide-filter active" id="guideAllFilter" onclick="showGuideAll()">Все статьи</button>
-  <button class="guide-filter" id="guideFavFilter" onclick="showGuideFavorites()">Избранное</button>
+  <div class="guide-filter-switch">
+   <button class="guide-filter active" id="guideAllFilter" onclick="showGuideAll()">Все статьи</button>
+   <button class="guide-filter" id="guideFavFilter" onclick="showGuideFavorites()">Избранное</button>
+  </div>
   <span class="guide-count" id="guideCount"></span>
  </div>
  <div class="guide-list" id="guideList"></div>
+ <div class="guide-extras">
+  <details class="guide-accordion">
+   <summary><span>Чек-листы</span><span class="guide-accordion-note" id="guideChecklistProgress">0 из 5</span></summary>
+   <div class="guide-accordion-content">
+    <div class="guide-check-tabs" id="guideChecklistTabs"></div>
+    <div class="guide-progress"><div class="guide-progress-fill" id="guideChecklistBar" style="width:0%"></div></div>
+    <div class="guide-check-list" id="guideChecklistItems"></div>
+    <button class="guide-check-reset" onclick="resetGuideChecklist()">Сбросить отметки</button>
+   </div>
+  </details>
+  <details class="guide-accordion">
+   <summary><span>Библиотека памяток</span><span class="guide-accordion-note">4 памятки</span></summary>
+   <div class="guide-accordion-content">
+    <div class="guide-memos-head">
+     <span></span>
+     <button id="guideMemoFilter" onclick="toggleGuideMemoFavorites()">Только сохранённые</button>
+    </div>
+    <div class="guide-memo-grid" id="guideMemoGrid"></div>
+   </div>
+  </details>
+ </div>
 </section>
 
 <section class="page" id="expensesPage">
