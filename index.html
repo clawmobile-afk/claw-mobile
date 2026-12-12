@@ -1386,6 +1386,28 @@ input:disabled,select:disabled,textarea:disabled{
 
 
 
+
+/* Навигация внутри Гида */
+#modal .modal-box{display:flex;flex-direction:column;overflow:hidden;padding:0}
+#modal .modal-head{position:sticky;top:0;z-index:5;flex:0 0 auto;padding:16px 20px 13px;background:var(--bg);border-bottom:1px solid var(--border)}
+#modal #modalContent{overflow-y:auto;padding:17px 20px 24px;-webkit-overflow-scrolling:touch}
+#modal .modal-head .close{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--card);font-size:25px;line-height:1}
+#guidePage.guide-category-open>.page-title,
+#guidePage.guide-category-open>.guide-intro,
+#guidePage.guide-category-open>.guide-search,
+#guidePage.guide-category-open>.guide-categories,
+#guidePage.guide-category-open>.guide-filter-row,
+#guidePage.guide-category-open>.guide-extras,
+#guidePage.guide-category-open>#guideList{display:none}
+#guidePage .guide-category-view{padding-top:2px}
+#guidePage .guide-category-view[hidden]{display:none}
+#guidePage .guide-subpage-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
+#guidePage .guide-back-button{border:0;background:var(--card);color:var(--text);border-radius:12px;padding:10px 13px;font-size:13px;font-weight:700}
+#guidePage .guide-subpage-title{font-size:25px;letter-spacing:-.6px;margin:0 0 5px}
+#guidePage .guide-subpage-description{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 18px}
+#guidePage .guide-category-articles{display:grid;gap:10px}
+#guidePage .guide-category-articles .guide-card{box-shadow:none}
+
 </style>
 </head>
 <body>
@@ -1519,6 +1541,15 @@ input:disabled,select:disabled,textarea:disabled{
   </details>
  </div>
  <div class="guide-list" id="guideList"></div>
+ <div class="guide-category-view" id="guideCategoryView" hidden>
+  <div class="guide-subpage-head">
+   <button class="guide-back-button" type="button" onclick="closeGuideCategory()">← Назад</button>
+   <span class="guide-count" id="guideCategoryCount"></span>
+  </div>
+  <h2 class="guide-subpage-title" id="guideCategoryTitle"></h2>
+  <p class="guide-subpage-description" id="guideCategoryDescription"></p>
+  <div class="guide-category-articles" id="guideCategoryArticles"></div>
+ </div>
 </section>
 
 <section class="page" id="expensesPage">
@@ -3344,9 +3375,38 @@ function resetGuideChecklist(){
  guideChecklistProgress[activeGuideChecklist]=[];
  save('clawGuideChecklistProgress',guideChecklistProgress);renderGuideChecklists();
 }
+let guideCategoryReturnScroll=0;
 function showGuideCategory(category){
  guideCategory=category;
- renderGuide();
+ guideFavoritesOnly=false;
+ guidePremiumOnly=false;
+ guideCategoryReturnScroll=window.scrollY;
+ const page=$('guidePage'),view=$('guideCategoryView');
+ if(!page||!view)return;
+ page.classList.add('guide-category-open');
+ view.hidden=false;
+ const items=guideArticles.filter(article=>article.category===category);
+ $('guideCategoryTitle').textContent=category;
+ $('guideCategoryDescription').textContent='Все материалы раздела «'+category+'» собраны здесь — выбери статью, чтобы открыть её полностью.';
+ $('guideCategoryCount').textContent=items.length+' '+(items.length===1?'статья':items.length<5?'статьи':'статей');
+ $('guideCategoryArticles').innerHTML=items.length?items.map(article=>`
+  <article class="guide-card" onclick="openGuideArticle(${article.id})">
+   <div class="guide-cover">${articleGuideIcon(article)}</div>
+   <div class="guide-card-main">
+    <strong>${safe(article.title)}</strong>
+    <p>${safe(article.description)}</p>
+    <span class="guide-meta">${article.premium?'✦ PREMIUM · ':''}${Math.max(1,Math.ceil(article.body.join(' ').trim().split(/\\s+/).filter(Boolean).length/180))} мин. чтения</span>
+   </div>
+   <span aria-hidden="true" style="color:var(--accent);font-size:22px">›</span>
+  </article>`).join(''):'<div class="guide-empty">В этом разделе пока нет статей.</div>';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeGuideCategory(){
+ const page=$('guidePage'),view=$('guideCategoryView');
+ if(!page||!view)return;
+ page.classList.remove('guide-category-open');
+ view.hidden=true;
+ window.scrollTo({top:guideCategoryReturnScroll,behavior:'smooth'});
 }
 function showGuideAll(){
  guideFavoritesOnly=false;
