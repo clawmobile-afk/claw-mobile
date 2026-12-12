@@ -1908,6 +1908,65 @@ input:disabled,select:disabled,textarea:disabled{
 .pet-health-allergy-field{padding:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));border-radius:15px;background:color-mix(in srgb,var(--accent2) 12%,var(--surface))}
 .pet-health-allergy-field span{color:var(--accent)!important;font-weight:750}
 
+
+/* Единая визуальная подсказка для интерактивных элементов */
+:root{
+ --interactive-line:color-mix(in srgb,var(--accent) 48%,var(--border));
+ --interactive-halo:color-mix(in srgb,var(--accent) 13%,transparent);
+ --interactive-halo-strong:color-mix(in srgb,var(--accent) 23%,transparent)
+}
+button:not(.logo-link):not(.nav-item):not(.text-link):not(.icon-btn):not(.icon-action){
+ border-color:var(--interactive-line);
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 22%,transparent),0 0 0 1px var(--interactive-halo);
+ transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease,transform .2s ease,filter .2s ease
+}
+select,.care-tools select{
+ border-color:var(--interactive-line);
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 18%,transparent),0 0 0 1px var(--interactive-halo);
+ transition:border-color .2s ease,box-shadow .2s ease,background .2s ease
+}
+.pet-card,.guide-tile,.pet-profile-tool,.event[onclick],.panel[onclick],[role="button"]{
+ border-color:var(--interactive-line);
+ box-shadow:var(--shadow),0 0 0 1px var(--interactive-halo),inset 0 1px 0 color-mix(in srgb,#fff 18%,transparent);
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease
+}
+button.active,button[aria-pressed="true"],button[aria-selected="true"],
+select:focus,.care-tools select:focus{
+ border-color:var(--accent)!important;
+ box-shadow:0 0 0 2px var(--interactive-halo-strong),0 0 15px var(--interactive-halo)!important
+}
+:where(button,select,.pet-card,.guide-tile,.pet-profile-tool,.event[onclick],.panel[onclick],[role="button"]):focus-visible{
+ outline:2px solid var(--accent);
+ outline-offset:3px;
+ box-shadow:0 0 0 4px var(--interactive-halo-strong),0 0 17px var(--interactive-halo)!important
+}
+@media(hover:hover){
+ button:not(.logo-link):not(.nav-item):not(.text-link):not(.icon-btn):not(.icon-action):hover,
+ select:hover{
+ border-color:var(--accent);
+ box-shadow:0 0 0 2px var(--interactive-halo),0 0 16px var(--interactive-halo)!important;
+ filter:brightness(1.035)
+ }
+ .pet-card:hover,.guide-tile:hover,.pet-profile-tool:hover,.event[onclick]:hover,.panel[onclick]:hover,[role="button"]:hover{
+ border-color:var(--accent);
+ box-shadow:var(--shadow),0 0 0 2px var(--interactive-halo),0 0 18px var(--interactive-halo)!important;
+ transform:translateY(-1px)
+ }
+}
+button:not(.logo-link):not(.nav-item):not(.text-link):not(.icon-btn):not(.icon-action):active,
+.pet-card:active,.guide-tile:active,.pet-profile-tool:active,.event[onclick]:active,.panel[onclick]:active{
+ box-shadow:0 0 0 2px var(--interactive-halo-strong),inset 0 1px 5px var(--interactive-halo)!important;
+ transform:scale(.985)
+}
+.dark{
+ --interactive-line:color-mix(in srgb,var(--accent) 57%,var(--border));
+ --interactive-halo:color-mix(in srgb,var(--accent) 19%,transparent);
+ --interactive-halo-strong:color-mix(in srgb,var(--accent) 30%,transparent)
+}
+@media(prefers-reduced-motion:reduce){
+ button,select,.pet-card,.guide-tile,.pet-profile-tool,.event[onclick],.panel[onclick],[role="button"]{transition:none!important}
+}
+
 </style>
 </head>
 <body>
