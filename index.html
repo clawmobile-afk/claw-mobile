@@ -1332,6 +1332,19 @@ input:disabled,select:disabled,textarea:disabled{
 .guide-source-link:active{opacity:.75}
 .guide-premium-modal{margin:10px 0 4px}
 
+/* Поиск по содержимому приложения */
+.global-search-input{width:100%;padding:14px 15px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);outline:none;margin:12px 0 10px}
+.global-search-hint{font-size:12px;color:var(--muted);margin:0 2px 10px;line-height:1.45}
+.global-search-results{display:grid;gap:8px}
+.global-search-result{width:100%;text-align:left;display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text)}
+.global-search-result:active{background:var(--card)}
+.global-search-result-icon{width:35px;height:35px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:var(--card);color:var(--accent);font-size:17px}
+.global-search-result-copy{min-width:0;flex:1}
+.global-search-result-copy strong{display:block;font-size:13px;line-height:1.35}
+.global-search-result-copy small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.35}
+.global-search-empty{padding:22px 12px;text-align:center;color:var(--muted);background:var(--card);border-radius:14px;font-size:13px}
+
+
 
 </style>
 </head>
@@ -1340,6 +1353,7 @@ input:disabled,select:disabled,textarea:disabled{
 <header class="header">
  <div class="logo-paw" data-icon="paw"></div>
  <div class="logo">Claw <span>Mobile</span></div>
+ <button class="icon-btn" onclick="openGlobalSearch()" aria-label="Поиск по приложению" title="Поиск"><span data-icon="search"></span></button>
  <button class="icon-btn" onclick="navigate('care')" aria-label="Уход"><span data-icon="care"></span></button>
  <button class="icon-btn" onclick="navigate('settings')" aria-label="Настройки"><span data-icon="settings"></span></button>
 </header>
@@ -1683,7 +1697,8 @@ const iconSVG={
  book:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.2 4 3 4.5v14c3.3-.5 6.5.2 9 2"/><path d="M12 6.5C14.5 4.7 17.8 4 21 4.5v14c-3.3-.5-6.5.2-9 2"/><path d="M12 6.5v14"/></svg>`,
  expenses:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="9" cy="6" rx="6" ry="2.8"/><path d="M3 6v4c0 1.5 2.7 2.8 6 2.8M3 10v4c0 1.5 2.7 2.8 6 2.8M3 14v4c0 1.5 2.7 2.8 6 2.8"/><ellipse cx="17" cy="15" rx="4" ry="2"/><path d="M13 15v4c0 1.1 1.8 2 4 2s4-.9 4-2v-4"/></svg>`,
  settings:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.5 2.6-1.4-.6a8 8 0 0 1-1.7 1l-.2 1.5h-3l-.2-1.5a8 8 0 0 1-1.7-1l-1.4.6-1.5-2.6 1.1-.9a7 7 0 0 1 0-2l-1.1-.9 1.5-2.6 1.4.6a8 8 0 0 1 1.7-1l.2-1.5h3l.2 1.5a8 8 0 0 1 1.7 1l1.4-.6 1.5 2.6-1.1.9a7 7 0 0 1-.1 2Z" transform="translate(-1 -1)"/></svg>`,
- heart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.4Z"/></svg>`
+ heart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.4Z"/></svg>`,
+ search:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>`
 };
 document.querySelectorAll('[data-icon]').forEach(el=>{if(iconSVG[el.dataset.icon])el.innerHTML=iconSVG[el.dataset.icon]});
 
@@ -3358,6 +3373,27 @@ function renderHomeEditorial(){
   </button>`).join(''):'<div class="guide-empty">Материалы скоро появятся.</div>';
  if(premium)premium.style.display=guideArticles.some(article=>article.premium)?'flex':'none';
 }
+/* Глобальный поиск по уже существующим данным приложения */
+function openGlobalSearch(){
+ openModal('Поиск по Claw Mobile','<p class="global-search-hint">Найди статью, питомца, запись ухода или расход по названию и описанию.</p><input class="global-search-input" id="globalSearchInput" type="search" placeholder="Например, питание, прививка или корм…" autocomplete="off" oninput="renderGlobalSearch(this.value)"><div class="global-search-results" id="globalSearchResults"><div class="global-search-empty">Начни вводить запрос — покажу подходящие результаты.</div></div>');
+}
+function renderGlobalSearch(value){
+ const target=$('globalSearchResults');if(!target)return;
+ const q=String(value||'').trim().toLocaleLowerCase('ru');
+ if(!q){target.innerHTML='<div class="global-search-empty">Начни вводить запрос — покажу подходящие результаты.</div>';return}
+ const results=[];
+ const add=(type,title,detail,icon,action)=>{if(results.length<15)results.push({type,title,detail,icon,action})};
+ guideArticles.forEach(a=>{const hay=[a.title,a.description,a.category,...(a.body||[])].join(' ').toLocaleLowerCase('ru');if(hay.includes(q))add('article',a.title,(a.premium?'Premium · ':'')+a.category,'▤','openGuideArticle('+Number(a.id)+')')});
+ pets.forEach(p=>{const hay=[p.name,p.age,p.weight].join(' ').toLocaleLowerCase('ru');if(hay.includes(q))add('pet',p.name,[p.age,p.weight].filter(Boolean).join(' · ')||'Профиль питомца','♡',"openPet('"+safe(p.id)+"')")});
+ tasks.forEach(t=>{const hay=[t.title,t.notes,t.category,t.type,petName(t.petId),t.date].join(' ').toLocaleLowerCase('ru');if(hay.includes(q))add('task',t.title,[petName(t.petId),t.date,t.time].filter(Boolean).join(' · ')||'Запись ухода','✓',"openGlobalSearchSection('care')")});
+ history.forEach(h=>{const hay=[h.title,h.detailCategory,h.category,h.notes,petName(h.petId),h.date].join(' ').toLocaleLowerCase('ru');if(hay.includes(q))add('history',h.title,[petName(h.petId),h.date,h.detailCategory||h.category].filter(Boolean).join(' · '),'↗',"openGlobalSearchSection('care')")});
+ expenses.forEach(e=>{const hay=[e.category,e.comment,e.amount,e.date,e.petId?petName(e.petId):'Общий расход'].join(' ').toLocaleLowerCase('ru');if(hay.includes(q))add('expense',e.category||'Расход',[e.amount?Number(e.amount).toLocaleString('ru-RU')+' ₽':'',e.date,e.petId?petName(e.petId):'Общий расход'].filter(Boolean).join(' · '),'₽',"openGlobalSearchSection('expenses')")});
+ if(!results.length){target.innerHTML='<div class="global-search-empty">Ничего не найдено. Попробуй другое слово или часть названия.</div>';return}
+ const labels={article:'Статья Гида',pet:'Питомец',task:'Уход',history:'История',expense:'Расход'};
+ target.innerHTML=results.map(r=>'<button type="button" class="global-search-result" onclick="'+r.action+';closeModal()"><span class="global-search-result-icon">'+r.icon+'</span><span class="global-search-result-copy"><strong>'+safe(r.title)+'</strong><small>'+labels[r.type]+' · '+safe(r.detail)+'</small></span><span aria-hidden="true" style="color:var(--accent)">›</span></button>').join('');
+}
+function openGlobalSearchSection(page){closeModal();navigate(page)}
+
 /* Общий запуск */
 function render(){
  renderPets();renderCare();renderHistory();renderExpenses();renderGuide();renderHomeDashboard();renderHomeEditorial();
