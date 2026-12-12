@@ -331,9 +331,42 @@ button{cursor:pointer}
  border-radius:16px;padding:13px;margin-bottom:9px
 }
 .time-chip{
- display:inline-flex;background:var(--surface);border:1px solid var(--border);
- padding:7px 10px;border-radius:10px;margin:4px 4px 0 0;font-size:13px
+ display:inline-flex;align-items:center;gap:7px;background:var(--surface);
+ border:1px solid var(--border);padding:9px 12px;border-radius:12px;
+ margin:5px 6px 0 0;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;
+ color:var(--text)
 }
+.feeding-card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(135deg,var(--card),var(--surface));
+ border:1px solid var(--border);border-radius:20px;padding:15px;
+ margin-bottom:11px;box-shadow:var(--shadow)
+}
+.feeding-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.feeding-pet{display:flex;align-items:center;gap:10px;min-width:0}
+.feeding-pet-mark{
+ width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;
+ border-radius:14px;background:var(--card2);color:var(--accent);font-size:20px
+}
+.feeding-pet-name{font-size:15px;font-weight:750;overflow-wrap:anywhere}
+.feeding-daily{font-size:11px;color:var(--muted);margin-top:3px}
+.feeding-times{display:flex;flex-wrap:wrap;gap:2px;margin-top:12px}
+.feeding-empty{font-size:13px;color:var(--muted);background:var(--surface);border-radius:13px;padding:12px;margin-top:12px}
+.feeding-edit-intro{font-size:13px;line-height:1.5;color:var(--muted);margin:2px 0 16px}
+.feeding-edit-label{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 8px}
+.feeding-edit-list{display:grid;gap:8px;margin-bottom:16px}
+.feeding-edit-row{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px
+}
+.feeding-edit-time{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:750;font-variant-numeric:tabular-nums}
+.feeding-edit-clock{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:var(--card2);color:var(--accent);font-size:15px}
+.feeding-edit-remove{width:32px;height:32px;border:0;border-radius:10px;background:var(--card2);color:var(--muted);font-size:20px;line-height:1}
+.feeding-add-box{padding:13px;background:var(--card);border:1px solid var(--border);border-radius:16px;margin-top:8px}
+.feeding-add-box .form-field{margin:0 0 10px}
+.feeding-add-actions{display:grid;grid-template-columns:1fr;gap:8px}
+.feeding-add-actions input{width:100%;min-height:45px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);padding:10px 12px}
+.feeding-add-actions button{width:100%}
 
 /* Новый раздел «Гид» */
 .guide-intro{
@@ -2363,28 +2396,36 @@ function renderHistory(){
   <span class="event-tag done">Выполнено</span>
  </div>`).join(''):'<div class="empty-care"><div class="illustration">📖</div><b>История пока пуста</b><p>Здесь будут храниться важные завершённые события.</p></div>';
 }
- /* Простое расписание кормления: только время, без журнала каждого кормления */
+ /* Расписание кормления: наглядные карточки и простая настройка времени */
 function renderFeeding(){
  $('feedingSchedules').innerHTML=pets.length?pets.map(p=>{
   const times=(feeding[p.id]||[]).slice().sort();
-  return `<div class="feeding-card">
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-    <strong>${safe(p.name)}</strong>
-    <button class="small-btn" onclick="manageFeeding('${safe(p.id)}')">Настроить</button>
+  return `<article class="feeding-card">
+   <div class="feeding-card-head">
+    <div class="feeding-pet">
+     <div class="feeding-pet-mark" aria-hidden="true">◷</div>
+     <div><div class="feeding-pet-name">${safe(p.name)}</div><div class="feeding-daily">Ежедневное расписание</div></div>
+    </div>
+    <button class="small-btn" onclick="manageFeeding('${safe(p.id)}')">${times.length?'Изменить':'Настроить'}</button>
    </div>
-   <div style="margin-top:6px;color:var(--muted);font-size:12px">Ежедневно</div>
-   ${times.length?times.map(t=>`<span class="time-chip">${safe(t)}</span>`).join(''):'<div style="color:var(--muted);font-size:13px;margin-top:8px">Время кормления пока не задано.</div>'}
-  </div>`;
- }).join(''):'<div class="empty">Сначала добавь питомца.</div>';
+   ${times.length?`<div class="feeding-times">${times.map(t=>`<span class="time-chip">◷ ${safe(t)}</span>`).join('')}</div>`:'<div class="feeding-empty">Время кормления ещё не задано. Добавь часы, чтобы расписание всегда было под рукой.</div>'}
+  </article>`;
+ }).join(''):'<div class="empty-care"><div class="illustration">🐾</div><b>Пока нет питомцев</b><p>Добавь питомца, чтобы настроить для него расписание кормления.</p></div>';
 }
 function manageFeeding(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
- const times=feeding[id]||[];
- openModal('Кормление · '+p.name,`
-  <p style="color:var(--muted);font-size:13px">Ежедневное расписание. Добавляй удобное время — все часы будут находиться в одной карточке.</p>
-  <div id="feedingTimeList">${times.slice().sort().map(t=>`<div class="event"><div class="event-copy"><strong>${safe(t)}</strong></div><button class="icon-action" onclick="removeFeedingTime('${safe(id)}','${safe(t)}')">×</button></div>`).join('')||'<div class="empty">Время ещё не добавлено.</div>'}</div>
-  <label class="form-field"><span>Новое время</span><input type="time" id="newFeedingTime"></label>
-  <button class="primary" onclick="addFeedingTime('${safe(id)}')">＋ Добавить время</button>`);
+ const times=(feeding[id]||[]).slice().sort();
+ openModal('Расписание · '+p.name,`
+  <p class="feeding-edit-intro">Укажи время, когда питомец обычно ест. Расписание повторяется каждый день — его можно изменить в любой момент.</p>
+  <div class="feeding-edit-label">ВРЕМЯ КОРМЛЕНИЯ</div>
+  <div class="feeding-edit-list" id="feedingTimeList">${times.map(t=>`<div class="feeding-edit-row"><div class="feeding-edit-time"><span class="feeding-edit-clock" aria-hidden="true">◷</span>${safe(t)}</div><button class="feeding-edit-remove" aria-label="Удалить время ${safe(t)}" onclick="removeFeedingTime('${safe(id)}','${safe(t)}')">×</button></div>`).join('')||'<div class="feeding-empty">Пока нет добавленного времени. Начни с первого приёма пищи.</div>'}</div>
+  <div class="feeding-add-box">
+   <div class="feeding-edit-label">ДОБАВИТЬ ВРЕМЯ</div>
+   <div class="feeding-add-actions">
+    <input type="time" id="newFeedingTime" aria-label="Новое время кормления">
+    <button class="primary" onclick="addFeedingTime('${safe(id)}')">＋ Добавить в расписание</button>
+   </div>
+  </div>`);
 }
 function addFeedingTime(id){
  const time=$('newFeedingTime').value;if(!time){alert('Выбери время.');return}
