@@ -132,3 +132,66 @@ test('creates a guest snapshot with separated data and preferences', () => {
   assert.equal(snapshot.preferences.monthlyExpenseBudget, 3000);
   assert.equal(snapshot.preferences.profileName, 'Профиль');
 });
+
+
+function loadImportHandler(overrides = {}) {
+  const marker = 'function importData(event){';
+  const handlerStart = html.indexOf(marker);
+  const handlerEnd = html.indexOf('\n /* =====================================================', handlerStart);
+  assert.notEqual(handlerStart, -1, 'importData handler must exist in index.html');
+  assert.notEqual(handlerEnd, -1, 'importData handler boundary must exist in index.html');
+  const handlerSource = html.slice(handlerStart, handlerEnd);
+  const calls = [];
+  const state = {
+    pets: [{ id: 'existing' }],
+    tasks: [], expenses: [], history: [], feeding: {},
+    monthlyExpenseBudget: 0
+  };
+  const context = {
+    ...state,
+    ClawMobileData: { normalizeSnapshot: value => {
+      if (overrides.normalizeThrows) throw new Error('Некорректный файл');
+      return value;
+    }},
+    FileReader: class {
+      readAsText() { this.result = JSON.stringify(overrides.payload || valid); this.onload(); }
+    },
+    ClawMobileStorage: {
+      setText: (key, value) => calls.push(['setText', key, value]),
+      remove: key => calls.push(['remove', key])
+    },
+    save: (key, value) => calls.push(['save', key, value]),
+    persist: () => calls.push(['persist']),
+    applyHeroPhoto: () => calls.push(['applyHeroPhoto']),
+    render: () => calls.push(['render']),
+    renderProfile: () => calls.push(['renderProfile']),
+    renderThemeSettings: () => calls.push(['renderThemeSettings']),
+    renderPaletteSettings: () => calls.push(['renderPaletteSettings']),
+    alert: message => calls.push(['alert', message]),
+    paletteNames: { rose: 'Rose', lavender: 'Lavender' },
+    document: { body: { dataset: { palette: 'rose' }, classList: { toggle: (...args) => calls.push(['toggle', ...args]) } } },
+    ...overrides.globals
+  };
+  vm.runInNewContext(handlerSource, context);
+  return { context, calls };
+}
+
+test('imports a valid backup and restores every primary data collection', () => {
+  const { context, calls } = loadImportHandler();
+  context.importData({ target: { files: [{ name: 'backup.json' }] } });
+  assert.equal(context.pets[0].id, 'p1');
+  assert.equal(context.tasks[0].id, 't1');
+  assert.equal(context.expenses[0].id, 'e1');
+  assert.equal(context.history[0].id, 'h1');
+  assert.deepEqual(JSON.parse(JSON.stringify(context.feeding)), { p1: ['08:00', '19:00'] });
+  assert.ok(calls.some(call => call[0] === 'persist'));
+  assert.ok(calls.some(call => call[0] === 'alert' && call[1].includes('восстановлена')));
+});
+
+test('does not replace existing data when backup validation fails', () => {
+  const { context, calls } = loadImportHandler({ normalizeThrows: true });
+  context.importData({ target: { files: [{ name: 'broken.json' }] } });
+  assert.equal(context.pets[0].id, 'existing');
+  assert.ok(!calls.some(call => call[0] === 'persist'));
+  assert.ok(calls.some(call => call[0] === 'alert' && call[1].includes('Не удалось восстановить')));
+});
