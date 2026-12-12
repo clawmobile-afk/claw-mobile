@@ -170,10 +170,10 @@ button{cursor:pointer}
 .nav-item.active{color:var(--accent);font-weight:700}
 .page{display:none}
 .page.active{display:block}
-.page.page-enter-left{animation:pageEnterLeft .28s cubic-bezier(.22,.75,.25,1) both}
-.page.page-enter-right{animation:pageEnterRight .28s cubic-bezier(.22,.75,.25,1) both}
-@keyframes pageEnterLeft{from{opacity:.55;transform:translateX(26px)}to{opacity:1;transform:translateX(0)}}
-@keyframes pageEnterRight{from{opacity:.55;transform:translateX(-26px)}to{opacity:1;transform:translateX(0)}}
+.page.page-enter-left{animation:pageEnterLeft .44s cubic-bezier(.2,.72,.25,1) both;will-change:transform,opacity}
+.page.page-enter-right{animation:pageEnterRight .44s cubic-bezier(.2,.72,.25,1) both;will-change:transform,opacity}
+@keyframes pageEnterLeft{from{opacity:.62;transform:translate3d(14%,0,0) scale(.985);filter:blur(1.5px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes pageEnterRight{from{opacity:.62;transform:translate3d(-14%,0,0) scale(.985);filter:blur(1.5px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.page.page-enter-left,.page.page-enter-right{animation:none}}
 .page-title{font-size:26px;margin:10px 2px 20px}
 .panel{
