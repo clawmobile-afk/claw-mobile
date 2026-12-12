@@ -1804,16 +1804,14 @@ function renderPets(){
  <article class="pet-card" onclick="openPet('${safe(p.id)}')">
   <div class="pet-photo">
    ${p.photo?`<img src="${p.photo}" alt="${safe(p.name)}">`:'<div class="empty">🐾</div>'}
-   <span class="pet-photo-type">${safe(p.species||p.type||'Питомец')}</span>
    <button class="favorite ${p.favorite?'active':''}" aria-label="Избранное" onclick="event.stopPropagation();toggleFavorite('${safe(p.id)}')">${p.favorite?'♥':'♡'}</button>
   </div>
   <div class="pet-info">
    <div class="pet-name-row"><strong>${safe(p.name)}</strong><span class="pet-open">Открыть ›</span></div>
    <div class="pet-meta">
-    ${p.breed?`<span class="pet-chip">${safe(p.breed)}</span>`:''}
     ${p.age?`<span class="pet-chip">♡ ${safe(p.age)}</span>`:''}
     ${p.weight?`<span class="pet-chip">⚖ ${safe(p.weight)}</span>`:''}
-    ${!p.breed&&!p.age&&!p.weight?'<span class="pet-card-hint">Нажми, чтобы посмотреть профиль</span>':''}
+    ${!p.age&&!p.weight?'<span class="pet-card-hint">Нажми, чтобы посмотреть профиль</span>':''}
    </div>
   </div>
  </article>`).join('');
