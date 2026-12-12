@@ -3066,7 +3066,7 @@ function checklistTaskDescription(name){
 function openChecklistTaskEditor(petId,title){
  const pet=pets.find(p=>String(p.id)===String(petId));if(!pet)return;
  const html='<form onsubmit="saveChecklistTask(event,\''+safe(petId)+'\')"><label class="form-field"><span>Название задачи</span><input name="title" required maxlength="90" value="'+safe(title)+'" placeholder="Например, проверить воду"></label><p class="checklist-template-note">Добавь в план только те задачи, которые нужны именно твоему питомцу.</p><button class="primary" type="submit">Добавить в план</button></form>';
- openModal(title?'Настроить задачу':'Своя задача',html);
+ openModal(title?'Добавить задачу':'Своя задача',html);
 }
 function saveChecklistTask(event,petId){
  event.preventDefault();const d=new FormData(event.target),title=String(d.get('title')||'').trim();if(!title)return;
