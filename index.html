@@ -1520,7 +1520,6 @@ input:disabled,select:disabled,textarea:disabled{
    <div class="care-today-main"><div class="care-today-mark" aria-hidden="true">♡</div><div class="care-today-copy"><strong id="careTodayHeadline">Сегодня</strong><span id="careTodayDetail">Загрузка событий…</span></div></div>
    <div class="care-today-foot" id="careTodayNext"></div>
   </section>
-  <div class="stats-grid" id="careStats"></div>
   <div class="care-tools">
    <select id="petFilter" onchange="renderCare()"><option value="all">Все питомцы</option></select>
    <select id="priorityFilter" onchange="renderCare()">
@@ -2300,16 +2299,6 @@ function eventCard(t,date){
  </div>`;
 }
 function filteredTasks(){return tasks.filter(t=>taskMatchesFilters(t))}
-function renderStats(){
- const month=localDate(new Date()).slice(0,7);
- const done=history.filter(h=>(h.date||'').startsWith(month)).length;
- const pending=tasks.filter(t=>!t.done).length;
- const overdue=tasks.filter(t=>!t.done&&t.priority==='important'&&(t.date||'')<today()).length;
- $('careStats').innerHTML=`
- <div class="stat"><strong>${done}</strong><small>Выполнено за месяц</small></div>
- <div class="stat"><strong>${pending}</strong><small>Ожидает</small></div>
- <div class="stat"><strong>${overdue}</strong><small>Важные просрочены</small></div>`;
-}
 function renderCalendar(){
  const y=calendarDate.getFullYear(),m=calendarDate.getMonth();
  $('calendarMonth').textContent=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(calendarDate);
@@ -2368,7 +2357,7 @@ function renderTodayOverview(){
  $('careTodayNext').textContent=next?'Ближайшее: '+(next.time||'')+' · '+(next.title||next.category):'Открой календарь ниже, чтобы посмотреть план на день.';
 }
 function renderCare(){
- fillPetFilters();renderTodayOverview();renderStats();renderCalendar();renderSelectedDay();renderFeeding();
+ fillPetFilters();renderTodayOverview();renderCalendar();renderSelectedDay();renderFeeding();
 }
 function renderHistory(){
  fillPetFilters();
