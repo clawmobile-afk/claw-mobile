@@ -3395,7 +3395,7 @@ function showGuideCategory(category){
    <div class="guide-card-main">
     <strong>${safe(article.title)}</strong>
     <p>${safe(article.description)}</p>
-    <span class="guide-meta">${article.premium?'✦ PREMIUM · ':''}${Math.max(1,Math.ceil(article.body.join(' ').trim().split(/\\s+/).filter(Boolean).length/180))} мин. чтения</span>
+    <span class="guide-meta">${article.premium?'✦ PREMIUM · ':''}${Math.max(1,Math.ceil(article.body.join(' ').trim().split(/\s+/).filter(Boolean).length/180))} мин. чтения</span>
    </div>
    <span aria-hidden="true" style="color:var(--accent);font-size:22px">›</span>
   </article>`).join(''):'<div class="guide-empty">В этом разделе пока нет статей.</div>';
