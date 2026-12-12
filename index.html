@@ -2909,8 +2909,7 @@ function checklistSpeciesKey(species){
 function checklistTemplateOptions(petId='all'){
  const selected=petId==='all'?pets:pets.filter(p=>String(p.id)===String(petId));
  const species=[...new Set(selected.map(p=>checklistSpeciesKey(p.species)))];
- const keys=species.length===1?[species[0]]:species.length===0?['basic']:['basic'];
- if(!keys.includes('basic')&&species.length===1)keys.push('basic');
+ const keys=species.length===1?[species[0]]:['basic'];
  return keys.map(key=>'<option value="'+key+'">'+safe(checklistTemplates[key].label)+'</option>').join('');
 }
 function updateChecklistTemplateOptions(petId){
