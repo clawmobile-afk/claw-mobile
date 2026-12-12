@@ -1647,6 +1647,23 @@ input:disabled,select:disabled,textarea:disabled{
 .pet-profile-note-head strong{font-size:14px}
 .pet-profile-note p{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .pet-profile-note-empty{font-style:italic}
+.pet-health-current{display:flex;flex-direction:column;gap:4px;padding:14px 15px;margin-bottom:15px;border:1px solid var(--border);border-radius:16px;background:var(--card2)}
+.pet-health-current span,.pet-health-current small{font-size:11px;color:var(--muted)}
+.pet-health-current strong{font-size:21px;letter-spacing:-.4px}
+.pet-health-history{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.pet-health-history-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.pet-health-history-head strong{font-size:15px}
+.pet-health-history-head span{font-size:11px;color:var(--muted)}
+.pet-health-weight-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.pet-health-weight-form .form-field{margin:0;min-width:0}
+.pet-health-weight-form .secondary{grid-column:1/-1;width:100%}
+.pet-health-weight-list{display:grid;gap:7px;margin-top:12px}
+.pet-health-weight-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}
+.pet-health-weight-row>div{display:flex;flex-direction:column;gap:3px}
+.pet-health-weight-row strong{font-size:13px}
+.pet-health-weight-row small{font-size:11px;color:var(--muted)}
+.pet-health-empty{padding:14px;border:1px dashed var(--border);border-radius:13px;color:var(--muted);font-size:12px;line-height:1.5;text-align:center;background:var(--card2)}
+
 .pet-profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
 .pet-profile-actions button{min-width:0}
 @media(max-width:370px){.pet-profile-cover{height:190px}.pet-profile-hero-copy{padding:14px}.pet-profile-title-row h2{font-size:22px}.pet-profile-tool{padding:12px}}
@@ -2255,7 +2272,7 @@ function renderPetProfile(id){
   <div class="pet-profile-tools">
    <button class="pet-profile-tool" onclick="openPetHealth('${safe(id)}')">
     <span class="pet-profile-tool-icon">♡</span><strong>Здоровье</strong>
-    <small>Вес, самочувствие и важные особенности</small>
+    <small>Заболевания, аллергии, питание и история веса</small>
    </button>
    <button class="pet-profile-tool" onclick="openPetCare('${safe(id)}')">
     <span class="pet-profile-tool-icon">⌁</span><strong>Уход</strong>
@@ -2280,10 +2297,49 @@ function renderPetProfile(id){
 }
 function openPetHealth(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ const h=p.health||{},weights=Array.isArray(p.weightHistory)?p.weightHistory:[];
+ const weightRows=weights.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(w=>`
+  <div class="pet-health-weight-row"><div><strong>${safe(w.weight)} кг</strong><small>${safe(w.date||'Дата не указана')}</small></div><button class="icon-action" type="button" onclick="deletePetWeight('${safe(id)}','${safe(w.id)}')" aria-label="Удалить запись веса">⌫</button></div>`).join('');
  openModal('Здоровье · '+p.name,`
-  <div class="pet-profile-details"><div><span>Текущий вес</span><strong>${safe(p.weight||'Не указан')}</strong></div><div><span>Возраст</span><strong>${safe(p.age||'Не указан')}</strong></div></div>
-  <p class="photo-editor-note">Здесь будут собираться важные сведения о здоровье, аллергиях и особенностях питания.</p>
-  <button class="primary" onclick="editPet('${safe(id)}')">Обновить данные питомца</button>`);
+  <div class="pet-health-current"><span>Текущий вес</span><strong>${safe(p.weight||'Пока не указан')}</strong><small>Обновляется при добавлении нового измерения</small></div>
+  <form onsubmit="savePetHealth(event,'${safe(id)}')">
+   <label class="form-field"><span>Заболевания и диагнозы</span><textarea name="conditions" rows="2" placeholder="Например, хронические заболевания или перенесённые диагнозы">${safe(h.conditions||'')}</textarea></label>
+   <label class="form-field"><span>Аллергии и непереносимости</span><textarea name="allergies" rows="2" placeholder="Если нет — оставь поле пустым">${safe(h.allergies||'')}</textarea></label>
+   <label class="form-field"><span>Особенности питания</span><textarea name="diet" rows="2" placeholder="Диета, ограничения, особенности рациона">${safe(h.diet||'')}</textarea></label>
+   <label class="form-field"><span>Ветеринарные записи и назначения</span><textarea name="vetNotes" rows="3" placeholder="Осмотры, рекомендации врача, назначения">${safe(h.vetNotes||'')}</textarea></label>
+   <label class="form-field"><span>Медицинские заметки</span><textarea name="notes" rows="2" placeholder="Важные наблюдения о самочувствии">${safe(h.notes||'')}</textarea></label>
+   <button class="primary" type="submit">Сохранить сведения</button>
+  </form>
+  <div class="pet-health-history">
+   <div class="pet-health-history-head"><strong>История веса</strong><span>${weights.length} ${weights.length===1?'запись':weights.length>=2&&weights.length<=4?'записи':'записей'}</span></div>
+   <form class="pet-health-weight-form" onsubmit="addPetWeight(event,'${safe(id)}')">
+    <label class="form-field"><span>Вес, кг</span><input name="weight" type="number" min="0.01" step="0.01" required placeholder="Например, 4.5"></label>
+    <label class="form-field"><span>Дата</span><input name="date" type="date" required value="${today()}"></label>
+    <button class="secondary" type="submit">＋ Добавить измерение</button>
+   </form>
+   <div class="pet-health-weight-list">${weightRows||'<div class="pet-health-empty">Измерения веса появятся здесь. Добавляй новые записи, чтобы отслеживать динамику.</div>'}</div>
+  </div>`);
+}
+function savePetHealth(event,id){
+ event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ const d=new FormData(event.target);
+ p.health={conditions:d.get('conditions').trim(),allergies:d.get('allergies').trim(),diet:d.get('diet').trim(),vetNotes:d.get('vetNotes').trim(),notes:d.get('notes').trim()};
+ persist();openPetHealth(id);
+}
+function addPetWeight(event,id){
+ event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ const d=new FormData(event.target),weight=Number(d.get('weight')),date=String(d.get('date')||today());
+ if(!Number.isFinite(weight)||weight<=0)return;
+ if(!Array.isArray(p.weightHistory))p.weightHistory=[];
+ p.weightHistory.push({id:'w'+Date.now(),weight:String(weight),date});
+ p.weight=String(weight)+' кг';
+ persist();renderPetProfile(id);openPetHealth(id);
+}
+function deletePetWeight(id,weightId){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p||!Array.isArray(p.weightHistory))return;
+ if(!confirm('Удалить это измерение веса?'))return;
+ p.weightHistory=p.weightHistory.filter(w=>String(w.id)!==String(weightId));
+ persist();renderPetProfile(id);openPetHealth(id);
 }
 function openPetCare(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
