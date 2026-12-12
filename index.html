@@ -1757,6 +1757,8 @@ const ClawMobileStorage=(()=>{
    try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
   },
   write(key,value){localStorage.setItem(key,JSON.stringify(value));return true},
+  getText(key,fallback=''){try{return localStorage.getItem(key)??fallback}catch{return fallback}},
+  setText(key,value){localStorage.setItem(key,String(value));return true},
   remove(key){localStorage.removeItem(key);return true}
  });
  const account=Object.freeze({
@@ -1774,6 +1776,8 @@ const ClawMobileStorage=(()=>{
   getStatus,guest,account,
   read:(key,fallback)=>active.read(key,fallback),
   write:(key,value)=>active.write(key,value),
+  getText:(key,fallback='')=>active.getText(key,fallback),
+  setText:(key,value)=>active.setText(key,value),
   remove:key=>active.remove(key)
  });
 })();
@@ -1783,7 +1787,7 @@ const save=(key,value)=>ClawMobileStorage.write(key,value);
 let pets=read('clawPets');
 let tasks=read('clawTasks');
 let expenses=read('clawExpenses');
-let monthlyExpenseBudget=Math.max(0,Number(localStorage.getItem('clawMonthlyExpenseBudget'))||0);
+let monthlyExpenseBudget=Math.max(0,Number(ClawMobileStorage.getText('clawMonthlyExpenseBudget'))||0);
 let history=read('clawHistory');
 let feeding=read('clawFeeding',{});
 let careTab='calendar';
@@ -1820,7 +1824,7 @@ function revealPageIcons(page){
  });
 }
 function renderProfile(){
- const name=localStorage.getItem('clawProfileName')||'';
+ const name=ClawMobileStorage.getText('clawProfileName')||'';
  const input=$('profileNameInput'),greeting=$('profileGreeting');
  if(input&&input.value!==name)input.value=name;
  if(greeting)greeting.textContent=name||'Мой профиль';
@@ -1832,7 +1836,7 @@ function renderProfile(){
 function saveProfileName(){
  const input=$('profileNameInput');if(!input)return;
  const name=input.value.trim().slice(0,40);
- if(name)localStorage.setItem('clawProfileName',name);else localStorage.removeItem('clawProfileName');
+ if(name)ClawMobileStorage.setText('clawProfileName',name);else ClawMobileStorage.remove('clawProfileName');
  renderProfile();
 }
 function navigate(page){
@@ -1846,7 +1850,7 @@ function navigate(page){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 function dismissWelcome(){
- localStorage.setItem('clawWelcomeSeen','1');
+ ClawMobileStorage.setText('clawWelcomeSeen','1');
  $('welcomeOverlay').classList.remove('open');
 }
 function welcomeAddPet(){
@@ -1854,7 +1858,7 @@ function welcomeAddPet(){
  openPetForm();
 }
 function showWelcome(){
- if(localStorage.getItem('clawWelcomeSeen')==='1')return;
+ if(ClawMobileStorage.getText('clawWelcomeSeen')==='1')return;
  $('welcomeOverlay').classList.add('open');
 }
 function openWelcomePreview(){
@@ -1975,7 +1979,7 @@ function deletePet(id){
  persist();closeModal();render();
 }
 function applyHeroPhoto(){
- const photo=localStorage.getItem('clawHeroPhoto'),img=$('heroImage');
+ const photo=ClawMobileStorage.getText('clawHeroPhoto'),img=$('heroImage');
  img.src=photo||'https://clawmobile-afk.github.io/claw-mobile/IMG_8239.jpeg';
  img.style.display='block';
 }
@@ -1983,9 +1987,9 @@ async function saveHeroPhoto(){
  const file=$('heroPhotoInput').files[0];if(!file){alert('Сначала выбери фотографию.');return}
  if(!file.type.startsWith('image/')){alert('Выбери изображение.');return}
  if(file.size>12*1024*1024){alert('Фото должно быть меньше 12 МБ.');return}
- try{localStorage.setItem('clawHeroPhoto',await compressImage(await readImage(file)));applyHeroPhoto();alert('Фото баннера установлено!')}catch(e){alert('Не удалось сохранить фото.')}
+ try{ClawMobileStorage.setText('clawHeroPhoto',await compressImage(await readImage(file)));applyHeroPhoto();alert('Фото баннера установлено!')}catch(e){alert('Не удалось сохранить фото.')}
 }
-function removeHeroPhoto(){localStorage.removeItem('clawHeroPhoto');applyHeroPhoto()}
+function removeHeroPhoto(){ClawMobileStorage.remove('clawHeroPhoto');applyHeroPhoto()}
 
 /* Категории событий — SVG вместо эмодзи */
 const categoryGroups=[
@@ -2356,8 +2360,8 @@ function saveMonthlyBudget(){
  const input=$('expenseBudgetInput');
  const value=Math.max(0,Math.floor(Number(input.value)||0));
  monthlyExpenseBudget=value;
- if(value>0)localStorage.setItem('clawMonthlyExpenseBudget',String(value));
- else localStorage.removeItem('clawMonthlyExpenseBudget');
+ if(value>0)ClawMobileStorage.setText('clawMonthlyExpenseBudget',String(value));
+ else ClawMobileStorage.remove('clawMonthlyExpenseBudget');
  renderExpenses();
 }
 function renderExpenses(){
@@ -2437,7 +2441,7 @@ function renderExpenses(){
 function setTheme(theme){
  const dark=theme==='dark';
  document.body.classList.toggle('dark',dark);
- localStorage.setItem('clawTheme',dark?'dark':'light');
+ ClawMobileStorage.setText('clawTheme',dark?'dark':'light');
  renderThemeSettings();
 }
 function renderThemeSettings(){
@@ -2451,7 +2455,7 @@ const paletteNames={rose:'Пудровая палитра',lavender:'Лаван�
 function setPalette(palette){
  if(!Object.prototype.hasOwnProperty.call(paletteNames,palette))return;
  document.body.dataset.palette=palette;
- localStorage.setItem('clawPalette',palette);
+ ClawMobileStorage.setText('clawPalette',palette);
  renderPaletteSettings();
 }
 function renderPaletteSettings(){
@@ -2496,13 +2500,13 @@ function checkCareNotifications(){
   const reminderTime=t.time||'09:00';
   if(reminderTime>clock)return;
   const key='clawNotified_'+String(t.id)+'_'+date;
-  if(localStorage.getItem(key))return;
+  if(ClawMobileStorage.getText(key))return;
   try{
    new Notification('Claw Mobile · Напоминание',{
     body:petName(t.petId)+': '+(t.title||t.category),
     tag:key
    });
-   localStorage.setItem(key,'1');
+   ClawMobileStorage.setText(key,'1');
   }catch(e){}
  });
 }
@@ -2521,12 +2525,12 @@ const ClawMobileData=(()=>{
    data:{pets,tasks,expenses,history,feeding},
    preferences:{
     monthlyExpenseBudget,
-    theme:localStorage.getItem('clawTheme')||'light',
+    theme:ClawMobileStorage.getText('clawTheme')||'light',
     palette:document.body.dataset.palette||'rose',
-    heroPhoto:localStorage.getItem('clawHeroPhoto')||'',
+    heroPhoto:ClawMobileStorage.getText('clawHeroPhoto')||'',
     guideFavorites:read('clawGuideFavorites',[]),
-    profileName:localStorage.getItem('clawProfileName')||'',
-    welcomeSeen:localStorage.getItem('clawWelcomeSeen')==='1'
+    profileName:ClawMobileStorage.getText('clawProfileName')||'',
+    welcomeSeen:ClawMobileStorage.getText('clawWelcomeSeen')==='1'
    }
   };
  }
@@ -2572,21 +2576,21 @@ function importData(event){
    if(Array.isArray(p.guideFavorites))save('clawGuideFavorites',p.guideFavorites);
    if(Object.prototype.hasOwnProperty.call(p,'monthlyExpenseBudget')){
     monthlyExpenseBudget=Math.max(0,Number(p.monthlyExpenseBudget));
-    if(monthlyExpenseBudget>0)localStorage.setItem('clawMonthlyExpenseBudget',String(monthlyExpenseBudget));
-    else localStorage.removeItem('clawMonthlyExpenseBudget');
+    if(monthlyExpenseBudget>0)ClawMobileStorage.setText('clawMonthlyExpenseBudget',String(monthlyExpenseBudget));
+    else ClawMobileStorage.remove('clawMonthlyExpenseBudget');
    }
    if(typeof p.profileName==='string'){
-    if(p.profileName.trim())localStorage.setItem('clawProfileName',p.profileName.trim().slice(0,40));
-    else localStorage.removeItem('clawProfileName');
+    if(p.profileName.trim())ClawMobileStorage.setText('clawProfileName',p.profileName.trim().slice(0,40));
+    else ClawMobileStorage.remove('clawProfileName');
    }
-   if(typeof p.welcomeSeen==='boolean')localStorage.setItem('clawWelcomeSeen',p.welcomeSeen?'1':'0');
+   if(typeof p.welcomeSeen==='boolean')ClawMobileStorage.setText('clawWelcomeSeen',p.welcomeSeen?'1':'0');
    persist();
-   if(p.theme==='dark'||p.theme==='light')localStorage.setItem('clawTheme',p.theme);
+   if(p.theme==='dark'||p.theme==='light')ClawMobileStorage.setText('clawTheme',p.theme);
    if(p.palette&&Object.prototype.hasOwnProperty.call(paletteNames,p.palette)){
-    localStorage.setItem('clawPalette',p.palette);document.body.dataset.palette=p.palette;
+    ClawMobileStorage.setText('clawPalette',p.palette);document.body.dataset.palette=p.palette;
    }
    if(typeof p.heroPhoto==='string'){
-    if(p.heroPhoto)localStorage.setItem('clawHeroPhoto',p.heroPhoto);else localStorage.removeItem('clawHeroPhoto');
+    if(p.heroPhoto)ClawMobileStorage.setText('clawHeroPhoto',p.heroPhoto);else ClawMobileStorage.remove('clawHeroPhoto');
    }
    document.body.classList.toggle('dark',p.theme==='dark');
    applyHeroPhoto();render();renderProfile();renderThemeSettings();renderPaletteSettings();
@@ -3553,8 +3557,8 @@ function render(){
  renderPets();renderCare();renderHistory();renderExpenses();renderGuide();renderHomeDashboard();renderHomeEditorial();
  if($('profilePage')?.classList.contains('active'))renderProfile();
 }
-if(localStorage.getItem('clawTheme')==='dark')document.body.classList.add('dark');
-const savedPalette=localStorage.getItem('clawPalette');
+if(ClawMobileStorage.getText('clawTheme')==='dark')document.body.classList.add('dark');
+const savedPalette=ClawMobileStorage.getText('clawPalette');
 document.body.dataset.palette=Object.prototype.hasOwnProperty.call(paletteNames,savedPalette)?savedPalette:'rose';
 render();
 renderThemeSettings();
