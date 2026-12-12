@@ -227,15 +227,26 @@ button{cursor:pointer}
 .weekday{text-align:center;color:var(--muted);font-size:11px;padding:5px 0}
 .calendar-day{
  border:0;background:transparent;color:var(--text);border-radius:11px;
- min-height:43px;padding:5px 1px;display:flex;flex-direction:column;
- align-items:center;justify-content:center;gap:4px;font-size:13px
+ min-height:55px;padding:5px 1px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:5px;font-size:13px
 }
 .calendar-day.muted{opacity:.3}
 .calendar-day.selected{background:var(--card);outline:1px solid var(--accent)}
 .calendar-day.today:not(.selected){border:1px solid var(--accent2)}
-.day-dots{height:5px;display:flex;gap:3px;align-items:center}
-.day-dot{width:5px;height:5px;border-radius:50%;background:var(--ordinary)}
-.day-dot.important{background:var(--important)}
+.day-event-icons{
+ min-height:17px;max-width:100%;display:flex;align-items:center;
+ justify-content:center;gap:3px;overflow:hidden
+}
+.day-event-icon{
+ width:17px;height:17px;display:flex;align-items:center;justify-content:center;
+ flex:0 0 17px;color:var(--accent);border-radius:5px;background:var(--card2)
+}
+.day-event-icon.important{color:var(--important);background:var(--card)}
+.day-event-icon svg{width:13px;height:13px;display:block}
+.day-event-more{
+ font-size:9px;line-height:15px;color:var(--muted);font-weight:750;
+ white-space:nowrap;padding:0 2px
+}
 .day-title{font-size:16px;font-weight:700;margin:17px 2px 11px}
 .care-day-summary{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
@@ -2273,9 +2284,12 @@ function renderCalendar(){
  for(let i=0;i<offset;i++)html+='<div></div>';
  for(let day=1;day<=days;day++){
   const date=localDate(new Date(y,m,day,12));
-  const items=filteredTasks().filter(t=>occursOn(t,date));
-  const dots=items.slice(0,3).map(t=>`<i class="day-dot ${t.priority==='important'?'important':''}"></i>`).join('');
-  html+=`<button class="calendar-day ${date===selectedDate?'selected':''} ${date===today()?'today':''}" onclick="selectCalendarDay('${date}')">${day}<span class="day-dots">${dots}</span></button>`;
+  const items=filteredTasks().filter(t=>occursOn(t,date)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const visible=items.slice(0,3);
+  const eventIcons=visible.map(t=>`<span class="day-event-icon ${t.priority==='important'?'important':''}" title="${safe(t.title||t.category)} · ${safe(t.category)}" aria-label="${safe(t.title||t.category)}"><span>${categoryIcon(t.category)}</span></span>`).join('');
+  const more=items.length>visible.length?`<span class="day-event-more">+${items.length-visible.length}</span>`:'';
+  const eventLabel=items.length?items.map(t=>t.title||t.category).join(', '):'Нет событий';
+  html+=`<button class="calendar-day ${date===selectedDate?'selected':''} ${date===today()?'today':''}" onclick="selectCalendarDay('${date}')" aria-label="${date}. ${safe(eventLabel)}" title="${safe(eventLabel)}">${day}<span class="day-event-icons">${eventIcons}${more}</span></button>`;
  }
  $('calendarGrid').innerHTML=html;
 }
