@@ -2324,6 +2324,8 @@ function renderPets(){
 function toggleFavorite(id){const p=pets.find(x=>String(x.id)===String(id));if(p){p.favorite=!p.favorite;persist();renderPets()}}
 function openPet(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ // Карточки на главной ведут в раздел «Питомцы», затем сразу открывают выбранный профиль.
+ if($('homePage')?.classList.contains('active'))navigate('pets');
  renderPetProfile(id);
 }
 function backToPets(){
