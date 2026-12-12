@@ -1635,8 +1635,19 @@ input:disabled,select:disabled,textarea:disabled{
 .pet-profile-screen{padding-bottom:26px;animation:innerPageArrive .28s ease both}
 .pet-profile-back{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;padding:7px 2px 14px}
 .pet-profile-hero{position:relative;overflow:hidden;border-radius:25px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
-.pet-profile-cover{height:clamp(210px,54vw,310px);background:var(--card2);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pet-profile-cover{height:clamp(180px,43vw,250px);background:var(--card2);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
 .pet-profile-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.pet-profile-photo-edit{position:absolute;right:12px;bottom:12px;border:1px solid #ffffff80;border-radius:999px;padding:8px 11px;background:#242124b8;color:#fff;font:600 11px inherit;backdrop-filter:blur(8px)}
+.pet-profile-reminder{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--border);border-radius:17px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);width:100%;text-align:left}
+.pet-profile-reminder-date{flex:0 0 43px;height:43px;border-radius:13px;background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--accent)}
+.pet-profile-reminder-date strong{font-size:17px;line-height:1.05}
+.pet-profile-reminder-date small{font-size:9px;text-transform:uppercase}
+.pet-profile-reminder-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.pet-profile-reminder-copy strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pet-profile-reminder-copy small{font-size:10px;color:var(--muted)}
+.pet-profile-reminder-arrow{color:var(--accent);font-size:19px}
+.pet-profile-reminder-empty{padding:13px 14px;border:1px dashed var(--border);border-radius:17px;color:var(--muted);font-size:11px;line-height:1.5;background:var(--card2)}
+.pet-profile-reminder-empty button{display:block;margin-top:7px;border:0;background:none;color:var(--accent);font:700 11px inherit;padding:0}
 .pet-profile-cover .pet-profile-placeholder{width:100%;height:100%;border-radius:0;font-size:58px}
 .pet-profile-hero-copy{padding:17px 17px 16px}
 .pet-profile-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -2380,64 +2391,72 @@ function backToPets(){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderPetProfile(id){
- const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
- const photo=p.photo
-  ? '<img style="object-position:'+Number(p.photoPosition?.x??50)+'% '+Number(p.photoPosition?.y??50)+'%" src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">'
-  : defaultPetArt(p.species,true);
- const petTasks=tasks.filter(t=>String(t.petId)===String(id));
- const upcoming=petTasks.filter(t=>!t.done).length;
- const petHistory=history.filter(h=>String(h.petId)===String(id)).length;
- const petExpenses=expenses.filter(e=>String(e.petId)===String(id));
- const spent=petExpenses.reduce((sum,e)=>sum+(Number(e.amount)||0),0);
- $('petsListView').style.display='none';
- const view=$('petProfileView');view.style.display='block';
- view.innerHTML=`
-  <button class="pet-profile-back" onclick="backToPets()">‹ <span>Все питомцы</span></button>
-  <section class="pet-profile-hero">
-   <div class="pet-profile-cover">${photo}</div>
-   <div class="pet-profile-hero-copy">
-    <div class="pet-profile-title-row">
-     <div style="min-width:0"><h2>${safe(p.name)}</h2><div class="pet-profile-subtitle">Мой любимый питомец ♡</div></div>
-     <button class="pet-profile-edit-icon" onclick="editPet('${safe(id)}')" aria-label="Редактировать данные" title="Редактировать">✎</button>
+  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+  const photo=p.photo
+   ? '<img style="object-position:'+Number(p.photoPosition?.x??50)+'% '+Number(p.photoPosition?.y??50)+'%" src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">'
+   : defaultPetArt(p.species,true);
+  const petTasks=tasks.filter(t=>String(t.petId)===String(id));
+  const upcoming=petTasks.filter(t=>!t.done).length;
+  const petHistory=history.filter(h=>String(h.petId)===String(id)).length;
+  const petExpenses=expenses.filter(e=>String(e.petId)===String(id));
+  const spent=petExpenses.reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+  const nextCare=[];
+  for(let offset=0;offset<90;offset++){
+   const day=addDays(today(),offset);
+   petTasks.filter(t=>occursOn(t,day)).forEach(t=>nextCare.push({task:t,date:day}));
+  }
+  nextCare.sort((a,b)=>a.date.localeCompare(b.date)||(a.task.time||'').localeCompare(b.task.time||''));
+  const next=nextCare[0];
+  const nextDateLabel=next?(next.date===today()?'Сегодня':next.date===addDays(today(),1)?'Завтра':new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long'}).format(dateObj(next.date))):'';
+  const nextCareMarkup=next
+   ? `<button class="pet-profile-reminder" onclick="openPetCare('${safe(id)}')">
+       <span class="pet-profile-reminder-date"><strong>${dateObj(next.date).getDate()}</strong><small>${safe(new Intl.DateTimeFormat('ru-RU',{month:'short'}).format(dateObj(next.date)).replace('.',''))}</small></span>
+       <span class="pet-profile-reminder-copy"><strong>${safe(next.task.title)}</strong><small>${safe(nextDateLabel)}${next.task.time?' · '+safe(next.task.time):''}</small></span>
+       <span class="pet-profile-reminder-arrow">›</span>
+      </button>`
+   : `<div class="pet-profile-reminder-empty">Пока нет запланированной заботы.<button onclick="openPetCare('${safe(id)}')">＋ Добавить напоминание</button></div>`;
+  $('petsListView').style.display='none';
+  const view=$('petProfileView');view.style.display='block';
+  view.innerHTML=`
+   <button class="pet-profile-back" onclick="backToPets()">‹ <span>Все питомцы</span></button>
+   <section class="pet-profile-hero">
+    <div class="pet-profile-cover">${photo}<button class="pet-profile-photo-edit" onclick="editPetPhoto('${safe(id)}')">▧ Фото</button></div>
+    <div class="pet-profile-hero-copy">
+     <div class="pet-profile-title-row">
+      <div style="min-width:0"><h2>${safe(p.name)}</h2><div class="pet-profile-subtitle">${safe(p.species||'Питомец')}</div></div>
+      <button class="pet-profile-edit-icon" onclick="editPet('${safe(id)}')" aria-label="Редактировать данные" title="Редактировать">✎</button>
+     </div>
+     <div class="pet-profile-stats">
+      <div class="pet-profile-stat"><span>Возраст</span><strong>${safe(p.age||'Не указан')}</strong></div>
+      <div class="pet-profile-stat"><span>Вес</span><strong>${p.weight?safe(p.weight)+' кг':'Не указан'}</strong></div>
+     </div>
     </div>
-    <div class="pet-profile-stats">
-     <div class="pet-profile-stat"><span>Возраст</span><strong>${safe(p.age||'Не указан')}</strong></div>
-     <div class="pet-profile-stat"><span>Вес</span><strong>${p.weight?safe(p.weight)+' кг':'Не указан'}</strong></div>
-    </div>
-    <div class="pet-profile-actions">
-     <button class="primary" onclick="editPet('${safe(id)}')">Изменить данные</button>
-     <button class="secondary" onclick="editPetPhoto('${safe(id)}')">Изменить фото</button>
-    </div>
+   </section>
+   <h3 class="pet-profile-section-title">Ближайшая забота</h3>
+   ${nextCareMarkup}
+   <h3 class="pet-profile-section-title">Забота о питомце</h3>
+   <div class="pet-profile-tools">
+    <button class="pet-profile-tool" onclick="openPetHealth('${safe(id)}')">
+     <span class="pet-profile-tool-icon">♡</span><strong>Здоровье</strong>
+     <small>Состояние, питание и вес</small>
+    </button>
+    <button class="pet-profile-tool" onclick="openPetCare('${safe(id)}')">
+     <span class="pet-profile-tool-icon">⌁</span><strong>Уход</strong>
+     <small>${petHistory} записей · ${upcoming} активных задач</small>
+    </button>
+    <button class="pet-profile-tool" onclick="openPetExpenses('${safe(id)}')">
+     <span class="pet-profile-tool-icon">₽</span><strong>Расходы</strong>
+     <small>${petExpenses.length} записей · ${spent.toLocaleString('ru-RU')} ₽</small>
+    </button>
    </div>
-  </section>
-  <h3 class="pet-profile-section-title">Забота о питомце</h3>
-  <div class="pet-profile-tools">
-   <button class="pet-profile-tool" onclick="openPetHealth('${safe(id)}')">
-    <span class="pet-profile-tool-icon">♡</span><strong>Здоровье</strong>
-    <small>Заболевания, аллергии, питание и история веса</small>
-   </button>
-   <button class="pet-profile-tool" onclick="openPetCare('${safe(id)}')">
-    <span class="pet-profile-tool-icon">⌁</span><strong>Уход</strong>
-    <small>${petHistory} записей в истории · ${upcoming} активных задач</small>
-   </button>
-   <button class="pet-profile-tool" onclick="openPetExpenses('${safe(id)}')">
-    <span class="pet-profile-tool-icon">₽</span><strong>Расходы</strong>
-    <small>${petExpenses.length} записей · ${spent.toLocaleString('ru-RU')} ₽</small>
-   </button>
-   <button class="pet-profile-tool" onclick="editPetPhoto('${safe(id)}')">
-    <span class="pet-profile-tool-icon">▧</span><strong>Фотография</strong>
-    <small>Обновить снимок и положение кадра</small>
-   </button>
-  </div>
-  <section class="pet-profile-note">
-   <div class="pet-profile-note-head"><strong>Заметки о питомце</strong><button class="text-link" onclick="editPetNotes('${safe(id)}')">Изменить</button></div>
-   <p class="${p.notes?'':'pet-profile-note-empty'}">${p.notes?safe(p.notes):'Здесь можно сохранить важные привычки и особенности.'}</p>
-  </section>
-  <button class="pet-delete-action" style="width:100%;margin-top:12px" onclick="deletePet('${safe(id)}')">Удалить питомца</button>
- `;
- window.scrollTo({top:0,behavior:'smooth'});
+   <section class="pet-profile-note">
+    <div class="pet-profile-note-head"><strong>Заметки о питомце</strong><button class="text-link" onclick="editPetNotes('${safe(id)}')">Изменить</button></div>
+    <p class="${p.notes?'':'pet-profile-note-empty'}">${p.notes?safe(p.notes):'Здесь можно сохранить важные привычки и особенности.'}</p>
+   </section>
+   <button class="pet-delete-action" style="width:100%;margin-top:12px" onclick="deletePet('${safe(id)}')">Удалить питомца</button>
+  `;
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-
 function openPetHealth(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const h=p.health||{},weights=Array.isArray(p.weightHistory)?p.weightHistory:[];
