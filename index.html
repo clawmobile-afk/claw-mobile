@@ -1536,6 +1536,16 @@ input:disabled,select:disabled,textarea:disabled{
    </div>
   </div>
  </div>
+ <div class="settings-group">
+  <div class="settings-group-title">Знакомство</div>
+  <div class="settings-card">
+   <div class="settings-row">
+    <div class="settings-row-icon">♡</div>
+    <div class="settings-row-copy"><strong>Приветствие Claw Mobile</strong><span>Посмотри короткое знакомство с приложением ещё раз.</span></div>
+   </div>
+   <button class="primary" type="button" onclick="openWelcomePreview()" style="width:100%;margin-top:12px">Посмотреть приветствие</button>
+  </div>
+ </div>
  <div class="settings-footer"><strong>Claw Mobile</strong><span>Пространство заботы о питомцах</span></div>
 </section>
 </main>
@@ -1666,6 +1676,9 @@ function welcomeAddPet(){
 }
 function showWelcome(){
  if(localStorage.getItem('clawWelcomeSeen')==='1')return;
+ $('welcomeOverlay').classList.add('open');
+}
+function openWelcomePreview(){
  $('welcomeOverlay').classList.add('open');
 }
 function closeModal(){$('modal').classList.remove('open')}
