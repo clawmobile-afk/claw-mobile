@@ -77,7 +77,7 @@ button{cursor:pointer}
 }
 .pet-card:active{transform:scale(.985)}
 .pet-photo{height:190px;background:var(--card2);position:relative;overflow:hidden}
-.pet-default-art{width:100%;height:100%;background-image:url('assets/claw-pet-defaults.webp?v=20261212');background-size:300% 200%;background-repeat:no-repeat}
+.pet-default-cat{width:100%;height:100%;object-fit:cover;object-position:center;display:block}\n.pet-default-art{width:100%;height:100%;background-image:url('assets/claw-pet-defaults.webp?v=20261212');background-size:300% 200%;background-repeat:no-repeat}
 .pet-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .pet-info{padding:15px 15px 16px}
 .pet-name-row{margin-bottom:11px}
@@ -2263,7 +2263,8 @@ function readImage(file){
 }
   /* Питомцы */
 function defaultPetArt(species,profile=false){
- const positions={cat:'0% 0%',dog:'50% 0%',rabbit:'100% 0%',hamster:'0% 100%',parrot:'50% 100%'};
+ if(species==='cat')return `<img class="${profile?'pet-profile-photo':'pet-default-cat'}" src="assets/claw-cat-default.png?v=20261212" alt="Кошка">`;
+ const positions={dog:'50% 0%',rabbit:'100% 0%',hamster:'0% 100%',parrot:'50% 100%'};
  const position=positions[species];
  return position?`<div class="${profile?'pet-profile-placeholder ':''}pet-default-art" style="background-position:${position}"></div>`:`<div class="${profile?'pet-profile-placeholder empty':'empty'}">🐾</div>`;
 }
