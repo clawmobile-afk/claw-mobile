@@ -1582,9 +1582,9 @@ input:disabled,select:disabled,textarea:disabled{
  text-overflow:ellipsis;white-space:nowrap
 }
 .pet-open{
- color:var(--muted);font-size:10px;font-weight:650;letter-spacing:.05px;
- white-space:nowrap;flex-shrink:0;line-height:1;
- padding:6px 8px;border-radius:999px;background:var(--card2)
+ color:var(--accent);font-size:19px;font-weight:500;flex:0 0 25px;
+ width:25px;height:25px;display:grid;place-items:center;
+ line-height:1;border-radius:50%;background:var(--card2)
 }
 .pet-meta{display:flex;flex-wrap:wrap;gap:6px}
 .pet-chip{
@@ -2160,7 +2160,7 @@ function renderPets(){
    <button class="favorite ${p.favorite?'active':''}" aria-label="Избранное" onclick="event.stopPropagation();toggleFavorite('${safe(p.id)}')">${p.favorite?'♥':'♡'}</button>
   </div>
   <div class="pet-info">
-   <div class="pet-name-row"><strong>${safe(p.name)}</strong><span class="pet-open">К профилю&nbsp;›</span></div>
+   <div class="pet-name-row"><strong>${safe(p.name)}</strong><span class="pet-open" aria-label="Открыть профиль" title="Открыть профиль">›</span></div>
    <div class="pet-meta">
     ${p.age?`<span class="pet-chip">♡ ${safe(p.age)}</span>`:''}
     ${p.weight?`<span class="pet-chip">⚖ ${safe(p.weight)}</span>`:''}
