@@ -1104,6 +1104,26 @@ button:focus-visible{
 .expense-top-row strong{font-size:12px;white-space:nowrap}
 .expense-top-track{grid-column:1/-1;height:6px;background:var(--card);border-radius:10px;overflow:hidden}
 .expense-top-fill{height:100%;background:var(--accent);border-radius:10px}
+.expense-pet-filter{
+ width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:12px 14px;margin:0 0 12px;border:1px solid var(--border);
+ border-radius:14px;background:var(--surface);color:var(--text);text-align:left;
+ box-shadow:var(--shadow)
+}
+.expense-pet-filter-main{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700}
+.expense-pet-filter-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--card);color:var(--accent);font-size:19px}
+.expense-premium-tag{font-size:9px;letter-spacing:.55px;font-weight:850;color:var(--accent);padding:6px 8px;border-radius:8px;background:var(--card2);white-space:nowrap}
+.expense-premium-pet{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ width:100%;padding:13px 14px;margin-top:8px;border:1px solid var(--border);
+ border-radius:13px;background:var(--surface);color:var(--text);text-align:left
+}
+.expense-premium-pet:disabled{opacity:1;cursor:pointer}
+.expense-premium-pet span:first-child{font-size:14px;font-weight:650}
+.expense-premium-lock{color:var(--accent);font-size:14px}
+.expense-premium-note{font-size:12px;color:var(--muted);line-height:1.55;margin:9px 0 14px}
+.expense-premium-mark{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.8px;margin-bottom:10px}
+
 @media(max-width:370px){.expense-analytics-card{padding:12px}.expense-chart{gap:4px}.expense-chart-value{font-size:8px}.expense-chart-label{font-size:9px}}
 
 
@@ -2176,9 +2196,13 @@ input:disabled,select:disabled,textarea:disabled{
    <div class="expense-top-list" id="expenseTopCategories"></div>
   </div>
  </div>
- <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px">
+ <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px;gap:8px">
   <h3 style="margin:0">История расходов</h3><span id="expenseHistoryCount" style="font-size:12px;color:var(--muted)"></span>
  </div>
+ <button type="button" class="expense-pet-filter" onclick="openExpensePetFilter()">
+  <span class="expense-pet-filter-main"><span class="expense-pet-filter-icon">⌕</span><span>Все питомцы</span></span>
+  <span class="expense-premium-tag">✦ PREMIUM</span>
+ </button>
  <div id="allExpenses"></div>
 </section>
 
@@ -3522,6 +3546,29 @@ function saveMonthlyBudget(){
  if(value>0)ClawMobileStorage.setText('clawMonthlyExpenseBudget',String(value));
  else ClawMobileStorage.remove('clawMonthlyExpenseBudget');
  renderExpenses();
+}
+function openExpensePetFilter(){
+ const petRows=pets.length?pets.map(p=>`
+  <button type="button" class="expense-premium-pet" onclick="openExpensePremiumInfo()">
+   <span>${safe(p.name)}</span><span class="expense-premium-lock">🔒</span>
+  </button>`).join(''):'<div class="empty">Сначала добавь питомца.</div>';
+ openModal('Расходы по питомцам',`
+  <div class="expense-premium-mark">✦ PREMIUM</div>
+  <p class="expense-premium-note">Сейчас в истории показаны расходы всех питомцев. Выбор конкретного питомца и отдельная статистика доступны в Premium.</p>
+  <div class="expense-premium-pet" style="background:var(--card2);border-color:var(--accent)">
+   <span>Все питомцы</span><span style="color:var(--accent);font-weight:800">✓</span>
+  </div>
+  ${petRows}
+  <button type="button" class="primary" style="width:100%;margin-top:16px" onclick="openExpensePremiumInfo()">О Premium</button>
+ `);
+}
+function openExpensePremiumInfo(){
+ openModal('Возможности Premium',`
+  <div class="expense-premium-mark">✦ CLAW MOBILE PREMIUM</div>
+  <p class="expense-premium-note">В Premium можно будет выбирать отдельного питомца в истории расходов, смотреть его личную статистику и сравнивать затраты между животными.</p>
+  <p class="expense-premium-note">Premium пока находится в разработке. Сейчас все записи расходов доступны бесплатно и продолжают отображаться в общей истории.</p>
+  <button type="button" class="primary" style="width:100%" onclick="closeModal()">Понятно</button>
+ `);
 }
 function renderExpenses(){
  const total=expenses.reduce((s,e)=>s+(Number(e.amount)||0),0);
