@@ -1619,6 +1619,38 @@ input:disabled,select:disabled,textarea:disabled{
  .pet-card:hover .pet-photo img{transform:scale(1.035)}
 }
 
+
+/* Отдельная страница профиля питомца */
+.pet-profile-screen{padding-bottom:26px;animation:innerPageArrive .28s ease both}
+.pet-profile-back{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--muted);font:600 13px inherit;padding:7px 2px 14px}
+.pet-profile-hero{position:relative;overflow:hidden;border-radius:25px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.pet-profile-cover{height:clamp(210px,54vw,310px);background:var(--card2);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pet-profile-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.pet-profile-cover .pet-profile-placeholder{width:100%;height:100%;border-radius:0;font-size:58px}
+.pet-profile-hero-copy{padding:17px 17px 16px}
+.pet-profile-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pet-profile-title-row h2{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.7px;overflow-wrap:anywhere}
+.pet-profile-subtitle{font-size:12px;color:var(--muted);margin-top:6px}
+.pet-profile-edit-icon{flex:0 0 38px;width:38px;height:38px;border:1px solid var(--border);border-radius:50%;background:var(--card2);color:var(--accent);font-size:17px}
+.pet-profile-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}
+.pet-profile-stat{padding:12px 13px;border-radius:15px;background:var(--card2);min-width:0}
+.pet-profile-stat span{display:block;font-size:10px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+.pet-profile-stat strong{font-size:15px;overflow-wrap:anywhere}
+.pet-profile-section-title{font-size:17px;font-weight:750;letter-spacing:-.3px;margin:23px 2px 11px}
+.pet-profile-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pet-profile-tool{min-width:0;text-align:left;padding:14px;border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.pet-profile-tool-icon{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;background:var(--card2);color:var(--accent);font-size:17px}
+.pet-profile-tool strong{font-size:13px}
+.pet-profile-tool small{font-size:11px;line-height:1.4;color:var(--muted)}
+.pet-profile-note{margin-top:11px;padding:15px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.pet-profile-note-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pet-profile-note-head strong{font-size:14px}
+.pet-profile-note p{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pet-profile-note-empty{font-style:italic}
+.pet-profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.pet-profile-actions button{min-width:0}
+@media(max-width:370px){.pet-profile-cover{height:190px}.pet-profile-hero-copy{padding:14px}.pet-profile-title-row h2{font-size:22px}.pet-profile-tool{padding:12px}}
+
 </style>
 </head>
 <body>
@@ -1668,9 +1700,12 @@ input:disabled,select:disabled,textarea:disabled{
 </section>
 
 <section class="page" id="petsPage">
- <h1 class="page-title">Мои питомцы 🐾</h1>
- <button class="primary" onclick="openPetForm()">＋ Добавить питомца</button>
- <div class="pets-grid" id="allPets" style="margin-top:18px"></div>
+ <div id="petsListView">
+  <h1 class="page-title">Мои питомцы 🐾</h1>
+  <button class="primary" onclick="openPetForm()">＋ Добавить питомца</button>
+  <div class="pets-grid" id="allPets" style="margin-top:18px"></div>
+ </div>
+ <div id="petProfileView" class="pet-profile-screen" style="display:none"></div>
 </section>
 
 <section class="page" id="carePage">
@@ -2177,17 +2212,99 @@ function renderPets(){
 function toggleFavorite(id){const p=pets.find(x=>String(x.id)===String(id));if(p){p.favorite=!p.favorite;persist();renderPets()}}
 function openPet(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ renderPetProfile(id);
+}
+function backToPets(){
+ $('petProfileView').style.display='none';
+ $('petsListView').style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderPetProfile(id){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const photo=p.photo
-  ? '<img class="pet-profile-photo" style="object-position:'+Number(p.photoPosition?.x??50)+'% '+Number(p.photoPosition?.y??50)+'%" src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">'
+  ? '<img style="object-position:'+Number(p.photoPosition?.x??50)+'% '+Number(p.photoPosition?.y??50)+'%" src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">'
   : '<div class="pet-profile-placeholder">🐾</div>';
- const details='<div class="pet-profile-details">'+
-  '<div><span>Возраст</span><strong>'+safe(p.age||'Не указан')+'</strong></div>'+
-  '<div><span>Вес</span><strong>'+safe(p.weight||'Не указан')+'</strong></div></div>';
- const actions='<div class="pet-profile-actions">'+
-  '<button class="primary" onclick="editPet(\''+safe(p.id)+'\')">Редактировать данные</button>'+
-  '<button class="secondary" onclick="editPetPhoto(\''+safe(p.id)+'\')">Изменить фото</button>'+
-  '<button class="pet-delete-action" onclick="deletePet(\''+safe(p.id)+'\')">Удалить питомца</button></div>';
- openModal(p.name,photo+'<div class="pet-profile-heading"><strong>'+safe(p.name)+'</strong></div>'+details+actions);
+ const petTasks=tasks.filter(t=>String(t.petId)===String(id));
+ const upcoming=petTasks.filter(t=>!t.done).length;
+ const petHistory=history.filter(h=>String(h.petId)===String(id)).length;
+ const petExpenses=expenses.filter(e=>String(e.petId)===String(id));
+ const spent=petExpenses.reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+ $('petsListView').style.display='none';
+ const view=$('petProfileView');view.style.display='block';
+ view.innerHTML=`
+  <button class="pet-profile-back" onclick="backToPets()">‹ <span>Все питомцы</span></button>
+  <section class="pet-profile-hero">
+   <div class="pet-profile-cover">${photo}</div>
+   <div class="pet-profile-hero-copy">
+    <div class="pet-profile-title-row">
+     <div style="min-width:0"><h2>${safe(p.name)}</h2><div class="pet-profile-subtitle">Мой любимый питомец ♡</div></div>
+     <button class="pet-profile-edit-icon" onclick="editPet('${safe(id)}')" aria-label="Редактировать данные" title="Редактировать">✎</button>
+    </div>
+    <div class="pet-profile-stats">
+     <div class="pet-profile-stat"><span>Возраст</span><strong>${safe(p.age||'Не указан')}</strong></div>
+     <div class="pet-profile-stat"><span>Вес</span><strong>${safe(p.weight||'Не указан')}</strong></div>
+    </div>
+    <div class="pet-profile-actions">
+     <button class="primary" onclick="editPet('${safe(id)}')">Изменить данные</button>
+     <button class="secondary" onclick="editPetPhoto('${safe(id)}')">Изменить фото</button>
+    </div>
+   </div>
+  </section>
+  <h3 class="pet-profile-section-title">Забота о питомце</h3>
+  <div class="pet-profile-tools">
+   <button class="pet-profile-tool" onclick="openPetHealth('${safe(id)}')">
+    <span class="pet-profile-tool-icon">♡</span><strong>Здоровье</strong>
+    <small>Вес, самочувствие и важные особенности</small>
+   </button>
+   <button class="pet-profile-tool" onclick="openPetCare('${safe(id)}')">
+    <span class="pet-profile-tool-icon">⌁</span><strong>Уход</strong>
+    <small>${petHistory} записей в истории · ${upcoming} активных задач</small>
+   </button>
+   <button class="pet-profile-tool" onclick="openPetExpenses('${safe(id)}')">
+    <span class="pet-profile-tool-icon">₽</span><strong>Расходы</strong>
+    <small>${petExpenses.length} записей · ${spent.toLocaleString('ru-RU')} ₽</small>
+   </button>
+   <button class="pet-profile-tool" onclick="editPetPhoto('${safe(id)}')">
+    <span class="pet-profile-tool-icon">▧</span><strong>Фотография</strong>
+    <small>Обновить снимок и положение кадра</small>
+   </button>
+  </div>
+  <section class="pet-profile-note">
+   <div class="pet-profile-note-head"><strong>Заметки о питомце</strong><button class="text-link" onclick="editPetNotes('${safe(id)}')">Изменить</button></div>
+   <p class="${p.notes?'':'pet-profile-note-empty'}">${p.notes?safe(p.notes):'Здесь можно сохранить важные привычки и особенности.'}</p>
+  </section>
+  <button class="pet-delete-action" style="width:100%;margin-top:12px" onclick="deletePet('${safe(id)}')">Удалить питомца</button>
+ `;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openPetHealth(id){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ openModal('Здоровье · '+p.name,`
+  <div class="pet-profile-details"><div><span>Текущий вес</span><strong>${safe(p.weight||'Не указан')}</strong></div><div><span>Возраст</span><strong>${safe(p.age||'Не указан')}</strong></div></div>
+  <p class="photo-editor-note">Здесь будут собираться важные сведения о здоровье, аллергиях и особенностях питания.</p>
+  <button class="primary" onclick="editPet('${safe(id)}')">Обновить данные питомца</button>`);
+}
+function openPetCare(id){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ navigate('care');
+ const filter=$('petFilter');if(filter){filter.value=String(id);renderCare()}
+}
+function openPetExpenses(id){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ navigate('expenses');
+ const filter=$('expensePetFilter');if(filter){filter.value=String(id);renderExpenses()}
+}
+function editPetNotes(id){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ openModal('Заметки · '+p.name,`
+  <form onsubmit="savePetNotes(event,'${safe(id)}')">
+   <label class="form-field"><span>Важные особенности, привычки и предпочтения</span><textarea name="notes" rows="5" placeholder="Например, любит долгие прогулки…">${safe(p.notes||'')}</textarea></label>
+   <button class="primary" type="submit">Сохранить заметку</button>
+  </form>`);
+}
+function savePetNotes(event,id){
+ event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ p.notes=new FormData(event.target).get('notes').trim();persist();closeModal();renderPetProfile(id);
 }
 function editPet(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
@@ -2203,7 +2320,7 @@ function updatePet(event,id){
  event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const d=new FormData(event.target);
  p.name=d.get('name').trim();p.age=d.get('age').trim();p.weight=d.get('weight').trim();
- persist();closeModal();render();openPet(id);
+ persist();closeModal();render();renderPetProfile(id);
 }
 function editPetPhoto(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
@@ -2260,7 +2377,7 @@ async function savePetPhoto(id){
  try{
   if(file)p.photo=await compressImage(await readImage(file));
   p.photoPosition={x:Number($('petPhotoX').value),y:Number($('petPhotoY').value)};
-  persist();render();openPet(id);
+  persist();render();renderPetProfile(id);
  }catch(e){alert('Не удалось сохранить фото.')}
 }
 function deletePet(id){
@@ -2269,7 +2386,7 @@ function deletePet(id){
  tasks=tasks.filter(t=>String(t.petId)!==String(id));
  history=history.filter(h=>String(h.petId)!==String(id));
  delete feeding[id];
- persist();closeModal();render();
+ persist();closeModal();render();backToPets();
 }
 function applyHeroPhoto(){
  const photo=ClawMobileStorage.getText('clawHeroPhoto'),img=$('heroImage');
