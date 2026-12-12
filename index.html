@@ -3100,6 +3100,8 @@ function renderChecklist(){
  const previous=select.value||'all';select.innerHTML='<option value="all">Все питомцы</option>'+pets.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name)+'</option>').join('');
  select.value=[...select.options].some(o=>o.value===previous)?previous:'all';
  const chosen=select.value,content=$('checklistContent');
+ const previousProgress={};
+ content.querySelectorAll('.checklist-progress-fill[data-pet-id]').forEach(fill=>{previousProgress[fill.dataset.petId]=fill.getBoundingClientRect().width/(fill.parentElement.getBoundingClientRect().width||1)*100});
  if(!pets.length){content.innerHTML='<div class="checklist-empty"><div style="font-size:28px">🐾</div><strong>Сначала добавь питомца</strong><p>После этого можно будет собрать для него собственный список задач.</p><button class="primary" onclick="navigate(\'pets\')">Добавить питомца</button></div>';return}
  const visiblePets=chosen==='all'?pets:pets.filter(p=>String(p.id)===chosen);
  content.innerHTML=visiblePets.map(p=>{
@@ -3113,8 +3115,12 @@ function renderChecklist(){
    return '<div class="checklist-plan"><div class="checklist-plan-head"><strong>'+safe(plan.title||'Мой план')+'</strong></div>'+(items||'<p class="checklist-template-note">Пока здесь нет задач.</p>')+'</div>';
   }).join('');
   const percent=total?Math.round(completed/total*100):0;
-  return '<section class="checklist-day"><div class="checklist-pet-head"><div class="checklist-pet-title"><strong>План для '+safe(p.name)+'</strong><span>Ежедневный список заботы</span></div><span class="checklist-progress">'+completed+' из '+total+'</span></div><div class="checklist-progress-track"><div class="checklist-progress-fill" style="width:'+percent+'%"></div></div>'+(rows||'<div class="checklist-empty"><strong>План пока пуст</strong><p>Выбери подходящие задачи из списка и добавь их сюда.</p></div>')+'<button class="checklist-add-task" type="button" onclick="openChecklistTaskPicker(\''+safe(p.id)+'\')"><span>＋</span> Добавить задачу</button></section>';
+  return '<section class="checklist-day"><div class="checklist-pet-head"><div class="checklist-pet-title"><strong>План для '+safe(p.name)+'</strong><span>Ежедневный список заботы</span></div><span class="checklist-progress">'+completed+' из '+total+'</span></div><div class="checklist-progress-track"><div class="checklist-progress-fill" data-pet-id="'+safe(p.id)+'" data-target="'+percent+'" style="width:'+((previousProgress[String(p.id)]===undefined)?percent:previousProgress[String(p.id)])+'%"></div></div>'+(rows||'<div class="checklist-empty"><strong>План пока пуст</strong><p>Выбери подходящие задачи из списка и добавь их сюда.</p></div>')+'<button class="checklist-add-task" type="button" onclick="openChecklistTaskPicker(\''+safe(p.id)+'\')"><span>＋</span> Добавить задачу</button></section>';
  }).join('');
+ content.querySelectorAll('.checklist-progress-fill[data-target]').forEach(fill=>{
+  const target=fill.dataset.target+'%';
+  if(fill.style.width!==target){fill.style.transition='none';void fill.offsetWidth;fill.style.transition='width 1.5s cubic-bezier(.16,1,.3,1)';requestAnimationFrame(()=>requestAnimationFrame(()=>{fill.style.width=target}));}
+ });
 }
 function showCareTab(tab){
  careTab=tab;
