@@ -2158,6 +2158,15 @@ let careTab='calendar';
 let calendarDate=new Date();
 let selectedDate=localDate(new Date());
 
+function normalizePetAge(value){const match=String(value??'').match(/\d+/);return match?String(Number(match[0])):''}
+function normalizePetWeight(value){const match=String(value??'').replace(',','.').match(/\d+(?:\.\d+)?/);if(!match)return '';const n=Number(match[0]);return Number.isFinite(n)&&n>0?String(n):''}
+function normalizePetMeasurements(){
+ pets.forEach(p=>{
+  p.age=normalizePetAge(p.age);
+  p.weight=normalizePetWeight(p.weight);
+  if(Array.isArray(p.weightHistory))p.weightHistory.forEach(w=>{w.weight=normalizePetWeight(w.weight)});
+ });
+}
 function persist(){
  save('clawPets',pets);save('clawTasks',tasks);save('clawExpenses',expenses);
  save('clawHistory',history);save('clawFeeding',feeding);
@@ -2276,8 +2285,8 @@ function openPetForm(){
   <label class="form-field"><span>Вид питомца</span><select name="species"><option value="cat">Кошка</option><option value="dog">Собака</option><option value="rodent">Грызун</option><option value="fish">Рыбка</option><option value="bird">Птица</option><option value="reptile">Рептилия</option></select></label>
   <label class="form-field"><span>Фотография питомца</span><input id="petPhotoInput" type="file" accept="image/*" onchange="previewPhoto(event)"><img id="photoPreview" class="preview" alt="Предпросмотр"></label>
   <label class="form-field"><span>Имя</span><input name="name" required placeholder="Например, Муся"></label>
-  <label class="form-field"><span>Возраст</span><input name="age" placeholder="Например, 3 года"></label>
-  <label class="form-field"><span>Вес</span><input name="weight" placeholder="Например, 4 кг"></label>
+  <label class="form-field"><span>Возраст</span><input name="age" type="text" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/\D/g,'')" placeholder="Например, 3"></label>
+  <label class="form-field"><span>Вес</span><input name="weight" type="text" inputmode="decimal" oninput="this.value=this.value.replace(/[^0-9.,]/g,'').replace(/([.,].*)[.,]/g,'$1')" placeholder="Например, 4.5"></label>
   <button class="primary" type="submit">Сохранить питомца</button>
  </form>`);
 }
@@ -2291,7 +2300,7 @@ async function addPet(event){
  event.preventDefault();const f=event.target,d=new FormData(f);let photo='';
  try{
   const file=$('petPhotoInput').files[0];if(file)photo=await compressImage(await readImage(file));
-  pets.push({id:uid(),name:d.get('name').trim(),age:d.get('age').trim(),weight:d.get('weight').trim(),species:d.get('species')||'cat',photo,favorite:false});
+  pets.push({id:uid(),name:d.get('name').trim(),age:normalizePetAge(d.get('age')),weight:normalizePetWeight(d.get('weight')),species:d.get('species')||'cat',photo,favorite:false});
   persist();closeModal();render();
  }catch(e){alert('Не удалось обработать фотографию. Попробуй другое фото.')}
 }
@@ -2306,7 +2315,7 @@ function renderPets(){
    <div class="pet-name-row"><strong>${safe(p.name)}</strong><span class="pet-open" aria-label="Открыть профиль" title="Открыть профиль">›</span></div>
    <div class="pet-meta">
     ${p.age?`<span class="pet-chip">♡ ${safe(p.age)}</span>`:''}
-    ${p.weight?`<span class="pet-chip">⚖ ${safe(p.weight)}</span>`:''}
+    ${p.weight?`<span class="pet-chip">⚖ ${safe(p.weight)} кг</span>`:''}
     ${!p.age&&!p.weight?'<span class="pet-card-hint">Нажми, чтобы посмотреть профиль</span>':''}
    </div>
   </div>
@@ -2350,7 +2359,7 @@ function renderPetProfile(id){
     </div>
     <div class="pet-profile-stats">
      <div class="pet-profile-stat"><span>Возраст</span><strong>${safe(p.age||'Не указан')}</strong></div>
-     <div class="pet-profile-stat"><span>Вес</span><strong>${safe(p.weight||'Не указан')}</strong></div>
+     <div class="pet-profile-stat"><span>Вес</span><strong>${p.weight?safe(p.weight)+' кг':'Не указан'}</strong></div>
     </div>
     <div class="pet-profile-actions">
      <button class="primary" onclick="editPet('${safe(id)}')">Изменить данные</button>
@@ -2391,7 +2400,7 @@ function openPetHealth(id){
  const h=p.health||{},weights=Array.isArray(p.weightHistory)?p.weightHistory:[];
  const records=Array.isArray(p.healthRecords)?p.healthRecords:[];
  const latestWeight=weights.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
- const currentWeight=p.weight||'Пока не указан';
+ const currentWeight=p.weight?String(p.weight)+' кг':'Пока не указан';
  const countLabel=(n,one,few,many)=>n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?few:many;
  const medicalParts=[h.conditions,h.allergies,h.diet,h.notes].filter(x=>String(x||'').trim()).length;
  const weightSummary=weights.length?weights.length+' '+countLabel(weights.length,'измерение','измерения','измерений'):'Пока нет измерений';
@@ -2414,7 +2423,7 @@ function openPetWeightPage(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const weights=(Array.isArray(p.weightHistory)?p.weightHistory:[]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
  const latest=weights[weights.length-1],previous=weights[weights.length-2];
- const current=latest?String(latest.weight)+' кг':(p.weight||'Пока не указан');
+ const current=latest?String(latest.weight)+' кг':(p.weight?String(p.weight)+' кг':'Пока не указан');
  const delta=latest&&previous?Number(latest.weight)-Number(previous.weight):null;
  const trend=delta===null?'':Math.abs(delta)<.001?'Без изменений':(delta>0?'↑ +':'↓ ')+Number(Math.abs(delta).toFixed(2)).toLocaleString('ru-RU')+' кг';
  const rows=weights.slice().reverse().map((w,i)=>'<div class="pet-weight-history-row"><div class="pet-weight-history-date"><span>'+safe(w.date||'Дата не указана')+'</span>'+(i===0?'<small>Последнее измерение</small>':'')+'</div><strong>'+safe(w.weight)+' <small>кг</small></strong><button class="icon-action" type="button" onclick="deletePetWeight(\''+safe(id)+'\',\''+safe(w.id)+'\')" aria-label="Удалить запись веса">⌫</button></div>').join('');
@@ -2574,7 +2583,7 @@ function addPetWeight(event,id){
  event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const d=new FormData(event.target),weight=Number(d.get('weight')),date=String(d.get('date')||today());if(!Number.isFinite(weight)||weight<=0)return;
  if(!Array.isArray(p.weightHistory))p.weightHistory=[];
- p.weightHistory.push({id:'w'+Date.now(),weight:String(weight),date});p.weight=String(weight)+' кг';
+ p.weightHistory.push({id:'w'+Date.now(),weight:weight,date});p.weight=weight;
  persist();renderPetProfile(id);openPetWeightPage(id);
 }
 function deletePetWeight(id,weightId){
@@ -2611,15 +2620,15 @@ function editPet(id){
   <form onsubmit="updatePet(event,'${safe(p.id)}')">
    <label class="form-field"><span>Вид питомца</span><select name="species"><option value="cat" ${p.species==='cat'?'selected':''}>Кошка</option><option value="dog" ${p.species==='dog'?'selected':''}>Собака</option><option value="rodent" ${p.species==='rodent'||p.species==='rabbit'?'selected':''}>Грызун</option><option value="fish" ${p.species==='fish'||p.species==='hamster'?'selected':''}>Рыбка</option><option value="bird" ${p.species==='bird'||p.species==='parrot'?'selected':''}>Птица</option><option value="reptile" ${p.species==='reptile'?'selected':''}>Рептилия</option></select></label>
    <label class="form-field"><span>Имя</span><input name="name" required value="${safe(p.name)}"></label>
-   <label class="form-field"><span>Возраст</span><input name="age" value="${safe(p.age||'')}" placeholder="Например, 3 года"></label>
-   <label class="form-field"><span>Вес</span><input name="weight" value="${safe(p.weight||'')}" placeholder="Например, 4 кг"></label>
+   <label class="form-field"><span>Возраст</span><input name="age" type="text" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/\D/g,'')" value="${safe(p.age||'')}" placeholder="Например, 3"></label>
+   <label class="form-field"><span>Вес</span><input name="weight" type="text" inputmode="decimal" oninput="this.value=this.value.replace(/[^0-9.,]/g,'').replace(/([.,].*)[.,]/g,'$1')" value="${safe(p.weight||'')}" placeholder="Например, 4.5"></label>
    <button class="primary" type="submit">Сохранить изменения</button>
   </form>`);
 }
 function updatePet(event,id){
  event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const d=new FormData(event.target);
- p.name=d.get('name').trim();p.age=d.get('age').trim();p.weight=d.get('weight').trim();p.species=d.get('species')||p.species||'cat';
+ p.name=d.get('name').trim();p.age=normalizePetAge(d.get('age'));p.weight=normalizePetWeight(d.get('weight'));p.species=d.get('species')||p.species||'cat';
  persist();closeModal();render();renderPetProfile(id);
 }
 function editPetPhoto(id){
@@ -4268,6 +4277,7 @@ function render(){
  renderPets();renderCare();renderHistory();renderExpenses();renderGuide();renderHomeDashboard();renderHomeEditorial();
  if($('profilePage')?.classList.contains('active'))renderProfile();
 }
+normalizePetMeasurements();
 if(ClawMobileStorage.getText('clawTheme')==='dark')document.body.classList.add('dark');
 const savedPalette=ClawMobileStorage.getText('clawPalette');
 document.body.dataset.palette=Object.prototype.hasOwnProperty.call(paletteNames,savedPalette)?savedPalette:'rose';
