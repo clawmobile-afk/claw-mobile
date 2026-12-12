@@ -2406,7 +2406,14 @@ function renderHistory(){
   <div class="event-icon">${categoryIcon(h.detailCategory)}</div>
   <div class="event-copy"><strong>${safe(h.title)}</strong><small>${safe(petName(h.petId))} · ${safe(h.date)} ${safe(h.time||'')}</small><small>${safe(h.detailCategory||h.category)}</small>${h.notes?`<small>${safe(h.notes)}</small>`:''}</div>
   <span class="event-tag done">Выполнено</span>
+  <button class="icon-action" onclick="deleteHistoryEntry('${safe(h.id)}')" aria-label="Удалить запись из истории" title="Удалить">⌫</button>
  </div>`).join(''):'<div class="empty-care"><div class="illustration">📖</div><b>История пока пуста</b><p>Здесь будут храниться важные завершённые события.</p></div>';
+}
+function deleteHistoryEntry(id){
+ if(!confirm('Удалить эту запись из истории ухода?'))return;
+ history=history.filter(item=>String(item.id)!==String(id));
+ persist();
+ renderHistory();
 }
  /* Расходы */
 function openExpenseForm(){
