@@ -1540,6 +1540,62 @@ input:disabled,select:disabled,textarea:disabled{
 #guidePage .guide-category-articles{display:grid;gap:10px}
 #guidePage .guide-category-articles .guide-card{box-shadow:none}
 
+
+/* Карточки питомцев: универсальный горизонтальный формат */
+.pets-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.pets-grid.single{grid-template-columns:1fr}
+.pet-card{
+ display:flex;align-items:stretch;min-width:0;min-height:132px;
+ border-radius:21px;overflow:hidden;background:var(--surface);
+ border:1px solid var(--border);box-shadow:var(--shadow)
+}
+.pet-photo{
+ flex:0 0 116px;width:116px;height:auto;min-height:132px;
+ align-self:stretch;background:var(--card2);overflow:hidden;
+ display:flex;align-items:center;justify-content:center
+}
+.pet-photo img{
+ width:100%;height:100%;min-height:132px;object-fit:contain;
+ object-position:center;display:block;padding:5px;
+}
+.pet-photo .empty{min-height:132px}
+.pet-info{
+ flex:1;min-width:0;display:flex;flex-direction:column;
+ justify-content:center;padding:13px 12px 13px 14px
+}
+.pet-name-row{display:flex;align-items:flex-start;gap:6px;margin-bottom:10px}
+.pet-info strong{
+ min-width:0;white-space:normal;overflow-wrap:anywhere;
+ font-size:17px;line-height:1.2;letter-spacing:-.3px
+}
+.pet-open{
+ width:25px;height:25px;display:grid;place-items:center;
+ border-radius:50%;background:var(--card2);font-size:17px;flex:0 0 25px
+}
+.pet-meta{display:flex;flex-wrap:wrap;gap:6px}
+.pet-chip{font-size:10px;padding:6px 8px;border-radius:9px}
+.favorite{
+ width:30px;height:30px;right:8px;top:8px;
+ font-size:18px;background:#fffaf0e8
+}
+.pets-grid.single .pet-photo{height:auto;min-height:132px}
+.pets-grid.single .pet-info{padding:13px 12px 13px 14px}
+.pets-grid.single .pet-info strong{font-size:18px}
+.pets-grid.single .pet-chip{font-size:10px;padding:6px 8px}
+@media(max-width:520px){
+ .pets-grid{grid-template-columns:1fr;gap:10px}
+ .pet-card{min-height:116px}
+ .pet-photo{flex-basis:108px;width:108px;min-height:116px}
+ .pet-photo img,.pet-photo .empty{min-height:116px}
+ .pet-info{padding:11px 12px}
+}
+@media(max-width:370px){
+ .pet-photo{flex-basis:94px;width:94px;min-height:108px}
+ .pet-photo img,.pet-photo .empty{min-height:108px}
+ .pet-info{padding:10px}
+ .pet-info strong{font-size:16px}
+}
+
 </style>
 </head>
 <body>
