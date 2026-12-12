@@ -4633,7 +4633,7 @@ function openGuideArticle(id){
  if(!article)return;
 
 
- const rawArticleLines=[...article.body,...(guideArticleExtras[article.id]||[])].filter(line=>!/^\\s*,+\\s*$/.test(line));
+ const rawArticleLines=[...article.body,...(guideArticleExtras[article.id]||[])].filter(line=>!/^\s*,+\s*$/.test(line));
  const articleLines=[];
  rawArticleLines.forEach(line=>{
   const previous=articleLines[articleLines.length-1];
