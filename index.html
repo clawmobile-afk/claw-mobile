@@ -1723,6 +1723,18 @@ input:disabled,select:disabled,textarea:disabled{
 
 .pet-vet-legacy{margin-top:14px;padding:13px;border-radius:14px;background:var(--card2);border:1px solid var(--border)}
 .pet-vet-legacy strong{font-size:12px}
+.pet-medical-cards{display:grid;gap:11px;margin-top:16px}
+.pet-medical-card{padding:14px 15px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,var(--surface),var(--card2));box-shadow:0 6px 18px #5b3b3b09}
+.pet-medical-card-alert{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));background:linear-gradient(145deg,color-mix(in srgb,var(--accent2) 13%,var(--surface)),var(--card2))}
+.pet-medical-card-head{display:flex;align-items:center;gap:10px}
+.pet-medical-card-head strong{font-size:13px;line-height:1.35}
+.pet-medical-icon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:11px;background:var(--card);color:var(--accent);font-size:17px}
+.pet-medical-card p{margin:11px 0 0;padding-left:42px;font-size:12px;line-height:1.65;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.pet-medical-card p.pet-medical-empty{color:var(--muted);font-style:italic}
+.pet-medical-edit-main{width:100%;margin-top:15px}
+.pet-medical-form{padding:15px;border:1px solid var(--border);border-radius:19px;background:linear-gradient(145deg,var(--surface),var(--card2));box-shadow:var(--shadow)}
+.pet-medical-form .form-field:first-child{margin-top:0}
+.pet-medical-form .form-field textarea{line-height:1.55;min-height:84px}
 .pet-health-allergy-field{padding:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));border-radius:15px;background:color-mix(in srgb,var(--accent2) 12%,var(--surface))}
 .pet-health-allergy-field span{color:var(--accent)!important;font-weight:750}
 
@@ -2450,15 +2462,30 @@ function deletePetVetRecord(id,recordId){
 }
 function openPetMedicalPage(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;const h=p.health||{};
+ const fields=[
+  {key:'allergies',title:'Аллергии и непереносимости',icon:'♡',value:h.allergies,empty:'Пока не указаны. Здесь можно сохранить аллергены и реакции.'},
+  {key:'conditions',title:'Заболевания и диагнозы',icon:'＋',value:h.conditions,empty:'Диагнозы и перенесённые заболевания пока не добавлены.'},
+  {key:'diet',title:'Особенности питания',icon:'⌁',value:h.diet,empty:'Особенности рациона и ограничения пока не указаны.'},
+  {key:'notes',title:'Медицинские заметки',icon:'✎',value:h.notes,empty:'Здесь можно хранить важные наблюдения и рекомендации.'}
+ ];
+ const cards=fields.map((f,i)=>'<article class="pet-medical-card '+(i===0?'pet-medical-card-alert':'')+'"><div class="pet-medical-card-head"><span class="pet-medical-icon">'+f.icon+'</span><strong>'+f.title+'</strong></div><p class="'+(String(f.value||'').trim()?'':'pet-medical-empty')+'">'+(String(f.value||'').trim()?safe(f.value):f.empty)+'</p></article>').join('');
  openModal('Медицинская информация · '+p.name,`
   <button class="pet-health-back" type="button" onclick="petHealthBack('${safe(id)}')">‹ Назад к здоровью</button>
-  <p class="pet-health-page-intro">Важные сведения, которые полезно знать при ежедневном уходе и посещении ветеринара.</p>
-  <form onsubmit="savePetHealth(event,'${safe(id)}')">
-   <label class="form-field pet-health-allergy-field"><span>Аллергии и непереносимости</span><textarea name="allergies" rows="3" placeholder="Укажи аллергены и реакции. Если сведений пока нет — оставь пустым.">${safe(h.allergies||'')}</textarea></label>
+  <p class="pet-health-page-intro">Важные сведения о здоровье ${safe(p.name)} — аккуратно собраны в одной медицинской карте.</p>
+  <div class="pet-medical-cards">${cards}</div>
+  <button class="primary pet-medical-edit-main" type="button" onclick="openPetMedicalEditor('${safe(id)}')">✎ Редактировать информацию</button>`);
+}
+function openPetMedicalEditor(id){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;const h=p.health||{};
+ openModal('Редактировать медицинскую карту · '+p.name,`
+  <button class="pet-health-back" type="button" onclick="openPetMedicalPage('${safe(id)}')">‹ Назад к медицинской карте</button>
+  <p class="pet-health-page-intro">Заполни только те разделы, в которых есть информация. Пустые поля не будут отображаться как записи.</p>
+  <form class="pet-medical-form" onsubmit="savePetHealth(event,'${safe(id)}')">
+   <label class="form-field pet-health-allergy-field"><span>Аллергии и непереносимости</span><textarea name="allergies" rows="3" placeholder="Например, курица — зуд и покраснение кожи…">${safe(h.allergies||'')}</textarea></label>
    <label class="form-field"><span>Заболевания и диагнозы</span><textarea name="conditions" rows="3" placeholder="Хронические заболевания, перенесённые диагнозы…">${safe(h.conditions||'')}</textarea></label>
    <label class="form-field"><span>Особенности питания</span><textarea name="diet" rows="3" placeholder="Диета, ограничения и особенности рациона…">${safe(h.diet||'')}</textarea></label>
-   <label class="form-field"><span>Медицинские заметки</span><textarea name="notes" rows="3" placeholder="Наблюдения, симптомы и другая важная информация…">${safe(h.notes||'')}</textarea></label>
-   <button class="primary" type="submit">Сохранить сведения</button>
+   <label class="form-field"><span>Медицинские заметки</span><textarea name="notes" rows="3" placeholder="Наблюдения, симптомы и рекомендации врача…">${safe(h.notes||'')}</textarea></label>
+   <button class="primary" type="submit">Сохранить изменения</button>
   </form>`);
 }
 function savePetHealth(event,id){
