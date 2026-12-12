@@ -537,6 +537,41 @@ button{cursor:pointer}
 #guidePage .guide-tile-more span{margin-left:3px}
 @media(min-width:600px){#guidePage .guide-tile{flex-basis:210px}}
 
+
+/* Иллюстрированные обложки категорий гида */
+#guidePage .guide-cover-banner{
+ position:relative;isolation:isolate;overflow:hidden;min-height:91px;
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+ padding:13px 17px;margin:0 1px 10px;border:1px solid var(--border);
+ border-radius:16px;background:linear-gradient(112deg,var(--card),var(--surface));
+}
+#guidePage .guide-cover-banner:before,#guidePage .guide-cover-banner:after{
+ content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none
+}
+#guidePage .guide-cover-banner:before{width:118px;height:118px;right:5px;top:-48px;background:var(--accent);opacity:.10}
+#guidePage .guide-cover-banner:after{width:72px;height:72px;right:53px;bottom:-48px;border:1px solid var(--accent);opacity:.25}
+#guidePage .guide-cover-kicker{font-size:8px;letter-spacing:.13em;font-weight:800;color:var(--accent);margin-bottom:5px}
+#guidePage .guide-cover-banner>strong{font-size:13px;line-height:1.3;font-weight:750;max-width:70%}
+#guidePage .guide-cover-caption{font-size:10px;color:var(--muted);margin-top:4px}
+#guidePage .guide-cover-art{position:absolute;width:105px;height:78px;right:9px;bottom:0;opacity:.72}
+#guidePage .guide-cover-art:before,#guidePage .guide-cover-art:after{content:"";position:absolute;border:1px solid var(--accent);border-radius:50%}
+#guidePage .guide-cover-art:before{width:55px;height:55px;right:14px;top:8px;opacity:.5}
+#guidePage .guide-cover-art:after{width:34px;height:34px;right:25px;top:19px;opacity:.35}
+#guidePage .guide-cover-art i,#guidePage .guide-cover-art b,#guidePage .guide-cover-art em{position:absolute;display:block;font-style:normal}
+#guidePage .guide-cover-art i{width:45px;height:1px;background:var(--accent);right:27px;top:39px;transform:rotate(-35deg);opacity:.65}
+#guidePage .guide-cover-art b{width:19px;height:19px;border:1px solid var(--accent);border-radius:5px 13px 5px 13px;right:65px;top:20px;transform:rotate(28deg);opacity:.6}
+#guidePage .guide-cover-art em{width:12px;height:12px;border:1px solid var(--accent);border-radius:50%;right:5px;top:52px;opacity:.5}
+#guidePage .guide-cover-cats{background:linear-gradient(112deg,#f1e4e6,var(--surface) 72%)}
+#guidePage .guide-cover-dogs{background:linear-gradient(112deg,#eee7dc,var(--surface) 72%)}
+#guidePage .guide-cover-small{background:linear-gradient(112deg,#e9eee2,var(--surface) 72%)}
+#guidePage .guide-cover-birds{background:linear-gradient(112deg,#e5edf0,var(--surface) 72%)}
+#guidePage .guide-cover-fish{background:linear-gradient(112deg,#e1edf0,var(--surface) 72%)}
+#guidePage .guide-cover-reptiles{background:linear-gradient(112deg,#e8eadf,var(--surface) 72%)}
+#guidePage .guide-cover-care{background:linear-gradient(112deg,#e9eee6,var(--surface) 72%)}
+#guidePage .guide-cover-saved{background:linear-gradient(112deg,var(--card),var(--surface) 72%)}
+body.dark #guidePage .guide-cover-banner{background:linear-gradient(112deg,var(--card),var(--surface) 78%)}
+@media(max-width:360px){#guidePage .guide-cover-banner{min-height:84px;padding:11px 13px}#guidePage .guide-cover-art{right:0;opacity:.55}}
+
 /* Цветовые палитры */
 body:not(.dark)[data-palette="lavender"]{--bg:#f7f5fb;--surface:#fdfcff;--card:#ebe7f5;--card2:#f2eff8;--text:#302b3b;--muted:#746d83;--accent:#8e83b8;--accent2:#c9c1e2;--border:#ded8eb;--shadow:0 5px 18px #463b650d;--important:#927fb9;--ordinary:#b5aacb}
 body:not(.dark)[data-palette="mint"]{--bg:#f3f8f5;--surface:#fbfefc;--card:#e5f0e9;--card2:#edf5f0;--text:#29352f;--muted:#6d7b73;--accent:#729d85;--accent2:#b8d5c3;--border:#d4e5da;--shadow:0 5px 18px #345d430d;--important:#6d9a7e;--ordinary:#a8c4b1}
@@ -2742,6 +2777,12 @@ function renderGuide(){
    <div class="guide-topic-head">
     <div><h2>${safe(group.name)}</h2><span>${group.items.length} ${group.items.length===1?'материал':group.items.length<5?'материала':'материалов'}</span></div>
     ${!guideFavoritesOnly&&guideCategory==='Все'?'<button onclick="showGuideCategory(\''+safe(group.name)+'\')">Все <span>›</span></button>':''}
+   </div>
+   <div class="guide-cover-banner guide-cover-${({'Кошки':'cats','Собаки':'dogs','Грызуны':'small','Птицы':'birds','Рыбы':'fish','Рептилии':'reptiles','Уход':'care','Избранное':'saved'})[group.name]||'general'}">
+    <span class="guide-cover-kicker">CLAW MOBILE · ГИД</span>
+    <strong>${safe(group.name==='Избранное'?'Сохранённые материалы':'Забота с вниманием')}</strong>
+    <span class="guide-cover-caption">${group.items.length} полезных ${group.items.length===1?'материал':group.items.length<5?'материала':'материалов'}</span>
+    <span class="guide-cover-art" aria-hidden="true"><i></i><b></b><em></em></span>
    </div>
    <div class="guide-rail">
     ${group.items.map(article=>`
