@@ -2461,7 +2461,7 @@ function deletePetVetRecord(id,recordId){
 }
 function petMedicalItems(value){
  if(Array.isArray(value))return value.map(x=>String(x||'').trim()).filter(Boolean);
- return String(value||'').split(/\\n+/).map(x=>x.replace(/^\\s*[-•·]+\\s*/, '').trim()).filter(Boolean);
+ return String(value||'').split(/\n+/).map(x=>x.replace(/^\s*[-•·]+\s*/, '').trim()).filter(Boolean);
 }
 function openPetMedicalPage(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;const h=p.health||{};
