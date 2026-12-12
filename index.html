@@ -3390,7 +3390,7 @@ function renderGlobalSearch(value){
  expenses.forEach(e=>{const hay=[e.category,e.comment,e.amount,e.date,e.petId?petName(e.petId):'Общий расход'].join(' ').toLocaleLowerCase('ru');if(hay.includes(q))add('expense',e.category||'Расход',[e.amount?Number(e.amount).toLocaleString('ru-RU')+' ₽':'',e.date,e.petId?petName(e.petId):'Общий расход'].filter(Boolean).join(' · '),'₽',"openGlobalSearchSection('expenses')")});
  if(!results.length){target.innerHTML='<div class="global-search-empty">Ничего не найдено. Попробуй другое слово или часть названия.</div>';return}
  const labels={article:'Статья Гида',pet:'Питомец',task:'Уход',history:'История',expense:'Расход'};
- target.innerHTML=results.map(r=>'<button type="button" class="global-search-result" onclick="'+r.action+';closeModal()"><span class="global-search-result-icon">'+r.icon+'</span><span class="global-search-result-copy"><strong>'+safe(r.title)+'</strong><small>'+labels[r.type]+' · '+safe(r.detail)+'</small></span><span aria-hidden="true" style="color:var(--accent)">›</span></button>').join('');
+ target.innerHTML=results.map(r=>'<button type="button" class="global-search-result" onclick="closeModal();'+r.action+'"><span class="global-search-result-icon">'+r.icon+'</span><span class="global-search-result-copy"><strong>'+safe(r.title)+'</strong><small>'+labels[r.type]+' · '+safe(r.detail)+'</small></span><span aria-hidden="true" style="color:var(--accent)">›</span></button>').join('');
 }
 function openGlobalSearchSection(page){closeModal();navigate(page)}
 
