@@ -1039,6 +1039,58 @@ input:disabled,select:disabled,textarea:disabled{
 .icon-reveal{animation:iconReveal .68s cubic-bezier(.22,.75,.25,1) both;will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){.icon-reveal{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 
+/* Главная — мягкая глубина и живые микроанимации без смены дизайна */
+@keyframes homeSectionEnter{
+ 0%{opacity:0;transform:translateY(12px)}
+ 100%{opacity:1;transform:translateY(0)}
+}
+@keyframes heroPhotoDrift{
+ 0%{transform:scale(1.015) translate3d(0,0,0)}
+ 100%{transform:scale(1.075) translate3d(-.6%,.4%,0)}
+}
+#homePage.active>.hero,
+#homePage.active>.home-overview,
+#homePage.active>.section{
+ animation:homeSectionEnter .62s cubic-bezier(.2,.7,.25,1) both;
+}
+#homePage.active>.home-overview{animation-delay:.08s}
+#homePage.active>.section:nth-of-type(3){animation-delay:.15s}
+#homePage.active>.section:nth-of-type(4){animation-delay:.22s}
+#homePage.active>.section:nth-of-type(5){animation-delay:.29s}
+.hero>img{animation:heroPhotoDrift 22s ease-in-out infinite alternate;will-change:transform}
+.hero-copy{animation:homeSectionEnter .7s .12s both}
+#homePage .pet-card{
+ transition:transform .28s cubic-bezier(.2,.7,.25,1),box-shadow .28s ease,border-color .28s ease;
+}
+#homePage .pet-photo img{transition:transform .55s cubic-bezier(.2,.7,.25,1)}
+#homePage .home-event{
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+#homePage .tip{
+ background:linear-gradient(115deg,var(--card),var(--surface));
+ transition:box-shadow .25s ease,transform .25s ease;
+}
+#homePage .tip-icon{
+ flex:0 0 36px;display:grid;place-items:center;
+ width:36px;height:36px;border-radius:13px;
+ background:var(--surface);padding:8px;
+}
+#homePage .tip-icon svg{width:20px;height:20px}
+#homePage .tip img{transition:transform .65s ease,opacity .3s ease}
+@media(hover:hover) and (pointer:fine){
+ #homePage .pet-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #49363818;border-color:var(--accent)}
+ #homePage .pet-card:hover .pet-photo img{transform:scale(1.045)}
+ #homePage .home-event:hover{transform:translateX(3px);box-shadow:0 5px 16px #4936380d;border-color:var(--accent)}
+ #homePage .tip:hover{transform:translateY(-2px);box-shadow:0 9px 22px #49363812}
+ #homePage .tip:hover img{transform:scale(1.05)}
+}
+@media(prefers-reduced-motion:reduce){
+ #homePage.active>.hero,#homePage.active>.home-overview,#homePage.active>.section,
+ .hero>img,.hero-copy{animation:none!important;opacity:1!important;transform:none!important}
+ #homePage .pet-card,#homePage .pet-photo img,#homePage .home-event,#homePage .tip,#homePage .tip img{transition:none!important}
+}
+
+
 </style>
 </head>
 <body>
