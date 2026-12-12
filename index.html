@@ -2424,6 +2424,7 @@ async function addPet(event){
  try{
   const file=$('petPhotoInput').files[0];if(file)photo=await compressImage(await readImage(file));
   pets.push({id:uid(),name:d.get('name').trim(),age:normalizePetAge(d.get('age')),weight:normalizePetWeight(d.get('weight')),species:d.get('species')||'cat',photo,favorite:false});
+  ensureDefaultChecklistPlans();
   persist();closeModal();render();
  }catch(e){alert('Не удалось обработать фотографию. Попробуй другое фото.')}
 }
@@ -2883,6 +2884,22 @@ const checklistTemplates={
  reptile:{label:'Рептилия · уход за террариумом',items:['Проверить температуру в нужных зонах террариума','Проверить влажность по требованиям конкретного вида','Обновить воду и проверить её чистоту','Кормление по индивидуальному графику','Осмотреть питомца и условия содержания']},
  basic:{label:'Универсальный уход',items:['Проверить корм и режим питания','Обновить воду','Проверить чистоту места содержания','Проверить самочувствие и поведение питомца']}
 };
+function ensureDefaultChecklistPlans(){
+ if(!Array.isArray(pets)||!Array.isArray(checklistPlans))return;
+ let changed=false;
+ pets.forEach(p=>{
+  if(p.checklistSetupDone)return;
+  const existing=checklistPlans.some(plan=>String(plan.petId)===String(p.id)||plan.petId==='all');
+  if(!existing){
+   const key=checklistTemplates[p.species]?p.species:(p.species==='hamster'?'rodent':p.species==='parrot'?'bird':'basic');
+   const template=checklistTemplates[key]||checklistTemplates.basic;
+   checklistPlans.push({id:uid(),title:'Ежедневный уход',petId:p.id,items:template.items.map(title=>({id:uid(),title,time:''})),createdAt:today(),isDefault:true});
+  }
+  p.checklistSetupDone=true;
+  changed=true;
+ });
+ if(changed)persist();
+}
 function checklistTemplateOptions(){
  return Object.entries(checklistTemplates).map(([key,t])=>'<option value="'+key+'">'+safe(t.label)+'</option>').join('');
 }
@@ -2939,6 +2956,7 @@ function deleteChecklistPlan(id){
  persist();renderChecklist();
 }
 function renderChecklist(){
+ ensureDefaultChecklistPlans();
  const select=$('checklistPetFilter');if(!select)return;
  const previous=select.value||'all';
  select.innerHTML='<option value="all">Все питомцы</option>'+pets.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name)+'</option>').join('');
