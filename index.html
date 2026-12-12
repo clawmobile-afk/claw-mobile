@@ -2273,7 +2273,7 @@ function defaultPetArt(species,profile=false){
 function openPetForm(){
  openModal('Новый питомец',`
  <form onsubmit="addPet(event)">
-  <label class="form-field"><span>Вид питомца</span><select name="species"><option value="cat">Кошка</option><option value="dog">Собака</option><option value="rodent">Грызуны</option><option value="fish">Рыбка</option><option value="bird">Птица</option></select></label>
+  <label class="form-field"><span>Вид питомца</span><select name="species"><option value="cat">Кошка</option><option value="dog">Собака</option><option value="rodent">Грызун</option><option value="fish">Рыбка</option><option value="bird">Птица</option></select></label>
   <label class="form-field"><span>Фотография питомца</span><input id="petPhotoInput" type="file" accept="image/*" onchange="previewPhoto(event)"><img id="photoPreview" class="preview" alt="Предпросмотр"></label>
   <label class="form-field"><span>Имя</span><input name="name" required placeholder="Например, Муся"></label>
   <label class="form-field"><span>Возраст</span><input name="age" placeholder="Например, 3 года"></label>
@@ -2609,7 +2609,7 @@ function editPet(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  openModal('Редактировать питомца',`
   <form onsubmit="updatePet(event,'${safe(p.id)}')">
-   <label class="form-field"><span>Вид питомца</span><select name="species"><option value="cat" ${p.species==='cat'?'selected':''}>Кошка</option><option value="dog" ${p.species==='dog'?'selected':''}>Собака</option><option value="rodent" ${p.species==='rodent'||p.species==='rabbit'?'selected':''}>Грызуны</option><option value="fish" ${p.species==='fish'||p.species==='hamster'?'selected':''}>Рыбка</option><option value="bird" ${p.species==='bird'||p.species==='parrot'?'selected':''}>Птица</option></select></label>
+   <label class="form-field"><span>Вид питомца</span><select name="species"><option value="cat" ${p.species==='cat'?'selected':''}>Кошка</option><option value="dog" ${p.species==='dog'?'selected':''}>Собака</option><option value="rodent" ${p.species==='rodent'||p.species==='rabbit'?'selected':''}>Грызун</option><option value="fish" ${p.species==='fish'||p.species==='hamster'?'selected':''}>Рыбка</option><option value="bird" ${p.species==='bird'||p.species==='parrot'?'selected':''}>Птица</option></select></label>
    <label class="form-field"><span>Имя</span><input name="name" required value="${safe(p.name)}"></label>
    <label class="form-field"><span>Возраст</span><input name="age" value="${safe(p.age||'')}" placeholder="Например, 3 года"></label>
    <label class="form-field"><span>Вес</span><input name="weight" value="${safe(p.weight||'')}" placeholder="Например, 4 кг"></label>
@@ -3329,7 +3329,7 @@ const guideArticles=[
  },
  {
   id:3,
-  category:'Грызуны',
+  category:'Грызун',
   icon:'🐹',
   title:'Безопасный дом для грызунов',
   description:'Клетка, наполнитель, укрытия и ежедневная забота.',
@@ -3537,7 +3537,7 @@ const guideArticles=[
   },
   {
    id:15,
-   category:'Грызуны',
+   category:'Грызун',
    icon:'🐹',
    title:'Чем занять домашнего грызуна',
    description:'Укрытия, тоннели и безопасные занятия.',
@@ -3554,7 +3554,7 @@ const guideArticles=[
   },
   {
    id:16,
-   category:'Грызуны',
+   category:'Грызун',
    icon:'🥕',
    title:'Питание домашних грызунов',
    description:'Почему рацион должен учитывать вид животного.',
@@ -3709,7 +3709,7 @@ const guideArticles=[
   },
   {
    id:25,
-   category:'Грызуны',
+   category:'Грызун',
    icon:'🏠',
    title:'Как обустроить домик для грызуна',
    description:'Укрытия, подстилка и комфортное пространство.',
@@ -3726,7 +3726,7 @@ const guideArticles=[
   },
   {
    id:26,
-   category:'Грызуны',
+   category:'Грызун',
    icon:'💧',
    title:'Вода и питьё у домашних грызунов',
    description:'Как обеспечить постоянный доступ к чистой воде.',
@@ -3944,7 +3944,7 @@ let guideFavoritesOnly=false;
 let guidePremiumOnly=false;
 
 const guideCategories=[
- 'Все','Кошки','Собаки','Грызуны',
+ 'Все','Кошки','Собаки','Грызун',
  'Птицы','Рыбы','Рептилии','Уход'
 ];
 
@@ -3969,7 +3969,7 @@ function guideHeartIcon(saved){
  return '<svg viewBox="0 0 24 24" fill="'+(saved?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.4Z"/></svg>';
 }
 function articleGuideIcon(article){
- const byCategory={Кошки:'cat',Собаки:'dog',Грызуны:'paw',Птицы:'bird',Рыбы:'fish',Рептилии:'reptile',Уход:'leaf'};
+ const byCategory={Кошки:'cat',Собаки:'dog',Грызун:'paw',Птицы:'bird',Рыбы:'fish',Рептилии:'reptile',Уход:'leaf'};
  return guideIcon(byCategory[article.category]||'book');
 }
 
