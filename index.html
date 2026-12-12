@@ -1530,11 +1530,12 @@ input:disabled,select:disabled,textarea:disabled{
 .quick-add-fab{
  position:fixed;z-index:30;right:max(18px,calc((100vw - 520px)/2 + 18px));
  bottom:calc(88px + env(safe-area-inset-bottom));
- width:58px;height:58px;border:0;border-radius:50%;
- display:grid;place-items:center;background:var(--accent);color:#fff;
+ width:58px;height:58px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border));border-radius:50%;
+ display:grid;place-items:center;
+ background:color-mix(in srgb,var(--accent) 13%,var(--surface));color:var(--accent);
  font-size:32px;font-weight:400;line-height:1;
- box-shadow:0 7px 22px color-mix(in srgb,var(--accent) 32%,transparent),0 2px 6px #00000012;
- transition:transform .2s,box-shadow .2s
+ box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 10%,transparent),0 2px 6px #00000008;
+ transition:transform .2s,box-shadow .2s,background .25s,color .25s,border-color .25s
 }
 .quick-add-fab:active{transform:scale(.92)}
 .quick-add-fab span{display:block;transform:translateY(-1px)}
