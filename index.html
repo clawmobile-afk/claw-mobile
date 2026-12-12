@@ -1845,13 +1845,14 @@ let tasks=read('clawTasks');
 let expenses=read('clawExpenses');
 let monthlyExpenseBudget=Math.max(0,Number(ClawMobileStorage.getText('clawMonthlyExpenseBudget'))||0);
 let history=read('clawHistory');
+let feeding=read('clawFeeding',{});
 let careTab='calendar';
 let calendarDate=new Date();
 let selectedDate=localDate(new Date());
 
 function persist(){
  save('clawPets',pets);save('clawTasks',tasks);save('clawExpenses',expenses);
- save('clawHistory',history);
+ save('clawHistory',history);save('clawFeeding',feeding);
 }
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
