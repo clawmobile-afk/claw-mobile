@@ -583,6 +583,32 @@ button{cursor:pointer}
 body.dark #guidePage .guide-cover-banner{background:linear-gradient(112deg,var(--card),var(--surface) 78%)}
 @media(max-width:360px){#guidePage .guide-cover-banner{min-height:84px;padding:11px 13px}#guidePage .guide-cover-art{right:0;opacity:.55}}
 
+/* Фотобаннеры категорий в стиле главного экрана */
+#guidePage .guide-cover-banner{
+ min-height:112px;padding:17px 18px;border-radius:18px;
+ border:1px solid var(--border);background:var(--card);isolation:isolate;
+}
+#guidePage .guide-cover-photo{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ z-index:-2;display:block;
+}
+#guidePage .guide-cover-banner:before{display:none}
+#guidePage .guide-cover-banner:after{
+ inset:0;width:auto;height:auto;right:auto;bottom:auto;border:0;border-radius:0;
+ background:linear-gradient(90deg,#f3e8e7f2 0%,#f3e8e7df 43%,#f3e8e780 68%,transparent 100%);
+ z-index:-1;opacity:1;
+}
+#guidePage .guide-cover-banner>strong{max-width:68%;font-size:14px}
+#guidePage .guide-cover-kicker{font-size:8px}
+#guidePage .guide-cover-caption{font-size:10px}
+body.dark #guidePage .guide-cover-banner:after{
+ background:linear-gradient(90deg,#302e35f2 0%,#302e35df 43%,#302e3580 68%,transparent 100%);
+}
+@media(max-width:360px){
+ #guidePage .guide-cover-banner{min-height:102px;padding:13px}
+ #guidePage .guide-cover-banner>strong{max-width:72%}
+}
+
 /* Цветовые палитры */
 body:not(.dark)[data-palette="lavender"]{--bg:#f7f5fb;--surface:#fdfcff;--card:#ebe7f5;--card2:#f2eff8;--text:#302b3b;--muted:#746d83;--accent:#8e83b8;--accent2:#c9c1e2;--border:#ded8eb;--shadow:0 5px 18px #463b650d;--important:#927fb9;--ordinary:#b5aacb}
 body:not(.dark)[data-palette="mint"]{--bg:#f3f8f5;--surface:#fbfefc;--card:#e5f0e9;--card2:#edf5f0;--text:#29352f;--muted:#6d7b73;--accent:#729d85;--accent2:#b8d5c3;--border:#d4e5da;--shadow:0 5px 18px #345d430d;--important:#6d9a7e;--ordinary:#a8c4b1}
@@ -2783,6 +2809,14 @@ function renderGuide(){
  const groups=guideFavoritesOnly||guideCategory!=='Все'
   ?[{name:guideFavoritesOnly?'Избранное':guideCategory,items:filtered}]
   :guideCategories.filter(c=>c!=='Все').map(c=>({name:c,items:filtered.filter(a=>a.category===c)})).filter(g=>g.items.length);
+ const guideCoverPhotos={
+  'Кошки':'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=85',
+  'Собаки':'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=85',
+  'Грызуны':'https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=1000&q=85',
+  'Птицы':'https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1000&q=85',
+  'Рыбы':'https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=1000&q=85',
+  'Рептилии':'https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=1000&q=85'
+ };
  list.innerHTML=groups.map(group=>`
   <section class="guide-topic">
    <div class="guide-topic-head">
@@ -2793,7 +2827,7 @@ function renderGuide(){
     <span class="guide-cover-kicker">CLAW MOBILE · ГИД</span>
     <strong>${safe(group.name==='Кошки'?'Питание, здоровье и поведение':group.name==='Избранное'?'Сохранённые материалы':'Забота с вниманием')}</strong>
     <span class="guide-cover-caption">${group.items.length} полезных ${group.items.length===1?'материал':group.items.length<5?'материала':'материалов'}</span>
-    ${({'Кошки':'<span class="guide-cover-art" aria-hidden="true"><svg class="guide-cover-lineart" viewBox="0 0 116 66"><path d="M51 31 C39 23 26 18 10 16 M50 34 C36 33 23 34 8 38 M51 37 C39 43 28 49 14 54 M65 31 C77 23 90 18 106 16 M66 34 C80 33 93 34 108 38 M65 37 C77 43 88 49 102 54"/><path class="solid" d="M58 31 L62 34 L58 37 L54 34 Z"/></svg></span>','Собаки':'<span class="guide-cover-art" aria-hidden="true"><svg class="guide-cover-lineart" viewBox="0 0 116 66"><path d="M39 25 C32 17 20 18 18 27 C16 35 25 40 33 36 L42 32 C49 29 55 29 58 34 C61 29 67 29 74 32 L83 36 C91 40 100 35 98 27 C96 18 84 17 77 25 C70 20 46 20 39 25 Z"/><path class="soft" d="M47 24 C50 20 66 20 69 24 M58 34 L58 40"/></svg></span>','Грызуны':'<span class="guide-cover-art" aria-hidden="true"><svg class="guide-cover-lineart" viewBox="0 0 116 66"><path d="M35 42 C43 31 64 23 82 25 C77 38 57 47 35 42 Z"/><path d="M38 41 C51 37 66 31 80 26"/><path class="soft" d="M48 40 C49 34 53 29 59 26"/></svg></span>','Рыбы':'<span class="guide-cover-art" aria-hidden="true"><svg class="guide-cover-lineart" viewBox="0 0 116 66"><circle cx="43" cy="39" r="8"/><circle class="soft" cx="65" cy="26" r="5.5"/><circle cx="82" cy="43" r="3.5"/><path class="soft" d="M41 35 C43 32 46 32 48 35 M64 23 C66 21 68 22 69 24"/></svg></span>','Рептилии':'<span class="guide-cover-art" aria-hidden="true"><svg class="guide-cover-lineart" viewBox="0 0 116 66"><path d="M18 45 C34 43 34 25 49 25 C63 25 61 43 76 42 C87 41 88 29 99 24"/><path d="M91 23 C94 19 99 18 104 20 C101 24 97 26 92 26"/><path class="soft" d="M27 42 C31 39 33 35 34 31 M49 27 C54 30 55 35 54 39 M75 40 C79 37 80 33 79 29"/></svg></span>'})[group.name]||'<span class="guide-cover-art" aria-hidden="true"><i></i><b></b><em></em></span>'}
+    ${guideCoverPhotos[group.name]?'<img class="guide-cover-photo" src="'+guideCoverPhotos[group.name]+'" alt="" loading="lazy">':''}
    </div>
    <div class="guide-rail">
     ${group.items.map(article=>`
