@@ -2746,7 +2746,7 @@ function renderGuide(){
    <div class="guide-rail">
     ${group.items.map(article=>`
      <article class="guide-tile" onclick="openGuideArticle(${article.id})">
-      <div class="guide-tile-top"><span class="guide-reading-meta">${Math.max(1,Math.ceil(article.body.join(' ').trim().split(/\\s+/).filter(Boolean).length/180))} мин. чтения</span><button class="guide-favorite" aria-label="Добавить в избранное" onclick="toggleGuideFavorite(${article.id},event)">${guideHeartIcon(guideFavorites.includes(article.id))}</button></div>
+      <div class="guide-tile-top"><span class="guide-reading-meta">${Math.max(1,Math.ceil(article.body.join(' ').trim().split(/\s+/).filter(Boolean).length/180))} мин. чтения</span><button class="guide-favorite" aria-label="Добавить в избранное" onclick="toggleGuideFavorite(${article.id},event)">${guideHeartIcon(guideFavorites.includes(article.id))}</button></div>
       <strong>${safe(article.title)}</strong>
       <p>${safe(article.description)}</p>
       <span class="guide-tile-more">Читать <span>→</span></span>
