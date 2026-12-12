@@ -1668,6 +1668,48 @@ input:disabled,select:disabled,textarea:disabled{
 .pet-profile-actions button{min-width:0}
 @media(max-width:370px){.pet-profile-cover{height:190px}.pet-profile-hero-copy{padding:14px}.pet-profile-title-row h2{font-size:22px}.pet-profile-tool{padding:12px}}
 
+
+.pet-health-intro,.pet-health-page-intro{font-size:12px;line-height:1.55;color:var(--muted);margin:0 1px 14px}
+.pet-health-overview-weight{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;margin-bottom:13px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(135deg,var(--card2),var(--surface))}
+.pet-health-overview-weight>div{display:flex;flex-direction:column;gap:4px}
+.pet-health-overview-weight span:not(.pet-health-overview-icon){font-size:11px;color:var(--muted)}
+.pet-health-overview-weight strong{font-size:23px;letter-spacing:-.5px}
+.pet-health-overview-weight small{font-size:10px;color:var(--muted)}
+.pet-health-overview-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--surface);color:var(--accent);font-size:25px}
+.pet-health-nav-list{display:grid;gap:9px}
+.pet-health-nav-card{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:13px;border:1px solid var(--border);border-radius:17px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.pet-health-nav-card:active{transform:scale(.99)}
+.pet-health-nav-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:13px;background:var(--card2);color:var(--accent);font-size:21px}
+.pet-health-nav-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.pet-health-nav-copy strong{font-size:13px}
+.pet-health-nav-copy small{font-size:10px;line-height:1.4;color:var(--muted)}
+.pet-health-nav-arrow{font-size:24px;color:var(--accent);line-height:1}
+.pet-health-back{border:0;background:none;color:var(--accent);font-weight:750;padding:2px 0 13px;font-size:13px}
+.pet-health-subsection{margin-top:19px;padding-top:16px;border-top:1px solid var(--border)}
+.pet-health-chart-wrap{padding:10px 8px 4px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.pet-health-chart{display:block;width:100%;height:auto;overflow:visible}
+.pet-health-chart-axis{stroke:var(--border);stroke-width:1.2}
+.pet-health-chart-grid{stroke:var(--border);stroke-width:1;stroke-dasharray:3 4}
+.pet-health-chart-line{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pet-health-chart-point{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+.pet-health-chart-label{fill:var(--muted);font-size:8px}
+.pet-vet-form{padding:14px;border:1px solid var(--border);border-radius:17px;background:var(--card2)}
+.pet-vet-form .form-field:first-child{margin-top:0}
+.pet-vet-form .primary{width:100%;margin-top:4px}
+.pet-vet-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:19px 2px 10px}
+.pet-vet-list-head strong{font-size:14px}
+.pet-vet-list-head span{font-size:11px;color:var(--muted)}
+.pet-vet-list{display:grid;gap:8px}
+.pet-vet-record{padding:13px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
+.pet-vet-record-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.pet-vet-record-top>span{font-size:10px;color:var(--accent);font-weight:750}
+.pet-vet-record>strong{font-size:13px}
+.pet-vet-record p,.pet-vet-legacy p{font-size:12px;line-height:1.5;color:var(--muted);white-space:pre-wrap;margin:7px 0 0}
+.pet-vet-legacy{margin-top:14px;padding:13px;border-radius:14px;background:var(--card2);border:1px solid var(--border)}
+.pet-vet-legacy strong{font-size:12px}
+.pet-health-allergy-field{padding:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));border-radius:15px;background:color-mix(in srgb,var(--accent2) 12%,var(--surface))}
+.pet-health-allergy-field span{color:var(--accent)!important;font-weight:750}
+
 </style>
 </head>
 <body>
@@ -2295,51 +2337,113 @@ function renderPetProfile(id){
  `;
  window.scrollTo({top:0,behavior:'smooth'});
 }
+
 function openPetHealth(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const h=p.health||{},weights=Array.isArray(p.weightHistory)?p.weightHistory:[];
- const weightRows=weights.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(w=>`
-  <div class="pet-health-weight-row"><div><strong>${safe(w.weight)} кг</strong><small>${safe(w.date||'Дата не указана')}</small></div><button class="icon-action" type="button" onclick="deletePetWeight('${safe(id)}','${safe(w.id)}')" aria-label="Удалить запись веса">⌫</button></div>`).join('');
+ const records=Array.isArray(p.healthRecords)?p.healthRecords:[];
+ const latestWeight=weights.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
+ const currentWeight=p.weight||'Пока не указан';
+ const countLabel=(n,one,few,many)=>n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?few:many;
+ const medicalParts=[h.conditions,h.allergies,h.diet,h.notes].filter(x=>String(x||'').trim()).length;
+ const weightSummary=weights.length?weights.length+' '+countLabel(weights.length,'измерение','измерения','измерений'):'Пока нет измерений';
+ const vetSummary=records.length?records.length+' '+countLabel(records.length,'запись','записи','записей'):'Приёмы и назначения';
+ const medicalSummary=medicalParts?medicalParts+' заполненных раздела':'Аллергии, диагнозы, питание';
  openModal('Здоровье · '+p.name,`
+  <div class="pet-health-intro">Медицинская информация и важные изменения здоровья ${safe(p.name)} — в одном месте.</div>
+  <div class="pet-health-overview-weight">
+   <div><span>Текущий вес</span><strong>${safe(currentWeight)}</strong><small>${latestWeight?'Последнее измерение · '+safe(latestWeight.date||'дата не указана'):'Можно добавить первое измерение'}</small></div>
+   <span class="pet-health-overview-icon">⌁</span>
+  </div>
+  <div class="pet-health-nav-list">
+   <button type="button" class="pet-health-nav-card" onclick="openPetWeightPage('${safe(id)}')"><span class="pet-health-nav-icon">⌁</span><span class="pet-health-nav-copy"><strong>Вес и динамика</strong><small>${safe(weightSummary)} · график изменений</small></span><span class="pet-health-nav-arrow">›</span></button>
+   <button type="button" class="pet-health-nav-card" onclick="openPetVetPage('${safe(id)}')"><span class="pet-health-nav-icon">＋</span><span class="pet-health-nav-copy"><strong>Ветеринарная история</strong><small>${safe(vetSummary)} · посещения и рекомендации</small></span><span class="pet-health-nav-arrow">›</span></button>
+   <button type="button" class="pet-health-nav-card" onclick="openPetMedicalPage('${safe(id)}')"><span class="pet-health-nav-icon">♡</span><span class="pet-health-nav-copy"><strong>Медицинская информация</strong><small>${safe(medicalSummary)} · диагнозы и особенности</small></span><span class="pet-health-nav-arrow">›</span></button>
+  </div>`);
+}
+function petHealthBack(id){openPetHealth(id)}
+function openPetWeightPage(id){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ const weights=(Array.isArray(p.weightHistory)?p.weightHistory:[]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ const rows=weights.slice().reverse().map(w=>`<div class="pet-health-weight-row"><div><strong>${safe(w.weight)} кг</strong><small>${safe(w.date||'Дата не указана')}</small></div><button class="icon-action" type="button" onclick="deletePetWeight('${safe(id)}','${safe(w.id)}')" aria-label="Удалить запись веса">⌫</button></div>`).join('');
+ let chart='';
+ if(weights.length>=2){
+  const values=weights.map(w=>Number(w.weight)).filter(Number.isFinite),min=Math.min(...values),max=Math.max(...values),range=Math.max(.2,max-min),low=min-range*.18,high=max+range*.18;
+  const points=weights.map((w,i)=>({x:18+i*(264/Math.max(1,weights.length-1)),y:104-(Number(w.weight)-low)/(high-low)*78,v:Number(w.weight)}));
+  const path=points.map((pt,i)=>(i?'L':'M')+pt.x.toFixed(1)+' '+pt.y.toFixed(1)).join(' ');
+  chart='<div class="pet-health-chart-wrap"><svg class="pet-health-chart" viewBox="0 0 300 128" role="img" aria-label="График изменения веса"><line x1="18" y1="104" x2="282" y2="104" class="pet-health-chart-axis"/><line x1="18" y1="65" x2="282" y2="65" class="pet-health-chart-grid"/><line x1="18" y1="26" x2="282" y2="26" class="pet-health-chart-grid"/><path d="'+path+'" class="pet-health-chart-line"/>'+points.map(pt=>'<circle cx="'+pt.x.toFixed(1)+'" cy="'+pt.y.toFixed(1)+'" r="4" class="pet-health-chart-point"><title>'+pt.v+' кг</title></circle>').join('')+'<text x="18" y="121" class="pet-health-chart-label">'+safe(weights[0].date||'')+'</text><text x="282" y="121" text-anchor="end" class="pet-health-chart-label">'+safe(weights[weights.length-1].date||'')+'</text></svg></div>';
+ }else chart='<div class="pet-health-empty">'+(weights.length?'Для графика добавь ещё одно измерение веса.':'Добавь измерения с датами — здесь появится график динамики.')+'</div>';
+ openModal('Вес и динамика · '+p.name,`
+  <button class="pet-health-back" type="button" onclick="petHealthBack('${safe(id)}')">‹ Назад к здоровью</button>
   <div class="pet-health-current"><span>Текущий вес</span><strong>${safe(p.weight||'Пока не указан')}</strong><small>Обновляется при добавлении нового измерения</small></div>
-  <form onsubmit="savePetHealth(event,'${safe(id)}')">
-   <label class="form-field"><span>Заболевания и диагнозы</span><textarea name="conditions" rows="2" placeholder="Например, хронические заболевания или перенесённые диагнозы">${safe(h.conditions||'')}</textarea></label>
-   <label class="form-field"><span>Аллергии и непереносимости</span><textarea name="allergies" rows="2" placeholder="Если нет — оставь поле пустым">${safe(h.allergies||'')}</textarea></label>
-   <label class="form-field"><span>Особенности питания</span><textarea name="diet" rows="2" placeholder="Диета, ограничения, особенности рациона">${safe(h.diet||'')}</textarea></label>
-   <label class="form-field"><span>Ветеринарные записи и назначения</span><textarea name="vetNotes" rows="3" placeholder="Осмотры, рекомендации врача, назначения">${safe(h.vetNotes||'')}</textarea></label>
-   <label class="form-field"><span>Медицинские заметки</span><textarea name="notes" rows="2" placeholder="Важные наблюдения о самочувствии">${safe(h.notes||'')}</textarea></label>
-   <button class="primary" type="submit">Сохранить сведения</button>
-  </form>
-  <div class="pet-health-history">
-   <div class="pet-health-history-head"><strong>История веса</strong><span>${weights.length} ${weights.length===1?'запись':weights.length>=2&&weights.length<=4?'записи':'записей'}</span></div>
+  <section class="pet-health-subsection"><div class="pet-health-history-head"><strong>Динамика веса</strong><span>${weights.length} ${weights.length===1?'точка':'точек'}</span></div>${chart}</section>
+  <section class="pet-health-subsection"><div class="pet-health-history-head"><strong>История измерений</strong><span>${weights.length} ${weights.length===1?'запись':weights.length>=2&&weights.length<=4?'записи':'записей'}</span></div>
    <form class="pet-health-weight-form" onsubmit="addPetWeight(event,'${safe(id)}')">
     <label class="form-field"><span>Вес, кг</span><input name="weight" type="number" min="0.01" step="0.01" required placeholder="Например, 4.5"></label>
     <label class="form-field"><span>Дата</span><input name="date" type="date" required value="${today()}"></label>
     <button class="secondary" type="submit">＋ Добавить измерение</button>
-   </form>
-   <div class="pet-health-weight-list">${weightRows||'<div class="pet-health-empty">Измерения веса появятся здесь. Добавляй новые записи, чтобы отслеживать динамику.</div>'}</div>
-  </div>`);
+   </form><div class="pet-health-weight-list">${rows||'<div class="pet-health-empty">История пока пустая. Добавь первое измерение, чтобы отслеживать изменения.</div>'}</div>
+  </section>`);
+}
+function openPetVetPage(id){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ const records=(Array.isArray(p.healthRecords)?p.healthRecords:[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const rows=records.map(record=>`<article class="pet-vet-record"><div class="pet-vet-record-top"><span>${safe(record.date||'Дата не указана')}</span><button class="icon-action" type="button" onclick="deletePetVetRecord('${safe(id)}','${safe(record.id)}')" aria-label="Удалить запись">⌫</button></div><strong>${safe(record.title||'Посещение ветеринара')}</strong>${record.notes?'<p>'+safe(record.notes)+'</p>':''}</article>`).join('');
+ const legacy=String(p.health?.vetNotes||'').trim();
+ openModal('Ветеринарная история · '+p.name,`
+  <button class="pet-health-back" type="button" onclick="petHealthBack('${safe(id)}')">‹ Назад к здоровью</button>
+  <p class="pet-health-page-intro">Сохраняй посещения, обследования, назначения и рекомендации врача с датами.</p>
+  <form class="pet-vet-form" onsubmit="addPetVetRecord(event,'${safe(id)}')">
+   <label class="form-field"><span>Дата посещения</span><input type="date" name="date" required value="${today()}"></label>
+   <label class="form-field"><span>Что произошло</span><input name="title" required maxlength="100" placeholder="Например, плановый осмотр"></label>
+   <label class="form-field"><span>Заключение и рекомендации</span><textarea name="notes" rows="3" placeholder="Результаты осмотра, назначения, следующий визит…"></textarea></label>
+   <button class="primary" type="submit">＋ Сохранить посещение</button>
+  </form>
+  <div class="pet-vet-list-head"><strong>Все записи</strong><span>${records.length} ${records.length===1?'запись':records.length>=2&&records.length<=4?'записи':'записей'}</span></div>
+  <div class="pet-vet-list">${rows||'<div class="pet-health-empty">Пока нет посещений. После приёма добавь запись — она сохранится здесь по дате.</div>'}</div>
+  ${legacy?'<div class="pet-vet-legacy"><strong>Старые заметки о ветеринаре</strong><p>'+safe(legacy)+'</p></div>':''}`);
+}
+function addPetVetRecord(event,id){
+ event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ const d=new FormData(event.target),date=String(d.get('date')||today()),title=String(d.get('title')||'').trim(),notes=String(d.get('notes')||'').trim();if(!title)return;
+ if(!Array.isArray(p.healthRecords))p.healthRecords=[];
+ p.healthRecords.push({id:'v'+Date.now(),date,title,notes});persist();openPetVetPage(id);
+}
+function deletePetVetRecord(id,recordId){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p||!Array.isArray(p.healthRecords))return;
+ if(!confirm('Удалить эту ветеринарную запись?'))return;
+ p.healthRecords=p.healthRecords.filter(record=>String(record.id)!==String(recordId));persist();openPetVetPage(id);
+}
+function openPetMedicalPage(id){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;const h=p.health||{};
+ openModal('Медицинская информация · '+p.name,`
+  <button class="pet-health-back" type="button" onclick="petHealthBack('${safe(id)}')">‹ Назад к здоровью</button>
+  <p class="pet-health-page-intro">Важные сведения, которые полезно знать при ежедневном уходе и посещении ветеринара.</p>
+  <form onsubmit="savePetHealth(event,'${safe(id)}')">
+   <label class="form-field pet-health-allergy-field"><span>Аллергии и непереносимости</span><textarea name="allergies" rows="3" placeholder="Укажи аллергены и реакции. Если сведений пока нет — оставь пустым.">${safe(h.allergies||'')}</textarea></label>
+   <label class="form-field"><span>Заболевания и диагнозы</span><textarea name="conditions" rows="3" placeholder="Хронические заболевания, перенесённые диагнозы…">${safe(h.conditions||'')}</textarea></label>
+   <label class="form-field"><span>Особенности питания</span><textarea name="diet" rows="3" placeholder="Диета, ограничения и особенности рациона…">${safe(h.diet||'')}</textarea></label>
+   <label class="form-field"><span>Медицинские заметки</span><textarea name="notes" rows="3" placeholder="Наблюдения, симптомы и другая важная информация…">${safe(h.notes||'')}</textarea></label>
+   <button class="primary" type="submit">Сохранить сведения</button>
+  </form>`);
 }
 function savePetHealth(event,id){
  event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
- const d=new FormData(event.target);
- p.health={conditions:d.get('conditions').trim(),allergies:d.get('allergies').trim(),diet:d.get('diet').trim(),vetNotes:d.get('vetNotes').trim(),notes:d.get('notes').trim()};
- persist();openPetHealth(id);
+ const d=new FormData(event.target),old=p.health||{};
+ p.health={...old,conditions:String(d.get('conditions')||'').trim(),allergies:String(d.get('allergies')||'').trim(),diet:String(d.get('diet')||'').trim(),notes:String(d.get('notes')||'').trim()};
+ persist();openPetMedicalPage(id);
 }
 function addPetWeight(event,id){
  event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
- const d=new FormData(event.target),weight=Number(d.get('weight')),date=String(d.get('date')||today());
- if(!Number.isFinite(weight)||weight<=0)return;
+ const d=new FormData(event.target),weight=Number(d.get('weight')),date=String(d.get('date')||today());if(!Number.isFinite(weight)||weight<=0)return;
  if(!Array.isArray(p.weightHistory))p.weightHistory=[];
- p.weightHistory.push({id:'w'+Date.now(),weight:String(weight),date});
- p.weight=String(weight)+' кг';
- persist();renderPetProfile(id);openPetHealth(id);
+ p.weightHistory.push({id:'w'+Date.now(),weight:String(weight),date});p.weight=String(weight)+' кг';
+ persist();renderPetProfile(id);openPetWeightPage(id);
 }
 function deletePetWeight(id,weightId){
  const p=pets.find(x=>String(x.id)===String(id));if(!p||!Array.isArray(p.weightHistory))return;
  if(!confirm('Удалить это измерение веса?'))return;
- p.weightHistory=p.weightHistory.filter(w=>String(w.id)!==String(weightId));
- persist();renderPetProfile(id);openPetHealth(id);
+ p.weightHistory=p.weightHistory.filter(w=>String(w.id)!==String(weightId));persist();renderPetProfile(id);openPetWeightPage(id);
 }
 function openPetCare(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
