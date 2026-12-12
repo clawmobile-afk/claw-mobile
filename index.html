@@ -2356,14 +2356,15 @@ function renderTodayOverview(){
  const dateLabel=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(dateObj(date));
  $('careTodayDate').textContent=dateLabel;
  const count=items.length;
- $('careTodayHeadline').textContent=count?count+' '+(count===1?'дело':count<5?'дела':'дел')+' запланировано':'День свободен';
+ const word=count%10===1&&count%100!==11?'событие':count%10>=2&&count%10<=4&&(count%100<12||count%100>14)?'события':'событий';
+ $('careTodayHeadline').textContent=count?count+' '+word+' запланировано':'День свободен';
  if(!count){
   $('careTodayDetail').textContent='На сегодня пока нет запланированных событий. Можно спокойно выдохнуть.';
   $('careTodayNext').textContent='';
   return;
  }
  const next=items.find(t=>t.time);
- $('careTodayDetail').textContent=count===1?'Сегодня запланировано одно событие.': 'Сегодня запланировано '+count+' события. Всё важное собрано в календаре.';
+ $('careTodayDetail').textContent='Сегодня запланировано '+count+' '+word+'. Всё важное собрано в календаре.';
  $('careTodayNext').textContent=next?'Ближайшее: '+(next.time||'')+' · '+(next.title||next.category):'Открой календарь ниже, чтобы посмотреть план на день.';
 }
 function renderCare(){
