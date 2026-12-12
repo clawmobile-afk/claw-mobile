@@ -1693,18 +1693,34 @@ input:disabled,select:disabled,textarea:disabled{
 .pet-health-chart-line{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .pet-health-chart-point{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
 .pet-health-chart-label{fill:var(--muted);font-size:8px}
-.pet-vet-form{padding:14px;border:1px solid var(--border);border-radius:17px;background:var(--card2)}
+.pet-vet-form{padding:16px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,var(--surface),var(--card2));box-shadow:var(--shadow)}
 .pet-vet-form .form-field:first-child{margin-top:0}
-.pet-vet-form .primary{width:100%;margin-top:4px}
-.pet-vet-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:19px 2px 10px}
+.pet-vet-form .primary{width:100%;margin-top:7px}
+.pet-vet-form .form-field textarea{min-height:105px;line-height:1.5}
+.pet-vet-optional{font-size:11px;color:var(--muted);font-weight:500}
+.pet-vet-add-button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:18px;background:linear-gradient(120deg,var(--surface),var(--card2));color:var(--text);box-shadow:var(--shadow)}
+.pet-vet-add-button>span:first-child{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:var(--card);color:var(--accent);font-size:23px}
+.pet-vet-add-button>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px}
+.pet-vet-add-button strong{font-size:13px}
+.pet-vet-add-button small{font-size:10px;color:var(--muted)}
+.pet-vet-add-button>b{font-size:23px;color:var(--accent);font-weight:500}
+.pet-vet-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 2px 11px}
 .pet-vet-list-head strong{font-size:14px}
 .pet-vet-list-head span{font-size:11px;color:var(--muted)}
-.pet-vet-list{display:grid;gap:8px}
-.pet-vet-record{padding:13px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
-.pet-vet-record-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
-.pet-vet-record-top>span{font-size:10px;color:var(--accent);font-weight:750}
-.pet-vet-record>strong{font-size:13px}
-.pet-vet-record p,.pet-vet-legacy p{font-size:12px;line-height:1.5;color:var(--muted);white-space:pre-wrap;margin:7px 0 0}
+.pet-vet-list{display:grid;gap:11px}
+.pet-vet-record{overflow:hidden;border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--border));border-radius:19px;background:linear-gradient(145deg,var(--surface) 0%,var(--card2) 100%);box-shadow:0 7px 20px #5b3b3b0b}
+.pet-vet-record-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;background:color-mix(in srgb,var(--accent2) 17%,var(--surface));border-bottom:1px solid var(--border)}
+.pet-vet-date{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:.1px}
+.pet-vet-record-actions{display:flex;align-items:center;gap:5px}
+.pet-vet-edit{border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--accent);font-size:11px;font-weight:750;padding:7px 10px}
+.pet-vet-record-body{padding:14px}
+.pet-vet-record-kicker{display:block;margin-bottom:6px;color:var(--muted);font-size:9px;font-weight:850;letter-spacing:1.2px}
+.pet-vet-record-body>strong{display:block;font-size:16px;line-height:1.35;letter-spacing:-.25px}
+.pet-vet-record-notes{margin-top:13px;padding:11px 12px;border-radius:13px;background:color-mix(in srgb,var(--accent2) 13%,var(--surface));border:1px solid color-mix(in srgb,var(--accent2) 30%,var(--border))}
+.pet-vet-record-notes>span{font-size:10px;font-weight:800;color:var(--accent)}
+.pet-vet-record p,.pet-vet-legacy p{font-size:12px;line-height:1.6;color:var(--muted);white-space:pre-wrap;margin:6px 0 0}
+.pet-vet-record-no-notes{margin-top:11px;font-size:11px;color:var(--muted);font-style:italic}
+
 .pet-vet-legacy{margin-top:14px;padding:13px;border-radius:14px;background:var(--card2);border:1px solid var(--border)}
 .pet-vet-legacy strong{font-size:12px}
 .pet-health-allergy-field{padding:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));border-radius:15px;background:color-mix(in srgb,var(--accent2) 12%,var(--surface))}
@@ -2388,27 +2404,45 @@ function openPetWeightPage(id){
 function openPetVetPage(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const records=(Array.isArray(p.healthRecords)?p.healthRecords:[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- const rows=records.map(record=>`<article class="pet-vet-record"><div class="pet-vet-record-top"><span>${safe(record.date||'Дата не указана')}</span><button class="icon-action" type="button" onclick="deletePetVetRecord('${safe(id)}','${safe(record.id)}')" aria-label="Удалить запись">⌫</button></div><strong>${safe(record.title||'Посещение ветеринара')}</strong>${record.notes?'<p>'+safe(record.notes)+'</p>':''}</article>`).join('');
+ const rows=records.map(record=>`<article class="pet-vet-record">
+  <div class="pet-vet-record-top"><span class="pet-vet-date">♡ ${safe(record.date||'Дата не указана')}</span><div class="pet-vet-record-actions"><button class="pet-vet-edit" type="button" onclick="openPetVetEditor('${safe(id)}','${safe(record.id)}')">Изменить</button><button class="icon-action" type="button" onclick="deletePetVetRecord('${safe(id)}','${safe(record.id)}')" aria-label="Удалить запись">⌫</button></div></div>
+  <div class="pet-vet-record-body"><span class="pet-vet-record-kicker">ЗАПИСЬ О ВИЗИТЕ</span><strong>${safe(record.title||'Посещение ветеринара')}</strong>
+  ${record.notes?'<div class="pet-vet-record-notes"><span>Заключение и рекомендации</span><p>'+safe(record.notes)+'</p></div>':'<div class="pet-vet-record-no-notes">Дополнительные заметки не добавлены</div>'}</div>
+ </article>`).join('');
  const legacy=String(p.health?.vetNotes||'').trim();
  openModal('Ветеринарная история · '+p.name,`
   <button class="pet-health-back" type="button" onclick="petHealthBack('${safe(id)}')">‹ Назад к здоровью</button>
-  <p class="pet-health-page-intro">Сохраняй посещения, обследования, назначения и рекомендации врача с датами.</p>
-  <form class="pet-vet-form" onsubmit="addPetVetRecord(event,'${safe(id)}')">
-   <label class="form-field"><span>Дата посещения</span><input type="date" name="date" required value="${today()}"></label>
-   <label class="form-field"><span>Что произошло</span><input name="title" required maxlength="100" placeholder="Например, плановый осмотр"></label>
-   <label class="form-field"><span>Заключение и рекомендации</span><textarea name="notes" rows="3" placeholder="Результаты осмотра, назначения, следующий визит…"></textarea></label>
-   <button class="primary" type="submit">＋ Сохранить посещение</button>
-  </form>
-  <div class="pet-vet-list-head"><strong>Все записи</strong><span>${records.length} ${records.length===1?'запись':records.length>=2&&records.length<=4?'записи':'записей'}</span></div>
-  <div class="pet-vet-list">${rows||'<div class="pet-health-empty">Пока нет посещений. После приёма добавь запись — она сохранится здесь по дате.</div>'}</div>
+  <p class="pet-health-page-intro">История приёмов, обследований и рекомендаций ветеринарного врача.</p>
+  <button class="pet-vet-add-button" type="button" onclick="openPetVetEditor('${safe(id)}')"><span>＋</span><span><strong>Добавить посещение</strong><small>Сохранить новый приём или обследование</small></span><b>›</b></button>
+  <div class="pet-vet-list-head"><strong>История посещений</strong><span>${records.length} ${records.length===1?'запись':records.length>=2&&records.length<=4?'записи':'записей'}</span></div>
+  <div class="pet-vet-list">${rows||'<div class="pet-health-empty">Здесь будут собираться визиты к ветеринару, результаты обследований и назначения. Добавь первую запись — она останется в истории питомца.</div>'}</div>
   ${legacy?'<div class="pet-vet-legacy"><strong>Старые заметки о ветеринаре</strong><p>'+safe(legacy)+'</p></div>':''}`);
 }
-function addPetVetRecord(event,id){
+function openPetVetEditor(id,recordId){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ const record=(p.healthRecords||[]).find(x=>String(x.id)===String(recordId))||{};
+ const editing=!!recordId;
+ openModal((editing?'Редактировать запись':'Новое посещение')+' · '+p.name,`
+  <button class="pet-health-back" type="button" onclick="openPetVetPage('${safe(id)}')">‹ Назад к истории</button>
+  <p class="pet-health-page-intro">${editing?'Обнови информацию о визите — изменения сохранятся в истории питомца.':'Заполни только самое важное. Подробности и рекомендации можно добавить в заметки.'}</p>
+  <form class="pet-vet-form" onsubmit="savePetVetRecord(event,'${safe(id)}','${safe(recordId||'')}')">
+   <label class="form-field"><span>Дата посещения</span><input type="date" name="date" required value="${safe(record.date||today())}"></label>
+   <label class="form-field"><span>Название визита</span><input name="title" required maxlength="100" value="${safe(record.title||'')}" placeholder="Например, плановый осмотр"></label>
+   <label class="form-field"><span>Заключение и рекомендации <small class="pet-vet-optional">необязательно</small></span><textarea name="notes" rows="4" placeholder="Что сказал врач, результаты обследования, назначения…">${safe(record.notes||'')}</textarea></label>
+   <button class="primary" type="submit">${editing?'Сохранить изменения':'Сохранить посещение'}</button>
+  </form>`);
+}
+function savePetVetRecord(event,id,recordId){
  event.preventDefault();const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const d=new FormData(event.target),date=String(d.get('date')||today()),title=String(d.get('title')||'').trim(),notes=String(d.get('notes')||'').trim();if(!title)return;
  if(!Array.isArray(p.healthRecords))p.healthRecords=[];
- p.healthRecords.push({id:'v'+Date.now(),date,title,notes});persist();openPetVetPage(id);
+ if(recordId){
+  const record=p.healthRecords.find(x=>String(x.id)===String(recordId));
+  if(record){record.date=date;record.title=title;record.notes=notes;}
+ }else p.healthRecords.push({id:'v'+Date.now(),date,title,notes});
+ persist();openPetVetPage(id);
 }
+function addPetVetRecord(event,id){savePetVetRecord(event,id,'')}
 function deletePetVetRecord(id,recordId){
  const p=pets.find(x=>String(x.id)===String(id));if(!p||!Array.isArray(p.healthRecords))return;
  if(!confirm('Удалить эту ветеринарную запись?'))return;
