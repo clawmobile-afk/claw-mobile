@@ -1377,6 +1377,29 @@ input:disabled,select:disabled,textarea:disabled{
 .checklist-catalog-plus{flex:0 0 auto;font-size:22px;line-height:1;color:var(--accent);font-weight:400}
 .checklist-custom-btn{width:100%;margin-top:13px;min-height:45px}
 
+.modal-box.checklist-picker-open{padding:0 20px max(24px,env(safe-area-inset-bottom));max-height:88dvh;overflow:hidden;display:flex;flex-direction:column;border-radius:27px 27px 0 0;background:var(--bg)}
+.modal-box.checklist-picker-open .modal-head{flex:0 0 auto;padding:20px 0 16px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.modal-box.checklist-picker-open .modal-head h2{font-size:21px;line-height:1.2;letter-spacing:-.55px;font-weight:800}
+.modal-box.checklist-picker-open .modal-head .close{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:var(--card2);font-size:23px;line-height:1}
+.modal-box.checklist-picker-open #modalContent{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.modal-box.checklist-picker-open .checklist-catalog-intro{font-size:12px;line-height:1.5;margin:0 0 10px;padding:0 1px}
+.modal-box.checklist-picker-open .checklist-catalog{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:0 1px 8px}
+.modal-box.checklist-picker-open .checklist-catalog-group{padding:13px 0 11px;border-bottom:1px solid var(--border)}
+.modal-box.checklist-picker-open .checklist-catalog-heading{gap:10px;margin:0 0 8px;font-size:13px;letter-spacing:-.1px}
+.modal-box.checklist-picker-open .checklist-catalog-heading>span{width:32px;height:32px;flex-basis:32px;border:1px solid var(--border);border-radius:11px;background:var(--surface);font-size:15px}
+.modal-box.checklist-picker-open .checklist-catalog-task{min-height:58px;margin:4px 0;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface)!important;color:var(--text)!important;box-shadow:0 2px 8px #21151b08!important;gap:12px;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.modal-box.checklist-picker-open .checklist-catalog-task:active{transform:scale(.99);border-color:var(--accent);background:var(--card)!important}
+.modal-box.checklist-picker-open .checklist-catalog-task-copy{gap:4px}
+.modal-box.checklist-picker-open .checklist-catalog-task-copy strong{font-size:13px;line-height:1.25;font-weight:750;letter-spacing:-.15px}
+.modal-box.checklist-picker-open .checklist-catalog-task-copy small{font-size:10px;line-height:1.35;color:var(--muted)}
+.modal-box.checklist-picker-open .checklist-catalog-plus{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:50%;background:var(--card2);font-size:18px;color:var(--accent)}
+.modal-box.checklist-picker-open .checklist-custom-btn{flex:0 0 auto;margin:12px 0 0;min-height:46px;border-radius:14px;background:var(--surface);font-weight:700}
+@media(max-width:390px){
+ .modal-box.checklist-picker-open{padding-left:16px;padding-right:16px}
+ .modal-box.checklist-picker-open .modal-head h2{font-size:19px}
+ .modal-box.checklist-picker-open .checklist-catalog-task{min-height:54px;padding:9px 10px}
+}
+
 #carePage .checklist-day{padding:17px;border:1px solid var(--border);border-radius:19px;background:var(--surface);margin-bottom:13px;box-shadow:var(--shadow)}
 #carePage .checklist-pet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 #carePage .checklist-pet-head strong{font-size:15px}
@@ -2396,9 +2419,10 @@ function showWelcome(){
 function openWelcomePreview(){
  $('welcomeOverlay').classList.add('open');
 }
-function closeModal(){$('modal').classList.remove('open')}
+function closeModal(){$('modal').classList.remove('open');$('modal').querySelector('.modal-box').classList.remove('checklist-picker-open')}
 function openModal(title,html){
- $('modalTitle').textContent=title;$('modalContent').innerHTML=html;$('modal').classList.add('open');
+ $('modalTitle').textContent=title;$('modalContent').innerHTML=html;$('modal').querySelector('.modal-box').classList.toggle('checklist-picker-open',html.includes('checklist-catalog'));
+ $('modal').classList.add('open');
 }
 function compressImage(data){
  return new Promise((resolve,reject)=>{
