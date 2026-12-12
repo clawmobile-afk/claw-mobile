@@ -493,11 +493,13 @@ button{cursor:pointer}
  font-size:12px;line-height:1.5;color:var(--muted)
 }
 .guide-important{
- background:var(--card);border-left:3px solid var(--accent);
- border-radius:12px;padding:12px 13px;margin:14px 0;
- font-size:13px;line-height:1.55;color:var(--text)
+ background:color-mix(in srgb,var(--accent) 6%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--border));
+ border-radius:14px;padding:13px 14px;margin:18px 0;
+ font-size:13px;line-height:1.6;color:var(--text)
 }
-.guide-important strong{display:block;margin-bottom:4px;color:var(--accent)}
+.guide-important strong{display:block;margin-bottom:7px;color:var(--accent);font-size:13px}
+.guide-important p{margin:0 0 8px}
+.guide-important p:last-child{margin-bottom:0}
 .guide-reading-time{font-size:11px;color:var(--muted);margin-top:4px}
 .guide-related{margin-top:18px}
 .guide-related h3{font-size:14px;margin:0 0 9px}
@@ -1959,10 +1961,9 @@ input:disabled,select:disabled,textarea:disabled{
 .guide-section-divider{display:flex;align-items:center;gap:10px;margin:20px 0 11px;color:var(--accent);font-size:12px}
 .guide-section-divider:before,.guide-section-divider:after{content:"";height:1px;flex:1;background:color-mix(in srgb,var(--accent) 25%,var(--border))}
 .guide-section-divider span{padding:0 2px}
-.guide-bullet-list{list-style:none;padding:0;margin:5px 0 15px;display:grid;gap:9px}
-.guide-bullet-list li{position:relative;padding:0 0 9px 22px;border-bottom:1px solid color-mix(in srgb,var(--border) 68%,transparent);line-height:1.6}
-.guide-bullet-list li:last-child{border-bottom:0;padding-bottom:0}
-.guide-bullet-list li:before{content:"";position:absolute;left:3px;top:.72em;width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--accent) 68%,var(--muted));box-shadow:none}
+.guide-bullet-list{list-style:none;padding:0;margin:7px 0 16px 2px;display:grid;gap:7px}
+.guide-bullet-list li{position:relative;padding:1px 0 1px 19px;line-height:1.65}
+.guide-bullet-list li:before{content:"";position:absolute;left:2px;top:.78em;width:4px;height:4px;border-radius:50%;background:color-mix(in srgb,var(--accent) 58%,var(--muted));opacity:.8}
 .guide-inline-callout{margin:16px 0;padding:13px 14px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border));border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--card))}
 .guide-inline-callout>span{display:block;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
 .guide-inline-callout p{margin:0;line-height:1.6}
@@ -4632,7 +4633,7 @@ function openGuideArticle(id){
  if(!article)return;
 
 
- const rawArticleLines=[...article.body,...(guideArticleExtras[article.id]||[])];
+ const rawArticleLines=[...article.body,...(guideArticleExtras[article.id]||[])].filter(line=>!/^\\s*,+\\s*$/.test(line));
  const articleLines=[];
  rawArticleLines.forEach(line=>{
   const previous=articleLines[articleLines.length-1];
@@ -4644,6 +4645,7 @@ function openGuideArticle(id){
  });
  const richText=value=>safe(value);
  const body=[];
+ const articleNotes=[];
  let bulletItems=[];
  const flushBullets=()=>{
   if(!bulletItems.length)return;
@@ -4658,10 +4660,8 @@ function openGuideArticle(id){
   flushBullets();
   if(line.startsWith('## ')){
    body.push('<div class="guide-section-divider"><span>✦</span></div><h3>'+richText(line.slice(3))+'</h3>');
-  }else if(line.startsWith('! ')){
-   body.push('<div class="guide-inline-callout"><span>Важно</span><p>'+richText(line.slice(2))+'</p></div>');
-  }else if(line.startsWith('i ')){
-   body.push('<div class="guide-inline-note">'+richText(line.slice(2))+'</div>');
+  }else if(line.startsWith('! ')||line.startsWith('i ')){
+   articleNotes.push(line.slice(2).trim());
   }else if(line.startsWith('✓ ')){
    body.push('<div class="guide-inline-check"><span>✓</span>'+richText(line.slice(2))+'</div>');
   }else if(line.endsWith(':')&&line.length<72){
@@ -4686,14 +4686,10 @@ function openGuideArticle(id){
    ${body}
   </div>
   <div class="guide-important">
-   <strong>Важно знать</strong>
-   ${safe(importantText)}
-  </div>
-  <div class="guide-article-note">
-   Информация в статье носит ознакомительный характер.
-   Она не заменяет консультацию ветеринарного врача.
-   При симптомах заболевания, ухудшении самочувствия
-   или вопросах о лечении обратись к специалисту.
+   <strong>На заметку</strong>
+   ${articleNotes.map(note=>'<p>'+safe(note)+'</p>').join('')}
+   <p>${safe(importantText)}</p>
+   <p>Информация носит ознакомительный характер и не заменяет консультацию ветеринарного врача. При симптомах заболевания или ухудшении самочувствия обратись к специалисту.</p>
   </div>
   ${related.length?`
    <div class="guide-related">
