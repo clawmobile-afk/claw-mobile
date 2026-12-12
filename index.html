@@ -45,15 +45,15 @@ button{cursor:pointer}
  height:210px;border-radius:27px;overflow:hidden;position:relative;
  display:flex;align-items:center;padding:24px;background:#d9c6c5
 }
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 56%}
 .hero:after{
  content:"";position:absolute;inset:0;
- background:linear-gradient(90deg,#f0dfe0 0%,#f0dfe0dd 38%,transparent 100%)
+ background:linear-gradient(90deg,#f5e3e3f5 0%,#f5e3e3e8 34%,#f5e3e3a8 52%,transparent 76%)
 }
 .dark .hero:after{
- background:linear-gradient(90deg,#454149ed 0%,#454149b8 45%,transparent 100%)
+ background:linear-gradient(90deg,#454149ed 0%,#454149d9 38%,#45414972 58%,transparent 78%)
 }
-.hero-copy{position:relative;z-index:2;max-width:65%}
+.hero-copy{position:relative;z-index:2;max-width:54%;text-shadow:0 1px 8px #fff5}
 .hero h1{font-size:30px;margin:0 0 12px;letter-spacing:-1px}
 .hero p{font-size:17px;line-height:1.45;margin:0}
 .hero p span{color:var(--accent);font-size:22px}
@@ -2014,20 +2014,6 @@ input:disabled,select:disabled,textarea:disabled{
   </div>
  </div>
  <div class="settings-group">
-  <div class="settings-group-title">Персонализация</div>
-  <div class="settings-card">
-   <div class="settings-row">
-    <div class="settings-row-icon">▧</div>
-    <div class="settings-row-copy"><strong>Фото главного баннера</strong><span>Установи своё изображение из галереи.</span></div>
-   </div>
-   <input type="file" accept="image/*" id="heroPhotoInput">
-   <div class="settings-actions">
-    <button class="primary" onclick="saveHeroPhoto()">Установить фото</button>
-    <button class="secondary" onclick="removeHeroPhoto()">Стандартное фото</button>
-   </div>
-  </div>
- </div>
- <div class="settings-group">
   <div class="settings-group-title">Данные приложения</div>
   <div class="settings-card">
    <div class="settings-row">
@@ -2690,17 +2676,10 @@ function deletePet(id){
  persist();closeModal();render();backToPets();
 }
 function applyHeroPhoto(){
- const photo=ClawMobileStorage.getText('clawHeroPhoto'),img=$('heroImage');
- img.src=photo||'https://clawmobile-afk.github.io/claw-mobile/IMG_8239.jpeg';
+ const img=$('heroImage');
+ img.src='assets/claw-home-hero.jpg';
  img.style.display='block';
 }
-async function saveHeroPhoto(){
- const file=$('heroPhotoInput').files[0];if(!file){alert('Сначала выбери фотографию.');return}
- if(!file.type.startsWith('image/')){alert('Выбери изображение.');return}
- if(file.size>12*1024*1024){alert('Фото должно быть меньше 12 МБ.');return}
- try{ClawMobileStorage.setText('clawHeroPhoto',await compressImage(await readImage(file)));applyHeroPhoto();alert('Фото баннера установлено!')}catch(e){alert('Не удалось сохранить фото.')}
-}
-function removeHeroPhoto(){ClawMobileStorage.remove('clawHeroPhoto');applyHeroPhoto()}
 
 /* Категории событий — SVG вместо эмодзи */
 const categoryGroups=[
