@@ -2918,6 +2918,22 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-guide-demo h3{
 }
 
 
+
+/* Фотоистория — заметный вход из панели питомцев */
+.pets-top-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;margin-bottom:2px}
+.pets-top-actions>.primary{width:100%;min-width:0;margin:0;white-space:normal}
+.pets-photo-story-link{min-width:0;min-height:48px;display:flex;align-items:center;gap:9px;padding:8px 11px;text-align:left;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--border));border-radius:16px;background:linear-gradient(125deg,var(--surface),var(--card2));color:var(--text);box-shadow:var(--shadow);cursor:pointer}
+.pets-photo-story-link-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:11px;background:color-mix(in srgb,var(--accent) 13%,var(--surface));color:var(--accent);font-size:17px}
+.pets-photo-story-link>span:nth-child(2){min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.pets-photo-story-link strong{font-size:12px;line-height:1.2}
+.pets-photo-story-link small{font-size:9px;color:var(--accent);font-weight:800;letter-spacing:.35px}
+.pets-photo-story-link-arrow{font-size:18px;color:var(--accent)}
+.pets-photo-story-choose{display:grid;gap:8px}
+.pets-photo-story-pet{width:100%;display:flex;align-items:center;gap:11px;padding:9px 11px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);text-align:left}
+.pets-photo-story-pet img,.pets-photo-story-pet-art{width:44px;height:44px;flex:0 0 44px;border-radius:12px;object-fit:cover;background:var(--card2);display:grid;place-items:center;color:var(--accent);font-size:19px}
+.pets-photo-story-pet span:nth-child(2){flex:1;font-size:13px;font-weight:750}
+.pets-photo-story-pet b{color:var(--accent);font-size:18px}
+@media(max-width:360px){.pets-top-actions{gap:7px}.pets-photo-story-link{gap:6px;padding:7px}.pets-photo-story-link-icon{width:27px;height:27px;flex-basis:27px}.pets-photo-story-link strong{font-size:11px}.pets-top-actions>.primary{padding-left:8px;padding-right:8px;font-size:12px}}
 /* Фотоистория питомца — премиальная карточка */
 .pet-photo-story-card{
  width:100%;display:flex;align-items:stretch;gap:14px;padding:12px;margin:15px 0 4px;
@@ -3128,7 +3144,14 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-guide-demo h3{
 <section class="page" id="petsPage">
  <div id="petsListView">
   <h1 class="page-title">Мои питомцы 🐾</h1>
-  <button class="primary" onclick="openPetForm()">＋ Добавить питомца</button>
+  <div class="pets-top-actions">
+  <button class="primary" type="button" onclick="openPetForm()">＋ Добавить питомца</button>
+  <button class="pets-photo-story-link" type="button" onclick="openPetPhotoStory()" aria-label="Открыть фотоисторию Claw Premium">
+   <span class="pets-photo-story-link-icon">✦</span>
+   <span><strong>Фотоистория</strong><small>Claw Premium</small></span>
+   <span class="pets-photo-story-link-arrow">→</span>
+  </button>
+ </div>
   <div class="pets-grid" id="allPets" style="margin-top:18px"></div>
  </div>
  <div id="petProfileView" class="pet-profile-screen" style="display:none"></div>
@@ -3796,15 +3819,6 @@ function renderPetProfile(id){
      <small>${petExpenses.length} записей · ${spent.toLocaleString('ru-RU')} ₽</small>
     </button>
    </div>
-   <button class="pet-photo-story-card" type="button" onclick="openPetPhotoStory('${safe(id)}')" aria-label="Фотоистория питомца — Claw Premium">
-    <span class="pet-photo-story-art">${p.photo?'<img src="'+safe(p.photo)+'" alt="">':''}<span class="pet-photo-story-art-mark">✦</span></span>
-    <span class="pet-photo-story-copy">
-     <span class="pet-photo-story-kicker">CLAW PREMIUM <b>✦</b></span>
-     <strong>Фотоистория</strong>
-     <small>Снимки по датам, подписи и важные моменты жизни.</small>
-     <span class="pet-photo-story-action">Скоро в Claw Premium <b>→</b></span>
-    </span>
-   </button>
    <section class="pet-profile-note">
     <div class="pet-profile-note-head"><strong>Заметки о питомце</strong><button class="text-link" onclick="editPetNotes('${safe(id)}')">Изменить</button></div>
     <p class="${p.notes?'':'pet-profile-note-empty'}">${p.notes?safe(p.notes):'Здесь можно сохранить важные привычки и особенности.'}</p>
@@ -3814,6 +3828,14 @@ function renderPetProfile(id){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function openPetPhotoStory(id){
+ if(!id){
+  if(!pets.length){openModal('Фотоистория',`<div class="pet-photo-story-modal"><p>Сначала добавь питомца — тогда можно будет открыть его будущую фотоисторию.</p><button class="primary" type="button" style="width:100%" onclick="closeModal();openPetForm()">＋ Добавить питомца</button></div>`);return}
+  const choices=pets.map(p=>{
+   const thumb=p.photo?'<img src="'+safe(p.photo)+'" alt="">':'<span class="pets-photo-story-pet-art">✦</span>';
+   return '<button class="pets-photo-story-pet" type="button" onclick="openPetPhotoStory(\''+safe(p.id)+'\')">'+thumb+'<span>'+safe(p.name)+'</span><b>›</b></button>';
+  }).join('');
+  openModal('Фотоистория',`<div class="pet-photo-story-modal"><p>Выбери питомца, чьи воспоминания хочешь сохранить.</p><div class="pets-photo-story-choose">${choices}</div><div class="pet-photo-story-coming">✦ Claw Premium · функция готовится к запуску</div></div>`);return;
+ }
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
  const cover=p.photo?'<img src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">':'✦';
  openModal('Фотоистория · '+p.name,`
