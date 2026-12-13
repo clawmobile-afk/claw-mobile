@@ -3330,6 +3330,50 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
  #guidePage .guide-search,#guidePage .guide-topic,#guidePage .guide-collection,#guidePage .guide-article-card{transition:none!important}
 }
 
+
+
+/* Guide visual pass 4 — editorial reading rhythm; presentation only */
+#guidePage .guide-reader{max-width:720px}
+#guidePage .guide-reader-hero{padding:26px 24px;border-radius:26px}
+#guidePage .guide-reader-hero h1{max-width:610px;line-height:1.16;letter-spacing:-.75px}
+#guidePage .guide-reader-lead{max-width:590px;font-size:13px;line-height:1.8}
+#guidePage .guide-reader-meta{gap:8px}
+#guidePage .guide-reader-meta span{padding:7px 10px;font-size:10px}
+#guidePage .guide-reader-contents{margin-top:19px;border-radius:17px}
+#guidePage .guide-reader-contents>div{gap:8px}
+#guidePage .guide-reader-contents button{padding:9px 11px;font-size:11px;line-height:1.45}
+#guidePage .guide-reading-tools{border-color:color-mix(in srgb,var(--accent) 18%,var(--border));background:color-mix(in srgb,var(--surface) 97%,transparent);box-shadow:0 6px 18px color-mix(in srgb,var(--text) 7%,transparent)}
+#guidePage .guide-reader-section{max-width:690px;margin-top:27px;padding-right:5px;padding-left:5px}
+#guidePage .guide-reader-section h3{margin-bottom:13px;font-size:20px;line-height:1.32;letter-spacing:-.3px}
+#guidePage .guide-reader-section p,#guidePage .guide-reader-section li{font-size:13px;line-height:1.82}
+#guidePage .guide-reader-section p{max-width:670px;margin-bottom:12px}
+#guidePage .guide-reader-section ul{gap:9px;margin-top:12px}
+#guidePage .guide-reader-section li{padding-left:20px}
+#guidePage .guide-reader-section li:before{top:10px;width:7px;height:7px}
+#guidePage .guide-reader-section-continuation{margin-top:31px;padding-top:21px}
+#guidePage .guide-reader-section-continuation>.guide-reader-section-index{padding:6px 9px}
+#guidePage .guide-reader-note{margin-top:23px;padding:16px 17px;border-radius:16px;font-size:12px;line-height:1.8}
+#guidePage .guide-reader-note strong{margin-bottom:6px;font-size:10px;letter-spacing:.65px}
+#guidePage .guide-reader-context{min-height:42px;padding:10px 13px;border-radius:13px;font-size:11px;line-height:1.5}
+#guidePage .guide-reader-related{margin-top:27px;padding-top:22px}
+#guidePage .guide-reader-related h3{margin-bottom:12px;font-size:18px;line-height:1.3}
+@media(max-width:520px){
+ #guidePage .guide-reader-hero{padding:22px 18px;border-radius:22px}
+ #guidePage .guide-reader-hero h1{font-size:clamp(25px,7vw,31px)}
+ #guidePage .guide-reader-section{margin-top:24px;padding-right:2px;padding-left:2px}
+ #guidePage .guide-reader-section h3{font-size:18px}
+ #guidePage .guide-reader-section p,#guidePage .guide-reader-section li{font-size:13px;line-height:1.78}
+ #guidePage .guide-reader-note{padding:14px}
+}
+@media(max-width:370px){
+ #guidePage .guide-reader-hero{padding:19px 15px}
+ #guidePage .guide-reader-contents{padding-right:11px;padding-left:11px}
+ #guidePage .guide-reader-section h3{font-size:17px}
+ #guidePage .guide-reader-section p,#guidePage .guide-reader-section li{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ #guidePage .guide-reading-track span{transition:none!important}
+}
 </style>
 </head>
 <body>
