@@ -1,4 +1,4 @@
-name: Data model tests
+name: App checks
 
 on:
   push:
@@ -23,3 +23,29 @@ jobs:
           node-version: 20
       - name: Run data model tests
         run: node --test tests/data-model.test.cjs
+
+  browser-smoke:
+    name: Themes, navigation and responsive layout
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local app server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/claw-mobile-http.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/claw-mobile-http.log
+          exit 1
+      - name: Run browser smoke tests
+        run: node --test tests/ui-theme-smoke.test.cjs
