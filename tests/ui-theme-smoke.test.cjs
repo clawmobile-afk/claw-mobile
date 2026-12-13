@@ -82,6 +82,14 @@ test('theme and palette matrix: all 8 combinations render with readable premium 
       assert.ok(contrast(controls.text, controls.background) >= 4.5, `Primary button contrast failed in ${theme}/${palette}`);
       assert.ok(contrast(controls.accentText, root.background) >= 4.5, `Accent label contrast failed in ${theme}/${palette}`);
 
+      for (const section of ['home','pets','care','guide','expenses','profile','settings']) {
+        await page.evaluate(section => navigate(section), section);
+        const active = await page.evaluate(() => document.querySelector('.page.active')?.id);
+        assert.equal(active, section + 'Page', `Section ${section} did not open in ${theme}/${palette}`);
+        const sectionOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+        assert.equal(sectionOverflow, false, `Horizontal overflow in ${section}, ${theme}/${palette}`);
+      }
+
       await page.evaluate(() => navigate('premium'));
       const premium = await page.evaluate(() => {
         const viewport = document.getElementById('premiumShowcaseViewport');
