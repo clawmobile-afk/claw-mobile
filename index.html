@@ -5076,7 +5076,7 @@ function guideFilterTopics(){
   guideRenderResults(found,'Результаты поиска');return;
  }
  $('guideBlockHeading').hidden=false;$('guideTopicGrid').hidden=false;$('guidePremiumShelf').hidden=false;
- if(guideActiveTopic)$('guidePremiumShelf').hidden=true;guideRenderResults(guideArticles.filter(a=>a.topic===guideActiveTopic),guideTopics[guideActiveTopic].title);
+ if(guideActiveTopic){$('guidePremiumShelf').hidden=true;guideRenderResults(guideArticles.filter(a=>a.topic===guideActiveTopic),guideTopics[guideActiveTopic].title)}
  else $('guideResults').hidden=true;
 }
 function guideClearSearch(){ $('guideSearchInput').value='';guideActiveTopic='';guideActiveArticle='';guideResetTopic()}
