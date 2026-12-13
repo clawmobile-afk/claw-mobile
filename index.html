@@ -3184,6 +3184,66 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
  .guide-shell .guide-topic,.guide-shell .guide-collection,.guide-shell .guide-article-card{transition:none!important}
 }
 
+
+/* Guide visual refinement — presentation only */
+#guidePage .guide-shell{max-width:760px;margin:0 auto;padding:6px 0 34px}
+#guidePage .guide-masthead{margin-bottom:16px}
+#guidePage .guide-intro{min-height:228px;padding:27px 23px;border-radius:26px;background:linear-gradient(135deg,var(--surface) 0%,var(--card2) 100%);box-shadow:0 10px 28px color-mix(in srgb,var(--text) 5%,transparent)}
+#guidePage .guide-intro-copy{max-width:72%}
+#guidePage .guide-intro h1{max-width:360px;font-size:clamp(29px,6.8vw,36px);line-height:1.08;letter-spacing:-1.35px}
+#guidePage .guide-intro p{max-width:285px;font-size:12px;line-height:1.7}
+#guidePage .guide-intro-art{right:7px;bottom:4px;opacity:.68}
+#guidePage .guide-search{margin:17px 0 9px;border-radius:15px;box-shadow:0 4px 16px color-mix(in srgb,var(--text) 4%,transparent)}
+#guidePage .guide-search-hint,#guidePage .guide-search-status{margin:0 5px;color:var(--muted);font-size:10px;line-height:1.5}
+#guidePage .guide-search-status:empty{display:none}
+#guidePage .guide-reading-stats{margin-top:19px;border-radius:19px;box-shadow:0 6px 20px color-mix(in srgb,var(--text) 4%,transparent)}
+#guidePage .guide-stat-card{padding:11px 9px;border-radius:13px}
+#guidePage .guide-stat-card strong{font-size:18px}
+#guidePage .guide-continue,#guidePage .guide-favorites{border-radius:19px;box-shadow:0 6px 20px color-mix(in srgb,var(--text) 4%,transparent)}
+#guidePage .guide-collections{margin-top:27px}
+#guidePage .guide-collection-grid{gap:10px}
+#guidePage .guide-collection{min-height:137px;padding:15px;border-radius:18px;box-shadow:0 5px 16px color-mix(in srgb,var(--text) 4%,transparent);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+#guidePage .guide-collection:focus-visible,#guidePage .guide-topic:focus-visible,#guidePage .guide-article-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#guidePage .guide-collection-mark{width:34px;height:34px;border-radius:11px}
+#guidePage .guide-collection strong{font-size:12px;line-height:1.4}
+#guidePage .guide-collection small{font-size:10px;line-height:1.55}
+#guidePage .guide-premium-shelf{margin-top:25px;padding:17px;border-radius:21px;box-shadow:0 8px 24px color-mix(in srgb,var(--text) 5%,transparent)}
+#guidePage .guide-premium-head{align-items:center}
+#guidePage .guide-premium-head h2{font-size:20px;letter-spacing:-.5px}
+#guidePage .guide-article-list{gap:9px}
+#guidePage .guide-article-card{min-height:76px;padding:13px 14px;border-radius:16px;box-shadow:0 4px 14px color-mix(in srgb,var(--text) 4%,transparent);transition:border-color .16s ease,transform .16s ease}
+#guidePage .guide-article-card:active{transform:scale(.992)}
+#guidePage .guide-article-symbol{flex-basis:42px;height:42px;border-radius:13px}
+#guidePage .guide-article-copy strong{font-size:13px;line-height:1.4}
+#guidePage .guide-article-copy small{font-size:10px;line-height:1.55}
+#guidePage .guide-reader{max-width:720px}
+#guidePage .guide-reader-hero{padding:25px 22px;border-radius:24px}
+#guidePage .guide-reader-hero h1{max-width:620px}
+#guidePage .guide-reader-lead{font-size:13px;line-height:1.8}
+#guidePage .guide-reader-contents{border-radius:14px}
+#guidePage .guide-reader-section{margin-top:26px}
+#guidePage .guide-reader-section h3{font-size:19px;line-height:1.35}
+#guidePage .guide-reader-section p,#guidePage .guide-reader-section li{font-size:13px;line-height:1.85}
+#guidePage .guide-reader-related{margin-top:30px}
+@media(min-width:600px){
+ #guidePage .guide-topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #guidePage .guide-collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #guidePage .guide-intro{min-height:245px;padding:31px 30px}
+ #guidePage .guide-intro-art{right:20px;transform:scale(1.08);transform-origin:bottom right}
+}
+@media(max-width:370px){
+ #guidePage .guide-intro{min-height:205px;padding:19px 16px}
+ #guidePage .guide-intro-copy{max-width:78%}
+ #guidePage .guide-intro h1{font-size:26px}
+ #guidePage .guide-intro-art{right:-15px;opacity:.48}
+ #guidePage .guide-collection{min-height:128px;padding:12px}
+ #guidePage .guide-reader-hero{padding:20px 17px}
+ #guidePage .guide-reader-hero h1{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ #guidePage .guide-collection,#guidePage .guide-article-card{transition:none!important}
+}
+
 </style>
 </head>
 <body>
