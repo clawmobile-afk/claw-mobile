@@ -55,7 +55,7 @@ test('accepts current schema v4 and preserves all data groups', () => {
   assert.equal(result.schemaVersion, 4);
   assert.deepEqual(JSON.parse(JSON.stringify(result.data)), JSON.parse(JSON.stringify(valid.data)));
   assert.equal(result.preferences.monthlyExpenseBudget, 5000);
-  assert.deepEqual(Array.from(result.preferences.guideFavorites), [1, 4]);
+  assert.equal(Object.prototype.hasOwnProperty.call(result.preferences, 'guideFavorites'), false);
 });
 
 test('accepts legacy top-level backup without schemaVersion', () => {
@@ -101,8 +101,7 @@ test('rejects invalid preferences and unknown palette values', () => {
     { monthlyExpenseBudget: 'not-a-number' },
     { theme: 'system' },
     { palette: 'not-a-real-palette' },
-    { guideFavorites: 'not-an-array' }
-  ]) {
+    ]) {
     assert.throws(() => api.normalizeSnapshot({
       schemaVersion: 3,
       data: { pets: [], tasks: [], expenses: [] },
@@ -262,7 +261,7 @@ test('restores application preferences together with guest data', () => {
 
   assert.equal(context.monthlyExpenseBudget, 4200);
   assert.equal(context.document.body.dataset.palette, 'lavender');
-  assert.ok(calls.some(call => call[0] === 'save' && call[1] === 'clawGuideFavorites' && JSON.stringify(call[2]) === '[2,7]'));
+  assert.ok(!calls.some(call => call[1] === 'clawGuideFavorites' || call[1] === 'clawGuideMemoFavorites' || call[1] === 'clawGuideChecklistProgress'));
   assert.ok(calls.some(call => call[0] === 'setText' && call[1] === 'clawMonthlyExpenseBudget' && call[2] === '4200'));
   assert.ok(calls.some(call => call[0] === 'setText' && call[1] === 'clawProfileName' && call[2] === 'Мой профиль'));
   assert.ok(calls.some(call => call[0] === 'setText' && call[1] === 'clawWelcomeSeen' && call[2] === '1'));
