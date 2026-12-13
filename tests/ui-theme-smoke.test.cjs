@@ -50,7 +50,7 @@ test('theme and palette matrix: all 8 combinations render with readable premium 
         colorScheme: getComputedStyle(document.body).colorScheme,
         background: getComputedStyle(document.body).backgroundColor,
         text: getComputedStyle(document.body).color,
-        accent: getComputedStyle(document.body).getPropertyValue('--accent').trim(),
+        accent: getComputedStyle(document.querySelector('.premium-pet-orb')).color,
         pageIds: ['homePage','premiumPage','petsPage','carePage','guidePage','expensesPage','profilePage','settingsPage']
           .filter(id => !!document.getElementById(id))
       }));
