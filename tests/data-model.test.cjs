@@ -192,8 +192,8 @@ test('imports a valid backup and restores every primary data collection', () => 
   assert.equal(context.expenses[0].id, 'e1');
   assert.equal(context.history[0].id, 'h1');
   assert.deepEqual(JSON.parse(JSON.stringify(context.feeding)), { p1: ['08:00', '19:00'] });
-  assert.deepEqual(context.checklistPlans, valid.data.checklistPlans);
-  assert.deepEqual(context.checklistCompletions, valid.data.checklistCompletions);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.checklistPlans)), valid.data.checklistPlans);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.checklistCompletions)), valid.data.checklistCompletions);
   assert.ok(calls.some(call => call[0] === 'persist'));
   assert.ok(calls.some(call => call[0] === 'alert' && call[1].includes('восстановлена')));
 });
