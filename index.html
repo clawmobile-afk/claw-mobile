@@ -2250,6 +2250,25 @@ input:disabled,select:disabled,textarea:disabled{
   background:var(--surface)!important;
   box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent),inset 0 1px 2px rgba(80,55,60,.025);
 }
+
+
+/* Claw Mobile — оформление формы добавления расхода */
+.expense-entry-form{padding-top:2px}
+.expense-form-intro{margin:0 0 16px;color:var(--muted);font-size:12px;line-height:1.5}
+.expense-entry-form .form-field{margin:12px 0}
+.expense-entry-form .form-field>span{display:flex;align-items:center;gap:7px;margin:0 0 7px;color:var(--text);font-size:12px;font-weight:650}
+.expense-entry-form .form-field>span small{font-size:10px;font-weight:450;color:var(--muted)}
+.expense-entry-form .form-field input,.expense-entry-form .form-field select,.expense-entry-form .form-field textarea{min-height:44px;padding:11px 13px;border:1px solid var(--border);border-radius:13px;background:var(--surface);font:inherit;font-size:13px;color:var(--text);box-shadow:none}
+.expense-entry-form .expense-amount-field{margin:0 0 17px;padding:14px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:17px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface))}
+.expense-entry-form .expense-amount-field>span{margin-bottom:9px;color:var(--muted);font-size:11px}
+.expense-amount-wrap{display:flex;align-items:center;gap:8px}
+.expense-entry-form .expense-amount-wrap input{width:100%;min-width:0;min-height:48px;padding:0;border:0!important;background:transparent!important;box-shadow:none!important;font-size:29px;font-weight:750;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.expense-entry-form .expense-amount-wrap input::placeholder{color:var(--muted);opacity:.55}
+.expense-amount-wrap b{padding-right:3px;color:var(--accent);font-size:21px;font-weight:700}
+.expense-entry-form .expense-amount-wrap input:focus{outline:0;box-shadow:none!important}
+.expense-entry-form .expense-comment-field textarea{min-height:64px;resize:vertical}
+.expense-entry-form .expense-submit-btn{width:100%;min-height:48px;margin-top:8px;border-radius:14px;font-size:13px;font-weight:700;letter-spacing:.1px}
+@media(max-width:380px){.expense-entry-form .expense-amount-field{padding:12px}.expense-entry-form .expense-amount-wrap input{font-size:26px}}
 </style>
 </head>
 <body>
@@ -3886,15 +3905,16 @@ function deleteHistoryEntry(id){
 }
  /* Расходы */
 function openExpenseForm(){
- openModal('Новый расход',`
- <form onsubmit="addExpense(event)">
-  <label class="form-field"><span>Питомец</span><select name="petId"><option value="">Общий расход</option>${pets.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join('')}</select></label>
-  <label class="form-field"><span>Категория</span><select name="category"><option>Корм</option><option>Лакомства</option><option>Игрушки</option><option>Аксессуары</option><option>Гигиена</option><option>Ветеринария</option><option>Лекарства</option><option>Другое</option></select></label>
-  <label class="form-field"><span>Сумма, ₽</span><input name="amount" type="number" min="0.01" step="0.01" required></label>
-  <label class="form-field"><span>Дата</span><input type="date" name="date" required value="${today()}"></label>
-  <label class="form-field"><span>Комментарий</span><textarea name="comment"></textarea></label>
-  <button class="primary" type="submit">Сохранить расход</button>
- </form>`);
+  openModal('Новый расход',`
+  <form class="expense-entry-form" onsubmit="addExpense(event)">
+   <p class="expense-form-intro">Запиши покупку или оплату — расходы аккуратно сохранятся в общей истории.</p>
+   <label class="form-field expense-amount-field"><span>Сумма расхода</span><div class="expense-amount-wrap"><input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0" required><b>₽</b></div></label>
+   <label class="form-field"><span>Категория</span><select name="category"><option>Корм</option><option>Лакомства</option><option>Игрушки</option><option>Аксессуары</option><option>Гигиена</option><option>Ветеринария</option><option>Лекарства</option><option>Другое</option></select></label>
+   <label class="form-field"><span>Для кого</span><select name="petId"><option value="">Общий расход</option>${pets.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join('')}</select></label>
+   <label class="form-field"><span>Дата покупки</span><input type="date" name="date" required value="${today()}"></label>
+   <label class="form-field expense-comment-field"><span>Комментарий <small>необязательно</small></span><textarea name="comment" rows="2" placeholder="Например, корм на месяц…"></textarea></label>
+   <button class="primary expense-submit-btn" type="submit">Добавить расход</button>
+  </form>`);
 }
 function addExpense(event){
  event.preventDefault();const d=new FormData(event.target);
