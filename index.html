@@ -2917,6 +2917,36 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-guide-demo h3{
  color:#29252b!important;
 }
 
+
+/* Фотоистория питомца — премиальная карточка */
+.pet-photo-story-card{
+ width:100%;display:flex;align-items:stretch;gap:14px;padding:12px;margin:15px 0 4px;
+ text-align:left;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));
+ border-radius:21px;background:linear-gradient(125deg,var(--surface),color-mix(in srgb,var(--card2) 76%,var(--surface)));
+ color:var(--text);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;
+ transition:transform .18s ease,border-color .18s ease
+}
+.pet-photo-story-card:active{transform:scale(.99)}
+.pet-photo-story-art{position:relative;flex:0 0 94px;min-height:112px;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,var(--card),var(--card2));display:grid;place-items:center;color:var(--accent);font-size:30px}
+.pet-photo-story-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82}
+.pet-photo-story-art:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,color-mix(in srgb,var(--text) 20%,transparent))}
+.pet-photo-story-art-mark{position:absolute;right:8px;bottom:7px;z-index:1;color:white;font-size:19px;text-shadow:0 1px 5px #0008}
+.pet-photo-story-copy{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px}
+.pet-photo-story-kicker{display:flex;align-items:center;gap:5px;color:var(--accent);font-size:9px;font-weight:850;letter-spacing:1.2px}
+.pet-photo-story-kicker b{font-size:12px}
+.pet-photo-story-copy>strong{font-size:17px;letter-spacing:-.35px;line-height:1.2}
+.pet-photo-story-copy>small{font-size:11px;line-height:1.45;color:var(--muted)}
+.pet-photo-story-action{display:flex;align-items:center;gap:7px;margin-top:3px;color:var(--accent);font-size:10px;font-weight:800}
+.pet-photo-story-action b{font-size:16px;line-height:1}
+.pet-photo-story-modal{display:flex;flex-direction:column;gap:13px}
+.pet-photo-story-modal-cover{height:170px;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,var(--card2),var(--card));display:grid;place-items:center;color:var(--accent);font-size:42px}
+.pet-photo-story-modal-cover img{width:100%;height:100%;object-fit:cover}
+.pet-photo-story-modal p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.pet-photo-story-modal-list{display:grid;gap:8px;padding:13px;border-radius:15px;background:var(--surface);border:1px solid var(--border)}
+.pet-photo-story-modal-list span{font-size:12px;line-height:1.45;color:var(--text)}
+.pet-photo-story-modal-list span:before{content:"✦";color:var(--accent);margin-right:8px}
+.pet-photo-story-coming{padding:10px 12px;border-radius:12px;background:var(--card2);color:var(--accent);font-size:11px;font-weight:750}
+@media(max-width:360px){.pet-photo-story-card{gap:10px;padding:10px}.pet-photo-story-art{flex-basis:80px;min-height:104px}.pet-photo-story-copy>strong{font-size:15px}}
 </style>
 </head>
 <body>
@@ -3766,6 +3796,15 @@ function renderPetProfile(id){
      <small>${petExpenses.length} записей · ${spent.toLocaleString('ru-RU')} ₽</small>
     </button>
    </div>
+   <button class="pet-photo-story-card" type="button" onclick="openPetPhotoStory('${safe(id)}')" aria-label="Фотоистория питомца — Claw Premium">
+    <span class="pet-photo-story-art">${p.photo?'<img src="'+safe(p.photo)+'" alt="">':''}<span class="pet-photo-story-art-mark">✦</span></span>
+    <span class="pet-photo-story-copy">
+     <span class="pet-photo-story-kicker">CLAW PREMIUM <b>✦</b></span>
+     <strong>Фотоистория</strong>
+     <small>Снимки по датам, подписи и важные моменты жизни.</small>
+     <span class="pet-photo-story-action">Скоро в Claw Premium <b>→</b></span>
+    </span>
+   </button>
    <section class="pet-profile-note">
     <div class="pet-profile-note-head"><strong>Заметки о питомце</strong><button class="text-link" onclick="editPetNotes('${safe(id)}')">Изменить</button></div>
     <p class="${p.notes?'':'pet-profile-note-empty'}">${p.notes?safe(p.notes):'Здесь можно сохранить важные привычки и особенности.'}</p>
@@ -3773,6 +3812,23 @@ function renderPetProfile(id){
    <button class="pet-delete-action" style="width:100%;margin-top:12px" onclick="deletePet('${safe(id)}')">Удалить питомца</button>
   `;
   window.scrollTo({top:0,behavior:'smooth'});
+}
+function openPetPhotoStory(id){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ const cover=p.photo?'<img src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">':'✦';
+ openModal('Фотоистория · '+p.name,`
+  <div class="pet-photo-story-modal">
+   <div class="pet-photo-story-modal-cover">${cover}</div>
+   <p>Собирай самые дорогие воспоминания о ${safe(p.name)} в одном месте — от первых дней дома до сегодняшних моментов.</p>
+   <div class="pet-photo-story-modal-list">
+    <span>Фотографии с датами и личными подписями</span>
+    <span>Хронология по месяцам и годам</span>
+    <span>Красивый альбом важных событий и взросления</span>
+   </div>
+   <div class="pet-photo-story-coming">✦ Премиальная функция готовится к запуску</div>
+   <p>Сохранение и просмотр отдельного фотоальбома пока не подключены. Обычная фотография профиля остаётся бесплатной.</p>
+   <button class="primary" type="button" style="width:100%" onclick="closeModal()">Понятно</button>
+  </div>`);
 }
 function openPetHealth(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
