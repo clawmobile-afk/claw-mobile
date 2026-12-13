@@ -2798,6 +2798,22 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .guide-no-results{grid-column:1/-1;padding:23px 15px;border:1px dashed var(--border);border-radius:16px;color:var(--muted);font-size:12px;text-align:center;background:var(--surface)}
 @media(max-width:370px){.guide-intro{min-height:205px;padding:20px 16px}.guide-intro-copy{max-width:79%}.guide-intro h1{font-size:27px}.guide-intro-art{right:-19px;opacity:.6}.guide-topic-grid{gap:8px}.guide-topic{min-height:151px;padding:12px 10px}.guide-topic-icon{width:38px;height:38px;margin-bottom:11px}.guide-topic strong{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.guide-topic{transition:none!important}}
+/* Guide thematic collections */
+.guide-collections{margin-top:24px}
+.guide-collections[hidden]{display:none}
+.guide-collections-head{margin:0 3px 12px}
+.guide-collections-head>span{display:block;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.2px}
+.guide-collections-head h2{margin:5px 0 4px;font-size:19px;letter-spacing:-.4px}
+.guide-collections-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+.guide-collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.guide-collection{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:125px;padding:13px;border:1px solid var(--border);border-radius:17px;background:var(--surface);color:var(--text);text-align:left;box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease}
+.guide-collection:active{transform:scale(.985)}
+.guide-collection-mark{display:grid;place-items:center;width:30px;height:30px;margin-bottom:10px;border-radius:10px;background:var(--card2);color:var(--accent);font-size:15px}
+.guide-collection strong{font-size:12px;line-height:1.35}
+.guide-collection small{margin-top:5px;color:var(--muted);font-size:10px;line-height:1.45}
+.guide-collection-count{margin-top:auto;padding-top:9px;color:var(--accent);font-size:9px;font-weight:850}
+@media(max-width:370px){.guide-collection-grid{gap:7px}.guide-collection{padding:11px;min-height:120px}}
+@media(prefers-reduced-motion:reduce){.guide-collection{transition:none!important}}
 /* Guide premium practical sections */
 .guide-practical-plan ol,.guide-watch-list ul{margin:12px 0 0;padding-left:21px;display:grid;gap:10px}
 .guide-practical-plan li,.guide-watch-list li{padding-left:3px;color:var(--text);font-size:12px;line-height:1.65}
@@ -3208,6 +3224,10 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
    <button class="guide-topic" type="button" data-topic="care" onclick="guideSelectTopic('care')"><span class="guide-topic-arrow">↗</span><span class="guide-topic-icon"><svg viewBox="0 0 24 24"><path d="M7 3v5M11 3v5M15 3v5M19 3v5M5 8h16l-1 12H6L5 8Z"/><path d="M9 13h8"/></svg></span><strong>Уход</strong><small>Гигиена, шерсть, когти и повседневные процедуры</small></button>
    <button class="guide-topic" type="button" data-topic="other" onclick="guideSelectTopic('other')"><span class="guide-topic-arrow">↗</span><span class="guide-topic-icon"><svg viewBox="0 0 24 24"><path d="M12 3c-2 3-6 6-6 11a6 6 0 0 0 12 0c0-5-4-8-6-11Z"/><path d="M9 15c.5 2 2 3 4 3"/></svg></span><strong>Другие питомцы</strong><small>Птицы, кролики и маленькие любимцы</small></button>
   </div>
+  <section class="guide-collections" id="guideCollections" aria-label="Тематические подборки">
+   <div class="guide-collections-head"><span>МАРШРУТЫ ПО ТЕМАМ</span><h2>С чего начать</h2><p>Подборки объединяют материалы из разных разделов — можно пройти тему последовательно.</p></div>
+   <div class="guide-collection-grid" id="guideCollectionGrid"></div>
+  </section>
 
   <div class="guide-results" id="guideResults" hidden><div class="guide-results-head"><div><span class="guide-results-eyebrow">ПОЛЕЗНЫЕ МАТЕРИАЛЫ</span><h2 id="guideResultsTitle">Материалы раздела</h2></div><span class="guide-results-count" id="guideResultsCount"></span></div><div class="guide-article-list" id="guideArticleList"></div></div>
   <div class="guide-reader" id="guideReader" hidden></div>
@@ -5166,7 +5186,30 @@ const guideArticles=[
 {id:'premium-multi-pet-home',topic:'other',premium:true,icon:'✦',title:'Несколько питомцев в одном доме',lead:'Как организовать пространство, ресурсы и знакомства, чтобы снизить конкуренцию и стресс.',time:'13 минут',plan:["Оцените совместимость видов и индивидуальные особенности каждого животного до знакомства.","Организуйте отдельные ресурсы и безопасные зоны, куда другие питомцы не могут вторгаться.","Начинайте привыкание с безопасного разделения и обмена запахами, если это подходит обоим животным.","Переходите к короткому визуальному контакту только при спокойной реакции и возможности увеличить дистанцию.","После контакта фиксируйте поведение обоих животных и возвращайте их в привычные безопасные зоны."],watchFor:["Не оставляйте незнакомых животных вместе без присмотра.","Не допускайте совместного содержания видов, для которых это небезопасно.","При травмах, преследовании или устойчивом стрессе разделите животных и обратитесь за помощью."],sections:[['Подготовьте отдельные ресурсы',['Предусмотрите отдельные места кормления, воду, зоны отдыха и укрытия с учётом вида животных. Расположите ресурсы так, чтобы один питомец не мог перекрыть другому доступ к ним.','Не заставляйте питомцев делить один ресурс, если это вызывает напряжение.','Учитывайте, что некоторые виды животных нельзя безопасно содержать вместе или знакомить напрямую.']],['Проводите знакомство постепенно',['Начинайте с безопасного разделения пространства и возможности привыкнуть к запахам и звукам.','Переходите к визуальному контакту только если оба животных спокойны и есть возможность увеличить дистанцию.','Не оставляйте незнакомых питомцев вместе без присмотра.']],['Следите за ранними признаками напряжения',['Обращайте внимание на блокирование проходов, охрану мисок, постоянное преследование, прятание и изменение аппетита.','Обеспечьте каждому питомцу путь к безопасному месту, где его не потревожат. Отслеживайте не только открытые конфликты, но и тихое избегание, отказ пользоваться ресурсом или постоянное замирание.']],['Поддерживайте индивидуальный режим',['Сохраняйте отдельное время для общения, игр и ухода с каждым животным.','Отмечайте изменения поведения и не пытайтесь решить конфликт наказанием.']]],note:'Совместимость зависит от вида, индивидуального характера и условий содержания. При травмах, устойчивой агрессии или длительном стрессе разделите животных и обратитесь к ветеринару или квалифицированному специалисту по поведению.'}
 
 ];
-let guideActiveTopic='',guideActiveArticle='';
+const guideCollections=[
+ {id:'first-steps',title:'Первые недели вместе',lead:'Дом, привычки и первые важные решения.',mark:'⌂',ids:['cat-home','cat-litter','dog-walk','vet-visit','food-change']},
+ {id:'health-routine',title:'Здоровье под контролем',lead:'Наблюдения, профилактика и подготовка к врачу.',mark:'♡',ids:['vet-visit','pet-weight','parasite-check','water-intake','premium-health-record','premium-health-senior']},
+ {id:'calm-care',title:'Спокойный уход',lead:'Гигиена и процедуры без лишнего стресса.',mark:'✧',ids:['grooming','pet-paws','nail-care','premium-grooming-plan','premium-care-cooperative']},
+ {id:'food-basics',title:'Питание без путаницы',lead:'Переход на корм, лакомства и режим.',mark:'◒',ids:['food-change','safe-treats','water-intake','premium-nutrition-label','premium-nutrition-routine']}
+];
+const guideRelatedMap={
+ 'cat-home':['cat-litter','cat-travel','premium-cat-behavior'],'cat-litter':['cat-home','premium-cat-behavior'],
+ 'dog-walk':['pet-paws','dog-training','premium-dog-social'],'dog-training':['dog-walk','dog-alone','premium-dog-enrichment'],
+ 'vet-visit':['pet-weight','parasite-check','premium-health-record'],'pet-weight':['vet-visit','water-intake','premium-health-senior'],
+ 'food-change':['safe-treats','water-intake','premium-nutrition-routine'],'safe-treats':['food-change','premium-nutrition-label','premium-nutrition-routine'],
+ 'grooming':['pet-paws','nail-care','premium-care-cooperative'],'pet-paws':['dog-walk','grooming','nail-care'],
+ 'cat-travel':['cat-home','vet-visit','premium-cat-behavior'],'dog-alone':['dog-training','premium-dog-enrichment','premium-dog-social'],
+ 'parasite-check':['vet-visit','pet-weight','premium-health-record'],'water-intake':['food-change','pet-weight','premium-nutrition-routine'],
+ 'nail-care':['grooming','pet-paws','premium-care-cooperative'],'rabbit-home':['rodent-home','bird-home','premium-small-pets'],
+ 'bird-home':['rabbit-home','rodent-home','premium-small-pets'],'rodent-home':['rabbit-home','bird-home','premium-small-pets'],
+ 'premium-cat-behavior':['cat-home','cat-litter','premium-cat-enrichment'],'premium-dog-enrichment':['dog-training','dog-alone','premium-dog-social'],
+ 'premium-health-record':['vet-visit','pet-weight','parasite-check'],'premium-nutrition-label':['food-change','safe-treats','premium-nutrition-routine'],
+ 'premium-grooming-plan':['grooming','nail-care','premium-care-cooperative'],'premium-small-pets':['rabbit-home','bird-home','rodent-home'],
+ 'premium-cat-enrichment':['cat-home','cat-litter','premium-cat-behavior'],'premium-dog-social':['dog-walk','dog-training','premium-dog-enrichment'],
+ 'premium-health-senior':['pet-weight','vet-visit','premium-health-record'],'premium-nutrition-routine':['food-change','safe-treats','water-intake'],
+ 'premium-care-cooperative':['grooming','nail-care','premium-grooming-plan'],'premium-multi-pet-home':['cat-home','dog-walk','premium-small-pets']
+};
+let guideActiveTopic='',guideActiveArticle='',guideActiveCollection='';
 function guideEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function guideCard(a){const sectionCount=a.sections.length;return '<button class="guide-article-card'+(a.premium?' is-premium':'')+'" type="button" aria-label="'+guideEscape((a.premium?'Открыть ознакомительный просмотр: ':'Открыть статью: ')+a.title)+'" onclick="'+(a.premium?"openPremiumGuidePreview('"+a.id+"')":"guideOpenArticle('"+a.id+"')")+'"><span class="guide-article-symbol">'+(a.premium?'✦':a.icon)+'</span><span class="guide-article-copy"><span class="guide-card-category">'+guideEscape(guideTopics[a.topic].title)+'</span><strong>'+guideEscape(a.title)+'</strong><span class="guide-card-lead">'+guideEscape(a.lead)+'</span><span class="guide-card-reading"><span>◷ '+guideEscape(a.time)+'</span><span>'+sectionCount+' '+(sectionCount===1?'раздел':sectionCount<5?'раздела':'разделов')+'</span><span>'+(a.premium?'Расширенное руководство':'Статья гида')+'</span></span></span>'+(a.premium?'<span class="guide-premium-tag">PREMIUM</span>':'')+'<span class="guide-article-arrow" aria-hidden="true">›</span></button>'}
 function guideRenderResults(items,title){
@@ -5176,11 +5219,19 @@ function guideRenderResults(items,title){
  const status=$('guideSearchStatus');if(status)status.textContent=title==='Результаты поиска'?(items.length?'Найдено: '+count:'Ничего не найдено. Попробуйте изменить запрос.'):count;
  $('guideArticleList').innerHTML=items.length?items.map(guideCard).join(''):'<div class="guide-empty-search"><strong>Пока ничего не нашлось</strong><span>Проверьте написание или попробуйте более короткий запрос — например, «питание», «прогулка» или «уход».</span></div>';
 }
+function guideSelectCollection(id){
+ const collection=guideCollections.find(x=>x.id===id);if(!collection)return;
+ guideActiveCollection=id;guideActiveTopic='';guideActiveArticle='';
+ $('guideTopicGrid').hidden=true;$('guideCollections').hidden=true;$('guideBlockHeading').hidden=true;$('guidePremiumShelf').hidden=true;$('guideTopicEmpty').hidden=true;
+ document.querySelectorAll('.guide-topic').forEach(c=>c.classList.remove('active'));
+ const items=collection.ids.map(id=>guideArticles.find(a=>a.id===id)).filter(Boolean);
+ guideRenderResults(items,collection.title);$('guideResults').scrollIntoView({behavior:'smooth',block:'start'});
+}
 function guideFilterTopics(){
  const raw=($('guideSearchInput')?.value||'').trim().toLocaleLowerCase('ru').replace(/ё/g,'е');
  const q=raw.split(/\\s+/).filter(Boolean);$('guideSearchClear').hidden=!raw;
  if(raw){
-  $('guideTopicGrid').hidden=true;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=true;$('guidePremiumShelf').hidden=true;
+  $('guideTopicGrid').hidden=true;$('guideCollections').hidden=true;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=true;$('guidePremiumShelf').hidden=true;
   const ranked=guideArticles.map(a=>{
    const title=a.title.toLocaleLowerCase('ru').replace(/ё/g,'е'),lead=a.lead.toLocaleLowerCase('ru').replace(/ё/g,'е'),category=guideTopics[a.topic].title.toLocaleLowerCase('ru').replace(/ё/g,'е');
    const body=(a.sections.map(x=>x[0]+' '+x[1].join(' ')+' '+(x[2]||[]).join(' ')).join(' ')+' '+(a.plan||[]).join(' ')+' '+(a.watchFor||[]).join(' ')+' '+a.note).toLocaleLowerCase('ru').replace(/ё/g,'е');
@@ -5191,13 +5242,13 @@ function guideFilterTopics(){
   }).filter(Boolean).sort((a,b)=>b.score-a.score);
   guideRenderResults(ranked.map(x=>x.article),'Результаты поиска');return;
  }
- $('guideBlockHeading').hidden=false;$('guideTopicGrid').hidden=false;$('guidePremiumShelf').hidden=false;
+ $('guideBlockHeading').hidden=false;$('guideTopicGrid').hidden=false;$('guideCollections').hidden=!!guideActiveTopic;$('guidePremiumShelf').hidden=false;
  if(guideActiveTopic){$('guidePremiumShelf').hidden=true;guideRenderResults(guideArticles.filter(a=>a.topic===guideActiveTopic),guideTopics[guideActiveTopic].title)}
  else {$('guideResults').hidden=true;const status=$('guideSearchStatus');if(status)status.textContent=''}
 }
-function guideClearSearch(){ $('guideSearchInput').value='';guideActiveTopic='';guideActiveArticle='';guideResetTopic()}
+function guideClearSearch(){ $('guideSearchInput').value='';guideActiveTopic='';guideActiveArticle='';guideActiveCollection='';guideResetTopic()}
 function guideSelectTopic(key){
- if(!guideTopics[key])return;guideActiveTopic=key;guideActiveArticle='';
+ if(!guideTopics[key])return;guideActiveTopic=key;guideActiveArticle='';guideActiveCollection='';$('guideCollections').hidden=true;
  document.querySelectorAll('.guide-topic').forEach(c=>c.classList.toggle('active',c.dataset.topic===key));
  $('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=false;
  $('guidePremiumShelf').hidden=true;guideRenderResults(guideArticles.filter(a=>a.topic===key),guideTopics[key].title);
@@ -5208,9 +5259,11 @@ function guideOpenArticle(id){
  const sections=a.sections.map((x,i)=>'<section class="guide-reader-section" id="guide-section-'+i+'"><span class="guide-reader-section-index">РАЗДЕЛ '+String(i+1).padStart(2,'0')+'</span><h3>'+guideEscape(x[0])+'</h3>'+x[1].map(p=>'<p>'+guideEscape(p)+'</p>').join('')+(x[2]?'<ul>'+x[2].map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul>':'')+'</section>').join('');
  const contents=a.sections.length>1?'<nav class="guide-reader-contents" aria-label="Содержание статьи"><span>В ЭТОЙ СТАТЬЕ</span><div>'+a.sections.map((x,i)=>'<button type="button" onclick="guideJumpToSection('+i+')">'+String(i+1).padStart(2,'0')+' · '+guideEscape(x[0])+'</button>').join('')+'</div></nav>':'';
  const practical=a.premium?'<section class="guide-reader-section guide-practical-plan"><h3>Практический план</h3><ol>'+a.plan.map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ol></section><section class="guide-reader-section guide-watch-list"><h3>На что обратить внимание</h3><ul>'+a.watchFor.map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul></section>':'';
- const related=guideArticles.filter(x=>x.topic===a.topic&&x.id!==a.id).slice(0,2);
+ const relatedIds=guideRelatedMap[a.id]||[];
+ const related=relatedIds.map(id=>guideArticles.find(x=>x.id===id)).filter(x=>x&&x.id!==a.id).slice(0,3);
+ const relatedArticles=related.length?related:guideArticles.filter(x=>x.topic===a.topic&&x.id!==a.id).slice(0,2);
  $('guideResults').hidden=true;$('guideTopicGrid').hidden=true;$('guideBlockHeading').hidden=true;$('guideTopicEmpty').hidden=true;$('guidePremiumShelf').hidden=true;
- $('guideReader').innerHTML='<div class="guide-reader-top"><button class="guide-back-btn" type="button" onclick="guideBackToResults()">← Назад к материалам</button><span class="guide-reader-category">'+guideTopics[a.topic].title.toUpperCase()+'</span></div><div class="guide-reader-hero"><div class="guide-reader-overline">CLAW MOBILE · БИБЛИОТЕКА ЗНАНИЙ</div><span class="guide-reader-icon">'+a.icon+'</span><h1>'+guideEscape(a.title)+'</h1><p class="guide-reader-lead">'+guideEscape(a.lead)+'</p><div class="guide-reader-meta"><span>◷ '+a.time+' на чтение</span><span>'+a.sections.length+' '+(a.sections.length===1?'раздел':a.sections.length<5?'раздела':'разделов')+'</span></div></div>'+contents+sections+practical+'<div class="guide-reader-note"><strong>ВАЖНО</strong>'+guideEscape(a.note)+'</div>'+(related.length?'<div class="guide-reader-related"><h3>Читайте также</h3>'+related.map(guideCard).join('')+'</div>':'');
+ $('guideReader').innerHTML='<div class="guide-reader-top"><button class="guide-back-btn" type="button" onclick="guideBackToResults()">← Назад к материалам</button><span class="guide-reader-category">'+guideTopics[a.topic].title.toUpperCase()+'</span></div><div class="guide-reader-hero"><div class="guide-reader-overline">CLAW MOBILE · БИБЛИОТЕКА ЗНАНИЙ</div><span class="guide-reader-icon">'+a.icon+'</span><h1>'+guideEscape(a.title)+'</h1><p class="guide-reader-lead">'+guideEscape(a.lead)+'</p><div class="guide-reader-meta"><span>◷ '+a.time+' на чтение</span><span>'+a.sections.length+' '+(a.sections.length===1?'раздел':a.sections.length<5?'раздела':'разделов')+'</span></div></div>'+contents+sections+practical+'<div class="guide-reader-note"><strong>ВАЖНО</strong>'+guideEscape(a.note)+'</div>'+(relatedArticles.length?'<div class="guide-reader-related"><h3>Связанные материалы</h3>'+relatedArticles.map(guideCard).join('')+'</div>':'');
  $('guideReader').hidden=false;$('guideReader').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function guideJumpToSection(index){const section=$('guideReader')?.querySelector('#guide-section-'+index);if(section)section.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -5222,18 +5275,19 @@ function openPremiumGuidePreview(id){
  $('guideReader').hidden=false;$('guideReader').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function guideBackToResults(){
- guideActiveArticle='';$('guideReader').hidden=true;$('guidePremiumShelf').hidden=false;
+ guideActiveArticle='';$('guideReader').hidden=true;$('guidePremiumShelf').hidden=!guideActiveCollection;
  if(($('guideSearchInput').value||'').trim()){guideFilterTopics();return}
+ if(guideActiveCollection){const collection=guideCollections.find(x=>x.id===guideActiveCollection);$('guideTopicGrid').hidden=true;$('guideCollections').hidden=true;$('guideBlockHeading').hidden=true;guideRenderResults(collection?collection.ids.map(id=>guideArticles.find(a=>a.id===id)).filter(Boolean):[],collection?.title||'Подборка');return}
  if(guideActiveTopic){$('guideTopicGrid').hidden=false;$('guideBlockHeading').hidden=false;guideRenderResults(guideArticles.filter(a=>a.topic===guideActiveTopic),guideTopics[guideActiveTopic].title)}
  else guideResetTopic();
 }
 function guideResetTopic(){
- guideActiveTopic='';guideActiveArticle='';$('guideResults').hidden=true;$('guideReader').hidden=true;$('guidePremiumShelf').hidden=false;
+ guideActiveTopic='';guideActiveArticle='';guideActiveCollection='';$('guideResults').hidden=true;$('guideReader').hidden=true;$('guidePremiumShelf').hidden=false;$('guideCollections').hidden=false;
  $('guideTopicGrid').hidden=false;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=false;
  document.querySelectorAll('.guide-topic').forEach(c=>c.classList.remove('active'));
  if($('guideSearchInput'))$('guideSearchInput').value='';if($('guideSearchClear'))$('guideSearchClear').hidden=true;
 }
-function guideInit(){guideResetTopic();const premium=guideArticles.filter(a=>a.premium);const shelf=$('guidePremiumList');if(shelf)shelf.innerHTML=premium.map(guideCard).join('');document.querySelectorAll('.guide-topic[data-topic]').forEach(card=>{const key=card.dataset.topic;const total=guideArticles.filter(a=>a.topic===key).length;let badge=card.querySelector('.guide-topic-count');if(!badge){badge=document.createElement('span');badge.className='guide-topic-count';card.appendChild(badge)}badge.textContent=total+' '+(total===1?'материал':total<5?'материала':'материалов')});const count=document.querySelector('.guide-premium-head p');if(count)count.textContent=premium.length+' расширенных руководств: практические планы, подробные сценарии и решения для разных этапов жизни с питомцем.';const eyebrow=document.querySelector('.guide-premium-head span');if(eyebrow)eyebrow.textContent='CLAW MOBILE · PREMIUM · '+premium.length+' МАТЕРИАЛОВ'}
+function guideInit(){guideResetTopic();const collectionGrid=$('guideCollectionGrid');if(collectionGrid)collectionGrid.innerHTML=guideCollections.map(x=>{const count=x.ids.map(id=>guideArticles.find(a=>a.id===id)).filter(Boolean).length;return '<button class="guide-collection" type="button" data-collection="'+x.id+'" onclick="guideSelectCollection(this.dataset.collection)"><span class="guide-collection-mark">'+x.mark+'</span><strong>'+guideEscape(x.title)+'</strong><small>'+guideEscape(x.lead)+'</small><span class="guide-collection-count">'+count+' '+(count===1?'материал':count<5?'материала':'материалов')+' →</span></button>'}).join('');const premium=guideArticles.filter(a=>a.premium);const shelf=$('guidePremiumList');if(shelf)shelf.innerHTML=premium.map(guideCard).join('');document.querySelectorAll('.guide-topic[data-topic]').forEach(card=>{const key=card.dataset.topic;const total=guideArticles.filter(a=>a.topic===key).length;let badge=card.querySelector('.guide-topic-count');if(!badge){badge=document.createElement('span');badge.className='guide-topic-count';card.appendChild(badge)}badge.textContent=total+' '+(total===1?'материал':total<5?'материала':'материалов')});const count=document.querySelector('.guide-premium-head p');if(count)count.textContent=premium.length+' расширенных руководств: практические планы, подробные сценарии и решения для разных этапов жизни с питомцем.';const eyebrow=document.querySelector('.guide-premium-head span');if(eyebrow)eyebrow.textContent='CLAW MOBILE · PREMIUM · '+premium.length+' МАТЕРИАЛОВ'}
 
 /* Общий запуск */
 function render(){
