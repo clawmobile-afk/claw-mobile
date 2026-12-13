@@ -2221,6 +2221,35 @@ input:disabled,select:disabled,textarea:disabled{
 #expensesPage .expense-summary-card .expense-budget-status{order:4}
 #expensesPage .expense-summary-card .expense-budget-form{order:5}
 
+
+/* Refined monthly budget amount field. */
+#expensesPage .expense-summary-card .expense-budget-form input{
+  min-height:36px;
+  padding:8px 12px;
+  border:1px solid color-mix(in srgb,var(--accent) 24%,var(--border))!important;
+  border-radius:11px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface))!important;
+  color:var(--text);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.15px;
+  font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 1px 2px rgba(80,55,60,.035);
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+#expensesPage .expense-summary-card .expense-budget-form input::placeholder{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:450;
+  letter-spacing:0;
+  opacity:.82;
+}
+#expensesPage .expense-summary-card .expense-budget-form input:focus{
+  outline:none;
+  border-color:var(--accent)!important;
+  background:var(--surface)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent),inset 0 1px 2px rgba(80,55,60,.025);
+}
 </style>
 </head>
 <body>
