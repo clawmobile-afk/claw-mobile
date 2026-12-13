@@ -2597,6 +2597,46 @@ body.dark #profileHomeView .profile-premium-feature{
 #profileHomeView .profile-premium-feature-action b{font-size:19px;line-height:1;font-weight:500}
 #profileHomeView .profile-premium-feature-action:active{transform:scale(.985)}
 @media(max-width:370px){#profileHomeView .profile-premium-feature{padding:15px;border-radius:19px}#profileHomeView .profile-premium-feature-copy strong{font-size:20px}}
+
+/* Premium showcase follows the active app theme and palette */
+.premium-hero-showcase{
+ color:var(--text);
+ border-color:color-mix(in srgb,var(--accent) 42%,var(--border));
+ background:
+  radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--accent2) 28%,transparent),transparent 35%),
+  radial-gradient(ellipse at 5% 90%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 44%),
+  linear-gradient(138deg,var(--surface) 0%,color-mix(in srgb,var(--card) 66%,var(--surface)) 55%,var(--surface) 100%);
+ box-shadow:0 16px 38px color-mix(in srgb,var(--text) 9%,transparent),0 0 25px color-mix(in srgb,var(--accent) 12%,transparent);
+}
+.premium-hero-showcase:after{color:color-mix(in srgb,var(--accent) 18%,transparent);text-shadow:0 0 18px color-mix(in srgb,var(--accent) 28%,transparent),0 0 42px color-mix(in srgb,var(--accent2) 22%,transparent)}
+.premium-hero-showcase:before{background:linear-gradient(112deg,transparent 18%,color-mix(in srgb,var(--surface) 36%,transparent) 43%,transparent 62%)}
+.premium-hero-showcase .premium-star{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 20%,var(--surface)),color-mix(in srgb,var(--accent2) 12%,var(--surface)));border-color:color-mix(in srgb,var(--accent) 42%,var(--border));color:var(--accent);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 18%,transparent),inset 0 1px 0 #ffffff80;text-shadow:0 0 12px color-mix(in srgb,var(--accent) 35%,transparent)}
+.premium-hero-showcase .premium-kicker,.premium-hero-showcase .premium-hero-eyebrow{color:var(--accent);text-shadow:none}
+.premium-hero-showcase h2,.premium-hero-showcase h2 em{color:var(--text)}
+.premium-hero-showcase p,.premium-showcase-hint{color:var(--muted)}
+.premium-hero-showcase .premium-demo-window{border-color:color-mix(in srgb,var(--accent) 28%,var(--border));background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 96%,var(--card)),color-mix(in srgb,var(--card) 70%,var(--surface)));box-shadow:0 10px 24px color-mix(in srgb,var(--text) 9%,transparent),inset 0 1px 0 #ffffff9c}
+.premium-hero-showcase .premium-demo-top,.premium-hero-showcase .premium-demo-top b,.premium-hero-showcase .premium-demo-total small,.premium-hero-showcase .premium-demo-bars>div,.premium-hero-showcase .premium-demo-foot,.premium-hero-showcase .premium-log-row,.premium-hero-showcase .premium-log-row small,.premium-hero-showcase .premium-guide-demo p{color:var(--muted)}
+.premium-hero-showcase .premium-demo-top i,.premium-hero-showcase .premium-demo-bars em{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 9px color-mix(in srgb,var(--accent) 30%,transparent)}
+.premium-hero-showcase .premium-demo-total strong,.premium-hero-showcase .premium-log-row strong,.premium-hero-showcase .premium-log-row>b,.premium-hero-showcase .premium-guide-demo h3{color:var(--text)}
+.premium-hero-showcase .premium-demo-change,.premium-hero-showcase .premium-log-tools,.premium-hero-showcase .premium-log-icon,.premium-hero-showcase .premium-guide-tags span{border-color:color-mix(in srgb,var(--accent) 28%,var(--border));background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent)}
+.premium-hero-showcase .premium-demo-bars i,.premium-hero-showcase .premium-health-line{background:color-mix(in srgb,var(--muted) 18%,var(--surface))}
+.premium-hero-showcase .premium-pet-demo,.premium-hero-showcase .premium-health-metrics>div,.premium-hero-showcase .premium-guide-art{border-color:color-mix(in srgb,var(--accent) 25%,var(--border));background:color-mix(in srgb,var(--card) 65%,var(--surface));color:var(--text)}
+.premium-hero-showcase .premium-pet-demo div,.premium-hero-showcase .premium-health-metrics small,.premium-hero-showcase .premium-guide-meta{color:var(--muted)}
+.premium-hero-showcase .premium-pet-orb,.premium-hero-showcase .premium-guide-art span{background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--accent)}
+.premium-hero-showcase .premium-plan-showcase-card{border-color:color-mix(in srgb,var(--accent) 30%,var(--border));background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--card) 70%,var(--surface)));color:var(--text);box-shadow:0 8px 20px color-mix(in srgb,var(--text) 7%,transparent)}
+.premium-hero-showcase .premium-plan-showcase-card.is-yearly{border-color:color-mix(in srgb,var(--accent) 58%,var(--border));background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface) 80%)}
+.premium-hero-showcase .premium-plan-showcase-label,.premium-hero-showcase .premium-plan-showcase-name,.premium-hero-showcase .premium-plan-showcase-period,.premium-hero-showcase .premium-plan-showcase-card p,.premium-hero-showcase .premium-plan-showcase-foot{color:var(--muted)}
+.premium-hero-showcase .premium-plan-showcase-price,.premium-hero-showcase .premium-plan-showcase-price small{color:var(--text)}
+.premium-hero-showcase .premium-plan-showcase-badge{background:linear-gradient(90deg,var(--accent2),var(--accent));color:var(--surface)}
+.premium-hero-showcase .premium-plan-showcase-rule{border-color:var(--border)}
+.premium-hero-showcase .premium-slide-caption{color:var(--accent)}
+.premium-hero-showcase .premium-showcase-dots button{background:color-mix(in srgb,var(--muted) 28%,transparent)}
+.premium-hero-showcase .premium-showcase-dots button.active{background:var(--accent);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 42%,transparent)}
+.premium-hero-showcase .premium-showcase-arrows button{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--text)}
+.premium-hero-showcase .premium-showcase-arrows button:active{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+.premium-hero-showcase .premium-hero-bottom>span{color:var(--muted)}
+.premium-hero-showcase .premium-hero-bottom button{border-color:color-mix(in srgb,var(--accent) 38%,var(--border));background:linear-gradient(100deg,var(--accent2),var(--accent));color:var(--surface)}
+
 </style>
 </head>
 <body>
