@@ -38,6 +38,23 @@ button{cursor:pointer}
 .logo{font-size:26px;font-weight:750;flex:1;letter-spacing:-1px}
 .logo-link{border:0;background:transparent;color:inherit;padding:0;text-align:left;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .logo span{color:var(--accent)}
+
+.premium-header-btn{
+ flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ padding:8px 9px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--border));
+ border-radius:11px;background:linear-gradient(135deg,var(--surface),var(--card2));
+ color:var(--accent);font-size:10px;font-weight:850;white-space:nowrap;
+ box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 9%,transparent)
+}
+.premium-header-btn span{font-size:12px;line-height:1}
+@media(max-width:370px){
+ .header{gap:6px}
+ .logo-paw{width:30px;height:30px;flex:0 0 30px}
+ .logo{font-size:20px;letter-spacing:-.8px;min-width:0}
+ .icon-btn{padding:5px}
+ .premium-header-btn{gap:3px;padding:7px 6px;font-size:9px}
+}
+
 .icon-btn{
  border:0;background:none;color:var(--text);
  padding:7px;display:flex;align-items:center;justify-content:center
@@ -2116,6 +2133,7 @@ input:disabled,select:disabled,textarea:disabled{
  <button class="icon-btn" onclick="openGlobalSearch()" aria-label="Поиск по приложению" title="Поиск"><span data-icon="search"></span></button>
  <button class="icon-btn" onclick="navigate('care')" aria-label="Уход"><span data-icon="care"></span></button>
  <button class="icon-btn" onclick="navigate('profile')" aria-label="Профиль"><span data-icon="profile"></span></button>
+ <button type="button" class="premium-header-btn" onclick="openPremiumPage('header')" aria-label="Открыть Claw Premium"><span>✦</span> Premium</button>
 </header>
 
 <main>
