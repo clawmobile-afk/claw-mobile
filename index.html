@@ -2374,6 +2374,51 @@ input:disabled,select:disabled,textarea:disabled{
 @media(max-width:370px){.premium-hero-showcase{padding:18px 13px 14px}.premium-hero-showcase h2{font-size:22px}.premium-demo-bars>div{grid-template-columns:82px minmax(0,1fr) 45px;gap:5px}.premium-demo-foot{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.premium-demo-window,.premium-demo-bars em{animation:none}}
 
+
+/* Claw Premium — интерактивная презентация возможностей */
+.premium-showcase{padding-bottom:15px}
+.premium-showcase-viewport{position:relative;z-index:1;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.premium-showcase-viewport::-webkit-scrollbar{display:none}
+.premium-showcase-track{display:flex;align-items:stretch}
+.premium-showcase-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:0 1px 2px}
+.premium-showcase-slide .premium-hero-copy{min-height:133px;margin:21px 1px 15px}
+.premium-showcase-slide .premium-hero-copy h2{font-size:24px}
+.premium-showcase-slide .premium-slide-visual{min-height:190px}
+.premium-slide-caption{margin-top:11px;color:#e8cbd3;font-size:9px;font-weight:750;letter-spacing:.25px}
+.premium-showcase-controls{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;margin-top:13px}
+.premium-showcase-dots{display:flex;align-items:center;gap:6px}
+.premium-showcase-dots button{width:7px;height:7px;padding:0;border:0;border-radius:20px;background:rgba(255,239,244,.32);transition:width .25s,background .25s}
+.premium-showcase-dots button.active{width:22px;background:#edc4d0;box-shadow:0 0 10px rgba(237,196,208,.42)}
+.premium-showcase-arrows{display:flex;gap:7px}
+.premium-showcase-arrows button{width:31px;height:31px;border:1px solid rgba(242,207,218,.35);border-radius:11px;background:rgba(255,255,255,.09);color:#fff1f5;font-size:21px;line-height:1}
+.premium-showcase-arrows button:active{transform:scale(.94);background:rgba(226,177,192,.25)}
+.premium-showcase-hint{display:flex;justify-content:space-between;margin-top:9px;color:#cbbcc2;font-size:7px;font-weight:800;letter-spacing:1px}
+.premium-log-tools{display:flex;justify-content:space-between;gap:8px;margin:14px 0 8px;padding:9px 10px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.06);color:#d8cbd0;font-size:8px}
+.premium-log-tools b{color:#efcbd5}
+.premium-log-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#f7edf0}
+.premium-log-icon{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:10px;background:rgba(231,189,200,.13);color:#efcbd5;font-size:14px}
+.premium-log-row div{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.premium-log-row strong{font-size:9px}.premium-log-row small{font-size:7px;color:#cbbcc2}
+.premium-log-row>b{font-size:9px;white-space:nowrap}
+.premium-pet-demo{display:flex;align-items:center;gap:9px;margin:15px 0 12px;color:#fff4f6}
+.premium-pet-orb{display:grid;place-items:center;width:35px;height:35px;border-radius:13px;background:linear-gradient(145deg,rgba(239,201,213,.28),rgba(239,201,213,.08));color:#f3ccd7;font-size:20px}
+.premium-pet-demo div{display:flex;flex:1;flex-direction:column;gap:3px}.premium-pet-demo strong{font-size:12px}.premium-pet-demo small{font-size:7px;color:#cbbcc2}.premium-pet-demo>b{color:#edc4d0}
+.premium-health-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.premium-health-metrics>div{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.06)}
+.premium-health-metrics small{font-size:7px;color:#cbbcc2}.premium-health-metrics strong{font-size:17px;color:#fff4f6}.premium-health-metrics em{font-size:7px;font-style:normal;color:#e7bdc8}
+.premium-health-line{margin-top:12px;color:#e9dbe0;font-size:8px}.premium-health-line svg{display:block;width:100%;height:53px;margin-top:4px;overflow:visible}.premium-health-line>div{display:flex;justify-content:space-between;color:#cbbcc2;font-size:6px;letter-spacing:.7px}
+.premium-guide-art{position:relative;display:flex;align-items:flex-start;justify-content:space-between;height:82px;margin:-1px -1px 12px;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:radial-gradient(circle at 75% 30%,rgba(235,190,204,.35),transparent 30%),linear-gradient(125deg,#4a3943,#28262d 70%);overflow:hidden}
+.premium-guide-art span{color:#f1d6de;font-size:8px;font-weight:850;letter-spacing:2px}.premium-guide-art b{color:rgba(255,240,245,.7);font-size:9px}.premium-guide-art i{position:absolute;right:43%;top:3px;color:rgba(242,204,216,.55);font-size:58px;font-style:normal;text-shadow:0 0 22px rgba(236,184,201,.45);animation:premiumGuideGlow 3.5s ease-in-out infinite}
+.premium-guide-meta{font-size:7px;color:#e8bdc9;font-weight:850;letter-spacing:1px}
+.premium-guide-demo h3{margin:7px 0;color:#fff3f6;font-size:14px;line-height:1.25;max-width:260px}
+.premium-guide-demo p{margin:0;color:#d9cbd0;font-size:8px;line-height:1.55}
+.premium-guide-tags{display:flex;gap:6px;margin-top:10px}.premium-guide-tags span{padding:5px 8px;border:1px solid rgba(237,196,208,.2);border-radius:8px;background:rgba(237,196,208,.08);color:#efd2db;font-size:7px}
+.premium-guide-progress{height:3px;margin-top:13px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}.premium-guide-progress i{display:block;width:68%;height:100%;border-radius:8px;background:linear-gradient(90deg,#bd8798,#f0cbd5);transform-origin:left;animation:premiumGuideProgress 3.5s ease-in-out infinite alternate}
+@keyframes premiumGuideGlow{0%,100%{transform:scale(.94) rotate(-5deg);opacity:.7}50%{transform:scale(1.08) rotate(5deg);opacity:1}}
+@keyframes premiumGuideProgress{from{transform:scaleX(.55)}to{transform:scaleX(1)}}
+@media(max-width:370px){.premium-showcase{padding-left:14px;padding-right:14px}.premium-showcase-slide .premium-hero-copy{min-height:145px}.premium-showcase-slide .premium-hero-copy h2{font-size:21px}.premium-showcase-slide .premium-slide-visual{min-height:188px}}
+@media(prefers-reduced-motion:reduce){.premium-showcase *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -2440,39 +2485,89 @@ input:disabled,select:disabled,textarea:disabled{
 
 <section class="page premium-page" id="premiumPage">
  <button class="premium-back" type="button" onclick="closePremiumPage()">‹ Назад</button>
- <div class="premium-hero premium-hero-showcase">
+ <div class="premium-hero premium-hero-showcase premium-showcase">
   <div class="premium-hero-brand"><div class="premium-star">✦</div><span class="premium-kicker">CLAW MOBILE · PREMIUM</span></div>
-  <div class="premium-hero-copy">
-   <span class="premium-hero-eyebrow">БОЛЬШЕ ВОЗМОЖНОСТЕЙ ДЛЯ ЗАБОТЫ</span>
-   <h2>Всё важное о питомце.<br><em>В одной ясной картине.</em></h2>
-   <p>Подробная аналитика, история расходов и персональные отчёты — чтобы видеть больше и планировать увереннее.</p>
-  </div>
-  <div class="premium-demo-window" aria-label="Демонстрация аналитики расходов на примере данных">
-   <div class="premium-demo-top"><span><i></i> ПРИМЕР ДАННЫХ</span><b>ОБЗОР РАСХОДОВ</b></div>
-   <div class="premium-demo-total"><div><small>За месяц</small><strong>8 450 ₽</strong></div><span class="premium-demo-change">↗  +34%</span></div>
-   <div class="premium-demo-bars">
-    <div><span>Корм и лакомства</span><i><em style="--bar:82%"></em></i><b>4 200 ₽</b></div>
-    <div><span>Ветеринар</span><i><em style="--bar:48%"></em></i><b>2 500 ₽</b></div>
-    <div><span>Уход и другое</span><i><em style="--bar:34%"></em></i><b>1 750 ₽</b></div>
+  <div class="premium-showcase-viewport" id="premiumShowcaseViewport" onscroll="updatePremiumShowcase()" aria-label="Презентация возможностей Claw Premium">
+   <div class="premium-showcase-track">
+    <article class="premium-showcase-slide">
+     <div class="premium-hero-copy">
+      <span class="premium-hero-eyebrow">БОЛЬШЕ ВОЗМОЖНОСТЕЙ ДЛЯ ЗАБОТЫ</span>
+      <h2>Всё важное о питомце.<br><em>В одной ясной картине.</em></h2>
+      <p>Подробная аналитика, история расходов и персональные отчёты — чтобы видеть больше и планировать увереннее.</p>
+     </div>
+     <div class="premium-demo-window premium-slide-visual" aria-label="Демонстрация аналитики расходов на примере данных">
+      <div class="premium-demo-top"><span><i></i> ПРИМЕР ДАННЫХ</span><b>ОБЗОР РАСХОДОВ</b></div>
+      <div class="premium-demo-total"><div><small>За месяц</small><strong>8 450 ₽</strong></div><span class="premium-demo-change">↗  +34%</span></div>
+      <div class="premium-demo-bars">
+       <div><span>Корм и лакомства</span><i><em style="--bar:82%"></em></i><b>4 200 ₽</b></div>
+       <div><span>Ветеринар</span><i><em style="--bar:48%"></em></i><b>2 500 ₽</b></div>
+       <div><span>Уход и другое</span><i><em style="--bar:34%"></em></i><b>1 750 ₽</b></div>
+      </div>
+      <div class="premium-demo-foot"><span>Категории</span><span>Динамика</span><span>Итоги месяца</span></div>
+     </div>
+     <div class="premium-slide-caption">Наглядная аналитика расходов</div>
+    </article>
+    <article class="premium-showcase-slide">
+     <div class="premium-hero-copy">
+      <span class="premium-hero-eyebrow">НИ ОДНА ПОКУПКА НЕ ПОТЕРЯЕТСЯ</span>
+      <h2>Вся история расходов.<br><em>Под твоим контролем.</em></h2>
+      <p>Ищи нужные записи, выбирай период и питомца, редактируй расходы и сравнивай, как меняются затраты.</p>
+     </div>
+     <div class="premium-demo-window premium-slide-visual premium-expense-demo">
+      <div class="premium-demo-top"><span><i></i> ПРИМЕР ДАННЫХ</span><b>ИСТОРИЯ РАСХОДОВ</b></div>
+      <div class="premium-log-tools"><span>⌕  Поиск по расходам</span><b>Фильтры　⌄</b></div>
+      <div class="premium-log-row"><span class="premium-log-icon">♡</span><div><strong>Корм и лакомства</strong><small>Мурка · 12 декабря</small></div><b>2 400 ₽</b></div>
+      <div class="premium-log-row"><span class="premium-log-icon">✧</span><div><strong>Ветеринар</strong><small>Ричи · 08 декабря</small></div><b>1 800 ₽</b></div>
+      <div class="premium-log-row"><span class="premium-log-icon">⌂</span><div><strong>Уход и другое</strong><small>Мурка · 03 декабря</small></div><b>950 ₽</b></div>
+      <div class="premium-demo-foot"><span>Все записи</span><span>По питомцам</span><span>За период</span></div>
+     </div>
+     <div class="premium-slide-caption">Удобный поиск и полный контроль записей</div>
+    </article>
+    <article class="premium-showcase-slide">
+     <div class="premium-hero-copy">
+      <span class="premium-hero-eyebrow">ЗАБОТА В ДИНАМИКЕ</span>
+      <h2>Замечай важное.<br><em>От месяца к месяцу.</em></h2>
+      <p>Сводки по уходу и здоровью помогут увидеть изменения, проследить регулярность и сохранить историю питомца.</p>
+     </div>
+     <div class="premium-demo-window premium-slide-visual premium-health-demo">
+      <div class="premium-demo-top"><span><i></i> ПРИМЕР ДАННЫХ</span><b>СВОДКА ПО ПИТОМЦУ</b></div>
+      <div class="premium-pet-demo"><span class="premium-pet-orb">♡</span><div><strong>Мурка</strong><small>Персональный отчёт · декабрь</small></div><b>✦</b></div>
+      <div class="premium-health-metrics"><div><small>Вес</small><strong>4,4 кг</strong><em>+0,2 кг</em></div><div><small>Уход за неделю</small><strong>86%</strong><em>24 из 28 задач</em></div></div>
+      <div class="premium-health-line"><span>Динамика веса</span><svg viewBox="0 0 300 65" role="img" aria-label="Демонстрационный график динамики веса"><path d="M4 49 C38 45 45 34 76 39 S118 49 146 31 S190 26 218 22 S266 15 296 7" fill="none" stroke="#e8b9c7" stroke-width="3" stroke-linecap="round"/><path d="M4 49 C38 45 45 34 76 39 S118 49 146 31 S190 26 218 22 S266 15 296 7 L296 63 L4 63Z" fill="#e8b9c7" opacity=".12"/></svg><div><span>СЕН</span><span>ОКТ</span><span>НОЯ</span><span>ДЕК</span></div></div>
+      <div class="premium-demo-foot"><span>Здоровье</span><span>Уход</span><span>История</span></div>
+     </div>
+     <div class="premium-slide-caption">Отчёты на основе твоих записей</div>
+    </article>
+    <article class="premium-showcase-slide">
+     <div class="premium-hero-copy">
+      <span class="premium-hero-eyebrow">ЗНАНИЯ, КОТОРЫМ МОЖНО ДОВЕРЯТЬ</span>
+      <h2>Разбирайся глубже.<br><em>Заботься увереннее.</em></h2>
+      <p>Подробные руководства о питании, здоровье и поведении — с понятными объяснениями и практическими рекомендациями.</p>
+     </div>
+     <div class="premium-demo-window premium-slide-visual premium-guide-demo">
+      <div class="premium-guide-art"><span>CLAW GUIDE</span><b>01</b><i>✦</i></div>
+      <div class="premium-guide-meta">ПИТАНИЕ　·　7 МИНУТ ЧТЕНИЯ</div>
+      <h3>Как выбрать корм и разобраться в его составе</h3>
+      <p>На что обратить внимание на упаковке, как сравнивать составы и учитывать потребности именно твоего питомца.</p>
+      <div class="premium-guide-tags"><span>Состав</span><span>Возраст</span><span>Рацион</span></div>
+      <div class="premium-guide-progress"><i></i></div>
+      <div class="premium-demo-foot"><span>Понятные разборы</span><span>Практические советы</span></div>
+     </div>
+     <div class="premium-slide-caption">Больше полезных знаний в одном месте</div>
+    </article>
    </div>
-   <div class="premium-demo-foot"><span>История расходов</span><span>Сравнение месяцев</span><span>Отчёты</span></div>
   </div>
-  <div class="premium-hero-bottom"><span>Наглядно. Спокойно. По делу.</span><button type="button" onclick="document.querySelector('.premium-benefits')?.scrollIntoView({behavior:'smooth',block:'start'})">Смотреть возможности <b>↓</b></button></div>
+  <div class="premium-showcase-controls">
+   <div class="premium-showcase-dots" aria-label="Выбрать слайд">
+    <button type="button" class="active" aria-label="Слайд 1" aria-current="true" onclick="goPremiumShowcase(0)"></button>
+    <button type="button" aria-label="Слайд 2" onclick="goPremiumShowcase(1)"></button>
+    <button type="button" aria-label="Слайд 3" onclick="goPremiumShowcase(2)"></button>
+    <button type="button" aria-label="Слайд 4" onclick="goPremiumShowcase(3)"></button>
+   </div>
+   <div class="premium-showcase-arrows"><button type="button" onclick="movePremiumShowcase(-1)" aria-label="Предыдущая возможность">‹</button><button type="button" onclick="movePremiumShowcase(1)" aria-label="Следующая возможность">›</button></div>
+  </div>
+  <div class="premium-showcase-hint"><span>ЛИСТАЙ, ЧТОБЫ УВИДЕТЬ БОЛЬШЕ</span><span>01 / 04</span></div>
  </div>
- <section class="premium-benefits-section" aria-labelledby="premiumBenefitsTitle">
-  <div class="premium-benefits-heading">
-   <span>БОЛЬШЕ ЯСНОСТИ В КАЖДОЙ ДЕТАЛИ</span>
-   <h2 id="premiumBenefitsTitle">Что даст Claw Premium</h2>
-   <p>Инструменты, которые помогают видеть не отдельные записи, а общую картину заботы о питомце.</p>
-  </div>
-  <div class="premium-benefits">
-   <article class="premium-benefit"><small class="premium-benefit-kicker">РАСХОДЫ И ПЛАНИРОВАНИЕ</small><strong>Понимай, на что уходят деньги</strong><span>Подробная история расходов, поиск и фильтры, сравнение месяцев и распределение затрат между питомцами.</span></article>
-   <article class="premium-benefit"><small class="premium-benefit-kicker">ОТЧЁТЫ И ДИНАМИКА</small><strong>Замечай изменения вовремя</strong><span>Ежемесячные сводки по расходам, уходу и здоровью — на основе записей, которые ты ведёшь в Claw Mobile.</span></article>
-   <article class="premium-benefit"><small class="premium-benefit-kicker">ЗНАНИЯ И РЕКОМЕНДАЦИИ</small><strong>Разбирайся в важных вопросах глубже</strong><span>Расширенные руководства о питании, здоровье и поведении питомцев с понятными объяснениями и практическими советами.</span></article>
-   <article class="premium-benefit"><small class="premium-benefit-kicker">ДАННЫЕ ПОД РУКОЙ</small><strong>Сохраняй важную историю</strong><span>Удобная работа с записями об уходе, здоровье и расходах. Расширенные способы экспорта и хранения данных будут развиваться отдельно.</span></article>
-   <article class="premium-benefit premium-benefit-future"><small class="premium-benefit-kicker">В ПЛАНАХ</small><strong>Пользуйся Claw Mobile на разных устройствах</strong><span>Синхронизация и перенос данных между устройствами — одно из направлений дальнейшего развития Premium.</span></article>
-  </div>
- </section>
  <section class="premium-monthly-reports">
   <div class="premium-monthly-head"><div><span>ВАША ИСТОРИЯ</span><h2>Ежемесячные отчёты</h2><p>Каждый месяц Claw собирает сводку по каждому питомцу на основе записей, которые вы добавили.</p></div><div class="premium-monthly-mark">✦</div></div>
   <div id="premiumMonthlyReports"><div class="premium-monthly-empty">Первый отчёт появится после завершения первого месяца использования. В нём будут только фактически внесённые данные.</div></div>
@@ -5530,6 +5625,11 @@ showWelcome();
 checkCareNotifications();
 setInterval(checkCareNotifications,30000);
 document.addEventListener("visibilitychange",checkCareNotifications);
+
+function premiumShowcaseIndex(){const v=document.getElementById('premiumShowcaseViewport');return v?Math.round(v.scrollLeft/Math.max(1,v.clientWidth)):0}
+function updatePremiumShowcase(){const v=document.getElementById('premiumShowcaseViewport');if(!v)return;const i=Math.max(0,Math.min(3,premiumShowcaseIndex()));document.querySelectorAll('.premium-showcase-dots button').forEach((b,n)=>{b.classList.toggle('active',n===i);if(n===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});const label=document.querySelector('.premium-showcase-hint span:last-child');if(label)label.textContent=String(i+1).padStart(2,'0')+' / 04'}
+function goPremiumShowcase(index){const v=document.getElementById('premiumShowcaseViewport');if(!v)return;const i=Math.max(0,Math.min(3,index));v.scrollTo({left:i*v.clientWidth,behavior:'smooth'});updatePremiumShowcase()}
+function movePremiumShowcase(direction){goPremiumShowcase(premiumShowcaseIndex()+direction)}
 </script>
 </body>
 </html>
