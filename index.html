@@ -2193,6 +2193,17 @@ input:disabled,select:disabled,textarea:disabled{
 .dark .premium-plan-yearly{background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--accent) 9%,var(--card2)));box-shadow:0 5px 16px #00000025}
 @media(max-width:350px){.premium-plan-grid{gap:7px}.premium-plan{padding:14px 10px}.premium-plan-price{font-size:21px}}
 
+
+/* Dusty-rose budget progress; place its label directly above the line. */
+#expensesPage .expense-summary-card .expense-budget{display:flex;flex-direction:column}
+#expensesPage .expense-summary-card .expense-budget-values{order:1}
+#expensesPage .expense-summary-card .expense-budget-head{order:2;margin:2px 0 3px}
+#expensesPage .expense-summary-card .expense-budget-track{order:3;background:var(--border);height:5px;border-radius:99px}
+#expensesPage .expense-summary-card .expense-budget-fill{background:var(--accent);border-radius:99px}
+#expensesPage .expense-summary-card .expense-budget-fill.over{background:#a96f78}
+#expensesPage .expense-summary-card .expense-budget-status{order:4}
+#expensesPage .expense-summary-card .expense-budget-form{order:5}
+
 </style>
 </head>
 <body>
