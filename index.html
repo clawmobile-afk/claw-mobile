@@ -2798,6 +2798,34 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .guide-no-results{grid-column:1/-1;padding:23px 15px;border:1px dashed var(--border);border-radius:16px;color:var(--muted);font-size:12px;text-align:center;background:var(--surface)}
 @media(max-width:370px){.guide-intro{min-height:205px;padding:20px 16px}.guide-intro-copy{max-width:79%}.guide-intro h1{font-size:27px}.guide-intro-art{right:-19px;opacity:.6}.guide-topic-grid{gap:8px}.guide-topic{min-height:151px;padding:12px 10px}.guide-topic-icon{width:38px;height:38px;margin-bottom:11px}.guide-topic strong{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.guide-topic{transition:none!important}}
+/* Guide article library */
+.guide-results,.guide-reader{margin-top:22px}.guide-results[hidden],.guide-reader[hidden]{display:none}
+.guide-results-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:0 3px 12px}
+.guide-results-eyebrow{display:block;color:var(--accent);font-size:9px;font-weight:850;letter-spacing:1.2px}
+.guide-results-head h2{margin:5px 0 0;font-size:21px;letter-spacing:-.5px}
+.guide-results-count{color:var(--muted);font-size:10px;white-space:nowrap}
+.guide-article-list{display:grid;gap:10px}
+.guide-article-card{display:flex;align-items:center;gap:12px;width:100%;padding:13px;border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);text-align:left;box-shadow:var(--shadow)}
+.guide-article-symbol{display:grid;place-items:center;flex:0 0 43px;height:43px;border-radius:14px;background:var(--card2);color:var(--accent);font-size:20px}
+.guide-article-copy{flex:1;min-width:0}.guide-article-copy strong{display:block;font-size:13px;line-height:1.35}.guide-article-copy small{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.45}
+.guide-article-arrow{color:var(--muted);font-size:19px}
+.guide-reader-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.guide-back-btn{padding:9px 11px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:11px;font-weight:750}
+.guide-reader-category{color:var(--accent);font-size:9px;font-weight:850;letter-spacing:1px}
+.guide-reader-hero{padding:20px 18px;border:1px solid var(--border);border-radius:22px;background:linear-gradient(135deg,var(--surface),var(--card2));box-shadow:var(--shadow)}
+.guide-reader-icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:13px;border-radius:14px;background:var(--card);color:var(--accent);font-size:21px}
+.guide-reader-hero h1{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.7px}
+.guide-reader-lead{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+.guide-reader-meta{margin-top:12px;color:var(--muted);font-size:10px}
+.guide-reader-section{margin-top:22px}.guide-reader-section h3{margin:0 0 9px;font-size:16px}
+.guide-reader-section p,.guide-reader-section li{color:var(--text);font-size:12px;line-height:1.75}
+.guide-reader-section p{margin:0 0 9px}.guide-reader-section ul{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.guide-reader-section li{position:relative;padding-left:17px}.guide-reader-section li:before{content:"";position:absolute;left:1px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.guide-reader-note{margin-top:21px;padding:14px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:15px;background:var(--card2);font-size:11px;line-height:1.65}
+.guide-reader-note strong{display:block;margin-bottom:4px;color:var(--accent);font-size:10px;letter-spacing:.5px}
+.guide-reader-related{margin-top:23px}.guide-reader-related h3{font-size:16px;margin:0 0 10px}
+.guide-empty-search{padding:20px;border:1px dashed var(--border);border-radius:16px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:370px){.guide-reader-hero{padding:17px}.guide-reader-hero h1{font-size:23px}.guide-article-card{padding:11px;gap:9px}.guide-article-symbol{flex-basis:39px;height:39px}}
 </style>
 </head>
 <body>
@@ -3045,7 +3073,7 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
   <div class="guide-masthead"><span class="guide-brand">CLAW MOBILE · ГИД</span><span class="guide-version">НОВАЯ РЕДАКЦИЯ</span></div>
   <div class="guide-intro"><div class="guide-intro-copy"><span class="guide-intro-kicker">ЗАБОТА СТАНОВИТСЯ ПРОЩЕ</span><h1>Гид по жизни с питомцем</h1><p>Понятные знания о здоровье, привычках и ежедневной заботе — в одном месте.</p></div><div class="guide-intro-art" aria-hidden="true"><span class="guide-intro-orbit"></span><svg viewBox="0 0 120 120"><path d="M25 51 20 24q-1-8 7-5l20 18M95 51l5-27q1-8-7-5L73 38"/><path d="M25 51c-8 8-12 18-12 29 0 19 19 29 47 29s47-10 47-29c0-11-4-21-12-29-8-8-20-12-35-12S33 43 25 51Z"/><path d="M43 69h.1M77 69h.1M51 85q9 8 18 0"/><path d="M60 77c-4-5-11-2-9 3 2 4 9 7 9 7s7-3 9-7c2-5-5-8-9-3Z"/></svg></div></div>
   <label class="guide-search" for="guideSearchInput"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="guideSearchInput" type="search" placeholder="Найти нужную тему" oninput="guideFilterTopics()" autocomplete="off"><button type="button" id="guideSearchClear" onclick="guideClearSearch()" aria-label="Очистить поиск" hidden>×</button></label>
-  <div class="guide-block-head"><span>БИБЛИОТЕКА ЗНАНИЙ</span><h2>Выберите направление</h2></div>
+  <div class="guide-block-head" id="guideBlockHeading"><span>БИБЛИОТЕКА ЗНАНИЙ</span><h2>Выберите направление</h2></div>
   <div class="guide-topic-grid" id="guideTopicGrid">
    <button class="guide-topic" type="button" data-topic="cats" onclick="guideSelectTopic('cats')"><span class="guide-topic-arrow">↗</span><span class="guide-topic-icon"><svg viewBox="0 0 24 24"><path d="m4 10 1-6 5 4h4l5-4 1 6c1 2 1 5-1 7-2 3-5 4-7 4s-5-1-7-4c-2-2-1-5-1-7Z"/><path d="M9 13h.1M15 13h.1M10 17q2 2 4 0"/></svg></span><strong>Кошки</strong><small>Поведение, привычки и домашний комфорт</small></button>
    <button class="guide-topic" type="button" data-topic="dogs" onclick="guideSelectTopic('dogs')"><span class="guide-topic-arrow">↗</span><span class="guide-topic-icon"><svg viewBox="0 0 24 24"><path d="M6 7 3 4 2 11q0 3 3 4M18 7l3-3 1 7q0 3-3 4"/><path d="M5 10c0-3 3-5 7-5s7 2 7 5v5c0 4-3 6-7 6s-7-2-7-6Z"/><path d="M9 13h.1M15 13h.1M10 17q2 2 4 0"/></svg></span><strong>Собаки</strong><small>Прогулки, обучение и общение</small></button>
@@ -3054,6 +3082,8 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
    <button class="guide-topic" type="button" data-topic="care" onclick="guideSelectTopic('care')"><span class="guide-topic-arrow">↗</span><span class="guide-topic-icon"><svg viewBox="0 0 24 24"><path d="M7 3v5M11 3v5M15 3v5M19 3v5M5 8h16l-1 12H6L5 8Z"/><path d="M9 13h8"/></svg></span><strong>Уход</strong><small>Гигиена, шерсть, когти и повседневные процедуры</small></button>
    <button class="guide-topic" type="button" data-topic="other" onclick="guideSelectTopic('other')"><span class="guide-topic-arrow">↗</span><span class="guide-topic-icon"><svg viewBox="0 0 24 24"><path d="M12 3c-2 3-6 6-6 11a6 6 0 0 0 12 0c0-5-4-8-6-11Z"/><path d="M9 15c.5 2 2 3 4 3"/></svg></span><strong>Другие питомцы</strong><small>Птицы, кролики и маленькие любимцы</small></button>
   </div>
+  <div class="guide-results" id="guideResults" hidden><div class="guide-results-head"><div><span class="guide-results-eyebrow">ПОЛЕЗНЫЕ МАТЕРИАЛЫ</span><h2 id="guideResultsTitle">Материалы раздела</h2></div><span class="guide-results-count" id="guideResultsCount"></span></div><div class="guide-article-list" id="guideArticleList"></div></div>
+  <div class="guide-reader" id="guideReader" hidden></div>
   <div class="guide-topic-empty" id="guideTopicEmpty" hidden><div class="guide-topic-empty-top"><span class="guide-topic-empty-mark">✦</span><strong id="guideTopicTitle">Раздел обновляется</strong></div><p id="guideTopicMessage">Мы заново собираем библиотеку Claw Mobile. Материалы будут появляться здесь постепенно.</p><button type="button" onclick="guideResetTopic()">Посмотреть все направления</button></div>
   <div class="guide-editorial-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.1"/></svg><p>Материалы гида носят информационный характер. При тревожных симптомах, травмах или резком изменении состояния питомца обратитесь к ветеринарному врачу.</p></div>
  </div>
@@ -4966,33 +4996,68 @@ function exportPremiumReportsPdf(){
  w.document.close();
 }
 
-/* Claw Mobile Guide — clean rebuild, previous article library cleared */
-const guideTopics={
- cats:{title:'Кошки',message:'Раздел о кошках собирается заново. Здесь появятся материалы о поведении, привычках, безопасности и комфортной жизни дома.'},
- dogs:{title:'Собаки',message:'Раздел о собаках собирается заново. Здесь появятся материалы о прогулках, обучении, общении и ежедневной заботе.'},
- health:{title:'Здоровье',message:'Раздел о здоровье собирается заново. Здесь будут памятки о профилактике, наблюдении за состоянием и подготовке к визиту к ветеринару.'},
- nutrition:{title:'Питание',message:'Раздел о питании собирается заново. Здесь будут материалы о рационе, выборе корма и безопасном изменении привычек питания.'},
- care:{title:'Уход',message:'Раздел об уходе собирается заново. Здесь появятся инструкции по гигиене, шерсти, когтям и спокойным домашним процедурам.'},
- other:{title:'Другие питомцы',message:'Раздел о других питомцах собирается заново. Здесь появятся материалы о птицах, кроликах и небольших животных.'}
-};
-function guideFilterTopics(){
- const input=$('guideSearchInput'),q=(input?.value||'').trim().toLocaleLowerCase('ru'),clear=$('guideSearchClear');
- if(clear)clear.hidden=!q;let visible=0;
- document.querySelectorAll('.guide-topic').forEach(card=>{const topic=guideTopics[card.dataset.topic],match=!q||(topic.title+' '+topic.message+' '+card.innerText).toLocaleLowerCase('ru').includes(q);card.hidden=!match;if(match)visible++});
- const grid=$('guideTopicGrid');let empty=$('guideNoResults');
- if(!visible){if(!empty&&grid){empty=document.createElement('div');empty.id='guideNoResults';empty.className='guide-no-results';grid.appendChild(empty)}if(empty)empty.textContent='Не нашли такую тему. Попробуйте другое слово.'}else if(empty)empty.remove();
- if(q){$('guideTopicEmpty').hidden=true;document.querySelectorAll('.guide-topic').forEach(x=>x.classList.remove('active'))}
+/* Claw Mobile Guide — curated article library */
+const guideTopics={cats:{title:'Кошки'},dogs:{title:'Собаки'},health:{title:'Здоровье'},nutrition:{title:'Питание'},care:{title:'Уход'},other:{title:'Другие питомцы'}};
+const guideArticles=[
+{id:'cat-home',topic:'cats',icon:'⌂',title:'Как подготовить дом к появлению кошки',lead:'Безопасное пространство, спокойное знакомство и первые необходимые вещи.',time:'5 минут',sections:[['Начните с одной комнаты',['В первые дни кошке проще освоиться на небольшой спокойной территории. Подготовьте место для отдыха, воду, корм и лоток. Лоток поставьте подальше от мисок.']],['Проверьте безопасность',['Уберите бытовую химию, лекарства, мелкие предметы и провода. Проверьте окна и балкон: обычная москитная сетка не всегда защищает от падения.'],['Уберите токсичные растения из доступа.','Закрепите неустойчивые предметы и мебель.','Закройте узкие щели и опасные места.']],['Не торопите знакомство',['Позвольте кошке самой выходить из укрытия и исследовать дом. Не вытаскивайте её силой и не передавайте гостям. Стабильный распорядок помогает снизить стресс.']]],note:'Если кошка долго не ест, выглядит вялой, тяжело дышит или не может помочиться, не ждите адаптации — свяжитесь с ветеринарной клиникой.'},
+{id:'cat-litter',topic:'cats',icon:'✧',title:'Лоток без стресса: базовые правила',lead:'Как выбрать место, наполнитель и поддерживать чистоту.',time:'4 минуты',sections:[['Выберите спокойное место',['Поставьте лоток там, где кошку не будут внезапно тревожить. Не размещайте его рядом с едой и водой. Обеспечьте свободный доступ.']],['Учитывайте предпочтения',['Кошкам могут не нравиться резкие запахи, тесные закрытые лотки или непривычная текстура наполнителя. Меняйте наполнитель постепенно и наблюдайте за реакцией.']],['Поддерживайте чистоту',['Удаляйте загрязнения регулярно.','Мойте лоток мягким средством без резкой отдушки.','В доме с несколькими кошками предусмотрите несколько лотков.','Не ругайте кошку за промахи — ищите причину.']]],note:'Частые безрезультатные попытки сходить в туалет, болезненное мяуканье или кровь в моче требуют срочной консультации ветеринара.'},
+{id:'dog-walk',topic:'dogs',icon:'⌁',title:'Комфортная прогулка с собакой',lead:'Как сделать выход на улицу безопасным и предсказуемым.',time:'5 минут',sections:[['Подготовьтесь',['Проверьте, что шлейка или ошейник подходят по размеру и не натирают. Убедитесь, что поводок и крепления исправны. Возьмите пакеты и воду в жаркую погоду.']],['Дайте время исследовать',['Прогулка — это не только движение. Возможность спокойно нюхать окружающую среду помогает собаке получать впечатления. Подбирайте нагрузку по возрасту, здоровью и привычкам.']],['Избегайте опасностей',['Не отпускайте собаку без поводка там, где это небезопасно или запрещено.','Не позволяйте подбирать с земли неизвестные предметы и еду.','В жару избегайте перегретого асфальта и интенсивной нагрузки.','После прогулки осмотрите лапы.']]],note:'При внезапной слабости, затруднённом дыхании, перегреве или травме прекратите прогулку и обратитесь за ветеринарной помощью.'},
+{id:'dog-training',topic:'dogs',icon:'♡',title:'Обучение без крика и наказаний',lead:'Почему спокойная последовательность помогает собаке учиться.',time:'6 минут',sections:[['Поощряйте нужное поведение',['Отмечайте действие, которое хотите закрепить: подход по зову, спокойное ожидание или выполнение команды. Используйте подходящее поощрение — лакомство, игру или похвалу.']],['Занимайтесь коротко',['Несколько коротких занятий обычно легче одной долгой тренировки. Начинайте в спокойной обстановке и постепенно добавляйте отвлекающие факторы. Если собака устала, сделайте паузу.']],['Будьте последовательны',['Используйте одинаковые слова для одной команды.','Договоритесь с домочадцами об общих правилах.','Не кричите и не применяйте физические наказания.','Разделяйте сложный навык на небольшие шаги.']]],note:'Если поведение сопровождается страхом, агрессией или резко изменилось, обсудите ситуацию с ветеринаром и квалифицированным специалистом по поведению.'},
+{id:'vet-visit',topic:'health',icon:'＋',title:'Как подготовиться к визиту к ветеринару',lead:'Что записать заранее, взять с собой и спросить у врача.',time:'5 минут',sections:[['Соберите наблюдения',['Запишите, что изменилось, когда появились признаки и как часто они повторяются. Отметьте аппетит, питьё, активность, стул и мочеиспускание. Видео эпизодического симптома может помочь врачу.']],['Возьмите сведения',['Ветеринарный паспорт и результаты прошлых обследований.','Список препаратов и добавок с дозировками, если они назначены.','Информацию о корме, аллергиях и известных заболеваниях.','Переноску или надёжную амуницию.']],['Уточните план',['Попросите объяснить обследования, варианты лечения, возможные побочные реакции и признаки, при которых нужно обратиться повторно.']]],note:'При тяжёлом дыхании, потере сознания, судорогах, сильном кровотечении, подозрении на отравление или невозможности помочиться нужна неотложная ветеринарная помощь.'},
+{id:'pet-weight',topic:'health',icon:'◉',title:'Как наблюдать за весом питомца',lead:'Зачем важна динамика и как вести понятные записи.',time:'4 минуты',sections:[['Смотрите на динамику',['Вес полезно оценивать вместе с общей кондицией тела. На оценку влияют возраст, телосложение, порода, мышечная масса и здоровье. Подходящую цель определите вместе с ветеринаром.']],['Измеряйте сопоставимо',['Используйте одни и те же весы.','Выбирайте похожее время и условия измерения.','Записывайте дату и результат.','Отмечайте изменения аппетита и активности.']],['Не меняйте рацион резко',['Если вес неожиданно меняется, обсудите это с врачом. Самостоятельное резкое ограничение еды может навредить, особенно котятам, щенкам и животным с хроническими заболеваниями.']]],note:'Неожиданная потеря или набор веса вместе с жаждой, слабостью, рвотой или изменением аппетита — повод для консультации.'},
+{id:'food-change',topic:'nutrition',icon:'◒',title:'Как менять корм постепенно',lead:'Плавный переход помогает заметить реакцию пищеварения и аппетита.',time:'4 минуты',sections:[['Не меняйте всё за один день',['Если врач не назначил срочную лечебную диету, новый рацион обычно вводят постепенно. Часто переход занимает около недели или дольше, но темп зависит от питомца и рекомендаций ветеринара.']],['Следите за реакцией',['Отмечайте аппетит и интерес к новой еде.','Наблюдайте за стулом, рвотой и самочувствием.','Не добавляйте одновременно много новых лакомств.','При выраженном расстройстве свяжитесь с ветеринаром.']],['Учитывайте особенности',['Возраст, заболевания, аллергии и назначенная диета могут менять правила перехода. Лечебный корм не стоит заменять без согласования с врачом.']]],note:'Повторная рвота, кровь в стуле, выраженная вялость или отказ от еды требуют консультации ветеринара.'},
+{id:'safe-treats',topic:'nutrition',icon:'♡',title:'Лакомства в рационе: как не переборщить',lead:'Как учитывать дополнительные угощения и сохранять баланс питания.',time:'4 минуты',sections:[['Лакомство — дополнение',['Основу рациона должен составлять полноценный корм, подходящий виду, возрасту и состоянию животного. Угощения не должны вытеснять сбалансированное питание.']],['Проверяйте состав',['Выбирайте продукты для конкретного вида животных.','Учитывайте калорийность угощений.','Давайте небольшие порции и следите за переносимостью.','Не предлагайте еду со стола, если не уверены в её безопасности.']],['Исключите опасные продукты',['Для собак опасны, в частности, шоколад, виноград и изюм, лук и чеснок, а также продукты с ксилитом. Кошкам также нельзя давать шоколад, лук и чеснок. Проверяйте каждый продукт отдельно.']]],note:'Если питомец съел потенциально токсичный продукт, не вызывайте рвоту самостоятельно. Сразу свяжитесь с ветеринарной клиникой.'},
+{id:'grooming',topic:'care',icon:'✧',title:'Спокойный домашний уход',lead:'Как приучать к расчёсыванию, осмотру лап и процедурам без борьбы.',time:'5 минут',sections:[['Разделите процедуру на шаги',['Не пытайтесь сразу провести полный уход. Сначала покажите щётку или когтерез, дайте обнюхать предмет, затем ненадолго прикоснитесь и завершите занятие. Постепенно увеличивайте продолжительность.']],['Выберите подходящий момент',['Проводите короткие занятия, когда питомец спокоен. Используйте нескользкую поверхность и мягкое поощрение. Не удерживайте животное силой, если оно пугается или испытывает боль.']],['Используйте безопасные инструменты',['Подбирайте инструменты по размеру и назначению.','Не стригите когти слишком коротко.','Не применяйте человеческие средства без рекомендации врача.','При колтунах, воспалении кожи или боли обратитесь к специалисту.']]],note:'Если питомец резко начал сопротивляться привычному прикосновению, причиной может быть боль. Обсудите это с ветеринаром.'},
+{id:'pet-paws',topic:'care',icon:'⌁',title:'Осмотр лап после прогулки',lead:'Простая привычка, которая помогает заметить раздражение и повреждения.',time:'3 минуты',sections:[['Проверьте лапы',['Осмотрите подушечки и промежутки между пальцами. Обратите внимание на порезы, трещины, покраснение, занозы, грязь и необычный запах.']],['Очищайте бережно',['Смойте грязь чистой чуть тёплой водой или подходящим средством для животных.','Аккуратно промокните лапы полотенцем.','Не наносите спирт, эфирные масла и человеческие мази без назначения.','Зимой удаляйте остатки реагентов после прогулки.']],['Когда нужна помощь',['Если питомец хромает, не даёт прикоснуться к лапе, есть глубокая рана, сильный отёк или кровотечение, обратитесь к ветеринару.']]],note:'При глубокой ране, сильной боли или невозможности наступать на лапу нужна ветеринарная оценка.'},
+{id:'rabbit-home',topic:'other',icon:'⌂',title:'Безопасный дом для кролика',lead:'Пространство, укрытия и защита от бытовых опасностей.',time:'5 минут',sections:[['Организуйте просторную зону',['Кролику нужно достаточно места, чтобы свободно двигаться, вставать и вытягиваться. Клетка небольшого размера не должна быть единственным пространством для жизни.']],['Уберите опасные предметы',['Защитите провода и кабели.','Уберите бытовую химию, лекарства и мелкие предметы.','Ограничьте доступ к токсичным растениям.','Предложите безопасные игрушки и материалы для стачивания зубов.']],['Предусмотрите укрытие',['Кролику важно иметь место, где можно спрятаться и спокойно отдохнуть. Не вытаскивайте его из укрытия без необходимости и не поднимайте за уши или лапы.']]],note:'Кролики могут быстро ухудшаться при отказе от еды или уменьшении количества помёта. Срочно свяжитесь с ветеринаром, который работает с кроликами.'},
+{id:'bird-home',topic:'other',icon:'⌁',title:'Безопасность птицы вне клетки',lead:'Как подготовить комнату к полёту и снизить бытовые риски.',time:'5 минут',sections:[['Подготовьте комнату',['Закройте окна и двери, зашторьте большие стеклянные поверхности.','Выключите потолочные вентиляторы и движущиеся механизмы.','Уберите горячую посуду, открытый огонь и ёмкости с водой.','Не допускайте контакта с другими домашними животными.']],['Следите за воздухом',['Птицы чувствительны к дыму, аэрозолям, парам перегретых антипригарных покрытий и резким запахам. Не используйте рядом спреи и ароматизаторы.']],['Не оставляйте без присмотра',['Свободный полёт должен проходить под наблюдением. Заранее продумайте безопасное возвращение птицы в клетку и не гоняйтесь за ней по комнате.']]],note:'При дыхании с открытым клювом, выраженной слабости, падении с жердочки или травме обратитесь к ветеринару, специализирующемуся на птицах.'}
+];
+let guideActiveTopic='',guideActiveArticle='';
+function guideEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function guideCard(a){return '<button class="guide-article-card" type="button" onclick="guideOpenArticle(\''+a.id+'\')"><span class="guide-article-symbol">'+a.icon+'</span><span class="guide-article-copy"><strong>'+guideEscape(a.title)+'</strong><small>'+guideEscape(a.lead)+' · '+a.time+'</small></span><span class="guide-article-arrow">›</span></button>'}
+function guideRenderResults(items,title){
+ $('guideReader').hidden=true;$('guideResults').hidden=false;$('guideResultsTitle').textContent=title;
+ $('guideResultsCount').textContent=items.length+' '+(items.length===1?'материал':items.length<5?'материала':'материалов');
+ $('guideArticleList').innerHTML=items.length?items.map(guideCard).join(''):'<div class="guide-empty-search">По этому запросу ничего не найдено. Попробуйте другое слово.</div>';
 }
-function guideClearSearch(){const input=$('guideSearchInput');if(input)input.value='';guideFilterTopics()}
+function guideFilterTopics(){
+ const q=($('guideSearchInput')?.value||'').trim().toLocaleLowerCase('ru');$('guideSearchClear').hidden=!q;
+ if(q){
+  $('guideTopicGrid').hidden=true;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=true;
+  const found=guideArticles.filter(a=>(a.title+' '+a.lead+' '+guideTopics[a.topic].title+' '+a.sections.map(x=>x[0]+' '+x[1].join(' ')+(x[2]||[]).join(' ')).join(' ')).toLocaleLowerCase('ru').includes(q));
+  guideRenderResults(found,'Результаты поиска');return;
+ }
+ $('guideBlockHeading').hidden=false;$('guideTopicGrid').hidden=false;
+ if(guideActiveTopic)guideRenderResults(guideArticles.filter(a=>a.topic===guideActiveTopic),guideTopics[guideActiveTopic].title);
+ else $('guideResults').hidden=true;
+}
+function guideClearSearch(){ $('guideSearchInput').value='';guideActiveTopic='';guideActiveArticle='';guideResetTopic()}
 function guideSelectTopic(key){
- const topic=guideTopics[key];if(!topic)return;
- document.querySelectorAll('.guide-topic').forEach(card=>card.classList.toggle('active',card.dataset.topic===key));
- $('guideTopicTitle').textContent=topic.title;$('guideTopicMessage').textContent=topic.message;$('guideTopicEmpty').hidden=false;
- $('guideTopicEmpty').scrollIntoView({behavior:'smooth',block:'nearest'});
+ if(!guideTopics[key])return;guideActiveTopic=key;guideActiveArticle='';
+ document.querySelectorAll('.guide-topic').forEach(c=>c.classList.toggle('active',c.dataset.topic===key));
+ $('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=false;
+ guideRenderResults(guideArticles.filter(a=>a.topic===key),guideTopics[key].title);
+ $('guideResults').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function guideOpenArticle(id){
+ const a=guideArticles.find(x=>x.id===id);if(!a)return;guideActiveArticle=id;
+ const sections=a.sections.map(x=>'<section class="guide-reader-section"><h3>'+guideEscape(x[0])+'</h3>'+x[1].map(p=>'<p>'+guideEscape(p)+'</p>').join('')+(x[2]?'<ul>'+x[2].map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul>':'')+'</section>').join('');
+ const related=guideArticles.filter(x=>x.topic===a.topic&&x.id!==a.id).slice(0,2);
+ $('guideResults').hidden=true;$('guideTopicGrid').hidden=true;$('guideBlockHeading').hidden=true;$('guideTopicEmpty').hidden=true;
+ $('guideReader').innerHTML='<div class="guide-reader-top"><button class="guide-back-btn" type="button" onclick="guideBackToResults()">← Назад к материалам</button><span class="guide-reader-category">'+guideTopics[a.topic].title.toUpperCase()+'</span></div><div class="guide-reader-hero"><span class="guide-reader-icon">'+a.icon+'</span><h1>'+guideEscape(a.title)+'</h1><p class="guide-reader-lead">'+guideEscape(a.lead)+'</p><div class="guide-reader-meta">◷ '+a.time+' на чтение</div></div>'+sections+'<div class="guide-reader-note"><strong>ВАЖНО</strong>'+guideEscape(a.note)+'</div>'+(related.length?'<div class="guide-reader-related"><h3>Читайте также</h3>'+related.map(guideCard).join('')+'</div>':'');
+ $('guideReader').hidden=false;$('guideReader').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function guideBackToResults(){
+ guideActiveArticle='';$('guideReader').hidden=true;
+ if(($('guideSearchInput').value||'').trim()){guideFilterTopics();return}
+ if(guideActiveTopic){$('guideTopicGrid').hidden=false;$('guideBlockHeading').hidden=false;guideRenderResults(guideArticles.filter(a=>a.topic===guideActiveTopic),guideTopics[guideActiveTopic].title)}
+ else guideResetTopic();
 }
 function guideResetTopic(){
- document.querySelectorAll('.guide-topic').forEach(card=>card.classList.remove('active'));$('guideTopicEmpty').hidden=true;
- const input=$('guideSearchInput');if(input)input.value='';guideFilterTopics();
+ guideActiveTopic='';guideActiveArticle='';$('guideResults').hidden=true;$('guideReader').hidden=true;
+ $('guideTopicGrid').hidden=false;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=false;
+ document.querySelectorAll('.guide-topic').forEach(c=>c.classList.remove('active'));
+ if($('guideSearchInput'))$('guideSearchInput').value='';if($('guideSearchClear'))$('guideSearchClear').hidden=true;
 }
 function guideInit(){guideResetTopic()}
 
