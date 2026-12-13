@@ -3292,7 +3292,7 @@ function persistAndRender(){persist();render()}
 function revealPageIcons(page){
  const target=$(page+'Page');
  if(!target)return;
- const candidates=[...target.querySelectorAll('.nav-icon,.home-stat-icon,.empty-care .illustration,.tip-icon,.event-icon,.category-svg,,svg')];
+ const candidates=[...target.querySelectorAll('.nav-icon,.home-stat-icon,.empty-care .illustration,.tip-icon,.event-icon,.category-svg,svg')];
  const icons=[...new Set(candidates)].filter(el=>!el.querySelector('.icon-reveal'));
  const activeNav=document.querySelector('.nav-item.active .nav-icon');
  if(activeNav)icons.unshift(activeNav);
