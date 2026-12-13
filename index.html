@@ -5277,7 +5277,7 @@ function openPremiumGuidePreview(id){
 function guideBackToResults(){
  guideActiveArticle='';$('guideReader').hidden=true;$('guidePremiumShelf').hidden=!guideActiveCollection;
  if(($('guideSearchInput').value||'').trim()){guideFilterTopics();return}
- if(guideActiveCollection){const collection=guideCollections.find(x=>x.id===guideActiveCollection);$('guideTopicGrid').hidden=true;$('guideCollections').hidden=true;$('guideBlockHeading').hidden=true;guideRenderResults(collection?collection.ids.map(id=>guideArticles.find(a=>a.id===id)).filter(Boolean):[],collection?.title||'Подборка');return}
+ if(guideActiveCollection){const collection=guideCollections.find(x=>x.id===guideActiveCollection);$('guideTopicGrid').hidden=true;$('guideCollections').hidden=true;$('guideBlockHeading').hidden=true;$('guidePremiumShelf').hidden=true;guideRenderResults(collection?collection.ids.map(id=>guideArticles.find(a=>a.id===id)).filter(Boolean):[],collection?.title||'Подборка');return}
  if(guideActiveTopic){$('guideTopicGrid').hidden=false;$('guideBlockHeading').hidden=false;guideRenderResults(guideArticles.filter(a=>a.topic===guideActiveTopic),guideTopics[guideActiveTopic].title)}
  else guideResetTopic();
 }
