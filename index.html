@@ -2615,16 +2615,6 @@ input:disabled,select:disabled,textarea:disabled{
   <div id="expenseCategories" class="expense-month-categories"></div>
  </div>
  <div class="expense-analytics">
-  <div class="expense-analytics-card">
-   <div class="expense-analytics-title">Сравнение с прошлым месяцем</div>
-   <div class="expense-analytics-sub" id="expenseCompareLabel">Изменение расходов</div>
-   <div class="expense-compare"><strong class="expense-compare-value" id="expenseCompareValue">—</strong><span class="expense-change" id="expenseCompareChange">—</span></div>
-  </div>
-  <div class="expense-analytics-card">
-   <div class="expense-analytics-title">Расходы по месяцам</div>
-   <div class="expense-analytics-sub">Последние шесть месяцев</div>
-   <div class="expense-chart" id="expenseChart"></div>
-  </div>
  </div>
  <section class="expense-premium-insight">
   <div class="expense-premium-insight-head">
@@ -4063,28 +4053,6 @@ function renderExpenses(){
    <div style="height:7px;background:var(--card);border-radius:20px;overflow:hidden"><div style="height:100%;width:${percent}%;background:var(--accent);border-radius:20px"></div></div>
   </div>`;
  }).join(''):'<div class="empty" style="padding:14px">За этот месяц расходов пока нет.</div>';
- const previousDate=new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-2,1);
- const previousKey=previousDate.getFullYear()+'-'+String(previousDate.getMonth()+1).padStart(2,'0');
- const previousTotal=expenses.filter(e=>(e.date||'').slice(0,7)===previousKey).reduce((sum,e)=>sum+(Number(e.amount)||0),0);
- $('expenseCompareLabel').textContent=new Intl.DateTimeFormat('ru-RU',{month:'long'}).format(previousDate)+' → '+new Intl.DateTimeFormat('ru-RU',{month:'long'}).format(new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-1,1));
- $('expenseCompareValue').textContent=monthTotal.toLocaleString('ru-RU')+' ₽';
- const changeEl=$('expenseCompareChange');
- if(previousTotal>0){
-  const delta=monthTotal-previousTotal,percent=Math.round(Math.abs(delta)/previousTotal*100);
-  changeEl.textContent=delta>0?'↑ '+percent+'% к прошлому месяцу':delta<0?'↓ '+percent+'% к прошлому месяцу':'Без изменений';
- }else{
-  changeEl.textContent=monthTotal>0?'Нет данных за прошлый месяц':'Нет расходов';
- }
- const chartMonths=[];
- for(let i=5;i>=0;i--){
-  const d=new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-1-i,1);
-  const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-  const value=expenses.filter(e=>(e.date||'').slice(0,7)===key).reduce((sum,e)=>sum+(Number(e.amount)||0),0);
-  chartMonths.push({key,label:new Intl.DateTimeFormat('ru-RU',{month:'short'}).format(d).replace('.',''),value});
- }
- const maxChart=Math.max(1,...chartMonths.map(x=>x.value));
- $('expenseChart').innerHTML=chartMonths.map(x=>'<div class="expense-chart-col"><span class="expense-chart-value">'+(x.value?x.value.toLocaleString('ru-RU')+' ₽':'')+'</span><div class="expense-chart-track"><div class="expense-chart-bar '+(x.key===month?'current':'')+'" style="height:'+(x.value?Math.max(5,Math.round(x.value/maxChart*100)):3)+'%"></div></div><span class="expense-chart-label">'+safe(x.label)+'</span></div>').join('');
- $('expenseTopCategories').innerHTML=groupRows.length?groupRows.slice(0,3).map(([name,value])=>'<div class="expense-top-row"><span>'+safe(name)+'</span><strong>'+value.toLocaleString('ru-RU')+' ₽</strong><div class="expense-top-track"><div class="expense-top-fill" style="width:'+(monthTotal?Math.round(value/monthTotal*100):0)+'%"></div></div></div>').join(''):'<div class="empty" style="padding:8px">Пока нет данных за этот месяц.</div>';
  
 }
 /* Тема и резервная копия */
