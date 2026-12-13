@@ -2269,6 +2269,60 @@ input:disabled,select:disabled,textarea:disabled{
 .expense-entry-form .expense-comment-field textarea{min-height:64px;resize:vertical}
 .expense-entry-form .expense-submit-btn{width:100%;min-height:48px;margin-top:8px;border-radius:14px;font-size:13px;font-weight:700;letter-spacing:.1px}
 @media(max-width:380px){.expense-entry-form .expense-amount-field{padding:12px}.expense-entry-form .expense-amount-wrap input{font-size:26px}}
+
+/* Unified visual system for all expense-page panels. */
+#expensesPage .expense-summary-card,
+#expensesPage .expense-month-overview,
+#expensesPage .expense-analytics-card,
+#expensesPage .expense-premium-insight {
+  box-sizing:border-box;
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+}
+#expensesPage .expense-summary-card {
+  padding:13px;
+  margin:0 0 11px;
+}
+#expensesPage .expense-month-overview {
+  padding:13px!important;
+  margin:0 0 11px!important;
+  background:var(--surface);
+}
+#expensesPage .expense-analytics {
+  gap:10px;
+  margin:0 0 13px;
+}
+#expensesPage .expense-analytics-card {
+  padding:13px;
+  background:var(--surface);
+}
+#expensesPage .expense-premium-insight {
+  padding:14px;
+  margin:0 0 17px;
+  border-color:color-mix(in srgb,var(--accent) 32%,var(--border));
+  border-radius:16px;
+}
+#expensesPage .expense-pet-filter {
+  box-sizing:border-box;
+  min-height:48px;
+  padding:10px 13px;
+  border-radius:14px;
+  box-shadow:none;
+  margin-bottom:10px;
+}
+#expensesPage #allExpenses > * {
+  border-radius:14px;
+}
+@media(max-width:370px){
+  #expensesPage .expense-summary-card,
+  #expensesPage .expense-month-overview,
+  #expensesPage .expense-analytics-card,
+  #expensesPage .expense-premium-insight {border-radius:15px}
+  #expensesPage .expense-summary-card,
+  #expensesPage .expense-month-overview,
+  #expensesPage .expense-analytics-card {padding:12px}
+}
 </style>
 </head>
 <body>
