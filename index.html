@@ -815,6 +815,35 @@ body.dark[data-palette="cream"]{--accent:#dfbd8b;--accent2:#92744d;--border:#695
 .profile-settings-button strong{font-size:13px}
 .profile-settings-button small{font-size:10px;color:var(--muted);margin-top:3px}
 .profile-settings-button>b{font-size:22px;color:var(--accent);font-weight:500}
+.profile-welcome-hero{margin-bottom:13px}
+.profile-name-compact{display:flex;align-items:end;gap:10px;padding:13px 14px;border:1px solid var(--border);border-radius:17px;background:var(--surface)}
+.profile-name-compact .form-field{flex:1;min-width:0;margin:0}
+.profile-name-compact .secondary{min-height:42px;white-space:nowrap}
+.profile-menu-list{display:grid;gap:9px}
+.profile-menu-row{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;text-align:left;border:1px solid var(--border);border-radius:17px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.profile-menu-row>span:nth-child(2){flex:1;min-width:0}
+.profile-menu-row strong,.profile-menu-row small{display:block}
+.profile-menu-row strong{font-size:12px;line-height:1.35;font-weight:750}
+.profile-menu-row small{font-size:10px;color:var(--muted);margin-top:4px}
+.profile-menu-row>b:last-child{font-size:22px;color:var(--accent);font-weight:400}
+.profile-menu-icon{width:37px;height:37px;display:grid;place-items:center;flex-shrink:0;border-radius:12px;background:var(--card);color:var(--accent);font-size:19px}
+.profile-premium-label{display:inline-block;margin-top:5px;color:var(--accent);font-size:8px;letter-spacing:.1em;font-style:normal}
+.profile-back-link{padding:0 2px 12px}
+.profile-detail-subtitle{margin:-7px 2px 19px;color:var(--muted);font-size:12px;line-height:1.55}
+.profile-detail-card{padding:17px;margin:0 0 12px;border:1px solid var(--border);border-radius:19px;background:var(--surface);box-shadow:var(--shadow)}
+.profile-detail-card>strong{display:block;font-size:14px;line-height:1.4}
+.profile-detail-card p{font-size:11px;line-height:1.6;color:var(--muted);margin:8px 0 13px}
+.profile-detail-card .primary,.profile-detail-card .secondary{width:100%;margin-top:8px}
+.profile-detail-symbol{width:42px;height:42px;display:grid;place-items:center;margin-bottom:12px;border-radius:14px;background:var(--card);color:var(--accent);font-size:22px}
+.profile-import-label{display:block;text-align:center;margin-top:9px}
+.profile-detail-note{font-size:10px;line-height:1.55;color:var(--muted);margin:12px 3px}
+.profile-about-card{text-align:center;padding:25px 18px}
+.profile-about-mark{width:58px;height:58px;display:grid;place-items:center;margin:0 auto 13px;border-radius:19px;background:var(--card);color:var(--accent);font-size:18px;font-weight:800;letter-spacing:.08em}
+.profile-about-card>span{font-size:10px;color:var(--muted)}
+.profile-theme-actions,.profile-palette-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+.profile-theme-actions .theme-option,.profile-palette-actions .palette-option{min-height:42px}
+.profile-palette-actions .palette-option{justify-content:flex-start}
+
 
 /* Настройки */
 .settings-intro{display:flex;align-items:center;gap:13px;padding:17px;margin:0 0 23px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(135deg,var(--card),var(--surface))}
@@ -2768,15 +2797,23 @@ input:disabled,select:disabled,textarea:disabled{
 </section>
 
 <section class="page" id="profilePage">
- <h1 class="page-title">Профиль</h1>
- <div class="profile-hero"><label class="profile-avatar" for="profilePhotoInput" aria-label="Добавить или изменить фотографию профиля"><span data-icon="profile" id="profileAvatarIcon"></span><img id="profileAvatarImage" alt="Фото профиля" hidden></label><input class="profile-photo-input" id="profilePhotoInput" type="file" accept="image/*" onchange="saveProfilePhoto(event)"><div class="profile-hero-copy"><span class="profile-kicker">CLAW MOBILE</span><strong id="profileGreeting">Мой профиль</strong><small>Личное пространство заботы</small><div class="profile-photo-actions"><label for="profilePhotoInput" style="color:var(--accent);font-size:10px;font-weight:700;cursor:pointer">Изменить фото</label><button id="removeProfilePhotoButton" type="button" onclick="removeProfilePhoto()" hidden>Удалить</button></div></div><span class="profile-edit-mark">✦</span></div>
- <div class="profile-section-title">О тебе</div>
- <div class="profile-card"><label class="form-field profile-name-field"><span>Как к тебе обращаться</span><input id="profileNameInput" type="text" maxlength="40" placeholder="Например, Анна" autocomplete="nickname"></label><button class="primary" type="button" onclick="saveProfileName()" style="width:100%">Сохранить имя</button></div>
- <div class="profile-section-title">Твоё пространство</div>
- <div class="profile-stats"><div><strong id="profilePetsCount">0</strong><span>Питомцев</span></div><div><strong id="profileTasksCount">0</strong><span>Записей ухода</span></div><div><strong id="profileExpensesCount">0</strong><span>Расходов</span></div></div>
- <div class="profile-account-card"><div class="profile-account-icon">♡</div><div><strong>Гостевой режим</strong><span>Данные хранятся на этом устройстве. Резервная копия включает основные записи и настройки — её можно будет использовать для переноса данных при появлении аккаунта. Регистрация и синхронизация пока не подключены.</span></div></div>
- <button class="profile-settings-button" type="button" onclick="navigate('settings')"><span class="profile-settings-icon">⚙</span><span><strong>Настройки приложения</strong><small>Тема, цвет, уведомления и резервная копия</small></span><b>›</b></button>
- <div class="settings-footer"><strong>Claw Mobile</strong><span>Пространство заботы о питомцах</span></div>
+ <div id="profileHomeView">
+  <h1 class="page-title">Профиль</h1>
+  <div class="profile-hero profile-welcome-hero"><label class="profile-avatar" for="profilePhotoInput" aria-label="Добавить или изменить фотографию профиля"><span data-icon="profile" id="profileAvatarIcon"></span><img id="profileAvatarImage" alt="Фото профиля" hidden></label><input class="profile-photo-input" id="profilePhotoInput" type="file" accept="image/*" onchange="saveProfilePhoto(event)"><div class="profile-hero-copy"><span class="profile-kicker">CLAW MOBILE</span><strong id="profileGreeting">Добро пожаловать</strong><small>Всё важное — в одном месте</small><div class="profile-photo-actions"><label for="profilePhotoInput" style="color:var(--accent);font-size:10px;font-weight:700;cursor:pointer">Изменить фото</label><button id="removeProfilePhotoButton" type="button" onclick="removeProfilePhoto()" hidden>Удалить</button></div></div><span class="profile-edit-mark">✦</span></div>
+  <div class="profile-name-compact"><label class="form-field"><span>Как к тебе обращаться</span><input id="profileNameInput" type="text" maxlength="40" placeholder="Твоё имя" autocomplete="nickname"></label><button class="secondary" type="button" onclick="saveProfileName()">Сохранить</button></div>
+  <div class="profile-section-title">Настройки приложения</div>
+  <div class="profile-menu-list">
+   <button class="profile-menu-row" type="button" onclick="openProfileSection('backup')"><span class="profile-menu-icon">↥</span><span><strong>Резервное копирование и восстановление</strong><small>Сохранение и перенос данных</small></span><b>›</b></button>
+   <button class="profile-menu-row" type="button" onclick="openProfileSection('notifications')"><span class="profile-menu-icon">♧</span><span><strong>Уведомления и напоминания</strong><small>Разрешения и работа напоминаний</small></span><b>›</b></button>
+   <button class="profile-menu-row" type="button" onclick="openProfileSection('privacy')"><span class="profile-menu-icon">◈</span><span><strong>Данные и конфиденциальность</strong><small>Где хранятся твои данные</small></span><b>›</b></button>
+   <button class="profile-menu-row" type="button" onclick="openProfileSection('about')"><span class="profile-menu-icon">✦</span><span><strong>О Claw Mobile</strong><small>Информация о приложении</small></span><b>›</b></button>
+   <button class="profile-menu-row" type="button" onclick="openProfileSection('support')"><span class="profile-menu-icon">♡</span><span><strong>Поддержка и обратная связь</strong><small>Помощь и предложения</small></span><b>›</b></button>
+   <button class="profile-menu-row" type="button" onclick="openProfileSection('premium')"><span class="profile-menu-icon">✧</span><span><strong>Claw Premium</strong><small>Возможности и управление подпиской</small><em class="profile-premium-label">PREMIUM</em></span><b>›</b></button>
+   <button class="profile-menu-row" type="button" onclick="openProfileSection('appearance')"><span class="profile-menu-icon">◐</span><span><strong>Оформление</strong><small>Светлая и тёмная тема, цвет</small></span><b>›</b></button>
+  </div>
+  <div class="settings-footer"><strong>Claw Mobile</strong><span>Пространство заботы о питомцах</span></div>
+ </div>
+ <div id="profileDetailView" hidden><button class="text-link profile-back-link" type="button" onclick="closeProfileSection()">‹ Назад к профилю</button><div id="profileDetailContent"></div></div>
 </section>
 
 <section class="page" id="settingsPage">
@@ -3048,6 +3085,30 @@ async function saveProfilePhoto(event){
  catch(e){alert('Не удалось сохранить фото. Попробуй другое изображение.')}finally{input.value=''}
 }
 function removeProfilePhoto(){ClawMobileStorage.remove('clawProfilePhoto');renderProfile()}
+function openProfileSection(section){
+ const home=$('profileHomeView'),detail=$('profileDetailView'),content=$('profileDetailContent');
+ if(!home||!detail||!content)return;
+ const pages={
+ backup:{title:'Резервное копирование',subtitle:'Сохрани записи, чтобы при необходимости перенести их на другое устройство.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">↥</div><strong>Резервная копия</strong><p>Файл включает профили питомцев, записи ухода, расходы и доступные настройки.</p><button class="primary" type="button" onclick="exportData()">Скачать резервную копию</button><label class="secondary profile-import-label">Восстановить из файла<input type="file" accept=".json,application/json" onchange="importData(event)" hidden></label></div>`},
+ notifications:{title:'Уведомления и напоминания',subtitle:'Управляй разрешением браузера на уведомления об уходе.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">♧</div><strong>Напоминания об уходе</strong><p id="profileNotificationDescription">Проверяем разрешение браузера…</p><button class="primary" type="button" onclick="enableCareNotifications()">Настроить уведомления</button></div><p class="profile-detail-note">Уведомления приходят, пока Claw Mobile открыт в браузере. Если время не указано, напоминание срабатывает в 09:00. При закрытом приложении уведомления не отправляются.</p>`},
+ privacy:{title:'Данные и конфиденциальность',subtitle:'Понятно и честно о хранении данных.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">◈</div><strong>Данные хранятся на этом устройстве</strong><p>Сейчас Claw Mobile работает в гостевом режиме. Профили питомцев, напоминания и расходы сохраняются в локальном хранилище браузера. Аккаунт и облачная синхронизация пока не подключены.</p></div><div class="profile-detail-card"><strong>Как сохранить данные</strong><p>Создавай резервную копию перед очисткой данных браузера или сменой устройства.</p><button class="secondary" type="button" onclick="openProfileSection('backup')">Перейти к резервной копии</button></div>`},
+ about:{title:'О Claw Mobile',subtitle:'Пространство заботы о питомцах.',body:`<div class="profile-detail-card profile-about-card"><div class="profile-about-mark">CM</div><strong>Claw Mobile</strong><p>Помогает хранить информацию о питомцах, планировать уход и следить за расходами в одном пространстве.</p><span>Веб-приложение · Гостевой режим</span></div>`},
+ support:{title:'Поддержка и обратная связь',subtitle:'Помоги сделать Claw Mobile удобнее.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">♡</div><strong>Мы хотим услышать твоё мнение</strong><p>Если заметил ошибку или хочешь предложить улучшение, подготовь сообщение с описанием проблемы и раздела, в котором она возникла.</p></div><p class="profile-detail-note">Прямой канал отправки обращений пока не подключён. Не отправляй личные или платёжные данные.</p>`},
+ premium:{title:'Claw Premium',subtitle:'Расширенные инструменты и специальные материалы.',body:`<div class="profile-detail-card profile-premium-detail"><div class="profile-detail-symbol">✧</div><strong>Больше возможностей для заботы</strong><p>Посмотри обзор Premium-функций и варианты подписки.</p><button class="primary" type="button" onclick="openPremiumPage('profile')">Открыть Claw Premium</button></div><p class="profile-detail-note">Оформление и автоматическое продление подписки пока не подключены.</p>`},
+ appearance:{title:'Оформление',subtitle:'Выбери комфортный вид приложения.',body:`<div class="profile-detail-card"><strong>Тема приложения</strong><div class="profile-theme-actions"><button class="theme-option" type="button" onclick="setTheme('light')">☀ Светлая</button><button class="theme-option" type="button" onclick="setTheme('dark')">☾ Тёмная</button></div></div><div class="profile-detail-card"><strong>Цветовая палитра</strong><div class="profile-palette-actions"><button class="palette-option" type="button" onclick="setPalette('rose')"><span class="palette-swatch swatch-rose"></span>Пудровая</button><button class="palette-option" type="button" onclick="setPalette('lavender')"><span class="palette-swatch swatch-lavender"></span>Лавандовая</button><button class="palette-option" type="button" onclick="setPalette('mint')"><span class="palette-swatch swatch-mint"></span>Мятная</button><button class="palette-option" type="button" onclick="setPalette('cream')"><span class="palette-swatch swatch-cream"></span>Кремовая</button></div></div>`}
+ };
+ const page=pages[section];if(!page)return;
+ content.innerHTML='<h1 class="page-title">'+page.title+'</h1><p class="profile-detail-subtitle">'+page.subtitle+'</p>'+page.body;
+ home.hidden=true;detail.hidden=false;
+ if(section==='notifications'&&typeof renderNotificationSettings==='function'){renderNotificationSettings();const desc=$('notificationDescription'),target=$('profileNotificationDescription');if(target&&desc)target.textContent=desc.textContent}
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function closeProfileSection(){
+ const home=$('profileHomeView'),detail=$('profileDetailView');
+ if(home)home.hidden=false;if(detail)detail.hidden=true;
+ window.scrollTo({top:0,behavior:'instant'});
+}
+
 let premiumReturnPage='home';
 function openPremiumPage(from='home'){premiumReturnPage=from;navigate('premium')}
 function closePremiumPage(){navigate(premiumReturnPage||'home')}
