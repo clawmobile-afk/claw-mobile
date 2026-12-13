@@ -1273,6 +1273,16 @@ button:focus-visible{
 .expense-month-total{font-size:21px;font-weight:700;letter-spacing:-.3px;margin-top:7px}
 .expense-month-caption{font-size:10px;color:var(--muted)}
 .expense-month-categories{margin-top:11px}
+
+/* Refined expenses summary: keep each key amount visible only once. */
+.expense-summary-card .expense-budget-values{align-items:center;margin:8px 0 7px}
+.expense-summary-card .expense-budget-values>div:first-child{display:none}
+.expense-summary-card .expense-budget-remaining{margin-left:auto;text-align:right}
+.expense-summary-card .expense-budget-remaining strong{font-size:15px}
+.expense-summary-card .expense-budget-status{display:none}
+.expense-summary-card .expense-budget-form{margin-top:9px}
+.expense-summary-card .expense-budget-form input{font-size:12px}
+
 @media(max-width:370px){.expense-summary-card{padding:12px}.expense-total-value{font-size:21px}.expense-add-btn{padding:7px 9px}.expense-month-overview{padding:11px!important}}
 
 
@@ -2415,7 +2425,7 @@ input:disabled,select:disabled,textarea:disabled{
  <div class="expense-summary-card">
   <div class="expense-summary-top">
    <div class="expense-summary-total">
-    <div class="expense-summary-label">Всего потрачено</div>
+    <div class="expense-summary-label">Всего за всё время</div>
     <div class="expense-total-value" id="totalExpenses">0 ₽</div>
     <div class="expense-count" id="expenseCount">0 записей</div>
    </div>
