@@ -2672,6 +2672,52 @@ body.dark .hero:after{
  border-color:var(--ui-border)
 }
 
+#guidePage .guide-cover-cats,
+#guidePage .guide-cover-dogs,
+#guidePage .guide-cover-small,
+#guidePage .guide-cover-birds,
+#guidePage .guide-cover-fish,
+#guidePage .guide-cover-reptiles,
+#guidePage .guide-cover-care{
+ background:color-mix(in srgb,var(--accent) 10%,var(--surface))!important;color:var(--text)
+}
+#guidePage .guide-cover-banner:after{
+ background:linear-gradient(90deg,color-mix(in srgb,var(--surface) 94%,transparent),color-mix(in srgb,var(--surface) 82%,transparent) 45%,transparent)!important
+}
+#guidePage .guide-tile,.guide-tools,.guide-memo-card,.guide-card,.expense-analytics-card{
+ border-color:var(--ui-border);box-shadow:none
+}
+.care-tab:not(.active),.guide-filter:not(.active),.category-option:not(.active),
+.guide-check-tab:not(.active),.secondary,.small-btn{
+ color:var(--text)!important;background:var(--surface)!important;border-color:var(--ui-border)!important
+}
+.guide-filter.active,.category-option.active,.guide-check-tab.active{
+ color:var(--ui-on-accent)!important;background:var(--accent)!important;border-color:var(--accent)!important
+}
+#expensesPage .expense-summary-card .expense-budget-fill{
+ background:var(--accent2)!important
+}
+#expensesPage .expense-summary-card .expense-budget-fill.over,
+.expense-budget-fill.over{
+ background:var(--important)!important
+}
+#expensesPage .expense-summary-card .expense-budget-form input{
+ color:var(--text)!important;background:var(--surface)!important;border-color:var(--ui-border)!important
+}
+.premium-article-teaser{
+ color:var(--text)!important;background:var(--surface)!important;
+ border-color:var(--ui-border)!important;box-shadow:none!important
+}
+.guide-premium-label{
+ color:var(--accent-ink)!important;background:var(--ui-accent-soft)!important;border-color:var(--ui-border)!important
+}
+#profileHomeView .profile-premium-feature-action{
+ color:var(--ui-on-accent)!important
+}
+body.dark #profileHomeView .profile-premium-feature-action{
+ background:linear-gradient(100deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--surface)))!important
+}
+
 /* Claw Premium: единая система цветов вместо накопленных переопределений */
 #premiumPage .premium-hero-showcase{
  --ps-text:var(--text);
