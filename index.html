@@ -439,332 +439,240 @@ button{cursor:pointer}
 .history-empty-line{display:flex;align-items:center;justify-content:center;gap:9px;margin:17px auto 0;color:var(--accent);font-style:normal}
 .history-empty-line span{width:34px;height:1px;background:color-mix(in srgb,var(--accent2) 75%,transparent)}
 .history-empty-line i{font-style:normal;font-size:13px}
-/* Новый раздел «Гид» */
-.guide-intro{
- background:var(--card);border:1px solid var(--border);
- border-radius:20px;padding:16px;margin-bottom:15px;
- color:var(--muted);line-height:1.5;font-size:14px
-}
-.guide-search{
- width:100%;padding:14px 15px;border:1px solid var(--border);
- border-radius:14px;background:var(--surface);color:var(--text);
- margin-bottom:13px;outline:none
-}
-.guide-categories{
- display:flex;gap:7px;overflow-x:auto;padding:2px 1px 12px;
- scrollbar-width:none
-}
-.guide-categories::-webkit-scrollbar{display:none}
-.guide-category{
- flex-shrink:0;border:1px solid var(--border);
- background:var(--surface);color:var(--muted);
- padding:9px 13px;border-radius:20px;font-size:12px
-}
-.guide-category.active{
- background:var(--accent);border-color:var(--accent);color:white
-}
-.guide-filter-row{
- display:flex;justify-content:space-between;align-items:center;
- gap:8px;margin:5px 2px 13px;flex-wrap:wrap
-}
-.guide-filter{
- border:1px solid var(--border);background:var(--surface);
- color:var(--muted);padding:9px 12px;border-radius:12px;font-size:12px
-}
-.guide-filter.active{
- background:var(--card);color:var(--accent);border-color:var(--accent)
-}
-.guide-count{font-size:12px;color:var(--muted)}
-.guide-list{display:grid;gap:11px}
-.guide-card{
- display:flex;gap:13px;align-items:center;
- background:var(--surface);border:1px solid var(--border);
- border-radius:19px;padding:13px;box-shadow:var(--shadow);
- cursor:pointer;min-width:0
-}
-.guide-cover{
- width:63px;height:63px;flex-shrink:0;border-radius:16px;
- display:flex;align-items:center;justify-content:center;
- background:var(--card);color:var(--accent);font-size:25px
-}
-.guide-card-main{flex:1;min-width:0}
-.guide-card-main strong{display:block;font-size:15px;line-height:1.35}
-.guide-card-main p{
- color:var(--muted);font-size:12px;line-height:1.4;
- margin:5px 0 7px
-}
-.guide-meta{font-size:11px;color:var(--accent);font-weight:650}
-.guide-favorite{
- flex-shrink:0;border:0;background:transparent;
- color:var(--accent);font-size:24px;padding:5px
-}
-.guide-empty{
- text-align:center;color:var(--muted);padding:30px 12px;
- background:var(--card);border-radius:18px
-}
-.guide-article-body{font-size:14px;line-height:1.7;color:var(--text)}
-.guide-article-body p{margin:0 0 13px}
-.guide-article-note{
- background:var(--card);border:1px solid var(--border);
- border-radius:14px;padding:12px;margin-top:16px;
- font-size:12px;line-height:1.5;color:var(--muted)
-}
-.guide-important{
- background:color-mix(in srgb,var(--accent) 6%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--border));
- border-radius:14px;padding:13px 14px;margin:18px 0;
- font-size:13px;line-height:1.6;color:var(--text)
-}
-.guide-important strong{display:block;margin-bottom:7px;color:var(--accent);font-size:13px}
-.guide-important p{margin:0 0 8px}
-.guide-important p:last-child{margin-bottom:0}
-.guide-reading-time{font-size:11px;color:var(--muted);margin-top:4px}
-.guide-related{margin-top:18px}
-.guide-related h3{font-size:14px;margin:0 0 9px}
-.guide-related-list{display:grid;gap:7px}
-.guide-related-item{
- width:100%;display:flex;align-items:center;gap:9px;text-align:left;
- border:1px solid var(--border);background:var(--surface);
- color:var(--text);border-radius:12px;padding:10px;font-size:12px
-}
-.guide-related-item span:first-child{font-size:10px}
-.guide-related-item span:nth-child(2){flex:1}
-.guide-tools{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;margin:0 0 15px;box-shadow:var(--shadow)}
-.guide-memos{margin:0 0 16px}
-.guide-memos-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.guide-memos-head strong{font-size:15px}
-.guide-memos-head button{border:0;background:transparent;color:var(--accent);font-size:12px}
-.guide-memo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.guide-memo-card{position:relative;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:12px;color:var(--text);min-height:112px}
-.guide-memo-icon{font-size:23px;display:block;margin-bottom:7px}
-.guide-memo-card strong{display:block;font-size:13px;line-height:1.35;padding-right:14px}
-.guide-memo-card small{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin-top:5px}
-.guide-memo-star{position:absolute;right:9px;top:8px;color:var(--accent);font-size:17px}
-.guide-memo-hero{
- position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;
- min-height:116px;padding:17px;margin:12px 0 16px;
- border:1px solid var(--border);border-radius:18px;
- background:linear-gradient(135deg,var(--card),var(--surface));
-}
-.guide-memo-art{
- width:82px;height:82px;flex-shrink:0;display:flex;align-items:center;
- justify-content:center;border-radius:24px;background:var(--surface);
- font-size:43px;box-shadow:var(--shadow);position:relative;z-index:1
-}
-.guide-memo-art:after{
- content:"";position:absolute;width:15px;height:15px;border-radius:50%;
- background:var(--accent);opacity:.2;right:-4px;top:-4px
-}
-.guide-memo-hero-copy{position:relative;z-index:1;min-width:0}
-.guide-memo-hero-copy small{display:block;color:var(--accent);font-size:10px;font-weight:750;letter-spacing:.08em;margin-bottom:5px}
-.guide-memo-hero-copy strong{font-size:15px;line-height:1.35;display:block}
-.guide-memo-hero-copy p{font-size:11px;color:var(--muted);line-height:1.4;margin:5px 0 0}
-.guide-memo-decoration{position:absolute;width:100px;height:100px;border-radius:50%;right:-30px;bottom:-48px;background:var(--accent);opacity:.07}
-.guide-memo-section-title{font-size:13px;font-weight:750;margin:4px 0 10px}
-.guide-memo-point{background:var(--card);border-radius:12px;padding:10px}
-.guide-memo-point span:first-child{width:23px;height:23px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--surface);font-size:11px}
-.guide-memo-points{display:grid;gap:9px;margin:14px 0}
-.guide-memo-point{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.5}
-.guide-memo-point span:first-child{color:var(--accent);font-weight:700}
-.guide-memo-actions{display:flex;gap:8px;margin-top:14px}
-.guide-memo-actions button{flex:1}
-
-.guide-tools-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.guide-tools-head strong{font-size:15px}.guide-tools-head span{font-size:11px;color:var(--muted)}
-.guide-check-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
-.guide-check-tabs::-webkit-scrollbar{display:none}
-.guide-check-tab{flex-shrink:0;border:1px solid var(--border);background:var(--card);color:var(--muted);padding:8px 11px;border-radius:12px;font-size:12px}
-.guide-check-tab.active{background:var(--accent);border-color:var(--accent);color:white}
-.guide-progress{height:6px;background:var(--card);border-radius:8px;overflow:hidden;margin:5px 0 12px}
-.guide-progress-fill{height:100%;background:var(--accent);border-radius:8px;transition:width .2s}
-.guide-check-list{display:grid;gap:8px}
-.guide-check-item{display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--card);border-radius:12px;font-size:13px;line-height:1.45}
-.guide-check-item input{width:17px;height:17px;flex-shrink:0;margin:1px 0 0;accent-color:var(--accent)}
-.guide-check-item.done span{text-decoration:line-through;color:var(--muted)}
-.guide-check-reset{border:0;background:transparent;color:var(--accent);font-size:12px;padding:9px 0 0}
 
 
 
-/* Минималистичный стиль раздела «Гид» */
-.guide-intro{background:transparent;border:0;border-left:2px solid var(--accent2);border-radius:0;padding:2px 0 2px 13px;margin:0 0 18px;font-size:13px}
-.guide-tools{padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:none}
-.guide-tools-head{margin-bottom:12px}.guide-tools-head strong,.guide-memos-head strong{font-size:14px}
-.guide-memo-grid{gap:8px}
-.guide-memo-card{min-height:0;padding:12px;border-radius:14px;box-shadow:none}
-.guide-memo-icon{width:34px;height:34px;display:grid;place-items:center;margin:0 0 9px;border-radius:10px;background:var(--card);color:var(--accent);font-size:0}
-.guide-memo-icon svg{width:19px;height:19px}
-.guide-memo-card strong{font-size:12px;padding-right:10px}
-.guide-memo-card small{font-size:10px;line-height:1.4}
-.guide-memo-star{top:10px;right:10px;font-size:0;width:15px;height:15px}
-.guide-memo-star svg{width:15px;height:15px}
-.guide-memo-hero{min-height:0;padding:14px;margin:8px 0 16px;border-radius:15px;background:var(--card);gap:12px}
-.guide-memo-art{width:46px;height:46px;border-radius:13px;background:var(--surface);box-shadow:none;color:var(--accent);font-size:0}
-.guide-memo-art svg{width:24px;height:24px}
-.guide-memo-art:after,.guide-memo-decoration{display:none}
-.guide-memo-hero-copy small{font-size:9px;letter-spacing:.07em}
-.guide-memo-hero-copy strong{font-size:14px}
-.guide-memo-hero-copy p{font-size:11px}
-.guide-memo-point{background:transparent;border-bottom:1px solid var(--border);border-radius:0;padding:9px 2px}
-.guide-memo-point span:first-child{width:22px;height:22px;border-radius:7px;background:var(--card);font-size:10px}
-.guide-memo-points{gap:2px;margin:10px 0}
-.guide-check-tab{background:var(--surface);border-radius:10px;padding:8px 10px}
-.guide-check-tab.active{background:var(--card);border-color:var(--accent);color:var(--accent)}
-.guide-check-item{background:transparent;border-bottom:1px solid var(--border);border-radius:0;padding:10px 2px}
-.guide-check-reset{padding-top:12px}
-.guide-card{gap:11px;padding:11px;border-radius:15px;box-shadow:none}
-.guide-cover{width:43px;height:43px;border-radius:12px;font-size:0;background:var(--card)}
-.guide-cover svg{width:21px;height:21px}
-.guide-card-main strong{font-size:13px}
-.guide-card-main p{font-size:11px;margin:4px 0 6px}
-.guide-meta{font-size:10px}
-.guide-favorite{width:30px;height:30px;display:grid;place-items:center;padding:5px}
-.guide-favorite svg{width:17px;height:17px}
-.guide-related-item{border-radius:10px;padding:10px}
-.guide-related-item .guide-category-tag{min-width:0}
-.guide-reading-time svg{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
-
-/* Чистая минималистичная компоновка гида */
-#guidePage .page-title{margin-bottom:5px}
-#guidePage .guide-intro{border:0;padding:0;margin:0 0 17px;color:var(--muted);font-size:13px;line-height:1.5}
-#guidePage .guide-search{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--surface);border-color:var(--border);font-size:13px}
-#guidePage .guide-categories{gap:6px;padding:1px 0 10px}
-#guidePage .guide-category{padding:7px 11px;border-radius:9px;font-size:11px;background:transparent}
-#guidePage .guide-category.active{background:var(--card);border-color:var(--accent);color:var(--accent);font-weight:700}
-#guidePage .guide-filter-row{margin:2px 1px 8px;align-items:center}
-#guidePage .guide-filter-switch{display:flex;gap:5px}
-#guidePage .guide-filter{border:0;background:transparent;padding:7px 9px;border-radius:8px;font-size:12px}
-#guidePage .guide-filter.active{background:var(--card);color:var(--accent)}
-#guidePage .guide-count{font-size:11px}
-#guidePage .guide-list{display:block}
-#guidePage .guide-card{gap:10px;padding:13px 2px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent}
-#guidePage .guide-card:first-child{border-top:1px solid var(--border)}
-#guidePage .guide-cover{display:none}
-#guidePage .guide-card-main strong{font-size:13px;font-weight:700}
-#guidePage .guide-card-main p{font-size:11px;margin:3px 0 5px;line-height:1.45}
-#guidePage .guide-meta{font-size:10px;font-weight:600}
-#guidePage .guide-favorite{color:var(--muted)}
-#guidePage .guide-extras{display:grid;gap:8px;margin-top:22px}
-#guidePage .guide-accordion{border-bottom:1px solid var(--border)}
-#guidePage .guide-accordion:first-child{border-top:1px solid var(--border)}
-#guidePage .guide-accordion summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 2px;cursor:pointer;font-size:13px;font-weight:700}
-#guidePage .guide-accordion summary::-webkit-details-marker{display:none}
-#guidePage .guide-accordion summary:after{content:'＋';color:var(--muted);font-size:17px;font-weight:400}
-#guidePage .guide-accordion[open] summary:after{content:'−'}
-#guidePage .guide-accordion-note{margin-left:auto;color:var(--muted);font-size:10px;font-weight:500}
-#guidePage .guide-accordion-content{padding:0 0 14px}
-#guidePage .guide-accordion .guide-tools{margin:0;padding:0;border:0;background:transparent}
-#guidePage .guide-accordion .guide-memos{margin:0}
-#guidePage .guide-accordion .guide-memos-head{margin:0 0 9px}
-#guidePage .guide-accordion .guide-memos-head strong{display:none}
-#guidePage .guide-memo-card{background:var(--surface)}
-#guidePage .guide-check-item{font-size:12px}
-#guidePage .guide-empty{border-radius:10px;background:var(--card);font-size:12px}
-
-/* Тематические блоки гида в стиле компактной ленты */
-#guidePage .guide-categories{display:none}
-#guidePage .guide-filter-row{margin:8px 1px 17px}
-#guidePage .guide-topic{margin:0 0 23px;min-width:0}
-#guidePage .guide-topic-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 1px 12px;padding:2px 0 2px 11px;border-left:3px solid var(--accent)}
-#guidePage .guide-topic-head h2{margin:0;font-size:17px;line-height:1.3;font-weight:800;letter-spacing:-.35px}
-#guidePage .guide-topic-head span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-#guidePage .guide-topic-head button{border:0;background:transparent;color:var(--accent);font-size:12px;padding:6px 0}
-#guidePage .guide-topic-head button span{display:inline;color:inherit;font-size:15px;margin:0 0 0 2px}
-#guidePage .guide-rail{display:flex;gap:10px;overflow-x:auto;padding:1px 1px 9px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#guidePage .guide-rail::-webkit-scrollbar{display:none}
-#guidePage .guide-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;flex:0 0 min(74vw,228px);min-height:164px;padding:15px;border:1px solid var(--border);border-radius:17px;background:linear-gradient(145deg,var(--surface),var(--card2));scroll-snap-align:start;cursor:pointer;box-shadow:0 3px 12px #29252b08}
-#guidePage .guide-tile-top{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
-#guidePage .guide-reading-meta{font-size:10px;line-height:1.2;color:var(--muted);font-weight:600;letter-spacing:.01em}
-.guide-related-item span:first-child{flex:1}
-.guide-related-item span:last-child{flex:0 0 auto;color:var(--muted)}
-#guidePage .guide-tile .guide-favorite{width:27px;height:27px;padding:5px}
-#guidePage .guide-tile .guide-favorite svg{width:16px;height:16px}
-#guidePage .guide-tile>strong{font-size:13px;line-height:1.42;font-weight:750;letter-spacing:-.01em}
-#guidePage .guide-tile>p{font-size:11px;line-height:1.5;color:var(--muted);margin:7px 0 13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-#guidePage .guide-tile-more{margin-top:auto;color:var(--accent);font-size:10px;font-weight:700}
-#guidePage .guide-tile-more span{margin-left:3px}
-@media(min-width:600px){#guidePage .guide-tile{flex-basis:210px}}
 
 
-/* Иллюстрированные обложки категорий гида */
-#guidePage .guide-cover-banner{
- position:relative;isolation:isolate;overflow:hidden;min-height:91px;
- display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
- padding:13px 17px;margin:0 1px 10px;border:1px solid var(--border);
- border-radius:16px;background:linear-gradient(112deg,var(--card),var(--surface));
-}
-#guidePage .guide-cover-banner:before,#guidePage .guide-cover-banner:after{
- content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none
-}
-#guidePage .guide-cover-banner:before{width:118px;height:118px;right:5px;top:-48px;background:var(--accent);opacity:.10}
-#guidePage .guide-cover-banner:after{width:72px;height:72px;right:53px;bottom:-48px;border:1px solid var(--accent);opacity:.25}
-#guidePage .guide-cover-kicker{font-size:8px;letter-spacing:.13em;font-weight:800;color:var(--accent);margin-bottom:5px}
-#guidePage .guide-cover-banner>strong{font-size:13px;line-height:1.3;font-weight:750;max-width:70%}
-#guidePage .guide-cover-caption{font-size:10px;color:var(--muted);margin-top:4px}
-#guidePage .guide-cover-art{position:absolute;width:105px;height:78px;right:9px;bottom:0;opacity:.72}
-#guidePage .guide-cover-art:before,#guidePage .guide-cover-art:after{content:"";position:absolute;border:1px solid var(--accent);border-radius:50%}
-#guidePage .guide-cover-art:before{width:55px;height:55px;right:14px;top:8px;opacity:.5}
-#guidePage .guide-cover-art:after{width:34px;height:34px;right:25px;top:19px;opacity:.35}
-#guidePage .guide-cover-art i,#guidePage .guide-cover-art b,#guidePage .guide-cover-art em{position:absolute;display:block;font-style:normal}
-#guidePage .guide-cover-art i{width:45px;height:1px;background:var(--accent);right:27px;top:39px;transform:rotate(-35deg);opacity:.65}
-#guidePage .guide-cover-art b{width:19px;height:19px;border:1px solid var(--accent);border-radius:5px 13px 5px 13px;right:65px;top:20px;transform:rotate(28deg);opacity:.6}
-#guidePage .guide-cover-art em{width:12px;height:12px;border:1px solid var(--accent);border-radius:50%;right:5px;top:52px;opacity:.5}
-#guidePage .guide-cover-cats{min-height:88px}
-#guidePage .guide-cover-cats .guide-cover-art{width:116px;height:66px;right:12px;bottom:9px;opacity:.68}
-#guidePage .guide-cover-cats .guide-cover-art:before,
-#guidePage .guide-cover-cats .guide-cover-art:after{display:none}
-#guidePage .guide-cover-lineart{display:block;width:100%;height:100%;overflow:visible}
-#guidePage .guide-cover-lineart path,
-#guidePage .guide-cover-lineart circle,
-#guidePage .guide-cover-lineart ellipse{fill:none;stroke:var(--accent);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
-#guidePage .guide-cover-lineart .soft{opacity:.55}
-#guidePage .guide-cover-lineart .solid{fill:var(--accent);stroke:none;opacity:.68}
-#guidePage .guide-cover-cats>strong{max-width:66%;font-size:13px;line-height:1.35}
-#guidePage .guide-cover-cats{background:linear-gradient(112deg,#f1e4e6,var(--surface) 72%)}
-#guidePage .guide-cover-dogs{background:linear-gradient(112deg,#eee7dc,var(--surface) 72%)}
-#guidePage .guide-cover-small{background:linear-gradient(112deg,#e9eee2,var(--surface) 72%)}
-#guidePage .guide-cover-birds{background:linear-gradient(112deg,#e5edf0,var(--surface) 72%)}
-#guidePage .guide-cover-fish{background:linear-gradient(112deg,#e1edf0,var(--surface) 72%)}
-#guidePage .guide-cover-reptiles{background:linear-gradient(112deg,#e8eadf,var(--surface) 72%)}
-#guidePage .guide-cover-care{background:linear-gradient(112deg,#e9eee6,var(--surface) 72%)}
-#guidePage .guide-cover-saved{background:linear-gradient(112deg,var(--card),var(--surface) 72%)}
-body.dark #guidePage .guide-cover-banner{background:linear-gradient(112deg,var(--card),var(--surface) 78%)}
-@media(max-width:360px){#guidePage .guide-cover-banner{min-height:84px;padding:11px 13px}#guidePage .guide-cover-art{right:0;opacity:.55}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Фотобаннеры категорий в стиле главного экрана */
-#guidePage .guide-cover-banner{
- min-height:112px;padding:17px 18px;border-radius:18px;
- border:1px solid var(--border);background:var(--card);isolation:isolate;
-}
-#guidePage .guide-cover-photo{
- position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
- z-index:-2;display:block;
-}
-#guidePage .guide-cover-banner:before{display:none}
-#guidePage .guide-cover-banner:after{
- inset:0;width:auto;height:auto;right:auto;bottom:auto;border:0;border-radius:0;
- background:linear-gradient(90deg,#f3e8e7f2 0%,#f3e8e7df 43%,#f3e8e780 68%,transparent 100%);
- z-index:-1;opacity:1;
-}
-#guidePage .guide-cover-banner>strong{max-width:68%;font-size:14px}
-#guidePage .guide-cover-kicker{font-size:8px}
-#guidePage .guide-cover-caption{font-size:10px}
-body.dark #guidePage .guide-cover-banner:after{
- background:linear-gradient(90deg,#302e35f2 0%,#302e35df 43%,#302e3580 68%,transparent 100%);
-}
-@media(max-width:360px){
- #guidePage .guide-cover-banner{min-height:102px;padding:13px}
- #guidePage .guide-cover-banner>strong{max-width:72%}
-}
 
 
-/* Гид: спокойные текстовые баннеры без фотографий и декоративных векторов */
-#guidePage .guide-cover-banner{min-height:94px;padding:15px 17px;background:linear-gradient(115deg,var(--card),var(--surface) 88%);border:1px solid var(--border)}
-#guidePage .guide-cover-banner:before,#guidePage .guide-cover-banner:after{display:none}
-#guidePage .guide-cover-banner>strong{max-width:100%;font-size:15px;line-height:1.35;color:var(--text);font-weight:800}
-#guidePage .guide-cover-kicker{font-size:8px;letter-spacing:.14em;color:var(--accent);font-weight:800}
-#guidePage .guide-cover-caption{font-size:10px;color:var(--muted)}
-#guidePage .guide-extras{margin:8px 0 17px;gap:7px}
-#guidePage .guide-filter-switch{display:flex;flex-wrap:wrap;gap:6px}
-#guidePage .guide-filter{white-space:nowrap}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Цветовые палитры */
 body:not(.dark)[data-palette="lavender"]{--bg:#f7f5fb;--surface:#fdfcff;--card:#ebe7f5;--card2:#f2eff8;--text:#302b3b;--muted:#746d83;--accent:#8e83b8;--accent2:#c9c1e2;--border:#ded8eb;--shadow:0 5px 18px #463b650d;--important:#927fb9;--ordinary:#b5aacb}
@@ -1006,7 +914,7 @@ body.dark[data-palette="cream"]{--accent:#dfbd8b;--accent2:#92744d;--border:#695
 .home-premium:after{content:"✧";position:absolute;right:52px;top:-17px;font-size:76px;line-height:1;color:color-mix(in srgb,var(--accent) 22%,transparent);pointer-events:none;text-shadow:0 0 18px color-mix(in srgb,var(--accent) 35%,transparent)}
 .home-premium-mark{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 22%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));box-shadow:0 0 15px color-mix(in srgb,var(--accent) 23%,transparent);text-shadow:0 0 9px color-mix(in srgb,var(--accent) 65%,transparent)}
 .home-premium-copy span{font-size:9px;letter-spacing:.14em;text-shadow:0 0 10px color-mix(in srgb,var(--accent) 38%,transparent)}
-.expense-premium-tag,.guide-premium-label{
+.expense-premium-tag{
  border:1px solid color-mix(in srgb,var(--accent) 38%,var(--border));
  background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 16%,var(--card2)),color-mix(in srgb,var(--accent) 7%,var(--surface)));
  box-shadow:0 0 12px color-mix(in srgb,var(--accent) 13%,transparent);
@@ -1053,8 +961,8 @@ body.dark[data-palette="cream"]{--accent:#dfbd8b;--accent2:#92744d;--border:#695
  .calendar-day{min-height:39px}
  .nav-item{font-size:9px;gap:3px}
  .nav-icon,.nav-icon svg{width:22px;height:22px}
- .guide-cover{width:55px;height:55px}
- .guide-card{gap:9px;padding:10px}
+ 
+ 
 }
 @media(min-width:700px){
  .app{padding-top:28px}
@@ -1173,38 +1081,29 @@ body{
 }
 .primary:active{transform:scale(.985);filter:brightness(.97)}
 .secondary,.small-btn{border-radius:12px}
-.form-field input,.form-field select,.form-field textarea,
-.care-tools input,.care-tools select,.guide-search{
+.form-field input,.form-field select,.form-field textarea,.care-tools input,.care-tools select{
  border-radius:13px;
  transition:border-color .15s ease,box-shadow .15s ease;
 }
-.form-field input:focus,.form-field select:focus,.form-field textarea:focus,
-.care-tools input:focus,.care-tools select:focus,.guide-search:focus{
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus,.care-tools input:focus,.care-tools select:focus{
  outline:none;border-color:var(--accent);
  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent);
 }
-.care-tab,.category-option,.guide-category,.guide-filter,.guide-check-tab{
+.care-tab,.category-option{
  transition:background .15s ease,border-color .15s ease,color .15s ease;
 }
 .stats-grid{gap:9px}
 .stat{border-radius:15px;background:var(--surface);padding:13px 8px}
 .stat strong{font-size:22px;letter-spacing:-.7px}
 .calendar-box{border-radius:18px;box-shadow:0 4px 16px #4d333008}
-.guide-intro{
- border-radius:17px;padding:15px 16px;
- background:linear-gradient(130deg,var(--card),var(--surface));
- font-size:13px;
-}
-.guide-tools{border-radius:18px;padding:15px;box-shadow:0 5px 18px #4d333008}
-.guide-memo-card,.guide-card{
- border-radius:17px;box-shadow:0 4px 15px #4d333008;
- transition:transform .16s ease,border-color .16s ease;
-}
-.guide-memo-card:active,.guide-card:active{transform:scale(.99)}
-.guide-cover{border-radius:15px;background:linear-gradient(145deg,var(--card),var(--card2))}
-.guide-memo-hero{border-radius:19px}
-.guide-memo-point{border:1px solid color-mix(in srgb,var(--border) 65%,transparent)}
-.guide-article-note{border-radius:13px}
+
+
+
+
+
+
+
+
 .modal{backdrop-filter:blur(5px)}
 .modal-box{
  border-radius:25px 25px 0 0;
@@ -1493,8 +1392,7 @@ button{
   transition:background-color .16s ease,border-color .16s ease,color .16s ease,
     box-shadow .16s ease,transform .16s ease,filter .16s ease;
 }
-.primary,.secondary,.small-btn,.care-tab,.category-option,.guide-category,
-.guide-filter,.guide-check-tab,.expense-budget-form button{
+.primary,.secondary,.small-btn,.care-tab,.category-option,.expense-budget-form button{
   font-family:inherit;
   font-weight:600;
 }
@@ -1516,9 +1414,7 @@ button{
 .care-tab{
   min-height:42px;
 }
-button:not(.nav-item):not(.icon-btn):not(.favorite):not(.icon-action):not(.close):not(.text-link):not(.home-event-empty button):not(.home-quick button):not(.calendar-head button):not(.guide-memos-head button):not(.guide-memo-actions button):active{
-  transform:translateY(1px) scale(.99);
-}
+
 button:disabled{
   opacity:.48;
   cursor:not-allowed;
@@ -1528,9 +1424,7 @@ button:disabled{
 
 
 /* Единый стиль полей ввода */
-input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-select,
-textarea{
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea{
   font-family:inherit;
   font-size:14px;
   line-height:1.45;
@@ -1547,14 +1441,11 @@ textarea{
   min-height:88px;
   resize:vertical;
 }
-input:not([type="checkbox"]):not([type="radio"]):not([type="file"])::placeholder,
-textarea::placeholder{
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"])::placeholder,textarea::placeholder{
   color:var(--muted);
   opacity:.72;
 }
-input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
-select:focus,
-textarea:focus{
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,select:focus,textarea:focus{
   outline:none;
   border-color:var(--accent);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent);
@@ -1570,8 +1461,7 @@ select{
 input[type="date"],input[type="time"],input[type="month"]{
   min-width:0;
 }
-.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-.dark select,.dark textarea{
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),.dark select,.dark textarea{
   color-scheme:dark;
 }
 input[type="checkbox"],input[type="radio"]{
@@ -1630,9 +1520,7 @@ input:disabled,select:disabled,textarea:disabled{
  0%{transform:scale(1.015) translate3d(0,0,0)}
  100%{transform:scale(1.075) translate3d(-.6%,.4%,0)}
 }
-#homePage.active>.hero,
-#homePage.active>.home-overview,
-#homePage.active>.section{
+#homePage.active>.hero,#homePage.active>.home-overview,#homePage.active>.section{
  animation:homeSectionEnter .62s cubic-bezier(.2,.7,.25,1) both;
 }
 #homePage.active>.home-overview{animation-delay:.08s}
@@ -1667,8 +1555,7 @@ input:disabled,select:disabled,textarea:disabled{
  #homePage .tip:hover img{transform:scale(1.05)}
 }
 @media(prefers-reduced-motion:reduce){
- #homePage.active>.hero,#homePage.active>.home-overview,#homePage.active>.section,
- .hero>img,.hero-copy{animation:none!important;opacity:1!important;transform:none!important}
+ #homePage.active>.hero,#homePage.active>.home-overview,#homePage.active>.section,.hero>img,.hero-copy{animation:none!important;opacity:1!important;transform:none!important}
  #homePage .pet-card,#homePage .pet-photo img,#homePage .home-event,#homePage .tip,#homePage .tip img{transition:none!important}
 }
 
@@ -1682,24 +1569,17 @@ input:disabled,select:disabled,textarea:disabled{
 .page:not(#homePage)>.primary{margin:0 0 17px;min-height:45px;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 17%,transparent);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
 .page:not(#homePage)>.primary:active{transform:scale(.98);filter:brightness(.97)}
 .page:not(#homePage) .panel{border-radius:19px;padding:16px;border-color:var(--border);box-shadow:var(--shadow);background:var(--surface)}
-.page:not(#homePage) .secondary,
-.page:not(#homePage) .small-btn{transition:background .18s ease,border-color .18s ease,transform .18s ease}
-.page:not(#homePage) .secondary:active,
-.page:not(#homePage) .small-btn:active{transform:scale(.98);background:var(--card)}
-.page:not(#homePage) input:not([type=checkbox]):not([type=radio]),
-.page:not(#homePage) select,
-.page:not(#homePage) textarea{border-color:var(--border);border-radius:12px;background:var(--surface);color:var(--text);outline:none;transition:border-color .18s ease,box-shadow .18s ease}
-.page:not(#homePage) input:focus,
-.page:not(#homePage) select:focus,
-.page:not(#homePage) textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.page:not(#homePage) .secondary,.page:not(#homePage) .small-btn{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.page:not(#homePage) .secondary:active,.page:not(#homePage) .small-btn:active{transform:scale(.98);background:var(--card)}
+.page:not(#homePage) input:not([type=checkbox]):not([type=radio]),.page:not(#homePage) select,.page:not(#homePage) textarea{border-color:var(--border);border-radius:12px;background:var(--surface);color:var(--text);outline:none;transition:border-color .18s ease,box-shadow .18s ease}
+.page:not(#homePage) input:focus,.page:not(#homePage) select:focus,.page:not(#homePage) textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
 .page:not(#homePage) .empty{border:1px dashed var(--border);border-radius:16px;background:var(--surface);line-height:1.55}
 .page:not(#homePage) .section{margin-top:24px}
 .page:not(#homePage) .section-head{margin-bottom:12px}
 .page:not(#homePage) .section-head h2{font-size:17px;letter-spacing:-.3px}
 .page:not(#homePage) .page-title+ .panel{margin-top:0}
 .page:not(#homePage) .page-title+ .primary{margin-top:0}
-.page:not(#homePage) button:focus-visible,
-.page:not(#homePage) [role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.page:not(#homePage) button:focus-visible,.page:not(#homePage) [role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* Профили питомцев */
 #petsPage .pets-grid{margin-top:16px!important;gap:13px}
@@ -1823,19 +1703,19 @@ input:disabled,select:disabled,textarea:disabled{
 #carePage .stats-grid>*{border:1px solid var(--border);border-radius:15px;background:var(--surface);box-shadow:none}
 #carePage .care-tools select,#carePage .care-tools input{min-width:0;width:100%;padding:11px 12px;font-size:12px}
 
-/* Гид — сохраняем фотобаннеры и компактную ленту статей */
-#guidePage .guide-intro{margin-bottom:15px!important;line-height:1.55}
-#guidePage .guide-search{box-shadow:0 2px 9px #29252b08}
-#guidePage .guide-filter-row{padding-bottom:2px}
-#guidePage .guide-filter{transition:background .18s ease,color .18s ease}
-#guidePage .guide-topic{margin-bottom:25px}
-#guidePage .guide-topic-head h2{letter-spacing:-.25px}
-#guidePage .guide-tile{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-#guidePage .guide-tile:active{transform:scale(.985)}
-#guidePage .guide-extras{margin-top:25px}
-#guidePage .guide-accordion summary{transition:color .18s ease}
-#guidePage .guide-accordion summary:active{color:var(--accent)}
-#guidePage .guide-accordion-content{animation:innerContentArrive .2s ease both}
+
+
+
+
+
+
+
+
+
+
+
+
+
 @keyframes innerContentArrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 
 /* Расходы и бюджет */
@@ -1873,11 +1753,11 @@ input:disabled,select:disabled,textarea:disabled{
  #petsPage .pet-photo{height:155px}
 }
 @media(hover:hover){
- #petsPage .pet-card:hover,#guidePage .guide-tile:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 22px #29252b10}
+ #petsPage .pet-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 22px #29252b10}
  #carePage .event:hover{transform:translateY(-1px);border-color:var(--accent)}
 }
 @media(prefers-reduced-motion:reduce){
- .page:not(#homePage),#guidePage .guide-accordion-content{animation:none!important}
+ .page:not(#homePage){animation:none!important}
  .page:not(#homePage) *{scroll-behavior:auto!important;transition:none!important}
 }
 
@@ -1963,16 +1843,16 @@ input:disabled,select:disabled,textarea:disabled{
 
 
 /* Большой справочник по питанию кошек */
-.guide-premium-label{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:linear-gradient(120deg,rgba(190,145,112,.16),rgba(213,174,151,.25));color:var(--text);font-size:10px;font-weight:800;letter-spacing:.045em}
-.guide-rich-heading{margin:23px 0 9px!important;padding:0 0 8px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.35;font-weight:800;color:var(--text)}
-.guide-rich-lead{padding:12px 14px;border-radius:14px;background:var(--surface-2);border-left:3px solid var(--accent);margin:12px 0 15px!important}
-.guide-rich-check{padding:10px 12px;border-radius:12px;background:rgba(95,157,119,.10);color:var(--text);margin:7px 0!important}
-.guide-rich-warning{padding:11px 13px;border-radius:12px;background:rgba(207,151,78,.13);border-left:3px solid #c99148;margin:12px 0!important}
-.guide-rich-info{padding:11px 13px;border-radius:12px;background:rgba(104,145,190,.12);border-left:3px solid #7d9fc6;margin:12px 0!important}
-.guide-source-list{display:grid;gap:8px;margin-top:10px}
-.guide-source-link{display:block;padding:10px 12px;border-radius:12px;background:var(--surface-2);color:var(--text);text-decoration:none;font-size:12px}
-.guide-source-link:active{opacity:.75}
-.guide-premium-modal{margin:10px 0 4px}
+
+
+
+
+
+
+
+
+
+
 
 /* Поиск по содержимому приложения */
 .global-search-input{width:100%;padding:14px 15px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);outline:none;margin:12px 0 10px}
@@ -2020,26 +1900,20 @@ input:disabled,select:disabled,textarea:disabled{
 
 
 
-/* Навигация внутри Гида */
+
 #modal .modal-box{display:flex;flex-direction:column;overflow:hidden;padding:0}
 #modal .modal-head{position:sticky;top:0;z-index:5;flex:0 0 auto;padding:16px 20px 13px;background:var(--bg);border-bottom:1px solid var(--border)}
 #modal #modalContent{flex:1 1 auto;min-height:0;overflow-y:auto;padding:17px 20px 24px;-webkit-overflow-scrolling:touch}
 #modal .modal-head .close{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--card);font-size:25px;line-height:1}
-#guidePage.guide-category-open>.page-title,
-#guidePage.guide-category-open>.guide-intro,
-#guidePage.guide-category-open>.guide-search,
-#guidePage.guide-category-open>.guide-categories,
-#guidePage.guide-category-open>.guide-filter-row,
-#guidePage.guide-category-open>.guide-extras,
-#guidePage.guide-category-open>#guideList{display:none}
-#guidePage .guide-category-view{padding-top:2px}
-#guidePage .guide-category-view[hidden]{display:none}
-#guidePage .guide-subpage-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
-#guidePage .guide-back-button{border:0;background:var(--card);color:var(--text);border-radius:12px;padding:10px 13px;font-size:13px;font-weight:700}
-#guidePage .guide-subpage-title{font-size:25px;letter-spacing:-.6px;margin:0 0 5px}
-#guidePage .guide-subpage-description{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 18px}
-#guidePage .guide-category-articles{display:grid;gap:10px}
-#guidePage .guide-category-articles .guide-card{box-shadow:none}
+
+
+
+
+
+
+
+
+
 
 
 /* Карточки питомцев: компактная фотосетка */
@@ -2278,30 +2152,22 @@ input:disabled,select:disabled,textarea:disabled{
  --interactive-line:color-mix(in srgb,var(--accent) 24%,var(--border));
  --interactive-halo:color-mix(in srgb,var(--accent) 7%,transparent)
 }
-.care-tab:not(.active),
-.guide-filter:not(.active),
-.category-option:not(.active),
-.guide-check-tab:not(.active),
-.secondary,.small-btn{
+.care-tab:not(.active),.category-option:not(.active),.secondary,.small-btn{
  border-color:var(--interactive-line);
  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 10%,transparent);
  transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease
 }
-.care-tab.active,.guide-filter.active,.category-option.active,.guide-check-tab.active{
+.care-tab.active,.category-option.active{
  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 13%,transparent)
 }
 @media(hover:hover){
- .care-tab:not(.active):hover,
- .guide-filter:not(.active):hover,
- .category-option:not(.active):hover,
- .guide-check-tab:not(.active):hover,
- .secondary:hover,.small-btn:hover{
+ .care-tab:not(.active):hover,.category-option:not(.active):hover,.secondary:hover,.small-btn:hover{
   border-color:color-mix(in srgb,var(--accent) 48%,var(--border));
   background:color-mix(in srgb,var(--card2) 68%,var(--surface));
   box-shadow:0 0 0 2px var(--interactive-halo)
  }
 }
-:where(.care-tab,.guide-filter,.category-option,.guide-check-tab,.secondary,.small-btn):focus-visible{
+:where(.care-tab,.category-option,.secondary,.small-btn):focus-visible{
  outline:2px solid color-mix(in srgb,var(--accent) 65%,transparent);
  outline-offset:2px
 }
@@ -2310,31 +2176,31 @@ input:disabled,select:disabled,textarea:disabled{
  --interactive-halo:color-mix(in srgb,var(--accent) 10%,transparent)
 }
 @media(prefers-reduced-motion:reduce){
- .care-tab,.guide-filter,.category-option,.guide-check-tab,.secondary,.small-btn{transition:none!important}
+ .care-tab,.category-option,.secondary,.small-btn{transition:none!important}
 }
 
 
-/* Гид: редакционная подача статей */
-.guide-article-body{font-size:14px;line-height:1.75;color:var(--text);letter-spacing:.01px}
-.guide-article-body p{margin:0 0 13px}
-.guide-article-body .guide-lead{font-size:15px;line-height:1.75;color:var(--text);padding:13px 14px;margin:0 0 18px;background:var(--card);border:1px solid var(--border);border-radius:15px}
-.guide-article-body h3{font-size:17px;line-height:1.35;letter-spacing:-.25px;margin:0 0 11px;color:var(--text)}
-.guide-article-body h4{font-size:14px;line-height:1.4;margin:16px 0 8px;color:var(--accent);font-weight:750}
-.guide-section-divider{display:flex;align-items:center;gap:10px;margin:20px 0 11px;color:var(--accent);font-size:12px}
-.guide-section-divider:before,.guide-section-divider:after{content:"";height:1px;flex:1;background:color-mix(in srgb,var(--accent) 25%,var(--border))}
-.guide-section-divider span{padding:0 2px}
-.guide-bullet-list{list-style:none;padding:0;margin:7px 0 16px 2px;display:grid;gap:7px}
-.guide-bullet-list li{position:relative;padding:1px 0 1px 19px;line-height:1.65}
-.guide-bullet-list li:before{content:"";position:absolute;left:2px;top:.78em;width:4px;height:4px;border-radius:50%;background:color-mix(in srgb,var(--accent) 58%,var(--muted));opacity:.8}
-.guide-inline-callout{margin:16px 0;padding:13px 14px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border));border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--card))}
-.guide-inline-callout>span{display:block;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
-.guide-inline-callout p{margin:0;line-height:1.6}
-.guide-inline-note{margin:14px 0;padding:11px 13px;border-left:2px solid var(--accent2);background:var(--card);border-radius:0 11px 11px 0;color:var(--muted);font-size:13px;line-height:1.6}
-.guide-inline-check{display:flex;gap:9px;align-items:flex-start;margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--card)}
-.guide-inline-check span{color:var(--accent);font-weight:800}
-.guide-source-list{display:grid;gap:8px}
-.guide-source-link{display:block;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--accent);font-size:12px;line-height:1.45;text-decoration:none}
-.guide-source-link:active{background:var(--card)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /* Claw Premium — тарифы подписки */
@@ -2421,39 +2287,36 @@ input:disabled,select:disabled,textarea:disabled{
 @media(max-width:380px){.expense-entry-form .expense-amount-field{padding:12px}.expense-entry-form .expense-amount-wrap input{font-size:26px}}
 
 /* Unified visual system for all expense-page panels. */
-#expensesPage .expense-summary-card,
-#expensesPage .expense-month-overview,
-#expensesPage .expense-analytics-card,
-#expensesPage .expense-premium-insight {
+#expensesPage .expense-summary-card,#expensesPage .expense-month-overview,#expensesPage .expense-analytics-card,#expensesPage .expense-premium-insight{
   box-sizing:border-box;
   border:1px solid var(--border);
   border-radius:16px;
   box-shadow:var(--shadow);
 }
-#expensesPage .expense-summary-card {
+#expensesPage .expense-summary-card{
   padding:13px;
   margin:0 0 11px;
 }
-#expensesPage .expense-month-overview {
+#expensesPage .expense-month-overview{
   padding:13px!important;
   margin:0 0 11px!important;
   background:var(--surface);
 }
-#expensesPage .expense-analytics {
+#expensesPage .expense-analytics{
   gap:10px;
   margin:0 0 13px;
 }
-#expensesPage .expense-analytics-card {
+#expensesPage .expense-analytics-card{
   padding:13px;
   background:var(--surface);
 }
-#expensesPage .expense-premium-insight {
+#expensesPage .expense-premium-insight{
   padding:14px;
   margin:0 0 17px;
   border-color:color-mix(in srgb,var(--accent) 32%,var(--border));
   border-radius:16px;
 }
-#expensesPage .expense-pet-filter {
+#expensesPage .expense-pet-filter{
   box-sizing:border-box;
   min-height:48px;
   padding:10px 13px;
@@ -2461,17 +2324,12 @@ input:disabled,select:disabled,textarea:disabled{
   box-shadow:none;
   margin-bottom:10px;
 }
-#expensesPage #allExpenses > * {
+#expensesPage #allExpenses > *{
   border-radius:14px;
 }
 @media(max-width:370px){
-  #expensesPage .expense-summary-card,
-  #expensesPage .expense-month-overview,
-  #expensesPage .expense-analytics-card,
-  #expensesPage .expense-premium-insight {border-radius:15px}
-  #expensesPage .expense-summary-card,
-  #expensesPage .expense-month-overview,
-  #expensesPage .expense-analytics-card {padding:12px}
+  #expensesPage .expense-summary-card,#expensesPage .expense-month-overview,#expensesPage .expense-analytics-card,#expensesPage .expense-premium-insight{border-radius:15px}
+  #expensesPage .expense-summary-card,#expensesPage .expense-month-overview,#expensesPage .expense-analytics-card{padding:12px}
 }
 
 /* Claw Premium — первый экран-презентация */
@@ -2646,9 +2504,7 @@ body.dark .hero:after{
 .calendar-day.today:not(.selected) .calendar-day-number{
  background:var(--ui-accent-soft);border-color:var(--ui-accent-border);box-shadow:none
 }
-.calendar-day.selected .day-event-icon,
-.calendar-day.selected .day-event-icon.important,
-.calendar-day.selected .day-event-more{color:var(--ui-on-accent);background:color-mix(in srgb,var(--surface) 24%,transparent);border-color:transparent}
+.calendar-day.selected .day-event-icon,.calendar-day.selected .day-event-icon.important,.calendar-day.selected .day-event-more{color:var(--ui-on-accent);background:color-mix(in srgb,var(--surface) 24%,transparent);border-color:transparent}
 .calendar-head button{box-shadow:none}
 .day-event-icon,.day-event-more{background:var(--ui-accent-soft);color:var(--accent);border-color:var(--ui-border)}
 .event-tag{background:var(--ui-accent-soft);color:var(--text)}
@@ -2660,45 +2516,32 @@ body.dark .hero:after{
 }
 .home-editorial-kicker,.home-editorial-copy button{color:var(--accent-ink)}
 .home-editorial-copy p{color:var(--muted)}
-.history-empty-card,.home-stat,.guide-tools,.guide-memo-card,.guide-card{
+.history-empty-card,.home-stat{
  background:var(--surface);border-color:var(--ui-border);box-shadow:none
 }
 .palette-swatch{border-color:var(--ui-border)}
-.form-field input,.form-field select,.form-field textarea,
-.care-tools input,.care-tools select{color:var(--text);background:var(--surface);border-color:var(--ui-border)}
+.form-field input,.form-field select,.form-field textarea,.care-tools input,.care-tools select{color:var(--text);background:var(--surface);border-color:var(--ui-border)}
 .bottom-nav{background:var(--surface);border-color:var(--ui-border)}
 .modal-box{background:var(--bg);color:var(--text)}
 .panel,.pet-card,.event,.stat,.care-day-summary,.settings-card,.profile-detail-card{
  border-color:var(--ui-border)
 }
 
-#guidePage .guide-cover-cats,
-#guidePage .guide-cover-dogs,
-#guidePage .guide-cover-small,
-#guidePage .guide-cover-birds,
-#guidePage .guide-cover-fish,
-#guidePage .guide-cover-reptiles,
-#guidePage .guide-cover-care{
- background:color-mix(in srgb,var(--accent) 10%,var(--surface))!important;color:var(--text)
-}
-#guidePage .guide-cover-banner:after{
- background:linear-gradient(90deg,color-mix(in srgb,var(--surface) 94%,transparent),color-mix(in srgb,var(--surface) 82%,transparent) 45%,transparent)!important
-}
-#guidePage .guide-tile,.guide-tools,.guide-memo-card,.guide-card,.expense-analytics-card{
+
+
+.expense-analytics-card{
  border-color:var(--ui-border);box-shadow:none
 }
-.care-tab:not(.active),.guide-filter:not(.active),.category-option:not(.active),
-.guide-check-tab:not(.active),.secondary,.small-btn{
+.care-tab:not(.active),.category-option:not(.active),.secondary,.small-btn{
  color:var(--text)!important;background:var(--surface)!important;border-color:var(--ui-border)!important
 }
-.guide-filter.active,.category-option.active,.guide-check-tab.active{
+.category-option.active{
  color:var(--ui-on-accent)!important;background:var(--accent)!important;border-color:var(--accent)!important
 }
 #expensesPage .expense-summary-card .expense-budget-fill{
  background:var(--accent2)!important
 }
-#expensesPage .expense-summary-card .expense-budget-fill.over,
-.expense-budget-fill.over{
+#expensesPage .expense-summary-card .expense-budget-fill.over,.expense-budget-fill.over{
  background:var(--important)!important
 }
 #expensesPage .expense-summary-card .expense-budget-form input{
@@ -2708,9 +2551,7 @@ body.dark .hero:after{
  color:var(--text)!important;background:var(--surface)!important;
  border-color:var(--ui-border)!important;box-shadow:none!important
 }
-.guide-premium-label{
- color:var(--accent-ink)!important;background:var(--ui-accent-soft)!important;border-color:var(--ui-border)!important
-}
+
 #profileHomeView .profile-premium-feature-action{
  color:var(--ui-on-accent)!important
 }
@@ -2733,54 +2574,15 @@ body.dark #profileHomeView .profile-premium-feature-action{
  border:1px solid var(--ps-border)!important;
  box-shadow:0 10px 24px color-mix(in srgb,var(--text) 6%,transparent)!important;
 }
-#premiumPage .premium-hero-showcase,
-#premiumPage .premium-hero-showcase *{text-shadow:none!important}
-#premiumPage .premium-hero-showcase .premium-hero-copy h2,
-#premiumPage .premium-hero-showcase .premium-hero-copy h2 em,
-#premiumPage .premium-hero-showcase .premium-demo-total strong,
-#premiumPage .premium-hero-showcase .premium-log-row,
-#premiumPage .premium-hero-showcase .premium-log-row strong,
-#premiumPage .premium-hero-showcase .premium-log-row>b,
-#premiumPage .premium-hero-showcase .premium-guide-demo h3,
-#premiumPage .premium-hero-showcase .premium-health-metrics strong,
-#premiumPage .premium-hero-showcase .premium-plan-showcase-name,
-#premiumPage .premium-hero-showcase .premium-plan-showcase-price,
-#premiumPage .premium-hero-showcase .premium-plan-showcase-price small{color:var(--ps-text)!important}
-#premiumPage .premium-hero-showcase p,
-#premiumPage .premium-hero-showcase .premium-demo-top,
-#premiumPage .premium-hero-showcase .premium-demo-top b,
-#premiumPage .premium-hero-showcase .premium-demo-total small,
-#premiumPage .premium-hero-showcase .premium-demo-foot,
-#premiumPage .premium-hero-showcase .premium-demo-bars>div,
-#premiumPage .premium-hero-showcase .premium-log-row small,
-#premiumPage .premium-hero-showcase .premium-log-tools,
-#premiumPage .premium-hero-showcase .premium-log-tools b,
-#premiumPage .premium-hero-showcase .premium-guide-meta,
-#premiumPage .premium-hero-showcase .premium-guide-demo p,
-#premiumPage .premium-hero-showcase .premium-health-line,
-#premiumPage .premium-hero-showcase .premium-health-line>div,
-#premiumPage .premium-hero-showcase .premium-health-metrics small,
-#premiumPage .premium-hero-showcase .premium-plan-showcase-label,
-#premiumPage .premium-hero-showcase .premium-plan-showcase-period,
-#premiumPage .premium-hero-showcase .premium-plan-showcase-card p,
-#premiumPage .premium-hero-showcase .premium-plan-showcase-foot,
-#premiumPage .premium-showcase-hint{color:var(--ps-muted)!important}
-#premiumPage .premium-hero-showcase .premium-hero-eyebrow,
-#premiumPage .premium-hero-showcase .premium-kicker,
-#premiumPage .premium-hero-showcase .premium-slide-caption{color:var(--ps-accent-text)!important}
-#premiumPage .premium-hero-showcase .premium-star,
-#premiumPage .premium-hero-showcase .premium-demo-change,
-#premiumPage .premium-hero-showcase .premium-log-icon,
-#premiumPage .premium-hero-showcase .premium-pet-orb,
-#premiumPage .premium-hero-showcase .premium-guide-tags span,
-#premiumPage .premium-hero-showcase .premium-plan-showcase-badge{
+#premiumPage .premium-hero-showcase,#premiumPage .premium-hero-showcase *{text-shadow:none!important}
+#premiumPage .premium-hero-showcase .premium-hero-copy h2,#premiumPage .premium-hero-showcase .premium-hero-copy h2 em,#premiumPage .premium-hero-showcase .premium-demo-total strong,#premiumPage .premium-hero-showcase .premium-log-row,#premiumPage .premium-hero-showcase .premium-log-row strong,#premiumPage .premium-hero-showcase .premium-log-row>b,#premiumPage .premium-hero-showcase .premium-guide-demo h3,#premiumPage .premium-hero-showcase .premium-health-metrics strong,#premiumPage .premium-hero-showcase .premium-plan-showcase-name,#premiumPage .premium-hero-showcase .premium-plan-showcase-price,#premiumPage .premium-hero-showcase .premium-plan-showcase-price small{color:var(--ps-text)!important}
+#premiumPage .premium-hero-showcase p,#premiumPage .premium-hero-showcase .premium-demo-top,#premiumPage .premium-hero-showcase .premium-demo-top b,#premiumPage .premium-hero-showcase .premium-demo-total small,#premiumPage .premium-hero-showcase .premium-demo-foot,#premiumPage .premium-hero-showcase .premium-demo-bars>div,#premiumPage .premium-hero-showcase .premium-log-row small,#premiumPage .premium-hero-showcase .premium-log-tools,#premiumPage .premium-hero-showcase .premium-log-tools b,#premiumPage .premium-hero-showcase .premium-guide-meta,#premiumPage .premium-hero-showcase .premium-guide-demo p,#premiumPage .premium-hero-showcase .premium-health-line,#premiumPage .premium-hero-showcase .premium-health-line>div,#premiumPage .premium-hero-showcase .premium-health-metrics small,#premiumPage .premium-hero-showcase .premium-plan-showcase-label,#premiumPage .premium-hero-showcase .premium-plan-showcase-period,#premiumPage .premium-hero-showcase .premium-plan-showcase-card p,#premiumPage .premium-hero-showcase .premium-plan-showcase-foot,#premiumPage .premium-showcase-hint{color:var(--ps-muted)!important}
+#premiumPage .premium-hero-showcase .premium-hero-eyebrow,#premiumPage .premium-hero-showcase .premium-kicker,#premiumPage .premium-hero-showcase .premium-slide-caption{color:var(--ps-accent-text)!important}
+#premiumPage .premium-hero-showcase .premium-star,#premiumPage .premium-hero-showcase .premium-demo-change,#premiumPage .premium-hero-showcase .premium-log-icon,#premiumPage .premium-hero-showcase .premium-pet-orb,#premiumPage .premium-hero-showcase .premium-guide-tags span,#premiumPage .premium-hero-showcase .premium-plan-showcase-badge{
  color:var(--ps-accent-text)!important;background:var(--ps-accent-soft)!important;
  border:0!important;box-shadow:none!important
 }
-#premiumPage .premium-hero-showcase .premium-demo-window,
-#premiumPage .premium-hero-showcase .premium-health-demo,
-#premiumPage .premium-hero-showcase .premium-guide-demo,
-#premiumPage .premium-hero-showcase .premium-plan-showcase-card{
+#premiumPage .premium-hero-showcase .premium-demo-window,#premiumPage .premium-hero-showcase .premium-health-demo,#premiumPage .premium-hero-showcase .premium-guide-demo,#premiumPage .premium-hero-showcase .premium-plan-showcase-card{
  color:var(--ps-text)!important;background:var(--ps-panel)!important;
  border:1px solid var(--ps-border)!important;box-shadow:none!important;
  backdrop-filter:none!important
@@ -2831,9 +2633,7 @@ body.dark .home-editorial-banner{
  color:var(--ps-text)!important;background:var(--ps-panel-strong)!important;
  border:0!important;box-shadow:none!important
 }
-#premiumPage .premium-hero-showcase .premium-guide-art span,
-#premiumPage .premium-hero-showcase .premium-guide-art b,
-#premiumPage .premium-hero-showcase .premium-guide-art i{
+#premiumPage .premium-hero-showcase .premium-guide-art span,#premiumPage .premium-hero-showcase .premium-guide-art b,#premiumPage .premium-hero-showcase .premium-guide-art i{
  color:var(--ps-muted)!important;text-shadow:none!important
 }
 #premiumPage .premium-hero-showcase .premium-guide-art i{animation:none!important;opacity:.16}
@@ -2848,8 +2648,7 @@ body.dark .home-editorial-banner{
 #premiumPage .premium-hero-showcase .premium-guide-progress i{
  background:var(--ps-accent)!important;box-shadow:none!important;animation:none!important
 }
-#premiumPage .premium-hero-showcase .premium-demo-top i,
-#premiumPage .premium-hero-showcase .premium-demo-bars em{background:var(--ps-accent)!important;box-shadow:none!important}
+#premiumPage .premium-hero-showcase .premium-demo-top i,#premiumPage .premium-hero-showcase .premium-demo-bars em{background:var(--ps-accent)!important;box-shadow:none!important}
 #premiumPage .premium-hero-showcase .premium-demo-bars i{background:color-mix(in srgb,var(--ps-muted) 18%,var(--ps-panel))!important}
 #premiumPage .premium-hero-showcase .premium-plan-showcase-card.is-yearly{
  background:color-mix(in srgb,var(--accent) 7%,var(--ps-panel))!important;
@@ -2860,8 +2659,7 @@ body.dark .home-editorial-banner{
  background:color-mix(in srgb,var(--ps-muted) 28%,transparent)!important;box-shadow:none!important
 }
 #premiumPage .premium-hero-showcase .premium-showcase-dots button.active{background:var(--ps-accent)!important}
-#premiumPage .premium-hero-showcase .premium-showcase-arrows button,
-#premiumPage .premium-hero-showcase .premium-hero-bottom button{
+#premiumPage .premium-hero-showcase .premium-showcase-arrows button,#premiumPage .premium-hero-showcase .premium-hero-bottom button{
  color:var(--ps-text)!important;background:var(--ps-accent-soft)!important;
  border:1px solid var(--ps-border)!important;box-shadow:none!important
 }
@@ -2893,15 +2691,10 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-card{
  border-color:var(--ps-border)!important;
  box-shadow:none!important;
 }
-body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-name,
-body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-price,
-body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-price small{
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-name,body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-price,body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-price small{
  color:#29252b!important;
 }
-body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-label,
-body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-period,
-body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-card p,
-body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-foot{
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-label,body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-period,body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-card p,body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-foot{
  color:#5e565d!important;
 }
 body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-badge{
@@ -2909,11 +2702,7 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-badge
  background:var(--ps-accent-soft)!important;
  box-shadow:none!important;
 }
-body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,
-body:not(.dark) #premiumPage .premium-hero-showcase .premium-log-row>b,
-body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-total strong,
-body:not(.dark) #premiumPage .premium-hero-showcase .premium-health-metrics strong,
-body:not(.dark) #premiumPage .premium-hero-showcase .premium-guide-demo h3{
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:not(.dark) #premiumPage .premium-hero-showcase .premium-log-row>b,body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-total strong,body:not(.dark) #premiumPage .premium-hero-showcase .premium-health-metrics strong,body:not(.dark) #premiumPage .premium-hero-showcase .premium-guide-demo h3{
  color:#29252b!important;
 }
 
@@ -3012,10 +2801,7 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-guide-demo h3{
   <div id="homeEvents" class="home-events-list"></div>
  </section>
  
- <section class="section">
-  <div class="section-head"><h2>Интересное в Гиде</h2><button class="text-link" onclick="navigate('guide')">Все материалы →</button></div>
-  <div class="home-featured-grid" id="homeFeaturedArticles"></div>
- </section>
+ 
  <section class="section">
   <div class="section-head"><h2>Полезные советы</h2></div>
   <div class="tip">
@@ -3207,51 +2993,7 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-guide-demo h3{
  </div>
 </section>
 
-<section class="page" id="guidePage">
- <h1 class="page-title">Гид</h1>
- <p class="guide-intro">Коротко и понятно о заботе и содержании питомцев.</p>
- <input class="guide-search" id="guideSearch" placeholder="Поиск по статьям" oninput="renderGuide()">
- <div class="guide-categories" id="guideCategories"></div>
- <div class="guide-filter-row">
-  <div class="guide-filter-switch">
-   <button class="guide-filter active" id="guideAllFilter" onclick="showGuideAll()">Все статьи</button>
-   <button class="guide-filter" id="guideFavFilter" onclick="showGuideFavorites()">Избранное</button>
-   <button class="guide-filter" id="guidePremiumFilter" onclick="showGuidePremium()">✦ Премиум</button>
-  </div>
-  <span class="guide-count" id="guideCount"></span>
- </div>
- <div class="guide-extras">
-  <details class="guide-accordion">
-   <summary><span>Чек-листы</span><span class="guide-accordion-note" id="guideChecklistProgress">0 из 5</span></summary>
-   <div class="guide-accordion-content">
-    <div class="guide-check-tabs" id="guideChecklistTabs"></div>
-    <div class="guide-progress"><div class="guide-progress-fill" id="guideChecklistBar" style="width:0%"></div></div>
-    <div class="guide-check-list" id="guideChecklistItems"></div>
-    <button class="guide-check-reset" onclick="resetGuideChecklist()">Сбросить отметки</button>
-   </div>
-  </details>
-  <details class="guide-accordion">
-   <summary><span>Библиотека памяток</span><span class="guide-accordion-note">4 памятки</span></summary>
-   <div class="guide-accordion-content">
-    <div class="guide-memos-head">
-     <span></span>
-     <button id="guideMemoFilter" onclick="toggleGuideMemoFavorites()">Только сохранённые</button>
-    </div>
-    <div class="guide-memo-grid" id="guideMemoGrid"></div>
-   </div>
-  </details>
- </div>
- <div class="guide-list" id="guideList"></div>
- <div class="guide-category-view" id="guideCategoryView" hidden>
-  <div class="guide-subpage-head">
-   <button class="guide-back-button" type="button" onclick="closeGuideCategory()">← Назад</button>
-   <span class="guide-count" id="guideCategoryCount"></span>
-  </div>
-  <h2 class="guide-subpage-title" id="guideCategoryTitle"></h2>
-  <p class="guide-subpage-description" id="guideCategoryDescription"></p>
-  <div class="guide-category-articles" id="guideCategoryArticles"></div>
- </div>
-</section>
+<section class="page" id="guidePage"></section>
 
 <section class="page" id="expensesPage">
  <h1 class="page-title">Расходы</h1>
@@ -3550,7 +3292,7 @@ function persistAndRender(){persist();render()}
 function revealPageIcons(page){
  const target=$(page+'Page');
  if(!target)return;
- const candidates=[...target.querySelectorAll('.nav-icon,.home-stat-icon,.guide-memo-icon,.guide-memo-art,.empty-care .illustration,.tip-icon,.event-icon,.category-svg,.guide-cover,.guide-favorite svg,.guide-memo-star svg,.guide-related-item span:first-child svg,svg')];
+ const candidates=[...target.querySelectorAll('.nav-icon,.home-stat-icon,.empty-care .illustration,.tip-icon,.event-icon,.category-svg,,svg')];
  const icons=[...new Set(candidates)].filter(el=>!el.querySelector('.icon-reveal'));
  const activeNav=document.querySelector('.nav-item.active .nav-icon');
  if(activeNav)icons.unshift(activeNav);
@@ -3640,7 +3382,7 @@ function navigate(page,transition='none'){
  surface.addEventListener('touchstart',event=>{
   if(event.touches.length!==1)return;
   const target=event.target;
-  if(target.closest('input,textarea,select,[contenteditable="true"],.guide-rail,.calendar-grid,.weekday-picks,[data-swipe-ignore]'))return;
+  if(target.closest('input,textarea,select,[contenteditable="true"],.calendar-grid,.weekday-picks,[data-swipe-ignore]'))return;
   if($('modal')?.classList.contains('open')||$('welcomeOverlay')?.classList.contains('open'))return;
   startX=event.touches[0].clientX;
   startY=event.touches[0].clientY;
@@ -4856,6 +4598,8 @@ function checkCareNotifications(){
   }catch(e){}
  });
 }
+// Удаляем локальные данные прежней версии раздела «Гид».
+['clawGuideFavorites','clawGuideMemoFavorites','clawGuideChecklistProgress'].forEach(key=>ClawMobileStorage.remove(key));
 /* Контракт хранения данных Claw Mobile.
    Сейчас активен только локальный гостевой адаптер. Серверный адаптер
    можно будет подключить отдельно, не меняя формат данных приложения. */
@@ -4874,7 +4618,7 @@ const ClawMobileData=(()=>{
     theme:ClawMobileStorage.getText('clawTheme')||'light',
     palette:document.body.dataset.palette||'rose',
     heroPhoto:ClawMobileStorage.getText('clawHeroPhoto')||'',
-    guideFavorites:read('clawGuideFavorites',[]),
+
     profileName:ClawMobileStorage.getText('clawProfileName')||'',
     profilePhoto:ClawMobileStorage.getText('clawProfilePhoto')||'',
     welcomeSeen:ClawMobileStorage.getText('clawWelcomeSeen')==='1'
@@ -4894,7 +4638,7 @@ const ClawMobileData=(()=>{
   if(merged.feeding!==undefined&&(!merged.feeding||typeof merged.feeding!=='object'||Array.isArray(merged.feeding)))throw Error('Повреждены данные кормления');
   if(merged.checklistPlans!==undefined&&!Array.isArray(merged.checklistPlans))throw Error('Повреждены планы чек-листов');
   if(merged.checklistCompletions!==undefined&&(!merged.checklistCompletions||typeof merged.checklistCompletions!=='object'||Array.isArray(merged.checklistCompletions)))throw Error('Повреждены отметки чек-листов');
-  if(merged.guideFavorites!==undefined&&!Array.isArray(merged.guideFavorites))throw Error('Повреждено избранное');
+
   if(merged.monthlyExpenseBudget!==undefined&&(!Number.isFinite(Number(merged.monthlyExpenseBudget))||Number(merged.monthlyExpenseBudget)<0))throw Error('Некорректный бюджет');
   if(merged.theme!==undefined&&!['light','dark'].includes(merged.theme))throw Error('Некорректная тема');
   if(merged.palette!==undefined&&!Object.prototype.hasOwnProperty.call(paletteNames,merged.palette))throw Error('Неизвестная цветовая палитра');
@@ -4922,7 +4666,7 @@ function importData(event){
    const normalized=ClawMobileData.normalizeSnapshot(JSON.parse(reader.result));
    const d=normalized.data,p=normalized.preferences;
    pets=d.pets;tasks=d.tasks;expenses=d.expenses;history=d.history;feeding=d.feeding;checklistPlans=d.checklistPlans;checklistCompletions=d.checklistCompletions;
-   if(Array.isArray(p.guideFavorites))save('clawGuideFavorites',p.guideFavorites);
+
    if(Object.prototype.hasOwnProperty.call(p,'monthlyExpenseBudget')){
     monthlyExpenseBudget=Math.max(0,Number(p.monthlyExpenseBudget));
     if(monthlyExpenseBudget>0)ClawMobileStorage.setText('clawMonthlyExpenseBudget',String(monthlyExpenseBudget));
@@ -4951,1005 +4695,7 @@ function importData(event){
  };
  reader.readAsText(file);
 }
- /* =====================================================
-   РАЗДЕЛ «ГИД»
-===================================================== */
-
-const guideArticles=[
- {
-  id:1,
-  category:'Кошки',
-  icon:'🐈',
-  title:'Как подготовить дом к появлению кошки',
-  description:'Что купить заранее и как сделать новое пространство безопасным.',
-  body:[
-   'Появление кошки дома — важное событие. Лучше заранее подготовить пространство, чтобы питомцу было спокойно и комфортно.',
-   'Что понадобится:',
-   '• Лоток и подходящий наполнитель.',
-   '• Миски для воды и корма.',
-   '• Когтеточка.',
-   '• Удобное место для сна.',
-   '• Игрушки для активности.',
-   'Безопасность дома:',
-   'Убери провода, мелкие предметы и бытовую химию. Проверь окна и балкон. Некоторые комнатные растения могут быть опасны для кошек — заранее проверь их безопасность.',
-   'В первые дни:',
-   'Не торопи знакомство с домом. Позволь кошке самостоятельно исследовать комнаты и привыкнуть к новым запахам. Покажи, где находятся вода, корм и лоток.'
-  ]
- },
- {
-  id:2,
-  category:'Собаки',
-  icon:'🐕',
-  title:'Что должно быть в рационе собаки',
-  description:'Основные принципы питания и организации режима.',
-  body:[
-   'Рацион собаки должен быть полноценным и подходить её возрасту, размеру, активности и особенностям здоровья.',
-   'Основные правила:',
-   '• Выбирай полноценный корм, соответствующий возрасту собаки.',
-   '• Следи за постоянным доступом к чистой воде.',
-   '• Соблюдай рекомендованный режим кормления.',
-   '• Не давай продукты со своего стола без проверки их безопасности.',
-   '• Контролируй вес и общее самочувствие питомца.',
-   'При выборе рациона учитывай рекомендации ветеринарного специалиста. Не меняй питание резко: переход на новый корм обычно проводят постепенно.'
-  ]
- },
- {
-  id:3,
-  category:'Грызун',
-  icon:'🐹',
-  title:'Безопасный дом для грызунов',
-  description:'Клетка, наполнитель, укрытия и ежедневная забота.',
-  body:[
-   'Грызунам важно организовать просторное и безопасное пространство с возможностью двигаться, исследовать территорию и прятаться.',
-   'Обрати внимание:',
-   '• Размер и конструкция жилища должны подходить конкретному виду.',
-   '• Используй безопасный наполнитель без резких ароматизаторов.',
-   '• Добавь укрытия и предметы для естественной активности.',
-   '• Регулярно очищай жилище.',
-   '• Обеспечь постоянный доступ к свежей воде.',
-   'У разных грызунов отличаются потребности. Условия содержания хомяка, морской свинки и крысы не одинаковы. Перед покупкой изучи особенности именно своего питомца.'
-  ]
- },
- {
-  id:4,
-  category:'Птицы',
-  icon:'🦜',
-  title:'Уход за птицей и её клеткой',
-  description:'Как поддерживать чистоту и комфортную среду.',
-  body:[
-   'Птицам необходимы чистота, безопасность и возможность проявлять естественное поведение.',
-   'Ежедневный уход:',
-   '• Меняй питьевую воду.',
-   '• Убирай остатки пищи.',
-   '• Проверяй чистоту кормушек.',
-   '• Следи за состоянием птицы и её активностью.',
-   '• Обеспечь безопасное пространство для движения.',
-   'Клетку и аксессуары очищай регулярно подходящими средствами. Избегай резких запахов, аэрозолей и дыма рядом с птицей.'
-  ]
- },
- {
-  id:5,
-  category:'Рыбы',
-  icon:'🐠',
-  title:'Как поддерживать чистоту аквариума',
-  description:'Основы ухода за водой и аквариумной средой.',
-  body:[
-   'Здоровье рыб во многом зависит от стабильности условий в аквариуме.',
-   'Основные правила:',
-   '• Не перенаселяй аквариум.',
-   '• Используй подходящую систему фильтрации.',
-   '• Контролируй параметры воды.',
-   '• Не перекармливай рыб.',
-   '• Удаляй остатки корма и загрязнения.',
-   '• Подмены воды проводи регулярно с учётом особенностей аквариума.',
-   'Не меняй всю воду без необходимости: резкие изменения условий могут навредить обитателям. Новых рыб заселяй с учётом правил адаптации и совместимости видов.'
-  ]
- },
- {
-  id:6,
-  category:'Рептилии',
-  icon:'🦎',
-  title:'Комфортный террариум для рептилии',
-  description:'Температура, освещение, укрытия и подходящие условия.',
-  body:[
-   'Рептилиям необходимы условия, максимально соответствующие их естественной среде обитания.',
-   'Важно предусмотреть:',
-   '• Подходящий размер террариума.',
-   '• Температурные зоны.',
-   '• Необходимое освещение и UVB, если оно требуется виду.',
-   '• Укрытия и подходящий субстрат.',
-   '• Контроль влажности.',
-   'Требования сильно различаются у разных видов. Перед приобретением рептилии изучи рекомендации специалистов по её содержанию. Не используй случайные источники тепла и освещения.'
-  ]
- },
- {
-  id:7,
-  category:'Уход',
-  icon:'🧳',
-  title:'Как выбрать переноску для питомца',
-  description:'На что обратить внимание перед поездкой.',
-  body:[
-   'Переноска должна быть безопасной, устойчивой и подходить питомцу по размеру.',
-   'При выборе проверь:',
-   '• Достаточно ли места, чтобы питомец мог удобно расположиться.',
-   '• Есть ли вентиляционные отверстия.',
-   '• Надёжно ли закрываются дверцы.',
-   '• Удобно ли переносить конструкцию.',
-   '• Легко ли её очищать.',
-   'Перед поездкой можно заранее оставить переноску открытой дома, положить внутрь знакомую подстилку и дать питомцу привыкнуть к ней.'
-  ]
- },
- {
-  id:8,
-  category:'Уход',
-  icon:'🩺',
-  title:'Ежедневный осмотр питомца',
-  description:'Какие изменения в поведении и внешнем виде стоит замечать.',
-  body:[
-   'Небольшой ежедневный осмотр помогает вовремя заметить изменения в состоянии питомца.',
-   'Обращай внимание на:',
-   '• Аппетит и потребление воды.',
-   '• Активность и привычное поведение.',
-   '• Состояние шерсти, кожи или перьев.',
-   '• Чистоту глаз и ушей.',
-   '• Изменения походки и движений.',
-   '• Привычки посещения туалета.',
-   'Если заметила необычные симптомы, резкое изменение поведения или ухудшение самочувствия, обратись к ветеринарному врачу. Не пытайся самостоятельно ставить диагноз и подбирать лечение.'
-  ]
- },
- {
-  id:9,
-  category:'Уход',
-  icon:'🎾',
-  title:'Игры и умственная нагрузка',
-  description:'Почему питомцу важно не только отдыхать, но и исследовать мир.',
-  body:[
-   'Игры помогают поддерживать активность питомца и разнообразить его повседневную жизнь.',
-   'Идеи для занятий:',
-   '• Игрушки, подходящие конкретному виду.',
-   '• Поиск лакомств в безопасных игрушках.',
-   '• Небольшие тренировочные занятия.',
-   '• Исследование новых безопасных предметов.',
-   '• Совместные игры с хозяином.',
-   'Подбирай нагрузку по возрасту, состоянию здоровья и темпераменту животного. Не заставляй питомца играть, если он устал или не проявляет интереса.'
-  ]
- },
- {
-  id:10,
-  category:'Уход',
-  icon:'🏡',
-  title:'Как помочь питомцу привыкнуть к новому месту',
-  description:'Спокойная адаптация без лишнего стресса.',
-  body:[
-   'Переезд или появление в новом доме может быть непростым для животного. Постарайся сделать адаптацию постепенной.',
-   'Что поможет:',
-   '• Подготовь отдельное спокойное место.',
-   '• Поставь знакомые миски и лежанку.',
-   '• Сохраняй привычный режим.',
-   '• Не заставляй питомца сразу знакомиться со всеми.',
-   '• Позволь самостоятельно исследовать пространство.',
-   '• Уделяй внимание, но не навязывай контакт.',
-   
-    'Если стресс сохраняется или появляются тревожные симптомы, обсуди ситуацию с ветеринарным врачом.'
-   ]
-  },
-  {
-   id:11,
-   category:'Кошки',
-   icon:'🐈',
-   title:'Как правильно организовать кошачий туалет',
-   description:'Выбор лотка, наполнителя и подходящего места.',
-   body:[
-    'Кошке важно иметь спокойное и доступное место для туалета. Правильная организация помогает поддерживать чистоту и снижает вероятность отказа от лотка.',
-    'На что обратить внимание:',
-    '• Лоток должен подходить кошке по размеру.',
-    '• Поставь его в тихом месте, вдали от мисок.',
-    '• Выбирай наполнитель с учётом предпочтений питомца.',
-    '• Убирай загрязнения ежедневно.',
-    '• Регулярно мой лоток безопасным средством без резкого запаха.',
-    'Если кошка внезапно перестала пользоваться лотком, часто ходит в туалет, испытывает боль или не может помочиться, обратись к ветеринару. Невозможность помочиться — экстренная ситуация.'
-   ]
-  },
-  {
-   id:12,
-   category:'Кошки',
-   icon:'🪮',
-   title:'Уход за шерстью кошки',
-   description:'Расчёсывание, линька и поддержание чистоты.',
-   body:[
-    'Регулярный уход за шерстью помогает удалять выпавшие волоски и замечать изменения кожи.',
-    'Полезные привычки:',
-    '• Подбери щётку с учётом длины и типа шерсти.',
-    '• Начинай расчёсывание с коротких спокойных сеансов.',
-    '• Не тяни спутанные участки и не причиняй боль.',
-    '• Во время линьки уделяй шерсти больше внимания.',
-    '• Проверяй кожу на покраснения, ранки и необычные образования.',
-    'Частота расчёсывания зависит от породы и особенностей шерсти. Если появились сильные колтуны, раздражение или заметное выпадение шерсти, обратись к специалисту.'
-   ]
-  },
-  {
-   id:13,
-   category:'Собаки',
-   icon:'🦮',
-   title:'Как подготовиться к первой прогулке',
-   description:'Поводок, адресник и спокойное знакомство с улицей.',
-   body:[
-    'Первые прогулки должны быть безопасными и комфортными. Особенно важно не торопить щенка или собаку, которая недавно оказалась в новом доме.',
-    'Перед выходом:',
-    '• Проверь надёжность ошейника или шлейки.',
-    '• Используй поводок подходящей длины.',
-    '• Добавь адресник с актуальным номером телефона.',
-    '• Возьми пакеты для уборки.',
-    '• Выбирай спокойные места без большого количества раздражителей.',
-    'График прогулок и возможность контакта с другими животными обсуди с ветеринаром с учётом вакцинации и здоровья собаки.'
-   ]
-  },
-  {
-   id:14,
-   category:'Собаки',
-   icon:'🐾',
-   title:'Обучение собаки базовым командам',
-   description:'Как заниматься коротко, спокойно и последовательно.',
-   body:[
-    'Обучение помогает собаке лучше понимать человека и делает повседневную жизнь безопаснее.',
-    'Основные принципы:',
-    '• Начинай с коротких занятий по несколько минут.',
-    '• Используй одно и то же слово для каждой команды.',
-    '• Поощряй желаемое поведение сразу.',
-    '• Занимайся в спокойном месте без отвлекающих факторов.',
-    '• Постепенно усложняй задания.',
-    'Не кричи и не наказывай собаку за ошибки. Если обучение вызывает сильный страх или агрессию, обратись к квалифицированному специалисту по поведению животных.'
-   ]
-  },
-  {
-   id:15,
-   category:'Грызун',
-   icon:'🐹',
-   title:'Чем занять домашнего грызуна',
-   description:'Укрытия, тоннели и безопасные занятия.',
-   body:[
-    'Грызунам необходимо не только место для отдыха, но и возможность исследовать окружающую среду.',
-    'Идеи для обогащения среды:',
-    '• Установи укрытия, подходящие конкретному виду.',
-    '• Используй безопасные тоннели и предметы для исследования.',
-    '• Предлагай подходящие игрушки и материалы для грызения.',
-    '• Организуй пространство так, чтобы питомец мог свободно двигаться.',
-    '• Периодически меняй расположение безопасных предметов.',
-    'Не используй материалы с острыми краями, токсичными покрытиями или мелкими деталями, которые можно проглотить. Учитывай особенности именно своего вида грызуна.'
-   ]
-  },
-  {
-   id:16,
-   category:'Грызун',
-   icon:'🥕',
-   title:'Питание домашних грызунов',
-   description:'Почему рацион должен учитывать вид животного.',
-   body:[
-    'У разных грызунов разные потребности в питании. Нельзя составлять одинаковый рацион для хомяка, крысы, мыши и морской свинки.',
-    'Общие рекомендации:',
-    '• Используй основной корм, предназначенный для конкретного вида.',
-    '• Обеспечь постоянный доступ к чистой воде.',
-    '• Новые продукты вводи постепенно и небольшими порциями.',
-    '• Не предлагай сладости, солёные и приправленные продукты.',
-    '• Следи за аппетитом и изменениями веса.',
-    'У морских свинок есть особые потребности, включая витамин C. Составление рациона лучше обсудить с ветеринаром, который работает с мелкими млекопитающими.'
-   ]
-  },
-  {
-   id:17,
-   category:'Птицы',
-   icon:'🪶',
-   title:'Как приручать домашнюю птицу',
-   description:'Доверие, спокойствие и постепенное знакомство.',
-   body:[
-    'Приручение птицы требует времени. Главная задача — сформировать ощущение безопасности, а не добиться контакта как можно быстрее.',
-    'Что поможет:',
-    '• Разговаривай спокойным голосом.',
-    '• Не делай резких движений рядом с клеткой.',
-    '• Позволь птице самой проявлять интерес.',
-    '• Используй подходящие лакомства, если они разрешены в рационе.',
-    '• Уважай желание птицы отойти или закончить общение.',
-    'Не хватай птицу руками насильно и не лишай её еды ради приручения. Если птица проявляет сильный страх, лучше замедлить процесс.'
-   ]
-  },
-  {
-   id:18,
-   category:'Рыбы',
-   icon:'🐟',
-   title:'Как правильно заселять новых рыб',
-   description:'Подготовка аквариума и постепенная адаптация.',
-   body:[
-    'Переселение в новый аквариум может стать стрессом для рыб. Важно заранее подготовить стабильные условия.',
-    'Перед заселением:',
-    '• Убедись, что аквариум подготовлен и биологический цикл фильтрации сформирован.',
-    '• Проверь параметры воды.',
-    '• Изучи совместимость новых рыб с уже живущими.',
-    '• Подготовь условия для постепенной адаптации.',
-    '• Наблюдай за поведением рыб после переселения.',
-    'Не выпускай новых обитателей сразу в неподготовленный аквариум. Способ адаптации зависит от вида и условий перевозки.'
-   ]
-  },
-  {
-   id:19,
-   category:'Рептилии',
-   icon:'🌿',
-   title:'Правильное кормление рептилий',
-   description:'Рацион, режим и особенности разных видов.',
-   body:[
-    'Питание рептилий сильно различается. Одни виды питаются растительной пищей, другие — животной, а некоторым требуется смешанный рацион.',
-    'Что важно учитывать:',
-    '• Определи точный вид и возраст животного.',
-    '• Подбирай корм с учётом естественного рациона.',
-    '• Соблюдай подходящий режим кормления.',
-    '• Следи за доступностью чистой воды.',
-    '• Уточни необходимость витаминных и минеральных добавок у специалиста.',
-    'Не используй универсальные схемы кормления для всех рептилий. Ошибки в рационе могут приводить к серьёзным проблемам со здоровьем.'
-   ]
-  },
-  {
-   id:20,
-   category:'Уход',
-   icon:'🧼',
-   title:'Как поддерживать чистоту вещей питомца',
-   description:'Миски, лежанки, игрушки и предметы ухода.',
-   body:[
-    'Чистые предметы ухода помогают поддерживать комфортную и безопасную среду для животного.',
-    'Регулярно проверяй:',
-    '• Миски для еды и воды.',
-    '• Лежанки и подстилки.',
-    '• Игрушки и аксессуары.',
-    '• Переноски и контейнеры.',
-    '• Щётки и другие инструменты ухода.',
-    'Используй средства, безопасные для животных, и тщательно смывай остатки моющих составов. Не смешивай бытовую химию и не применяй резко пахнущие средства рядом с питомцем.'
-   ]
-  }
- 
-  ,
-  {
-   id:21,
-   category:'Кошки',
-   icon:'🐾',
-   title:'Почему кошка много спит',
-   description:'Сон, отдых и нормальные изменения активности.',
-   body:[
-    'Кошки проводят значительную часть дня во сне и отдыхе. Продолжительность сна зависит от возраста, активности и индивидуальных особенностей.',
-    'Обрати внимание:',
-    '• У питомца должно быть тихое и уютное место для сна.',
-    '• Не нужно специально будить кошку без необходимости.',
-    '• Следи за привычным режимом активности.',
-    '• Обращай внимание на изменения аппетита и поведения.',
-    'Если кошка стала необычно вялой, отказывается от еды или появились другие симптомы, обратись к ветеринару.'
-   ]
-  },
-  {
-   id:22,
-   category:'Кошки',
-   icon:'🧶',
-   title:'Игрушки для кошек: что выбрать',
-   description:'Как разнообразить игры и поддержать активность.',
-   body:[
-    'Игры помогают кошке проявлять естественное охотничье поведение и поддерживать физическую активность.',
-    'Подойдут:',
-    '• Удочки с безопасными насадками.',
-    '• Мячики подходящего размера.',
-    '• Интерактивные игрушки.',
-    '• Игрушки-головоломки с лакомствами.',
-    '• Когтеточки и игровые комплексы.',
-    'Не оставляй без присмотра игрушки с нитками, длинными шнурами и мелкими деталями. После игры убирай потенциально опасные предметы.'
-   ]
-  },
-  {
-   id:23,
-   category:'Собаки',
-   icon:'🛁',
-   title:'Как правильно купать собаку',
-   description:'Подготовка, температура воды и уход после купания.',
-   body:[
-    'Частота купания зависит от породы, типа шерсти, образа жизни и состояния кожи собаки.',
-    'Основные правила:',
-    '• Используй шампунь, предназначенный для собак.',
-    '• Подготовь полотенце и нескользящую поверхность.',
-    '• Следи, чтобы вода была комфортной температуры.',
-    '• Не допускай попадания шампуня в глаза и уши.',
-    '• Тщательно смывай средство.',
-    '• После купания аккуратно высуши шерсть.',
-    'Если у собаки есть кожные заболевания или раздражение, согласуй средства и частоту купания с ветеринаром.'
-   ]
-  },
-  {
-   id:24,
-   category:'Собаки',
-   icon:'🦴',
-   title:'Как выбрать лакомства для собаки',
-   description:'Безопасные поощрения и умеренность в рационе.',
-   body:[
-    'Лакомства удобно использовать для поощрения и занятий, но они не должны заменять полноценное питание.',
-    'При выборе:',
-    '• Учитывай возраст и размер собаки.',
-    '• Проверяй состав и срок годности.',
-    '• Выбирай подходящий размер кусочков.',
-    '• Вводи новые продукты постепенно.',
-    '• Учитывай лакомства в общей калорийности рациона.',
-    'Избегай продуктов, опасных для собак, включая шоколад, виноград, изюм и продукты с ксилитом. При сомнениях уточняй безопасность у ветеринара.'
-   ]
-  },
-  {
-   id:25,
-   category:'Грызун',
-   icon:'🏠',
-   title:'Как обустроить домик для грызуна',
-   description:'Укрытия, подстилка и комфортное пространство.',
-   body:[
-    'Жилище должно соответствовать потребностям конкретного вида грызуна. Важно предусмотреть место для отдыха, движения и естественного поведения.',
-    'Проверь основные условия:',
-    '• Достаточно ли пространства для активности.',
-    '• Есть ли безопасное укрытие.',
-    '• Подходит ли подстилка конкретному виду.',
-    '• Нет ли острых краёв и опасных щелей.',
-    '• Можно ли легко поддерживать чистоту.',
-    'Не используй ароматизированную подстилку и материалы с сильной пылью. Размер жилища и оснащение подбирай с учётом вида животного.'
-   ]
-  },
-  {
-   id:26,
-   category:'Грызун',
-   icon:'💧',
-   title:'Вода и питьё у домашних грызунов',
-   description:'Как обеспечить постоянный доступ к чистой воде.',
-   body:[
-    'Чистая вода должна быть доступна питомцу постоянно. Важно регулярно проверять, работает ли поилка и удобно ли животному пить.',
-    'Ежедневный уход:',
-    '• Меняй воду на свежую.',
-    '• Мой поилку или миску.',
-    '• Проверяй отсутствие протечек.',
-    '• Следи за привычным потреблением воды.',
-    '• Убедись, что поилка расположена удобно.',
-    'Внезапное увеличение или уменьшение жажды может быть признаком проблемы со здоровьем. При заметных изменениях обратись к ветеринару.'
-   ]
-  },
-  {
-   id:27,
-   category:'Птицы',
-   icon:'🪽',
-   title:'Безопасность птицы вне клетки',
-   description:'Как подготовить комнату к свободным полётам.',
-   body:[
-    'Свободное движение может быть важной частью жизни домашней птицы, но помещение необходимо заранее подготовить.',
-    'Перед выпуском:',
-    '• Закрой окна и двери.',
-    '• Выключи потолочные вентиляторы.',
-    '• Убери горячие напитки и опасные предметы.',
-    '• Закрой доступ к открытой воде.',
-    '• Убери провода и токсичные растения.',
-    '• Не допускай контакта с другими животными без контроля.',
-    'Не оставляй птицу без присмотра в неподготовленной комнате. Учитывай особенности вида и рекомендации специалиста по птицам.'
-   ]
-  },
-  {
-   id:28,
-   category:'Рыбы',
-   icon:'🌡️',
-   title:'Температура воды в аквариуме',
-   description:'Почему важно поддерживать стабильные условия.',
-   body:[
-    'У разных видов рыб разные требования к температуре воды. Резкие колебания могут стать причиной стресса.',
-    'Что полезно делать:',
-    '• Узнай температурный диапазон для своих рыб.',
-    '• Используй подходящий термометр.',
-    '• Проверяй работу оборудования.',
-    '• Избегай резких изменений температуры.',
-    '• Учитывай температуру в помещении.',
-    'Не меняй температуру резко без понимания причин. Если рыбы ведут себя необычно, проверь также качество воды и обратись за консультацией к специалисту по аквариумистике.'
-   ]
-  },
-  {
-   id:29,
-   category:'Рептилии',
-   icon:'☀️',
-   title:'Освещение в террариуме',
-   description:'Световой режим и особенности разных рептилий.',
-   body:[
-    'Освещение — важная часть условий содержания многих рептилий. Требования зависят от вида и естественной среды обитания.',
-    'При организации освещения:',
-    '• Изучи потребность конкретного вида в ультрафиолете.',
-    '• Подбери подходящее оборудование.',
-    '• Соблюдай рекомендованную продолжительность светового дня.',
-    '• Следи за расстоянием до источника света.',
-    '• Регулярно проверяй исправность ламп.',
-    'Не выбирай освещение только по внешнему виду или мощности. Неправильный режим может навредить животному. Уточни параметры у специалиста по рептилиям.'
-   ]
-  },
-  {
-   id:30,
-   category:'Уход',
-   icon:'❤️',
-   title:'Как заметить изменения в состоянии питомца',
-   description:'Наблюдение за поведением и привычками каждый день.',
-   body:[
-    'Хозяину полезно знать обычные привычки своего питомца. Так проще заметить изменения и вовремя обратиться за помощью.',
-    'Ежедневно обращай внимание:',
-    '• На аппетит и количество выпитой воды.',
-    '• На активность и настроение.',
-    '• На дыхание и походку.',
-    '• На состояние шерсти, кожи или перьев.',
-    '• На привычки сна и туалета.',
-    '• На необычные звуки или поведение.',
-    'Не пытайся самостоятельно ставить диагноз. При затруднённом дыхании, судорогах, потере сознания, сильной боли или резком ухудшении состояния нужна срочная ветеринарная помощь. При любых устойчивых изменениях обратись к ветеринару.'
-   ]
-  }
-  ,
-  {
-   id:31,
-   category:'Кошки',
-   icon:'🐈',
-   title:'Большой гид по питанию кошек: виды кормов, составы и бренды',
-   description:'Как читать этикетки, сравнивать рационы, понимать цены и учитывать особенности здоровья кошки.',
-   premium:true,
-   body:[
-    'Питание влияет на самочувствие, массу тела и качество жизни кошки. Но выбрать рацион бывает непросто: на упаковках много обещаний, названий ингредиентов и специальных обозначений. Этот гид поможет разобраться в основных понятиях и сравнивать продукты спокойнее — без рекламных рейтингов и универсальных обещаний.',
-    'Главная мысль: не существует одного лучшего корма для всех кошек. Подходящий рацион зависит от возраста, состояния здоровья, активности, индивидуальной переносимости и полноценности самого продукта.',
-    '## 1. Сухой, влажный и другие виды питания',
-    'Сухой корм содержит мало влаги, обычно удобен в хранении и дозировании. Из-за высокой энергетической плотности важно отмерять порцию, а не ориентироваться только на аппетит питомца. У кошки всегда должна быть доступна свежая вода.',
-    'Влажный корм — это паштеты, кусочки в соусе или желе, консервы и паучи. В нём обычно значительно больше влаги. Он может быть полезен кошкам, которые мало пьют, но сам по себе не гарантирует полноценность питания: проверяй назначение на упаковке.',
-    'Сублимированные и дегидрированные продукты производятся с удалением влаги. Они различаются по технологии и составу. Следуй инструкции производителя: некоторым продуктам требуется восстановление водой. Сам способ обработки не гарантирует отсутствие микробиологических рисков.',
-    'Домашний рацион из мяса, рыбы и других продуктов нельзя считать полноценным автоматически. Кошке нужны не только белок и жир, но и точное соотношение аминокислот, витаминов, минералов и других веществ. Домашнее меню следует рассчитывать вместе с ветеринарным специалистом по питанию.',
-    '## 2. Полнорационный или дополнительный',
-    'Полнорационный корм рассчитан на обеспечение потребностей животного при использовании по инструкции и для указанной возрастной группы. Это важная отметка для ежедневного питания.',
-    'Дополнительный корм не предназначен быть единственным источником питания. К этой категории могут относиться лакомства, отдельные мясные консервы, топперы и некоторые паучи. Они могут дополнять рацион, но не заменяют его.',
-    'Проверяй формулировку на упаковке: привлекательный вкус, натуральный вид кусочков и известный бренд не говорят о том, является ли продукт полнорационным.',
-    '## 3. Как читать состав',
-    'Список ингредиентов полезен, но не показывает качество корма целиком. Важны также питательная ценность, усвояемость, контроль производства и то, кто отвечает за формулировку рациона.',
-    'Источники животного белка: смотри, какие именно ингредиенты указаны — например, курица, индейка, рыба или дегидратированный белок животного происхождения. Разные названия и способы обработки не позволяют сравнивать продукты только по первому пункту состава.',
-    'Злаки и другие растительные ингредиенты: их наличие само по себе не означает, что корм плохой. Они могут давать энергию, клетчатку и другие питательные вещества. Беззерновая формула не становится автоматически более полезной.',
-    'Субпродукты: это неоднородная группа ингредиентов. Некоторые органы содержат ценные питательные вещества. Поэтому слово «субпродукты» без дополнительной информации не является достаточным основанием объявлять продукт некачественным.',
-    'Белок и жир: сравнивай гарантированный анализ и калорийность, учитывая, что сухой и влажный корм нельзя напрямую сопоставлять по процентам на упаковке из-за разного содержания воды.',
-    'Таурин: незаменимая для кошек аминокислота. Важно, чтобы полнорационный продукт обеспечивал необходимые потребности животного. Не добавляй таурин или другие добавки самостоятельно без оценки рациона.',
-    'Минералы, витамины и зола: длинный список добавок не является автоматически плюсом или минусом. Важны количество, баланс и соответствие потребностям кошки.',
-    '## 4. Что означают слова на упаковке',
-    '«Премиум», «суперпремиум» и «холистик» — маркетинговые обозначения, а не универсальная шкала, которая сама по себе подтверждает превосходство состава или качества.',
-    '«Гипоаллергенный» не означает, что продукт исключает любую аллергическую реакцию. При подозрении на пищевую аллергию диагностику и рацион для исключающей диеты определяет ветеринарный врач.',
-    '«Для стерилизованных» обычно указывает на позиционирование рациона с учётом особенностей контроля веса или других заявленных характеристик. Это не гарантия, что он подойдёт каждой стерилизованной кошке.',
-    '«Для чувствительного пищеварения» — описание назначения продукта, а не диагноз и не гарантия решения любых проблем с желудочно-кишечным трактом.',
-    '## 5. Как оценивать корм объективно',
-    'Сначала проверь, что продукт полнорационный и подходит по возрасту или жизненному этапу. Затем изучи энергетическую ценность, питательные показатели, рекомендации по порции и данные о производителе.',
-    'Полезно узнать, кто формулирует рацион, есть ли у производителя специалисты по питанию животных, как контролируется качество сырья и готовой продукции, проводятся ли исследования или испытания кормов.',
-    'Сравнивать лучше конкретные рецептуры, а не логотипы. У одного бренда могут быть повседневные рационы, специальные продукты и ветеринарные диеты с совершенно разными задачами.',
-    '## 6. Обзор брендов: что важно проверять',
-    'Royal Canin: широкий ассортимент рационов для разных возрастов, образа жизни и отдельных ветеринарных задач. Проверяй назначение конкретной линейки, состав, калорийность и рекомендации. Само название бренда не заменяет оценку продукта.',
-    'Purina Pro Plan: представлены повседневные рационы и специализированные линейки. В разных формулах используются разные источники белка и углеводов. Сравнивай этикетку конкретного вкуса и варианта, а не общее описание марки.',
-    'Purina ONE: линейка повседневных продуктов с вариантами для разных категорий кошек. При выборе проверь, что продукт полнорационный, и сопоставь питательные показатели с другими вариантами.',
-    'Brit и Brit Care: ассортимент включает разные рецептуры, в том числе продукты с разными источниками белка и варианты без зерновых. Отсутствие зерна само по себе не является доказательством лучшей переносимости.',
-    'Monge: у бренда есть повседневные и специализированные продукты. Важно различать обычный рацион и диетические продукты с конкретным назначением.',
-    'Grandorf: в линейках встречаются рецептуры с разными источниками животного белка и беззерновые варианты. Оценивай полноценность, энергетическую ценность и весь состав, а не только отдельные ингредиенты на лицевой стороне упаковки.',
-    'Perfect Fit: представлены продукты для разных возрастов и категорий кошек, в том числе стерилизованных. Сравнивай конкретную формулу и рекомендованную порцию.',
-    'Российские марки и локальные линейки: среди них есть продукты разных ценовых сегментов. Страна производства и цена сами по себе не определяют питательную полноценность. Проверяй маркировку, изготовителя, назначение и фактический состав.',
-    'Важно: этот обзор не является рейтингом, рекомендацией купить определённую марку или оценкой безопасности всего ассортимента бренда. Рецептуры и доступность могут меняться.',
-    '## 7. Примеры цен и сравнения стоимости',
-    'Цены ниже — отдельные розничные примеры, а не рейтинг качества. Снимок предложений проверен 12 декабря 2026 года. Стоимость зависит от магазина, региона, фасовки, поставок и скидок. Перед покупкой проверь актуальную цену и упаковку.',
-    'Пример 1: Royal Canin Fit 32, сухой полнорационный корм для взрослых умеренно активных кошек. На официальной странице производителя была указана цена 606 ₽ за упаковку 400 г — около 1 515 ₽ за кг. Состав и показатели следует сверять с конкретной упаковкой.',
-    'Пример 2: Perfect Fit Sterile, сухой корм для стерилизованных кошек, упаковка 650 г. В розничной выдаче встречалась цена около 489 ₽ — примерно 752 ₽ за кг.',
-    'Пример 3: Brit Premium Adult Chicken, сухой корм для взрослых кошек, упаковка 2 кг. В розничной выдаче встречалась цена около 1 630 ₽ — примерно 815 ₽ за кг.',
-    'Пример 4: Grandorf, сухой рацион для стерилизованных или пожилых кошек, упаковка 2 кг. В розничной выдаче встречалась цена около 4 637 ₽ — примерно 2 319 ₽ за кг.',
-    'Это снимок отдельных предложений, а не постоянный прайс. Продукты отличаются по рецептуре, калорийности и назначению, поэтому сравнение цены за килограмм не показывает, какой корм выгоднее по суточной порции. Для честного расчёта учитывай калорийность и рекомендованное количество корма.',
-    '## 8. Сколько корма нужно кошке',
-    'Норма зависит от массы тела, возраста, активности, стерилизации, калорийности продукта и состояния здоровья. Таблица кормления на упаковке — отправная точка, а не индивидуальное назначение.',
-    'Взвешивай порцию кухонными весами, если это возможно. Следи за динамикой веса и упитанностью кошки. Если масса постепенно растёт или снижается, обсуди рацион и порцию с ветеринарным врачом.',
-    'При смешанном кормлении учитывай калории и сухого, и влажного продукта. Лакомства также входят в общую энергетическую ценность рациона.',
-    '## 9. Питание в разные периоды жизни',
-    'Котята: выбирай полнорационный корм для роста и развития. Взрослый корм не всегда обеспечивает потребности растущего животного. Уточняй возраст, с которого разрешено применение конкретной формулы.',
-    'Взрослые кошки: учитывай активность, массу тела, образ жизни и индивидуальную переносимость. Не нужно менять полноценный рацион только из-за моды на новую марку.',
-    'Пожилые кошки: возраст сам по себе не означает обязательный переход на специальный корм. Важны состояние зубов, мышечная масса, аппетит, почки и другие индивидуальные факторы. При хронических заболеваниях питание подбирают с врачом.',
-    '## 10. Стерилизация и контроль веса',
-    'После стерилизации потребность в энергии у некоторых животных может измениться, а риск набора веса — увеличиться. Но не каждой кошке автоматически нужен один и тот же продукт с отметкой Sterilised.',
-    'Следи за весом и формой тела, измеряй порции и учитывай лакомства. Если кошка набирает вес, не сокращай питание резко: безопасный план снижения массы тела лучше составить с ветеринарным врачом.',
-    '## 11. Аллергии и чувствительное пищеварение',
-    'Зуд, покраснение кожи, рвота или диарея могут иметь разные причины. Нельзя по одному симптому самостоятельно определить пищевую аллергию или непереносимость.',
-    'Для диагностики пищевой реакции врач может рекомендовать строго контролируемую исключающую диету. Важно не давать дополнительные лакомства и продукты, которые нарушат диагностический план.',
-    'Не стоит самостоятельно часто менять белки, покупать несколько «гипоаллергенных» кормов подряд или давать добавки наугад. Это может затруднить выяснение причины симптомов.',
-    '## 12. Ветеринарные диеты и противопоказания',
-    'Диеты для заболеваний почек, мочевыводящей системы, пищеварения, аллергических реакций и других состояний имеют конкретные показания. Их состав может отличаться от повседневного корма по белку, минералам, энергии и другим параметрам.',
-    'Такой продукт не является универсально полезным или безопасным для любой кошки. Например, рацион, разработанный для одной медицинской задачи, может не подходить животному с другой проблемой или здоровому питомцу.',
-    'Не начинай лечебную диету только по описанию на упаковке или совету из интернета. Сначала нужен диагноз и рекомендации ветеринарного врача. При ухудшении самочувствия не откладывай обращение за помощью ради смены корма.',
-    '## 13. Мифы о кошачьем питании',
-    'Миф: чем больше мяса написано на лицевой стороне упаковки, тем лучше корм. Факт: маркетинговая надпись не заменяет оценку полного состава и питательной полноценности.',
-    'Миф: беззерновой корм всегда полезнее. Факт: отсутствие зерновых не делает рацион автоматически более подходящим. Важен общий баланс питательных веществ.',
-    'Миф: субпродукты всегда плохие. Факт: некоторые органы могут быть питательными ингредиентами; важны конкретный состав и качество сырья.',
-    'Миф: сухой корм сам по себе неизбежно вызывает мочекаменную болезнь. Факт: здоровье мочевыводящей системы зависит от многих факторов, включая потребление воды, индивидуальную предрасположенность и заболевания.',
-    'Миф: если корм дорогой, он обязательно лучше. Факт: цена отражает не только состав, но и бренд, логистику, упаковку и другие расходы.',
-    '## 14. Как безопасно перейти на новый корм',
-    'Если нет срочной медицинской необходимости, переход обычно проводят постепенно. Например, несколько дней добавляют небольшую долю нового корма к привычному, затем постепенно увеличивают её. Некоторым кошкам требуется больше времени.',
-    'Примерная схема: первые 1–2 дня — около 75% привычного и 25% нового корма; следующие 2 дня — примерно поровну; затем 25% привычного и 75% нового; после хорошей переносимости — полный переход. Это ориентир, а не обязательное расписание.',
-    'Следи за аппетитом, стулом, рвотой и общим состоянием. При выраженных или сохраняющихся симптомах прекрати эксперимент и обратись к ветеринарному врачу. Кошка, которая совсем не ест, нуждается в своевременной оценке специалиста.',
-    '## 15. Хранение и безопасность',
-    'Покупай корм в неповреждённой упаковке, проверяй срок годности, номер партии и сведения об изготовителе. Не пересыпай весь запас в ёмкость, которую трудно мыть: лучше сохранять исходную упаковку внутри чистого герметичного контейнера.',
-    'Храни сухой корм в сухом прохладном месте, защищённом от солнца и влаги. Влажный корм после открытия убирай в холодильник и используй в срок, указанный производителем. Не оставляй влажную еду надолго при комнатной температуре.',
-    'Не покупай корм на развес, если невозможно проверить исходную упаковку, партию, срок годности и условия хранения.',
-    '## 16. Короткий чек-лист перед покупкой',
-    '• На упаковке указано, что корм полнорационный, если он предназначен для ежедневного питания.',
-    '• Продукт подходит возрасту и жизненному этапу кошки.',
-    '• Известны изготовитель, состав, аналитические показатели и калорийность.',
-    '• Понятна рекомендованная суточная порция.',
-    '• Учтены особенности здоровья и назначения ветеринарного врача.',
-    '• Цена сравнивается не только за килограмм, но и с учётом суточной нормы.',
-    '• Упаковка целая, срок годности не истёк, условия хранения соблюдены.',
-    '## Главное',
-    'Выбирай не самый модный или дорогой бренд, а полнорационный продукт, который соответствует потребностям конкретной кошки и подходит ей по состоянию здоровья. Состав, калорийность, контроль качества и рекомендации специалиста важнее рекламных обещаний.',
-    'Материал носит образовательный характер. Он не является рекламой конкретных производителей, индивидуальной рекомендацией по питанию, диагнозом или назначением лечения. Сведения о продуктах и ценах могут меняться; проверяй актуальную маркировку и обращайся к ветеринарному врачу по вопросам здоровья.'
-   ],
-   sources:[
-    {label:'WSAVA — рекомендации по выбору корма',url:'https://wsava.org/Global-Guidelines/Global-Nutrition-Guidelines/'},
-    {label:'FEDIAF — Nutritional Guidelines 2025',url:'https://europeanpetfood.org/self-regulation/nutritional-guidelines/'},
-    {label:'Royal Canin — Fit 32: состав, назначение и цена',url:'https://royalcanin.ru/shop/product/fit-32-2520'},
-    {label:'Роскачество — исследования кормов для кошек',url:'https://rskrf.ru/tags/korm-dlya-koshek/'},
-    {label:'Примеры розничных предложений — Яндекс Маркет',url:'https://market.yandex.ru/search?text=сухой%20корм%20для%20кошек'},
-    {label:'Закон РФ № 38-ФЗ «О рекламе», статья 5',url:'https://www.mos.ru/upload/documents/files/4797/38-FZ-2024-08.pdf'}
-   ]
-  }
- ];
-const guideMemos=[
- {id:'vet-kit',icon:'🩺',title:'Собираемся к ветеринару',desc:'Что подготовить перед приёмом',points:['Запиши симптомы и когда они появились.','Подготовь список лекарств и добавок, которые получает питомец.','Возьми ветеринарный паспорт и результаты прошлых обследований.','Перевози питомца безопасно: в переноске или с подходящей фиксацией.','Заранее запиши вопросы врачу.']},
- {id:'new-home',icon:'🏡',title:'Первые дни дома',desc:'Мягкая адаптация нового питомца',points:['Подготовь спокойное отдельное место для отдыха.','Поставь миски, воду и лоток/место для туалета с учётом вида животного.','Убери провода, бытовую химию и мелкие опасные предметы.','Не торопи знакомство с людьми и другими животными.','Уточни у ветеринара график осмотров и профилактики.']},
- {id:'daily-care',icon:'🧼',title:'Ежедневный уход',desc:'Небольшая рутина на каждый день',points:['Проверь, есть ли свежая вода.','Предложи подходящий корм по привычному режиму.','Удели время активности и общению с учётом потребностей питомца.','Проверь чистоту места отдыха, мисок и туалета.','Обрати внимание на аппетит, поведение и общее самочувствие.']},
- {id:'travel',icon:'🧳',title:'Поездка с питомцем',desc:'Что проверить перед дорогой',points:['Уточни правила перевозки у транспортной компании.','Подготовь надёжную переноску или другое безопасное средство фиксации.','Возьми воду, привычный корм, поводок/шлейку и необходимые принадлежности.','Проверь документы и требования к поездке заранее.','Не оставляй питомца одного в закрытом автомобиле.']}
-];
-let guideMemoFavorites=read('clawGuideMemoFavorites',[]);
-if(!Array.isArray(guideMemoFavorites))guideMemoFavorites=[];
-let guideMemoFavoritesOnly=false;
-let guideFavorites=read('clawGuideFavorites',[]);
-if(!Array.isArray(guideFavorites))guideFavorites=[];
-let guideChecklistProgress=read('clawGuideChecklistProgress',{});
-if(!guideChecklistProgress||typeof guideChecklistProgress!=='object'||Array.isArray(guideChecklistProgress))guideChecklistProgress={};
-let activeGuideChecklist='home';
-const guideChecklists=[
-{id:'home',title:'Подготовка дома',items:['Убрать провода, бытовую химию и мелкие опасные предметы.','Проверить окна, балкон и места возможного падения или побега.','Убедиться, что комнатные растения безопасны для питомца.','Подготовить место для еды и чистой воды.','Организовать спокойное место для отдыха и укрытия.']},
-{id:'vet',title:'Перед визитом к ветеринару',items:['Записать симптомы и когда они появились.','Вспомнить изменения аппетита, питья, активности и поведения.','Подготовить ветеринарные документы и сведения о прививках.','Составить список вопросов врачу.','Подготовить безопасную переноску или способ перевозки.']},
-{id:'daily',title:'Ежедневный уход',items:['Проверить наличие свежей питьевой воды.','Покормить питомца подходящим ему рационом.','Убедиться, что место кормления и миски чистые.','Проверить привычную активность и самочувствие.','Уделить время движению, игре или спокойному общению.']}
-];
-let guideCategory='Все';
-let guideFavoritesOnly=false;
-let guidePremiumOnly=false;
-
-const guideCategories=[
- 'Все','Кошки','Собаки','Грызун',
- 'Птицы','Рыбы','Рептилии','Уход'
-];
-
-function guideIcon(name){
- const paths={
-  medical:'<path d="M9 3h6v4h4v6h-4v4H9v-4H5V7h4z"/><path d="M12 9v6M9 12h6"/>',
-  home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-  care:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4m8-4v4M8 11h8m-8 4h5"/>',
-  travel:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/>',
-  cat:'<path d="M5 10 4.5 4.5 9 7a8 8 0 0 1 6 0l4.5-2.5L19 10a8 8 0 1 1-14 0Z"/><path d="M9 13h.01M15 13h.01M10 17c1.2 1 2.8 1 4 0"/>',
-  dog:'<path d="M6 9c-2-1-3-3-3-5 3 0 5 1 6 3a8 8 0 0 1 6 0c1-2 3-3 6-3 0 2-1 4-3 5a8 8 0 1 1-12 0Z"/><path d="M9 13h.01M15 13h.01M10 17c1.2 1 2.8 1 4 0"/>',
-  paw:'<circle cx="12" cy="13" r="6.5"/><circle cx="7" cy="6.5" r="2"/><circle cx="12" cy="4.5" r="2"/><circle cx="17" cy="6.5" r="2"/>',
-  bird:'<path d="M4 14c2-4 5-6 9-6 3 0 5 1 7 3-2 4-5 7-10 7-2 0-4-1-6-4Z"/><path d="m18 10 4 1-4 2M9 18l-2 2"/>',
-  fish:'<path d="M4 12c3-4 7-6 11-4 2 1 4 2 5 4-1 2-3 3-5 4-4 2-8 0-11-4Z"/><path d="m4 12-3-4v8l3-4Z"/><circle cx="15" cy="11" r=".8" fill="currentColor" stroke="none"/>',
-  reptile:'<path d="M7 9h9a4 4 0 0 1 0 8H7a4 4 0 0 1 0-8Z"/><path d="M11 9v8M7 11 4 9m3 6-3 2m9-8 2-2m0 9 2 2M16 13h.01"/>',
-  leaf:'<path d="M20 4C10 4 4 8 4 15a5 5 0 0 0 5 5c7 0 11-6 11-16Z"/><path d="M4 20c3-5 7-8 12-11"/>',
-  book:'<path d="M12 6c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z"/><path d="M12 6v15"/>'
- };
- return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.book)+'</svg>';
-}
-function guideHeartIcon(saved){
- return '<svg viewBox="0 0 24 24" fill="'+(saved?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.4Z"/></svg>';
-}
-function articleGuideIcon(article){
- const byCategory={Кошки:'cat',Собаки:'dog',Грызун:'paw',Птицы:'bird',Рыбы:'fish',Рептилии:'reptile',Уход:'leaf'};
- return guideIcon(byCategory[article.category]||'book');
-}
-
-function renderGuideMemos(){
- const grid=$('guideMemoGrid');
- if(!grid)return;
- const items=guideMemoFavoritesOnly?guideMemos.filter(x=>guideMemoFavorites.includes(x.id)):guideMemos;
- $('guideMemoFilter').textContent=guideMemoFavoritesOnly?'Показать все':'Только сохранённые';
- grid.innerHTML=items.length?items.map(item=>`
-  <button class="guide-memo-card" onclick="openGuideMemo('${item.id}')">
-   <span class="guide-memo-icon">${guideIcon(({'vet-kit':'medical','new-home':'home','daily-care':'care',travel:'travel'})[item.id])}</span>
-   <span class="guide-memo-star">${guideHeartIcon(guideMemoFavorites.includes(item.id))}</span>
-   <strong>${safe(item.title)}</strong><small>${safe(item.desc)}</small>
-  </button>`).join(''):'<div class="guide-empty">Пока нет сохранённых памяток.</div>';
-}
-function toggleGuideMemoFavorites(){guideMemoFavoritesOnly=!guideMemoFavoritesOnly;renderGuideMemos()}
-function toggleGuideMemoFavorite(id){
- if(guideMemoFavorites.includes(id))guideMemoFavorites=guideMemoFavorites.filter(x=>x!==id);
- else guideMemoFavorites.push(id);
- save('clawGuideMemoFavorites',guideMemoFavorites);
- openGuideMemo(id);
- renderGuideMemos();
-}
-function openGuideMemo(id){
- const memo=guideMemos.find(x=>x.id===id);
- if(!memo)return;
- const saved=guideMemoFavorites.includes(id);
- const intro={
-  'vet-kit':'Спокойная подготовка поможет ничего не забыть перед визитом.',
-  'new-home':'Немного подготовки поможет питомцу освоиться в новом месте.',
-  'daily-care':'Небольшие регулярные действия помогают замечать важные изменения.',
-  'travel':'Продумай детали заранее, чтобы дорога была безопаснее и спокойнее.'
- }[id]||memo.desc;
- openModal(memo.title,`
-  <div class="guide-memo-hero">
-   <div class="guide-memo-art">${guideIcon(({'vet-kit':'medical','new-home':'home','daily-care':'care',travel:'travel'})[memo.id])}</div>
-   <div class="guide-memo-hero-copy">
-    <small>CLAW MOBILE · ПАМЯТКА</small>
-    <strong>${safe(memo.title)}</strong>
-    <p>${safe(intro)}</p>
-   </div>
-   <div class="guide-memo-decoration"></div>
-  </div>
-  <div class="guide-memo-section-title">Что стоит проверить</div>
-  <div class="guide-memo-points">${memo.points.map((point,i)=>`<div class="guide-memo-point"><span>${String(i+1).padStart(2,'0')}</span><span>${safe(point)}</span></div>`).join('')}</div>
-  <div class="guide-article-note">Памятка носит общий информационный характер. Учитывай вид, возраст и индивидуальные особенности питомца; при вопросах о здоровье обратись к ветеринарному врачу.</div>
-  <div class="guide-memo-actions"><button class="primary" onclick="toggleGuideMemoFavorite('${id}')">${saved?'♥ Сохранено':'♡ Сохранить памятку'}</button></div>
- `);
-}
-function renderGuideChecklists(){
- const tabs=$('guideChecklistTabs'),items=$('guideChecklistItems');
- if(!tabs||!items)return;
- tabs.innerHTML=guideChecklists.map(c=>`<button class="guide-check-tab ${activeGuideChecklist===c.id?'active':''}" onclick="selectGuideChecklist('${c.id}')">${c.title}</button>`).join('');
- const current=guideChecklists.find(c=>c.id===activeGuideChecklist)||guideChecklists[0];
- const checked=guideChecklistProgress[current.id]||[];
- $('guideChecklistProgress').textContent=checked.length+' из '+current.items.length;
- $('guideChecklistBar').style.width=Math.round(checked.length/current.items.length*100)+'%';
- items.innerHTML=current.items.map((item,index)=>`<label class="guide-check-item ${checked.includes(index)?'done':''}"><input type="checkbox" ${checked.includes(index)?'checked':''} onchange="toggleGuideChecklistItem('${current.id}',${index},this.checked)"><span>${safe(item)}</span></label>`).join('');
-}
-function selectGuideChecklist(id){activeGuideChecklist=id;renderGuideChecklists()}
-function toggleGuideChecklistItem(id,index,checked){
- if(!Array.isArray(guideChecklistProgress[id]))guideChecklistProgress[id]=[];
- if(checked){if(!guideChecklistProgress[id].includes(index))guideChecklistProgress[id].push(index)}
- else{guideChecklistProgress[id]=guideChecklistProgress[id].filter(x=>x!==index)}
- save('clawGuideChecklistProgress',guideChecklistProgress);renderGuideChecklists();
-}
-function resetGuideChecklist(){
- guideChecklistProgress[activeGuideChecklist]=[];
- save('clawGuideChecklistProgress',guideChecklistProgress);renderGuideChecklists();
-}
-let guideCategoryReturnScroll=0;
-function showGuideCategory(category){
- guideCategory=category;
- guideFavoritesOnly=false;
- guidePremiumOnly=false;
- guideCategoryReturnScroll=window.scrollY;
- const page=$('guidePage'),view=$('guideCategoryView');
- if(!page||!view)return;
- page.classList.add('guide-category-open');
- view.hidden=false;
- const items=guideArticles.filter(article=>article.category===category);
- $('guideCategoryTitle').textContent=category;
- $('guideCategoryDescription').textContent='Все материалы раздела «'+category+'» собраны здесь — выбери статью, чтобы открыть её полностью.';
- $('guideCategoryCount').textContent=items.length+' '+(items.length===1?'статья':items.length<5?'статьи':'статей');
- $('guideCategoryArticles').innerHTML=items.length?items.map(article=>`
-  <article class="guide-card" onclick="openGuideArticle(${article.id})">
-   <div class="guide-cover">${articleGuideIcon(article)}</div>
-   <div class="guide-card-main">
-    <strong>${safe(article.title)}</strong>
-    <p>${safe(article.description)}</p>
-    <span class="guide-meta">${article.premium?'✦ PREMIUM · ':''}${Math.max(1,Math.ceil(article.body.join(' ').trim().split(/\s+/).filter(Boolean).length/180))} мин. чтения</span>
-   </div>
-   <span aria-hidden="true" style="color:var(--accent);font-size:22px">›</span>
-  </article>`).join(''):'<div class="guide-empty">В этом разделе пока нет статей.</div>';
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function closeGuideCategory(){
- const page=$('guidePage'),view=$('guideCategoryView');
- if(!page||!view)return;
- page.classList.remove('guide-category-open');
- view.hidden=true;
- window.scrollTo({top:guideCategoryReturnScroll,behavior:'smooth'});
-}
-function showGuideAll(){
- guideFavoritesOnly=false;
- guidePremiumOnly=false;
- guideCategory='Все';
- renderGuide();
-}
-function showGuideFavorites(){
- guideFavoritesOnly=true;
- guidePremiumOnly=false;
- guideCategory='Все';
- renderGuide();
-}
-function showGuidePremium(){
- guideFavoritesOnly=false;
- guidePremiumOnly=true;
- guideCategory='Все';
- renderGuide();
-}
-function toggleGuideFavorite(id,event){
- if(event)event.stopPropagation();
-
- if(guideFavorites.includes(id)){
-  guideFavorites=guideFavorites.filter(x=>x!==id);
- }else{
-  guideFavorites.push(id);
- }
-
- save('clawGuideFavorites',guideFavorites);
- renderGuide();
-}
-
-const guideArticleExtras={
-1:['## Первые сутки без спешки','Начни с одной подготовленной комнаты: так кошке проще освоиться, найти воду, еду и лоток. Оставь возможность спрятаться и наблюдать за происходящим из безопасного места.','• Не вытаскивай кошку из укрытия и не передавай её из рук в руки.','• Сохраняй привычный корм и знакомый наполнитель, если они известны.','• Новые комнаты и знакомства добавляй постепенно.','## Проверь безопасность','• Установи надёжные сетки на окна: обычная москитная сетка не защищает от падения.','• Убери лекарства, бытовую химию, нитки, резинки и мелкие предметы.','• Проверь растения по ветеринарному справочнику на токсичность для кошек.','! Если кошка не ест, тяжело дышит, многократно рвёт или не может помочиться, не жди адаптации — свяжись с ветеринаром.'],
-2:['## Как оценить корм','Ищи на упаковке указание, что продукт полнорационный и подходит конкретному жизненному этапу. Надписи на лицевой стороне и список ингредиентов сами по себе не доказывают качество рациона.','• Сопоставляй корм с возрастом, размером, активностью и состоянием здоровья собаки.','• Отмеряй порцию, а не ориентируйся только на объём миски.','• Учитывай лакомства и еду для тренировок в общем рационе.','## Меняем рацион постепенно','• Если нет медицинской необходимости срочно сменить корм, переходи на новый постепенно.','• Следи за аппетитом, стулом, кожей и общим самочувствием.','• Домашний рацион лучше составлять с ветеринарным диетологом: простое сочетание мяса и круп не гарантирует баланс питательных веществ.','! При стойкой рвоте, диарее, отказе от еды или резком изменении веса обсуди питание с ветеринаром.'],
-3:['## Сначала уточни вид','Слово «грызун» объединяет животных с разными потребностями. Хомяку, крысе, мыши, морской свинке и дегу нельзя автоматически предлагать одинаковую клетку, наполнитель или компанию.','• Изучи минимальные требования к площади и устройству жилища именно для своего вида.','• Выбирай устойчивое основание и безопасную вентиляцию; избегай пыльных и сильно ароматизированных материалов.','• Предусмотри несколько укрытий и возможность исследовать пространство.','## Комфорт и безопасность','• Проверь, чтобы дверцы закрывались надёжно, а расстояние между прутьями не позволяло питомцу застрять или сбежать.','• Убери острые края, доступ к проводам и предметам с отслаивающимся покрытием.','• Социальное содержание зависит от вида и пола: не подселяй нового зверька без изучения совместимости.','! Если питомец перестал есть, стал вялым, тяжело дышит или изменился стул, обратись к ветеринару, который работает с мелкими млекопитающими.'],
-4:['## Удобная и безопасная среда','Клетка должна позволять птице свободно двигаться и расправлять крылья. Размер и оборудование подбирают с учётом вида, размера и привычек конкретной птицы.','• Используй жердочки разного диаметра и безопасные игрушки, не загромождая всё пространство.','• Размещай корм и воду так, чтобы помёт не попадал в ёмкости.','• Давай возможность заниматься поиском корма и другими естественными действиями.','## Воздух и чистота','• Не ставь клетку на кухне рядом с горячей посудой, дымом и испарениями.','• Избегай аэрозолей, ароматизаторов и резких чистящих средств рядом с птицей.','• Убирай остатки свежей пищи и ежедневно проверяй воду.','! Вялость, отказ от еды, изменение помёта, необычное дыхание или постоянное распушение перьев — повод быстро связаться с ветеринаром по птицам.'],
-5:['## Чистота без резких перемен','Аквариум — это не просто ёмкость с водой, а система, где важен баланс. Фильтр и полезные бактерии помогают перерабатывать отходы, поэтому полная замена воды и стерилизация всего оборудования без причины могут навредить.','• Проверяй параметры воды тестами, подходящими для типа аквариума и его обитателей.','• Подменивай часть воды регулярно, используя подготовленную воду с подходящей температурой.','• Удаляй остатки корма и видимые загрязнения, не перекармливай рыб.','## Уход за оборудованием','• Не мой фильтрующие материалы под хлорированной водопроводной водой; следуй инструкции к фильтру.','• Не используй бытовое мыло и чистящие средства внутри аквариума.','• Перед подселением новых рыб проверь совместимость видов и условия содержания.','! Если рыбы тяжело дышат у поверхности, теряют равновесие или массово отказываются от корма, проверь воду и срочно обратись за консультацией специалиста по рыбам.'],
-6:['## В террариуме нужны разные зоны','Многим рептилиям важно самостоятельно выбирать более тёплое или прохладное место. Поэтому параметры измеряют в разных зонах, а не только в одной точке.','• Используй термометры и, если нужно виду, гигрометр; не полагайся на ощущения руки.','• Подбери источник тепла и освещение под конкретный вид.','• Обеспечь укрытия и безопасный субстрат, который не создаёт риска проглатывания или травмы.','## Проверь оборудование','• Установи защиту от прямого контакта с нагревателем и регулярно проверяй термостат.','• Уточни, требуется ли виду UVB и как правильно расположить лампу.','• Следи за циклом света и темноты, не оставляй яркое освещение круглосуточно.','! Универсальной схемы для всех рептилий нет: условия для пустынного геккона, змеи и черепахи различаются. Сверяй настройки с ветеринарным специалистом по экзотическим животным.'],
-7:['## Приучаем к переноске заранее','Переноска не должна появляться только перед поездкой. Оставь её открытой дома, положи знакомую подстилку и позволяй питомцу исследовать её самостоятельно.','• Выбирай размер, в котором животное может естественно расположиться и изменить положение тела.','• Проверь вентиляцию, надёжность замков и отсутствие острых кромок.','• При необходимости закрепи переноску в автомобиле по инструкции производителя.','## Перед дорогой','• Не оставляй питомца свободно перемещаться по салону или высовываться из окна.','• Возьми воду, впитывающую пелёнку и необходимые документы.','• Для длительной поездки заранее уточни режим кормления и остановок у ветеринара.','! Если питомца укачивает, он сильно тревожится или имеет хроническое заболевание, заранее обсуди поездку с врачом.'],
-8:['## Смотри на привычную картину','Полезнее замечать не отдельную мелочь, а изменения относительно обычного поведения именно твоего питомца. Удобно вести короткие заметки: аппетит, вода, активность, туалет и вес.','• Отмечай, как питомец ест, пьёт, двигается и реагирует на привычные занятия.','• Проверяй шерсть, кожу, глаза, уши, лапы или перья — с учётом вида животного.','• Фиксируй новые симптомы и время их появления, чтобы точнее рассказать врачу.','## Когда не стоит ждать','• Внезапное затруднение дыхания, судороги, потеря сознания или сильная травма требуют срочной ветеринарной помощи.','• Резкий отказ от еды, повторная рвота, выраженная слабость или необычное поведение требуют быстрой оценки специалиста.','! Домашнее наблюдение помогает заметить изменения, но не заменяет осмотр и не позволяет самостоятельно поставить диагноз.'],
-9:['## Как сделать игру полезной','Хорошая активность подходит характеру и физическим возможностям животного. Не обязательно покупать много игрушек: важнее безопасность и разнообразие занятий.','• Чередуй движение, поиск запахов или корма, простые обучающие игры и спокойное общение.','• Начинай с коротких занятий и заканчивай до того, как питомец устанет или потеряет интерес.','• Периодически убирай часть игрушек и возвращай их позже, чтобы обновить интерес.','## Следи за реакцией','• Используй только игрушки подходящего размера и материала.','• Не оставляй без присмотра предметы с длинными нитями, мелкими деталями или легко отделяющимися частями.','• Для пожилых животных и питомцев с ограничениями по здоровью подбирай спокойную нагрузку вместе с врачом.','! Если питомец избегает игры, тяжело дышит или выглядит болезненно, остановись и оцени его состояние.'],
-10:['## Организуй безопасную базу','В новом месте сначала выдели питомцу спокойную зону с привычными вещами. Не нужно сразу открывать весь дом и знакомить его со всеми людьми и животными.','• Поставь знакомые миски, лежанку, укрытие и туалет в доступном месте.','• Сохраняй привычное время кормления и отдыха.','• Дай возможность самому подходить к новым людям и исследовать помещение.','## Если дома уже есть животные','• Начни с постепенного знакомства через запахи и безопасное разделение пространства.','• Не оставляй животных вместе без наблюдения, пока не убедишься, что взаимодействие спокойно.','• У каждого питомца должны быть доступные ресурсы и место, где его не тревожат.','! Длительное отсутствие аппетита, сильная тревога или резкие изменения поведения — повод обсудить адаптацию с ветеринаром или специалистом по поведению.'],
-11:['## Как понять, что лоток подходит','Кошке должно быть удобно зайти в лоток, развернуться и закопать содержимое. Слишком тесный или неудобно расположенный туалет может отталкивать питомца.','• Поставь лоток в тихом доступном месте, не рядом с мисками и шумной техникой.','• Учитывай предпочтения кошки к типу наполнителя и глубине слоя.','• Убирай загрязнения регулярно и мой лоток средством без резкого запаха.','## Если кошек несколько','• Размести несколько лотков в разных местах, чтобы животные могли пользоваться ими без конкуренции.','• Не ставь все туалеты вплотную друг к другу, если пространство позволяет.','! Частые безрезультатные попытки помочиться, болезненное мяуканье или отсутствие мочи — экстренный повод обратиться за ветеринарной помощью.'],
-12:['## Сделай расчёсывание привычным','Начинай с коротких спокойных подходов, когда кошка расслаблена. Дай понюхать щётку и мягко проведи ею по участку, который питомец спокойно разрешает трогать.','• Подбирай инструмент под длину и структуру шерсти.','• Не выдёргивай колтуны и не используй ножницы близко к коже.','• После процедуры предложи похвалу или лакомство, если кошке это нравится.','## Что ещё проверить','• Во время ухода обращай внимание на покраснение, корочки, паразитов и болезненные участки.','• Когти подрезай только если умеешь безопасно отличить живую часть когтя; при сомнениях попроси показать технику у врача.','• Не чисти глубоко слуховой проход и не используй ватные палочки внутри уха.','! Болезненность, сильный зуд, проплешины или воспаление кожи требуют осмотра, а не усиленного расчёсывания.'],
-13:['## Подготовь амуницию','Шлейка или ошейник должны сидеть надёжно, но не натирать и не мешать дыханию. До выхода проверь застёжки и крепление поводка дома.','• Добавь адресник с актуальным номером телефона.','• Возьми пакеты для уборки и воду, если прогулка будет долгой или погода тёплая.','• Выбирай маршрут с учётом возраста, здоровья и опыта собаки.','## Первые прогулки','• Начинай со спокойного места и дай собаке время обнюхать окружающее.','• Не заставляй знакомиться с каждой собакой и человеком.','• Уточни у ветеринара, какие прогулки безопасны до завершения вакцинации щенка.','! При сильной жаре, морозе или плохом самочувствии продолжительность прогулки нужно менять; ориентируйся на состояние собаки, а не на универсальную норму.'],
-14:['## Учим маленькими шагами','Сначала выбери одно простое действие и понятный сигнал. Поощряй собаку сразу после нужного поведения, чтобы ей было легче связать действие с наградой.','• Проводите короткие занятия в спокойном месте.','• Используй одинаковые слова и жесты для одного навыка.','• Постепенно добавляй отвлекающие факторы, когда навык уже получается дома.','## Чего лучше избегать','• Не кричи, не бей и не пугай собаку за ошибки.','• Не повторяй команду много раз подряд, если питомец пока не понимает задачу.','• Если появились страх, рычание или агрессия, сначала исключи боль и обсуди поведение со специалистом.','! Вознаграждение должно быть подходящим именно этой собаке: это может быть лакомство, игра или похвала.'],
-15:['## Обогащай среду безопасно','Для грызуна важны возможность искать корм, прятаться, исследовать и грызть подходящие материалы. Занятия должны соответствовать природному поведению конкретного вида.','• Используй тоннели, укрытия и предметы для исследования без острых краёв.','• Предлагай корм в безопасных кормушках-головоломках, если вид и рацион это позволяют.','• Меняй расположение отдельных предметов постепенно, оставляя знакомые укрытия.','## Проверяй материалы','• Не используй окрашенные, ароматизированные или обработанные неизвестными веществами предметы.','• Убирай детали, которые можно проглотить или в которых питомец может застрять.','• Следи, чтобы новые занятия не мешали отдыху и доступу к воде.','! Не все грызуны одинаково социальны: совместное содержание и игры с сородичами зависят от вида и совместимости.'],
-16:['## Рацион зависит от вида','Нельзя переносить рекомендации для одного грызуна на другого. Например, морским свинкам необходим источник витамина C, а потребности хомяков и крыс отличаются.','• Выбирай основной корм, разработанный для конкретного вида и возраста.','• Вводи новые продукты постепенно и проверяй их безопасность по надёжному справочнику.','• Не делай сладкие или жирные лакомства основой питания.','## Наблюдай за аппетитом и весом','• Обеспечь постоянный доступ к чистой воде и проверяй, что поилка работает.','• Взвешивай питомца регулярно в одинаковых условиях, чтобы замечать тенденцию.','• Не меняй рацион резко и не добавляй витамины без понимания потребности.','! Отказ от еды у мелких животных может быстро стать опасным. При снижении аппетита, отсутствии помёта или вялости обратись к ветеринару по экзотическим животным.'],
-17:['## Доверие строится постепенно','Приручение — это не попытка заставить птицу сидеть на руке, а постепенное формирование спокойной ассоциации с человеком. Учитывай характер и вид птицы.','• Начни с тихого присутствия рядом с клеткой и спокойного голоса.','• Предлагай любимое безопасное угощение на расстоянии, на котором птица не пугается.','• Дай птице самой сократить дистанцию; заканчивай занятие до появления сильного стресса.','## Уважай сигналы птицы','• Не хватай птицу руками и не загоняй в угол ради контакта.','• Следи за позой, дыханием, перьями и попытками отойти.','• Сохраняй достаточное время для сна и спокойного отдыха.','! Если птица резко стала избегать контакта, выщипывает перья или меняет аппетит, не списывай всё на характер — обсуди это с ветеринаром.'],
-18:['## До покупки новых рыб','Сначала проверь совместимость по размеру, поведению, температуре и параметрам воды. Даже мирные виды могут конфликтовать, если условия или пространство им не подходят.','• Убедись, что аквариум запущен и биофильтрация стабильно работает.','• Подготовь отдельную карантинную ёмкость с подходящими условиями, если это возможно.','• Не заселяй сразу много новых рыб.','## Адаптация','• Сравни параметры воды в транспортной ёмкости и аквариуме; избегай резких перепадов.','• Не выливай транспортную воду в общий аквариум.','• После переселения наблюдай за дыханием, плаванием, аппетитом и внешним видом рыб.','! Если рыбы теряют равновесие, тяжело дышат или появляются массовые симптомы, проверь параметры воды и обратись к специалисту по аквариумным рыбам.'],
-19:['## Составь рацион под конкретный вид','Рептилии могут быть растительноядными, насекомоядными, хищными или всеядными. Возраст и сезон также могут влиять на режим кормления.','• Уточни допустимые виды корма и размер порции для своего животного.','• Используй кормовых насекомых или другие продукты только из безопасных источников.','• Не добавляй кальций и витамины наугад: схема зависит от вида, возраста, рациона и освещения.','## Гигиена кормления','• Убирай остатки пищи, чтобы они не портились и не привлекали вредителей.','• Следи за массой тела и аппетитом, записывай заметные изменения.','• Мой руки после контакта с кормом и террариумом.','! Отказ от еды может быть связан с температурой, стрессом, линькой или болезнью. Не пытайся лечить это увеличением порции — проверь условия и обратись к специалисту.'],
-20:['## Разделяй ежедневную и генеральную уборку','Миски и поверхности, которые часто контактируют с едой и водой, требуют регулярного ухода. Лежанки, переноски и игрушки очищают по мере загрязнения и согласно материалу.','• Используй отдельные губки и щётки для принадлежностей питомца.','• После мытья тщательно смывай средство и полностью высушивай предметы.','• Стирая текстиль, учитывай рекомендации на ярлыке и избегай сильно пахнущих средств.','## Безопасность важнее аромата','• Не смешивай разные чистящие средства.','• Убирай питомца из помещения на время уборки и проветривай его перед возвращением.','• Не применяй дезинфектанты и эфирные масла без проверки их безопасности для конкретного вида.','! Если питомец контактировал с химическим средством или появились слюнотечение, рвота, раздражение или затруднение дыхания, немедленно обратись за ветеринарной помощью.'],
-21:['## Сколько сна — это нормально','Продолжительность отдыха зависит от возраста, активности, темперамента и здоровья. Кошки часто чередуют короткие периоды сна и бодрствования, поэтому важно оценивать не только часы, но и общее состояние.','• Обеспечь тихое тёплое место, где кошку никто не тревожит.','• Не буди питомца ради игры или фотографий, если в этом нет необходимости.','• Смотри, сохраняются ли аппетит, интерес к окружению и привычные реакции.','## Когда сонливость настораживает','• Резкое увеличение сна вместе с отказом от еды или воды — повод связаться с ветеринаром.','• Слабость, трудности с дыханием, шаткость или невозможность нормально проснуться требуют срочной оценки.','! Сам по себе долгий сон не диагноз. Важнее внезапное изменение привычного поведения и сопутствующие признаки.'],
-22:['## Играй так, чтобы кошка могла «охотиться»','Игры с имитацией поиска и преследования помогают разнообразить день. Дай кошке возможность выслеживать, догонять и ловить игрушку, а не только наблюдать за ней.','• Используй удочки и игрушки подходящего размера под присмотром.','• Чередуй активные игры с поиском корма и спокойными занятиями.','• Меняй игрушки местами, а часть временно убирай из доступа.','## Безопасность игрушек','• Убирай нитки, ленты, резинки и удочки после игры: их нельзя оставлять для самостоятельного жевания.','• Не используй мелкие детали, которые можно проглотить.','• Осматривай игрушки на разрывы и острые части.','! Если кошка проглотила нить или ленту, не тяни её самостоятельно и сразу свяжись с ветеринаром.'],
-23:['## Подготовь всё заранее','До купания приготовь нескользящую поверхность, полотенце и шампунь, предназначенный для собак. Спокойная подготовка уменьшает стресс и помогает не оставлять животное без присмотра.','• Используй комфортно тёплую, не горячую воду.','• Не направляй струю в глаза, нос и уши.','• Тщательно смой шампунь и аккуратно высуши шерсть.','## Как сделать процедуру спокойнее','• Приучай к воде постепенно, начиная с лап или небольшого участка.','• Не удерживай силой, если собака сильно паникует; разбей уход на короткие этапы.','• Не используй человеческий шампунь или лечебные средства без назначения.','! Частое купание не всегда полезно: при зуде, перхоти, запахе или кожных проблемах сначала выясни причину с ветеринаром.'],
-24:['## Как выбрать лакомство','Лакомство — дополнение к полноценному рациону, а не его замена. Выбирай продукт с понятной маркировкой и размером, подходящим собаке.','• Учитывай возраст, размер, аллергию и ограничения по здоровью.','• Делай кусочки небольшими, особенно во время тренировки.','• Учитывай калории лакомств в общей суточной порции.','## Проверь безопасность','• Не давай шоколад, виноград и изюм, лук, чеснок, алкоголь, продукты с ксилитом и приготовленные кости.','• Не оставляй собаку одну с жевательным лакомством, если есть риск подавиться или проглотить крупный кусок.','• При лечебной диете согласуй любые угощения с ветеринаром.','! Если после нового продукта появились отёк морды, затруднение дыхания, повторная рвота или сильная слабость, нужна срочная ветеринарная помощь.'],
-25:['## Укрытие — не просто аксессуар','Домик должен быть устойчивым, хорошо вентилируемым и подходящим по размеру. Питомец должен иметь возможность войти, развернуться и спокойно отдохнуть.','• Предусмотри несколько мест, где можно спрятаться и отдохнуть.','• Используй подстилку, безопасную для конкретного вида и не вызывающую пыль.','• Размести домик вдали от сквозняков, прямого солнца и источников сильного шума.','## Регулярно осматривай жилище','• Убирай мокрую и загрязнённую подстилку.','• Проверяй домик на острые края, плесень и повреждения.','• Убедись, что укрытие не блокирует доступ к воде и корму.','! Требования к глубине подстилки, площади и совместному содержанию отличаются у видов — проверь рекомендации именно для своего питомца.'],
-26:['## Проверь не только наличие воды','Важно убедиться, что питомец действительно может пить. Поилка может засориться или перестать работать, а миска — опрокинуться или загрязниться.','• Меняй воду ежедневно и мой ёмкость регулярно.','• Проверяй шариковый клапан и крепление бутылочной поилки, если используешь её.','• Для некоторых животных удобнее тяжёлая устойчивая миска; выбор зависит от вида и привычек.','## Замечай изменения','• Следи, не изменилось ли количество выпиваемой воды.','• Проверяй, не стала ли вода мутной и не попали ли в неё остатки корма или подстилки.','• При изменении жажды, мочеиспускания или активности записывай наблюдения.','! Выраженная вялость, сухость слизистых или отказ от питья требуют быстрой консультации ветеринара.'],
-27:['## Подготовь комнату до выпуска','Свободный полёт возможен только в заранее проверенном помещении и под постоянным присмотром. Даже знакомая комната может содержать незаметные опасности.','• Закрой окна и двери, зашторь большие стеклянные поверхности.','• Выключи потолочные и напольные вентиляторы.','• Убери горячие напитки, открытый огонь, провода и ёмкости с водой.','## Воздух и другие животные','• Не используй рядом аэрозоли, дым, ароматизаторы и пары перегретых антипригарных покрытий.','• Не оставляй птицу наедине с кошкой или собакой, даже если они обычно спокойны.','• Обеспечь безопасные места для посадки и возвращения в клетку.','! Если птица ударилась, тяжело дышит, сидит на дне клетки или теряет равновесие, обратись к ветеринару по птицам.'],
-28:['## Контролируй температуру измерением','Ориентируйся на потребности конкретного вида, а не на универсальную цифру для всех аквариумов. Для разных рыб комфортный диапазон может сильно отличаться.','• Используй отдельный аквариумный термометр и проверяй его регулярно.','• Подбирай нагреватель по объёму аквариума и используй защиту от перегрева.','• Не ставь аквариум под прямые солнечные лучи или рядом с отопительным прибором.','## Избегай резких скачков','• При подмене воды следи за близкой температурой новой воды.','• Не меняй настройки нагревателя резко без понимания потребностей вида.','• При необычном поведении проверь также качество воды и работу фильтра.','! Температурный стресс может выглядеть как вялость, учащённое дыхание или потеря аппетита. Оценивай все параметры воды вместе.'],
-29:['## Световой режим подбирают по виду','Разным рептилиям требуется разное сочетание видимого света, тепла и UVB. Нельзя считать, что одна лампа или одинаковое расстояние подходят всем террариумным животным.','• Уточни у специалиста, требуется ли конкретному виду UVB и какой уровень подходит.','• Соблюдай рекомендованную дистанцию и не перекрывай лампу стеклом или пластиком, если это снижает нужное излучение.','• Организуй предсказуемый цикл дня и ночи с тёмным периодом отдыха.','## Следи за состоянием ламп','• Срок службы UVB зависит от типа лампы и инструкции производителя; светимость на глаз не показывает уровень UVB.','• Записывай дату установки и плановой замены.','• Проверь, что животное может уйти в тень и выбрать подходящую зону.','! Ошибки освещения могут влиять на обмен кальция и здоровье костей. Не подбирай оборудование только по советам для другого вида.'],
-30:['## Записывай изменения, а не догадки','Короткие заметки помогают увидеть динамику и дают ветеринару полезную информацию. Можно фиксировать дату, аппетит, воду, активность, стул и новые симптомы.','• Сравнивай поведение с обычным состоянием питомца.','• По возможности записывай вес в одинаковых условиях и на одних весах.','• Сохраняй фото заметных изменений кожи, шерсти, перьев или внешнего вида, если это безопасно.','## Не откладывай обращение','• При затруднённом дыхании, судорогах, потере сознания, сильной травме или подозрении на отравление нужна срочная помощь.','• При резком отказе от еды, необычной слабости, повторной рвоте или нарушении мочеиспускания свяжись с ветеринаром без промедления.','! Не давай лекарства для людей и не начинай лечение по советам из интернета.']
-};
-const guideReferenceSets={
-'Кошки':[{label:'AVS — уход, питание, среда и здоровье кошек',url:'https://avs.nparks.gov.sg/pets/caring-for-a-pet/cat/'},{label:'WSAVA — рекомендации по питанию животных',url:'https://wsava.org/Global-Guidelines/Global-Nutrition-Guidelines/'}],
-'Собаки':[{label:'AVS — уход, питание и здоровье собак',url:'https://avs.nparks.gov.sg/pets/caring-for-a-pet/dog/'},{label:'AVS — гуманное обучение и поведение собак',url:'https://avs.nparks.gov.sg/pets/caring-for-a-pet/dog-training/'},{label:'WSAVA — рекомендации по питанию животных',url:'https://wsava.org/Global-Guidelines/Global-Nutrition-Guidelines/'}],
-'Грызун':[{label:'Merck Veterinary Manual — благополучие мелких и экзотических животных',url:'https://www.merckvetmanual.com/special-subjects/animal-welfare/welfare-of-exotic-and-nontraditional-pets'},{label:'AVS — рекомендации по содержанию морских свинок',url:'https://avs.nparks.gov.sg/pets/caring-for-a-pet/guinea-pig/'}],
-'Птицы':[{label:'AVS — питание, среда и здоровье домашних птиц',url:'https://avs.nparks.gov.sg/pets/caring-for-a-pet/bird/'},{label:'Merck Veterinary Manual — благополучие экзотических животных',url:'https://www.merckvetmanual.com/special-subjects/animal-welfare/welfare-of-exotic-and-nontraditional-pets'}],
-'Рыбы':[{label:'AVS — аквариум, кормление и здоровье рыб',url:'https://avs.nparks.gov.sg/pets/caring-for-a-pet/fish/'}],
-'Рептилии':[{label:'Merck Veterinary Manual — питание рептилий и условия содержания',url:'https://www.merckvetmanual.com/management-and-nutrition/nutrition-exotic-and-zoo-animals/nutrition-in-reptiles'},{label:'AVS — содержание водных черепах (пример видовых требований)',url:'https://avs.nparks.gov.sg/pets/caring-for-a-pet/terrapin/'}],
-'Уход':[{label:'Merck Veterinary Manual — профилактика и повседневный уход за питомцами',url:'https://www.merckvetmanual.com/management-and-nutrition/preventative-health-care-and-husbandry-in-small-animals/overview-of-preventative-health-care-and-husbandry-in-small-animals'},{label:'CDC — здоровье и безопасность при содержании животных',url:'https://www.cdc.gov/healthy-pets/pets-animals/index.html'}]
-};
-function guideSourcesForArticle(article){
- return guideReferenceSets[article.category]||guideReferenceSets['Уход'];
-}
-
-function openGuideArticle(id){
- const article=guideArticles.find(x=>x.id===id);
- if(!article)return;
-
-
- const rawArticleLines=[...article.body,...(guideArticleExtras[article.id]||[])].filter(line=>!/^\s*,+\s*$/.test(line));
- const articleLines=[];
- rawArticleLines.forEach(line=>{
-  const previous=articleLines[articleLines.length-1];
-  if(previous&&/,$/.test(previous)&&!line.startsWith('## ')&&!line.startsWith('•')&&!line.startsWith('! ')&&!line.startsWith('i ')&&!line.startsWith('✓ ')){
-   articleLines[articleLines.length-1]=previous+' '+line;
-  }else{
-   articleLines.push(line);
-  }
- });
- const richText=value=>safe(value);
- const body=[];
- const articleNotes=[];
- let bulletItems=[];
- const flushBullets=()=>{
-  if(!bulletItems.length)return;
-  body.push('<ul class="guide-bullet-list">'+bulletItems.map(item=>'<li>'+richText(item)+'</li>').join('')+'</ul>');
-  bulletItems=[];
- };
- articleLines.forEach((line,index)=>{
-  if(line.startsWith('•')){
-   bulletItems.push(line.slice(1).trim());
-   return;
-  }
-  flushBullets();
-  if(line.startsWith('## ')){
-   body.push('<div class="guide-section-divider"><span>✦</span></div><h3>'+richText(line.slice(3))+'</h3>');
-  }else if(line.startsWith('! ')||line.startsWith('i ')){
-   articleNotes.push(line.slice(2).trim());
-  }else if(line.startsWith('✓ ')){
-   body.push('<div class="guide-inline-check"><span>✓</span>'+richText(line.slice(2))+'</div>');
-  }else if(line.endsWith(':')&&line.length<72){
-   body.push('<h4>'+richText(line)+'</h4>');
-  }else{
-   body.push('<p'+(index===0?' class="guide-lead"':'')+'>'+richText(line)+'</p>');
-  }
- });
- flushBullets();
- const wordCount=articleLines.join(' ').trim().split(/\s+/).filter(Boolean).length;
- const readingTime=Math.max(1,Math.ceil(wordCount/180));
- const related=guideArticles
-  .filter(x=>x.id!==article.id&&x.category===article.category)
-  .slice(0,3);
- const importantText='Советы в этой статье нужно адаптировать под вид, возраст и особенности конкретного питомца. Если есть сомнения или изменения в самочувствии, уточни дальнейшие действия у ветеринарного врача.';
- const isFavorite=guideFavorites.includes(article.id);
- openModal(article.title,`
-  <div class="guide-meta">${safe(article.category)}</div>
-  ${article.premium?'<div class="guide-premium-label guide-premium-modal">✦ PREMIUM · расширенный материал</div>':''}
-  <div class="guide-reading-time">${guideIcon('book')} Примерно ${readingTime} мин. чтения</div>
-  <div class="guide-article-body" style="margin-top:15px">
-   ${body}
-  </div>
-  <div class="guide-important">
-   <strong>На заметку</strong>
-   ${articleNotes.map(note=>'<p>'+safe(note)+'</p>').join('')}
-   <p>${safe(importantText)}</p>
-   <p>Информация носит ознакомительный характер и не заменяет консультацию ветеринарного врача. При симптомах заболевания или ухудшении самочувствия обратись к специалисту.</p>
-  </div>
-  ${related.length?`
-   <div class="guide-related">
-    <h3>Читайте также</h3>
-    <div class="guide-related-list">
-     ${related.map(item=>`<button class="guide-related-item" onclick="openGuideArticle(${item.id})"><span>${safe(item.title)}</span><span>›</span></button>`).join('')}
-    </div>
-   </div>
-  `:''}
-  ${((article.sources?.length?article.sources:guideSourcesForArticle(article))).length?`
-   <div class="guide-related" style="margin-top:18px">
-    <h3>Источники и полезные материалы</h3>
-    <div class="guide-source-list">
-     ${(article.sources?.length?article.sources:guideSourcesForArticle(article)).map(source=>`<a class="guide-source-link" href="${safe(source.url)}" target="_blank" rel="noopener noreferrer">${safe(source.label)} ↗</a>`).join('')}
-    </div>
-   </div>
-  `:''}
-  <button class="primary" style="margin-top:15px;width:100%"
-   onclick="toggleGuideFavorite(${article.id});openGuideArticle(${article.id})">
-   ${isFavorite?'♥ Убрать из избранного':'♡ Добавить в избранное'}
-  </button>
- `);
- const guideArticleContent=$('modalContent');
- if(guideArticleContent){
-  guideArticleContent.scrollTop=0;
-  requestAnimationFrame(()=>{guideArticleContent.scrollTop=0;});
- }
-}
-function renderGuide(){
- renderGuideMemos();
- renderGuideChecklists();
- const list=$('guideList');
- if(!list)return;
- const categories=$('guideCategories');
- if(categories)categories.innerHTML='';
- $('guideAllFilter').classList.toggle('active',!guideFavoritesOnly&&!guidePremiumOnly);
- $('guideFavFilter').classList.toggle('active',guideFavoritesOnly);
- $('guidePremiumFilter').classList.toggle('active',guidePremiumOnly);
- const search=$('guideSearch').value.trim().toLowerCase();
- const filtered=guideArticles.filter(article=>{
-  const categoryMatch=guidePremiumOnly?!!article.premium:(guideCategory==='Все'||article.category===guideCategory);
-  const favoriteMatch=!guideFavoritesOnly||guideFavorites.includes(article.id);
-  const searchText=[article.title,article.description,article.category,...article.body,...(guideArticleExtras[article.id]||[])].join(' ').toLowerCase();
-  return categoryMatch&&favoriteMatch&&(!search||searchText.includes(search));
- });
- $('guideCount').textContent=filtered.length+' статей';
- if(!filtered.length){
-  list.innerHTML='<div class="guide-empty">'+(guidePremiumOnly?'Премиум-статьи скоро появятся.':guideFavoritesOnly?'В избранном пока нет статей.':'Статьи не найдены.')+'<p>Попробуй изменить поиск или категорию.</p></div>';
-  return;
- }
- const groups=guideFavoritesOnly||guidePremiumOnly||guideCategory!=='Все'
-  ?[{name:guidePremiumOnly?'Премиум':guideFavoritesOnly?'Избранное':guideCategory,items:filtered}]
-  :guideCategories.filter(c=>c!=='Все').map(c=>({name:c,items:filtered.filter(a=>a.category===c)})).filter(g=>g.items.length);
- list.innerHTML=groups.map(group=>`
-  <section class="guide-topic">
-   <div class="guide-topic-head">
-    <div><h2>${safe(group.name)}</h2><span>${group.items.length} ${group.items.length===1?'материал':group.items.length<5?'материала':'материалов'}</span></div>
-    ${!guideFavoritesOnly&&guideCategory==='Все'?'<button onclick="showGuideCategory(\''+safe(group.name)+'\')">Все <span>›</span></button>':''}
-   </div>
-   <div class="guide-rail">
-    ${group.items.map(article=>`
-     <article class="guide-tile" onclick="openGuideArticle(${article.id})">
-      <div class="guide-tile-top"><span class="guide-reading-meta">${Math.max(1,Math.ceil(article.body.join(' ').trim().split(/\s+/).filter(Boolean).length/180))} мин. чтения</span>${article.premium?'<span class="guide-premium-label">✦ PREMIUM</span>':''}<button class="guide-favorite" aria-label="Добавить в избранное" onclick="toggleGuideFavorite(${article.id},event)">${guideHeartIcon(guideFavorites.includes(article.id))}</button></div>
-      <strong>${safe(article.title)}</strong>
-      <p>${safe(article.description)}</p>
-      <span class="guide-tile-more">Читать <span>→</span></span>
-     </article>
-    `).join('')}
-   </div>
-  </section>
- `).join('');
-}
-function renderHomeOverview(){
+ function renderHomeOverview(){
  const date=$('homeOverviewDate');
  if(!date)return;
  const now=today();
@@ -5992,18 +4738,6 @@ function renderHomeDashboard(){
   <span class="home-event-tag">Посмотреть&nbsp; ›</span>
  </button>`;
 }
-function renderHomeEditorial(){
- const featured=$('homeFeaturedArticles'),premium=$('homePremium');
- if(!featured)return;
- const free=guideArticles.filter(article=>!article.premium).slice(0,2);
- featured.innerHTML=free.length?free.map(article=>`
-  <button class="home-featured-card" onclick="openGuideArticle(${article.id})">
-   <span class="home-featured-category">${safe(article.category)}</span>
-   <strong>${safe(article.title)}</strong>
-   <small>${safe(article.description)}</small>
-  </button>`).join(''):'<div class="guide-empty">Материалы скоро появятся.</div>';
- if(premium)premium.style.display=guideArticles.some(article=>article.premium)?'flex':'none';
-}
 /* Глобальный поиск по уже существующим данным приложения */
 function openQuickActions(){
  openModal('Быстрое действие',`
@@ -6023,7 +4757,7 @@ function quickAddWeight(){
   <div class="quick-actions-list">${pets.map(p=>`<button type="button" class="quick-action-item" onclick="openPetWeightEditor('${safe(p.id)}')"><span class="quick-action-icon">♡</span><span class="quick-action-copy"><strong>${safe(p.name)}</strong></span><span class="quick-action-arrow">›</span></button>`).join('')}</div>`);
 }
 function openGlobalSearch(){
- openModal('Поиск по Claw Mobile','<p class="global-search-hint">Найди статью, питомца, запись ухода или расход по названию и описанию.</p><input class="global-search-input" id="globalSearchInput" type="search" placeholder="Например, питание, прививка или корм…" autocomplete="off" oninput="renderGlobalSearch(this.value)"><div class="global-search-results" id="globalSearchResults"><div class="global-search-empty">Начни вводить запрос — покажу подходящие результаты.</div></div>');
+ openModal('Поиск по Claw Mobile','<p class="global-search-hint">Найди питомца, запись ухода или расход по названию и описанию.</p><input class="global-search-input" id="globalSearchInput" type="search" placeholder="Например, питание, прививка или корм…" autocomplete="off" oninput="renderGlobalSearch(this.value)"><div class="global-search-results" id="globalSearchResults"><div class="global-search-empty">Начни вводить запрос — покажу подходящие результаты.</div></div>');
 }
 function renderGlobalSearch(value){
  const target=$('globalSearchResults');if(!target)return;
@@ -6031,13 +4765,12 @@ function renderGlobalSearch(value){
  if(!q){target.innerHTML='<div class="global-search-empty">Начни вводить запрос — покажу подходящие результаты.</div>';return}
  const results=[];
  const add=(type,title,detail,icon,action)=>{if(results.length<15)results.push({type,title,detail,icon,action})};
- guideArticles.forEach(a=>{const hay=[a.title,a.description,a.category,...(a.body||[])].join(' ').toLocaleLowerCase('ru');if(hay.includes(q))add('article',a.title,(a.premium?'Premium · ':'')+a.category,'▤','openGuideArticle('+Number(a.id)+')')});
- pets.forEach(p=>{const hay=[p.name,p.age,p.weight].join(' ').toLocaleLowerCase('ru');if(hay.includes(q))add('pet',p.name,[p.age,p.weight].filter(Boolean).join(' · ')||'Профиль питомца','♡',"openPet('"+safe(p.id)+"')")});
+  pets.forEach(p=>{const hay=[p.name,p.age,p.weight].join(' ').toLocaleLowerCase('ru');if(hay.includes(q))add('pet',p.name,[p.age,p.weight].filter(Boolean).join(' · ')||'Профиль питомца','♡',"openPet('"+safe(p.id)+"')")});
  tasks.forEach(t=>{const hay=[t.title,t.notes,t.category,t.type,petName(t.petId),t.date].join(' ').toLocaleLowerCase('ru');if(hay.includes(q))add('task',t.title,[petName(t.petId),t.date,t.time].filter(Boolean).join(' · ')||'Запись ухода','✓',"openGlobalSearchSection('care')")});
  history.forEach(h=>{const hay=[h.title,h.detailCategory,h.category,h.notes,petName(h.petId),h.date].join(' ').toLocaleLowerCase('ru');if(hay.includes(q))add('history',h.title,[petName(h.petId),h.date,h.detailCategory||h.category].filter(Boolean).join(' · '),'↗',"openGlobalSearchSection('care')")});
  expenses.forEach(e=>{const hay=[e.category,e.comment,e.amount,e.date,e.petId?petName(e.petId):'Общий расход'].join(' ').toLocaleLowerCase('ru');if(hay.includes(q))add('expense',e.category||'Расход',[e.amount?Number(e.amount).toLocaleString('ru-RU')+' ₽':'',e.date,e.petId?petName(e.petId):'Общий расход'].filter(Boolean).join(' · '),'₽',"openGlobalSearchSection('expenses')")});
  if(!results.length){target.innerHTML='<div class="global-search-empty">Ничего не найдено. Попробуй другое слово или часть названия.</div>';return}
- const labels={article:'Статья Гида',pet:'Питомец',task:'Уход',history:'История',expense:'Расход'};
+ const labels={pet:'Питомец',task:'Уход',history:'История',expense:'Расход'};
  target.innerHTML=results.map(r=>'<button type="button" class="global-search-result" onclick="closeModal();'+r.action+'"><span class="global-search-result-icon">'+r.icon+'</span><span class="global-search-result-copy"><strong>'+safe(r.title)+'</strong><small>'+labels[r.type]+' · '+safe(r.detail)+'</small></span><span aria-hidden="true" style="color:var(--accent)">›</span></button>').join('');
 }
 function openGlobalSearchSection(page){closeModal();navigate(page)}
@@ -6164,7 +4897,7 @@ function exportPremiumReportsPdf(){
 }
 /* Общий запуск */
 function render(){
- renderPets();renderCare();renderChecklist();renderHistory();renderExpenses();renderGuide();renderHomeOverview();renderHomeDashboard();renderHomeEditorial();renderMonthlyReports();
+ renderPets();renderCare();renderChecklist();renderHistory();renderExpenses();renderHomeOverview();renderHomeDashboard();renderMonthlyReports();
  if($('profilePage')?.classList.contains('active'))renderProfile();
 }
 normalizePetMeasurements();
