@@ -5158,8 +5158,13 @@ function generateMonthlyReportsIfDue(){
  });
  Object.values(checklistCompletions||{}).forEach(x=>{if(x&&x.date)knownDates.push(x.date)});
  tasks.forEach(x=>{if(x.completedAt)knownDates.push(String(x.completedAt).slice(0,10))});
- const firstKnown=knownDates.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort()[0]||monthStart;
- const periodStart=firstKnown>monthStart?firstKnown:monthStart;
+ let firstUse=ClawMobileStorage.getText('clawReportsStartDate');
+ if(!firstUse){
+  firstUse=knownDates.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort()[0]||today();
+  ClawMobileStorage.setText('clawReportsStartDate',firstUse);
+ }
+ if(firstUse>monthEnd)return;
+ const periodStart=firstUse>monthStart?firstUse:monthStart;
  const petReports=pets.map(p=>{
   const petId=String(p.id);
   const petExpenses=expenses.filter(x=>String(x.petId)===petId&&reportInRange(x.date,periodStart,monthEnd));
