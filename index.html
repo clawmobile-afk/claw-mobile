@@ -2385,67 +2385,54 @@ input:disabled,select:disabled,textarea:disabled{
 
 <section class="page" id="expensesPage">
  <h1 class="page-title">Расходы</h1>
- <div class="panel" style="background:linear-gradient(135deg,var(--surface),var(--card))">
-  <div style="color:var(--muted);font-size:13px">Всего потрачено</div>
-  <div id="totalExpenses" style="font-size:30px;font-weight:750;margin-top:6px">0 ₽</div>
-  <div id="expenseCount" style="font-size:12px;color:var(--muted);margin-top:5px">0 записей</div>
- </div>
- <button class="primary" onclick="openExpenseForm()">＋ Добавить расход</button>
- <div class="panel" style="margin-top:16px">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-   <strong>Обзор за месяц</strong>
-   <input id="expenseMonth" type="month" value="" onchange="renderExpenses()" style="max-width:170px">
+
+ <div class="expense-overview">
+  <div class="expense-overview-top">
+   <div><span class="expense-overview-kicker">ВАШИ ЗАТРАТЫ</span><strong>За выбранный месяц</strong></div>
+   <input id="expenseMonth" type="month" value="" onchange="renderExpenses()" aria-label="Выбрать месяц">
   </div>
-  <div id="expenseMonthTotal" style="font-size:26px;font-weight:750;margin-top:12px">0 ₽</div>
-  <div style="font-size:12px;color:var(--muted)">Потрачено за выбранный месяц</div>
-  <div id="expenseCategories" style="margin-top:18px"></div>
+  <div class="expense-overview-total" id="expenseMonthTotal">0 ₽</div>
+  <div class="expense-overview-bottom"><span>Общая сумма за период</span><span id="expenseCount">0 записей</span></div>
+  <button class="primary expense-add-button" type="button" onclick="openExpenseForm()">＋ Добавить расход</button>
  </div>
+ <span id="totalExpenses" hidden>0 ₽</span>
 
  <div class="expense-budget">
-  <div class="expense-budget-head"><strong>Мой бюджет на месяц</strong><span style="font-size:18px">🎯</span></div>
-  <div class="expense-budget-caption">Установи лимит и следи, сколько осталось на выбранный месяц.</div>
-  <div class="expense-budget-values"><div><div class="expense-budget-spent" id="expenseBudgetSpent">0 ₽</div><div class="expense-budget-caption">Потрачено из бюджета</div></div><div class="expense-budget-remaining"><span id="expenseBudgetRemainingLabel">Осталось</span><strong id="expenseBudgetRemaining">—</strong></div></div>
+  <div class="expense-budget-head"><strong>Месячный бюджет</strong><span class="expense-budget-caption">Лимит на выбранный месяц</span></div>
+  <div class="expense-budget-values">
+   <div><div class="expense-budget-spent" id="expenseBudgetSpent">0 ₽</div><div class="expense-budget-caption">Уже потрачено</div></div>
+   <div class="expense-budget-remaining"><span id="expenseBudgetRemainingLabel">Осталось</span><strong id="expenseBudgetRemaining">—</strong></div>
+  </div>
   <div class="expense-budget-track"><div class="expense-budget-fill" id="expenseBudgetFill"></div></div>
   <div class="expense-budget-status" id="expenseBudgetStatus">Задай месячный лимит, чтобы контролировать расходы.</div>
-  <div class="expense-budget-form"><input id="expenseBudgetInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Например, 5000" aria-label="Бюджет на месяц"><button class="primary" type="button" onclick="saveMonthlyBudget()">Сохранить</button></div>
+  <div class="expense-budget-form"><input id="expenseBudgetInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Лимит в ₽" aria-label="Бюджет на месяц"><button class="primary" type="button" onclick="saveMonthlyBudget()">Сохранить</button></div>
  </div>
- <div class="expense-analytics">
-  <div class="expense-analytics-card">
-   <div class="expense-analytics-title">Сравнение с прошлым месяцем</div>
-   <div class="expense-analytics-sub" id="expenseCompareLabel">Изменение расходов</div>
-   <div class="expense-compare"><strong class="expense-compare-value" id="expenseCompareValue">—</strong><span class="expense-change" id="expenseCompareChange">—</span></div>
+
+ <div class="expense-analytics-card expense-main-analytics">
+  <div class="expense-block-heading"><div><strong>Аналитика</strong><span>Как меняются расходы</span></div><span class="expense-block-mark">↗</span></div>
+  <div class="expense-compare">
+   <div><span class="expense-analytics-sub" id="expenseCompareLabel">Изменение расходов</span><strong class="expense-compare-value" id="expenseCompareValue">—</strong></div>
+   <span class="expense-change" id="expenseCompareChange">—</span>
   </div>
-  <div class="expense-analytics-card">
-   <div class="expense-analytics-title">Расходы по месяцам</div>
-   <div class="expense-analytics-sub">Последние шесть месяцев</div>
-   <div class="expense-chart" id="expenseChart"></div>
-  </div>
-  <div class="expense-analytics-card">
-   <div class="expense-analytics-title">На что уходит больше всего</div>
-   <div class="expense-analytics-sub">Три самые затратные категории за выбранный месяц</div>
-   <div class="expense-top-list" id="expenseTopCategories"></div>
-  </div>
+  <div class="expense-chart-heading"><strong>По месяцам</strong><span>Последние 6 месяцев</span></div>
+  <div class="expense-chart" id="expenseChart"></div>
+  <div class="expense-category-heading"><strong>Расходы по категориям</strong><span>За выбранный месяц</span></div>
+  <div id="expenseCategories"></div>
+  <div id="expenseTopCategories" hidden></div>
  </div>
+
  <section class="expense-premium-insight">
   <div class="expense-premium-insight-head">
-   <div><span>CLAW MOBILE · PREMIUM</span><strong>Персональная аналитика питомцев</strong></div>
-   <b>✦</b>
+   <div><span>CLAW MOBILE · PREMIUM</span><strong>Расходы каждого питомца отдельно</strong></div><b>✦</b>
   </div>
-  <p>Смотри, сколько стоит забота о каждом питомце, сравнивай расходы и планируй бюджет отдельно для каждого.</p>
-  <div class="expense-premium-insight-points">
-   <div><strong>01</strong><span>Расходы по каждому питомцу</span></div>
-   <div><strong>02</strong><span>Сравнение затрат и динамика</span></div>
-   <div><strong>03</strong><span>Индивидуальные бюджеты</span></div>
-  </div>
-  <button type="button" onclick="openExpensePremiumInfo()">Посмотреть возможности <span>→</span></button>
+  <p>Персональные бюджеты, сравнение питомцев и расширенные отчёты — в одном месте.</p>
+  <button type="button" onclick="openExpensePremiumInfo()">Возможности Premium <span>→</span></button>
  </section>
- <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px;gap:8px">
-  <h3 style="margin:0">История расходов</h3><span id="expenseHistoryCount" style="font-size:12px;color:var(--muted)"></span>
+
+ <div class="expense-history-heading">
+  <div><h3>История расходов</h3><span id="expenseHistoryCount">0 записей</span></div>
+  <button type="button" class="expense-pet-filter" onclick="openExpensePetFilter()"><span class="expense-pet-filter-main"><span class="expense-pet-filter-icon">⌕</span><span>Все питомцы</span></span><span class="expense-premium-tag">✦ PREMIUM</span></button>
  </div>
- <button type="button" class="expense-pet-filter" onclick="openExpensePetFilter()">
-  <span class="expense-pet-filter-main"><span class="expense-pet-filter-icon">⌕</span><span>Все питомцы</span></span>
-  <span class="expense-premium-tag">✦ PREMIUM</span>
- </button>
  <div id="allExpenses"></div>
 </section>
 
@@ -5282,7 +5269,70 @@ function exportPremiumReportsPdf(){
  }).join('')+(report.generalExpenses&&report.generalExpenses.count?'<article><h3>Общие расходы</h3><p>Без привязки к конкретному питомцу: '+Number(report.generalExpenses.total||0).toLocaleString('ru-RU')+' ₽ · '+report.generalExpenses.count+' записей</p></article>':'')+'</section>').join('');
  const w=window.open('','_blank');
  if(!w){alert('Разреши всплывающие окна для Claw Mobile, чтобы сохранить PDF.');return}
- w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script>window.onload=()=>window.print()<\\/script></body></html>');
+ w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}
+/* Компактный интерфейс расходов */
+#expensesPage .expense-overview{
+ padding:18px;border:1px solid var(--border);border-radius:21px;
+ background:linear-gradient(135deg,var(--surface),var(--card));
+ box-shadow:var(--shadow);margin-bottom:13px
+}
+#expensesPage .expense-overview-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#expensesPage .expense-overview-top>div{display:grid;gap:4px}
+#expensesPage .expense-overview-top>div strong{font-size:15px}
+#expensesPage .expense-overview-kicker{font-size:9px;letter-spacing:1.2px;font-weight:850;color:var(--accent)}
+#expensesPage #expenseMonth{max-width:145px;min-width:0;padding:8px 9px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font-size:11px}
+#expensesPage .expense-overview-total{font-size:32px;line-height:1.2;font-weight:850;letter-spacing:-1.1px;margin-top:17px}
+#expensesPage .expense-overview-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:4px;color:var(--muted);font-size:11px}
+#expensesPage .expense-add-button{width:100%;margin-top:16px}
+#expensesPage .expense-budget{margin:0 0 13px;padding:15px;border-radius:18px}
+#expensesPage .expense-budget-head{align-items:center}
+#expensesPage .expense-budget-head strong{font-size:14px}
+#expensesPage .expense-budget-values{margin:11px 0 8px}
+#expensesPage .expense-budget-spent{font-size:21px}
+#expensesPage .expense-budget-form{margin-top:11px}
+#expensesPage .expense-budget-form input{font-size:12px;padding:10px 11px}
+#expensesPage .expense-budget-form button{padding:10px 12px;font-size:12px}
+#expensesPage .expense-main-analytics{margin:0 0 13px;padding:15px;border-radius:18px}
+#expensesPage .expense-block-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#expensesPage .expense-block-heading>div{display:grid;gap:3px}
+#expensesPage .expense-block-heading strong{font-size:15px}
+#expensesPage .expense-block-heading>div span,#expensesPage .expense-chart-heading span,#expensesPage .expense-category-heading span{font-size:10px;color:var(--muted)}
+#expensesPage .expense-block-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:var(--card);color:var(--accent)}
+#expensesPage .expense-compare{margin-top:13px;padding:11px 12px;border-radius:13px;background:var(--card2)}
+#expensesPage .expense-compare>div{display:grid;gap:4px;min-width:0}
+#expensesPage .expense-compare-value{font-size:21px}
+#expensesPage .expense-change{font-size:10px;padding:6px 8px;max-width:48%;line-height:1.35}
+#expensesPage .expense-chart-heading,#expensesPage .expense-category-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:17px}
+#expensesPage .expense-chart-heading strong,#expensesPage .expense-category-heading strong{font-size:12px}
+#expensesPage .expense-chart{height:118px;margin-top:8px;gap:6px}
+#expensesPage .expense-chart-track{height:78px}
+#expensesPage #expenseCategories{margin-top:8px}
+#expensesPage #expenseCategories>div{margin:10px 0!important}
+#expensesPage .expense-premium-insight{margin:0 0 20px;padding:15px;border-radius:18px}
+#expensesPage .expense-premium-insight>p{margin:8px 0 12px}
+#expensesPage .expense-premium-insight>button{padding:10px 12px}
+#expensesPage .expense-premium-insight-points{display:none}
+#expensesPage .expense-history-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 2px 10px}
+#expensesPage .expense-history-heading>div{display:grid;gap:3px}
+#expensesPage .expense-history-heading h3{margin:0;font-size:17px}
+#expensesPage .expense-history-heading>div>span{font-size:10px;color:var(--muted)}
+#expensesPage .expense-pet-filter{width:auto;margin:0;padding:8px 9px;gap:7px;box-shadow:none;border-radius:11px}
+#expensesPage .expense-pet-filter-main{gap:5px;font-size:10px}
+#expensesPage .expense-pet-filter-icon{width:23px;height:23px;font-size:15px}
+#expensesPage .expense-premium-tag{font-size:8px;padding:5px 6px}
+#expensesPage #allExpenses>.panel{padding:12px 13px;margin-bottom:8px!important;border-radius:14px;background:var(--surface);box-shadow:none}
+#expensesPage #allExpenses>.panel>div:first-child>div:first-child strong{font-size:13px}
+#expensesPage #allExpenses>.panel>div:first-child>div:last-child>strong{font-size:15px!important}
+#expensesPage #allExpenses .secondary{padding:5px 8px!important;font-size:10px!important;border-radius:9px}
+#expensesPage #allExpenses .panel p{font-size:11px!important;line-height:1.4}
+@media(max-width:370px){
+ #expensesPage .expense-overview{padding:15px}
+ #expensesPage .expense-overview-total{font-size:29px}
+ #expensesPage .expense-history-heading{align-items:flex-start;flex-direction:column}
+ #expensesPage .expense-pet-filter{width:100%;justify-content:space-between}
+}
+
+</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script>window.onload=()=>window.print()<\\/script></body></html>');
  w.document.close();
 }
 /* Общий запуск */
