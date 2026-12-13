@@ -5061,12 +5061,12 @@ function guideRenderResults(items,title){
 function guideFilterTopics(){
  const q=($('guideSearchInput')?.value||'').trim().toLocaleLowerCase('ru');$('guideSearchClear').hidden=!q;
  if(q){
-  $('guideTopicGrid').hidden=true;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=true;
+  $('guideTopicGrid').hidden=true;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=true;$('guidePremiumShelf').hidden=true;
   const found=guideArticles.filter(a=>(a.title+' '+a.lead+' '+guideTopics[a.topic].title+' '+a.sections.map(x=>x[0]+' '+x[1].join(' ')+(x[2]||[]).join(' ')).join(' ')).toLocaleLowerCase('ru').includes(q));
   guideRenderResults(found,'Результаты поиска');return;
  }
- $('guideBlockHeading').hidden=false;$('guideTopicGrid').hidden=false;
- if(guideActiveTopic)guideRenderResults(guideArticles.filter(a=>a.topic===guideActiveTopic),guideTopics[guideActiveTopic].title);
+ $('guideBlockHeading').hidden=false;$('guideTopicGrid').hidden=false;$('guidePremiumShelf').hidden=false;
+ if(guideActiveTopic)guideRenderResults(guideArticles.filter(a=>a.topic===guideActiveTopic&&!a.premium),guideTopics[guideActiveTopic].title);
  else $('guideResults').hidden=true;
 }
 function guideClearSearch(){ $('guideSearchInput').value='';guideActiveTopic='';guideActiveArticle='';guideResetTopic()}
@@ -5074,14 +5074,14 @@ function guideSelectTopic(key){
  if(!guideTopics[key])return;guideActiveTopic=key;guideActiveArticle='';
  document.querySelectorAll('.guide-topic').forEach(c=>c.classList.toggle('active',c.dataset.topic===key));
  $('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=false;
- guideRenderResults(guideArticles.filter(a=>a.topic===key),guideTopics[key].title);
+ guideRenderResults(guideArticles.filter(a=>a.topic===key&&!a.premium),guideTopics[key].title);
  $('guideResults').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function guideOpenArticle(id){
  const a=guideArticles.find(x=>x.id===id);if(!a)return;guideActiveArticle=id;
  const sections=a.sections.map(x=>'<section class="guide-reader-section"><h3>'+guideEscape(x[0])+'</h3>'+x[1].map(p=>'<p>'+guideEscape(p)+'</p>').join('')+(x[2]?'<ul>'+x[2].map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul>':'')+'</section>').join('');
  const related=guideArticles.filter(x=>x.topic===a.topic&&x.id!==a.id).slice(0,2);
- $('guideResults').hidden=true;$('guideTopicGrid').hidden=true;$('guideBlockHeading').hidden=true;$('guideTopicEmpty').hidden=true;
+ $('guideResults').hidden=true;$('guideTopicGrid').hidden=true;$('guideBlockHeading').hidden=true;$('guideTopicEmpty').hidden=true;$('guidePremiumShelf').hidden=true;
  $('guideReader').innerHTML='<div class="guide-reader-top"><button class="guide-back-btn" type="button" onclick="guideBackToResults()">← Назад к материалам</button><span class="guide-reader-category">'+guideTopics[a.topic].title.toUpperCase()+'</span></div><div class="guide-reader-hero"><span class="guide-reader-icon">'+a.icon+'</span><h1>'+guideEscape(a.title)+'</h1><p class="guide-reader-lead">'+guideEscape(a.lead)+'</p><div class="guide-reader-meta">◷ '+a.time+' на чтение</div></div>'+sections+'<div class="guide-reader-note"><strong>ВАЖНО</strong>'+guideEscape(a.note)+'</div>'+(related.length?'<div class="guide-reader-related"><h3>Читайте также</h3>'+related.map(guideCard).join('')+'</div>':'');
  $('guideReader').hidden=false;$('guideReader').scrollIntoView({behavior:'smooth',block:'start'});
 }
