@@ -2174,6 +2174,7 @@ input:disabled,select:disabled,textarea:disabled{
  <section class="premium-monthly-reports">
   <div class="premium-monthly-head"><div><span>ВАША ИСТОРИЯ</span><h2>Ежемесячные отчёты</h2><p>Каждый месяц Claw собирает сводку по каждому питомцу на основе записей, которые вы добавили.</p></div><div class="premium-monthly-mark">✦</div></div>
   <div id="premiumMonthlyReports"><div class="premium-monthly-empty">Первый отчёт появится после завершения первого месяца использования. В нём будут только фактически внесённые данные.</div></div>
+  <div class="premium-report-test-control"><button type="button" onclick="previewPremiumReportTest()">Показать тестовый отчёт</button><small>Демонстрация не меняет записи и не сохраняется в вашем архиве.</small></div>
  </section>
  <section class="premium-preview">
   <div class="premium-preview-head"><div><span>ПРИМЕР PREMIUM-ОТЧЁТА</span><strong>Расходы за месяц</strong></div><small>Демо</small></div>
@@ -2636,6 +2637,7 @@ let feeding=read('clawFeeding',{});
 let checklistPlans=read('clawChecklistPlans',[]);
 let checklistCompletions=read('clawChecklistCompletions',{});
 let monthlyPetReports=read('clawMonthlyPetReports',{});
+let premiumReportTestPreview=null;
 let careTab='calendar';
 let calendarDate=new Date();
 let selectedDate=localDate(new Date());
@@ -5207,11 +5209,18 @@ function renderWeightSparkline(weights){
  const points=values.map((v,i)=>{const x=8+i*(104/(values.length-1)),y=35-((v-min)/span)*27;return x.toFixed(1)+','+y.toFixed(1)}).join(' ');
  return '<div class="premium-weight-chart"><span>Динамика веса</span><svg viewBox="0 0 120 42" role="img" aria-label="График измерений веса"><polyline points="'+points+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+values.map((v,i)=>{const x=8+i*(104/(values.length-1)),y=35-((v-min)/span)*27;return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.7" fill="var(--accent)"/>'}).join('')+'</svg></div>';
 }
+function previewPremiumReportTest(){
+ const month=localDate(new Date(new Date().getFullYear(),new Date().getMonth()-1,1)).slice(0,7);
+ const bounds=reportMonthBounds(month);
+ premiumReportTestPreview={isTest:true,month,periodStart:bounds.start,periodEnd:bounds.end,generatedAt:today(),pets:[{petId:'demo-cat',name:'Мурка · пример',expenseTotal:8450,expenseCount:7,categories:{'Питание':4200,'Ветеринар':2500,'Уход':1750},topCategory:{name:'Питание',amount:4200},checklistCompleted:18,careHistoryCount:3,healthRecordsCount:2,weights:[{date:bounds.start,weight:4.2},{date:addDays(bounds.start,12),weight:4.3},{date:addDays(bounds.start,24),weight:4.4}],latestWeight:{date:addDays(bounds.start,24),weight:4.4},firstWeight:{date:bounds.start,weight:4.2},careDays:['2026-11-02','2026-11-04','2026-11-07','2026-11-10','2026-11-13','2026-11-16','2026-11-19','2026-11-22','2026-11-25','2026-11-28'],careDaysCount:10,completedTasks:4,careCount:25,dataCount:34,priorExpenseTotal:6300,expenseChange:34,weightChange:0.2,healthRecordsChange:1,priorHealthRecordsCount:1,careDaysShare:33,daysInPeriod:bounds.days,insights:['Больше всего расходов пришлось на категорию «Питание».','Расходы выросли на 34% относительно предыдущего месяца.','За период между измерениями вес изменился на +0,2 кг. Это только сравнение записей, не медицинская оценка.','Отметки ежедневного ухода есть в 10 из '+bounds.days+' дней периода.']}]};
+ renderMonthlyReports();
+}
+function clearPremiumReportTest(){premiumReportTestPreview=null;renderMonthlyReports()}
 function renderMonthlyReports(){
  const root=$('premiumMonthlyReports');if(!root)return;
- const reports=Object.values(monthlyPetReports||{}).sort((a,b)=>b.month.localeCompare(a.month));
+ const reports=[...Object.values(monthlyPetReports||{}),...(premiumReportTestPreview?[premiumReportTestPreview]:[])].sort((a,b)=>b.month.localeCompare(a.month));
  if(!reports.length){root.innerHTML='<div class="premium-monthly-empty">Первый отчёт появится после завершения первого месяца использования. В нём будут только фактически внесённые данные.</div>';return}
- root.innerHTML='<div class="premium-report-toolbar"><span>Архив отчётов · '+reports.length+'</span><button type="button" onclick="exportPremiumReportsPdf()">Сохранить PDF</button></div><div class="premium-month-group">'+reports.map(report=>{
+ root.innerHTML='<div class="premium-report-toolbar"><span>Архив отчётов · '+reports.length+'</span>'+(premiumReportTestPreview?'<button type="button" onclick="clearPremiumReportTest()">Убрать тестовый отчёт</button>':'')+'<button type="button" onclick="exportPremiumReportsPdf()">Сохранить PDF</button></div><div class="premium-month-group">'+reports.map(report=>{
   const periodStart=report.periodStart||report.month+'-01',periodEnd=report.periodEnd||report.month+'-31';
   const cards=(report.pets||[]).map(p=>{
    const latest=p.latestWeight||(p.weights&&p.weights.length?p.weights[p.weights.length-1]:null);
@@ -5229,13 +5238,13 @@ function renderMonthlyReports(){
    const careDays=p.careDaysCount||0,days=p.daysInPeriod||31;
    return '<article class="premium-month-card"><div class="premium-month-pet"><strong>'+safe(p.name)+'</strong><small>'+(empty?'Начало наблюдений':'Сводка за период')+'</small></div><div class="premium-month-stats"><div class="premium-month-stat"><span>Расходы</span><strong>'+expenseLabel+'</strong></div>'+expenseCompare+'<div class="premium-month-stat"><span>Последний вес за период</span><strong>'+safe(weightLabel)+'</strong></div>'+weightTrend+'<div class="premium-month-stat"><span>Выполнено пунктов ухода и задач</span><strong>'+careCount+'</strong></div><div class="premium-month-stat"><span>Записи о здоровье</span><strong>'+safe(healthLabel)+'</strong></div>'+healthChange+'</div>'+weightChart+'<div class="premium-care-days"><div><span>Дни с отметками ухода</span><strong>'+careShare+'%</strong></div><i><em style="width:'+careShare+'%"></em></i><small>'+careDays+' из '+days+' дней периода</small></div>'+(insightHtml?'<div class="premium-month-insights"><strong>По вашим записям</strong><ul>'+insightHtml+'</ul></div>':'')+'<p class="premium-month-note">'+(empty?'За этот период пока нет записей. Новые данные появятся в следующей сводке.':(p.weights&&p.weights.length<2?'Для оценки изменения веса нужно как минимум два измерения за период. ':'')+'Отчёт собран только из данных, внесённых владельцем. Он не ставит диагнозы и не оценивает состояние здоровья.')+'</p></article>';
   }).join('');
-  return '<section class="premium-report-period"><h3 class="premium-month-title">'+safe(reportMonthLabel(report.month))+'</h3><p class="premium-month-note">Период: '+safe(periodStart)+' — '+safe(periodEnd)+'</p><div class="premium-month-group">'+(cards||'<div class="premium-monthly-empty">В этот период профили питомцев ещё не были добавлены.</div>')+'</div></section>';
+  return '<section class="premium-report-period"><h3 class="premium-month-title">'+(report.isTest?'Тестовый пример · ':'')+safe(reportMonthLabel(report.month))+'</h3><p class="premium-month-note">'+(report.isTest?'Демонстрационные данные — не реальные сведения ваших питомцев. ':'')+'Период: '+safe(periodStart)+' — '+safe(periodEnd)+'</p><div class="premium-month-group">'+(cards||'<div class="premium-monthly-empty">В этот период профили питомцев ещё не были добавлены.</div>')+'</div></section>';
  }).join('')+'</div>';
 }
 function exportPremiumReportsPdf(){
- const reports=Object.values(monthlyPetReports||{}).sort((a,b)=>b.month.localeCompare(a.month));
+ const reports=[...Object.values(monthlyPetReports||{}),...(premiumReportTestPreview?[premiumReportTestPreview]:[])].sort((a,b)=>b.month.localeCompare(a.month));
  if(!reports.length){alert('Пока нет отчётов для экспорта.');return}
- const rows=reports.map(report=>'<section><h2>'+safe(reportMonthLabel(report.month))+'</h2><p>Период: '+safe(report.periodStart||report.month+'-01')+' — '+safe(report.periodEnd||'')+'</p>'+(report.pets||[]).map(p=>'<article><h3>'+safe(p.name)+'</h3><p>Расходы: '+(Number(p.expenseTotal)||0).toLocaleString('ru-RU')+' ₽ ('+(p.expenseCount||0)+' записей)</p><p>Последний вес за период: '+(p.latestWeight?safe(String(p.latestWeight.weight).replace('.',','))+' кг':'нет измерений')+'</p><p>Отметки ухода: '+(p.checklistCompleted||0)+'; история ухода: '+(p.careHistoryCount||0)+'; выполненные задачи: '+(p.completedTasks||0)+'</p><p>Дни с отметками ухода: '+(p.careDaysCount||0)+' из '+(p.daysInPeriod||0)+'</p><p>Записи о здоровье: '+(p.healthRecordsCount||0)+'</p>'+(p.insights||[]).map(x=>'<p>'+safe(x)+'</p>').join('')+'</article>').join('')+'</section>').join('');
+ const rows=reports.map(report=>'<section><h2>'+(report.isTest?'Тестовый пример · ':'')+safe(reportMonthLabel(report.month))+'</h2>'+(report.isTest?'<p>Демонстрационные данные — не реальные сведения ваших питомцев.</p>':'')+'<p>Период: '+safe(report.periodStart||report.month+'-01')+' — '+safe(report.periodEnd||'')+'</p>'+(report.pets||[]).map(p=>'<article><h3>'+safe(p.name)+'</h3><p>Расходы: '+(Number(p.expenseTotal)||0).toLocaleString('ru-RU')+' ₽ ('+(p.expenseCount||0)+' записей)</p><p>Последний вес за период: '+(p.latestWeight?safe(String(p.latestWeight.weight).replace('.',','))+' кг':'нет измерений')+'</p><p>Отметки ухода: '+(p.checklistCompleted||0)+'; история ухода: '+(p.careHistoryCount||0)+'; выполненные задачи: '+(p.completedTasks||0)+'</p><p>Дни с отметками ухода: '+(p.careDaysCount||0)+' из '+(p.daysInPeriod||0)+'</p><p>Записи о здоровье: '+(p.healthRecordsCount||0)+'</p>'+(p.insights||[]).map(x=>'<p>'+safe(x)+'</p>').join('')+'</article>').join('')+'</section>').join('');
  const w=window.open('','_blank');
  if(!w){alert('Разреши всплывающие окна для Claw Mobile, чтобы сохранить PDF.');return}
  w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}section{break-inside:avoid}@media print{body{margin:12mm auto;padding:0}button{display:none}}</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<script>window.onload=()=>window.print()<\/script></body></html>');
