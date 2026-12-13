@@ -817,6 +817,11 @@ body.dark[data-palette="cream"]{--accent:#dfbd8b;--accent2:#92744d;--border:#695
 .premium-article-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.premium-article-top>span,.premium-article-excerpt>span{font-size:8px;font-weight:850;letter-spacing:1.2px;color:var(--accent)}.premium-article-top small{padding:5px 8px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--border));border-radius:20px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font-size:8px;font-weight:850;letter-spacing:.8px}
 .premium-article-meta{margin-top:19px;color:var(--muted);font-size:9px;font-weight:750;letter-spacing:1px}.premium-article-teaser h3{margin:8px 0;font-size:20px;line-height:1.25;letter-spacing:-.55px}.premium-article-lead{margin:0;color:var(--muted);font-size:11px;line-height:1.65}.premium-article-divider{height:1px;margin:15px 0 13px;background:var(--border)}.premium-article-subtitle{font-size:12px;font-weight:800}.premium-article-teaser ul{display:grid;gap:9px;margin:10px 0 15px;padding-left:17px;color:var(--text);font-size:10px;line-height:1.55}.premium-article-teaser li::marker{color:var(--accent)}.premium-article-excerpt{padding:12px;border-radius:13px;background:color-mix(in srgb,var(--card) 75%,var(--surface));border:1px solid color-mix(in srgb,var(--border) 80%,transparent)}.premium-article-excerpt p{margin:6px 0 0;color:var(--muted);font-size:10px;line-height:1.65}.premium-article-button{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:13px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--border));border-radius:13px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 17%,var(--surface)),var(--surface));color:var(--text);font-size:11px;font-weight:800}.premium-article-button span{color:var(--accent);font-size:17px}
 .dark .premium-article-teaser{background:radial-gradient(ellipse at 100% 0%,rgba(215,165,168,.17),transparent 48%),linear-gradient(145deg,var(--surface),var(--card2));box-shadow:0 10px 26px #00000024,inset 0 1px 0 #ffffff0b}
+/* Claw Premium — ежемесячные отчёты */
+.premium-monthly-reports{margin:19px 0 23px;padding:17px;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--border));border-radius:20px;background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--card) 58%,var(--surface)));box-shadow:0 9px 24px color-mix(in srgb,var(--accent) 8%,transparent)}
+.premium-monthly-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}.premium-monthly-head span{font-size:8px;font-weight:850;letter-spacing:1.3px;color:var(--accent)}.premium-monthly-head h2{margin:5px 0 6px;font-size:18px;letter-spacing:-.4px}.premium-monthly-head p{margin:0;color:var(--muted);font-size:10px;line-height:1.55}.premium-monthly-mark{display:grid;place-items:center;flex:0 0 35px;height:35px;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent);font-size:20px}
+.premium-monthly-empty{padding:14px;border:1px dashed var(--border);border-radius:14px;color:var(--muted);font-size:11px;line-height:1.6;background:color-mix(in srgb,var(--surface) 75%,transparent)}
+.premium-month-group{display:grid;gap:10px}.premium-month-title{margin:0 0 2px;font-size:12px;font-weight:850}.premium-month-card{padding:13px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}.premium-month-pet{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.premium-month-pet strong{font-size:13px}.premium-month-pet small{color:var(--muted);font-size:9px}.premium-month-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.premium-month-stat{padding:9px;border-radius:11px;background:var(--card2)}.premium-month-stat span{display:block;color:var(--muted);font-size:9px}.premium-month-stat strong{display:block;margin-top:4px;font-size:13px;letter-spacing:-.2px}.premium-month-note{margin:10px 0 0;color:var(--muted);font-size:10px;line-height:1.5}.dark .premium-monthly-reports{background:linear-gradient(145deg,var(--surface),var(--card2))}
 /* Claw Premium — сияющий акцент */
 .premium-hero{
  background:
@@ -2166,6 +2171,10 @@ input:disabled,select:disabled,textarea:disabled{
 <section class="page premium-page" id="premiumPage">
  <button class="premium-back" type="button" onclick="closePremiumPage()">‹ Назад</button>
  <div class="premium-hero"><div class="premium-star">✦</div><div class="premium-kicker" style="margin-top:15px">CLAW MOBILE · PREMIUM</div><h2>Забота, в которой<br>видно больше</h2><p>Понимай, на что уходят деньги, планируй расходы и получай доступ к подробным материалам о жизни и здоровье питомцев.</p><div class="premium-status">✦ Скоро появится</div></div>
+ <section class="premium-monthly-reports">
+  <div class="premium-monthly-head"><div><span>ВАША ИСТОРИЯ</span><h2>Ежемесячные отчёты</h2><p>Каждый месяц Claw собирает сводку по каждому питомцу на основе записей, которые вы добавили.</p></div><div class="premium-monthly-mark">✦</div></div>
+  <div id="premiumMonthlyReports"><div class="premium-monthly-empty">Первый отчёт появится после завершения первого месяца использования. В нём будут только фактически внесённые данные.</div></div>
+ </section>
  <section class="premium-preview">
   <div class="premium-preview-head"><div><span>ПРИМЕР PREMIUM-ОТЧЁТА</span><strong>Расходы за месяц</strong></div><small>Демо</small></div>
   <div class="premium-preview-total"><strong>8 450 ₽</strong><span>Все расходы за месяц</span></div>
@@ -2626,6 +2635,7 @@ let history=read('clawHistory');
 let feeding=read('clawFeeding',{});
 let checklistPlans=read('clawChecklistPlans',[]);
 let checklistCompletions=read('clawChecklistCompletions',{});
+let monthlyPetReports=read('clawMonthlyPetReports',{});
 let careTab='calendar';
 let calendarDate=new Date();
 let selectedDate=localDate(new Date());
@@ -5131,12 +5141,68 @@ function renderGlobalSearch(value){
 }
 function openGlobalSearchSection(page){closeModal();navigate(page)}
 
+
+function reportMonthLabel(key){const [year,month]=key.split('-').map(Number);return new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(new Date(year,month-1,1))}
+function reportInRange(date,start,end){return typeof date==='string'&&date>=start&&date<=end}
+function generateMonthlyReportsIfDue(){
+ const now=new Date(),previous=new Date(now.getFullYear(),now.getMonth()-1,1);
+ const month=localDate(previous).slice(0,7);
+ if(monthlyPetReports[month])return;
+ const monthStart=month+'-01',monthEnd=localDate(new Date(now.getFullYear(),now.getMonth(),0));
+ const knownDates=[];
+ expenses.forEach(x=>{if(x.date)knownDates.push(x.date)});
+ history.forEach(x=>{if(x.date)knownDates.push(x.date)});
+ pets.forEach(p=>{
+  (p.weightHistory||[]).forEach(x=>{if(x.date)knownDates.push(x.date)});
+  (p.healthRecords||[]).forEach(x=>{if(x.date)knownDates.push(x.date)});
+ });
+ Object.values(checklistCompletions||{}).forEach(x=>{if(x&&x.date)knownDates.push(x.date)});
+ tasks.forEach(x=>{if(x.completedAt)knownDates.push(String(x.completedAt).slice(0,10))});
+ const firstKnown=knownDates.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort()[0]||monthStart;
+ const periodStart=firstKnown>monthStart?firstKnown:monthStart;
+ const petReports=pets.map(p=>{
+  const petId=String(p.id);
+  const petExpenses=expenses.filter(x=>String(x.petId)===petId&&reportInRange(x.date,periodStart,monthEnd));
+  const petHistory=history.filter(x=>String(x.petId)===petId&&reportInRange(x.date,periodStart,monthEnd));
+  const healthRecords=(p.healthRecords||[]).filter(x=>reportInRange(x.date,periodStart,monthEnd));
+  const weights=(p.weightHistory||[]).filter(x=>reportInRange(x.date,periodStart,monthEnd)).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  const completions=Object.values(checklistCompletions||{}).filter(x=>x&&String(x.petId)===petId&&reportInRange(x.date,periodStart,monthEnd));
+  const completedTasks=tasks.filter(x=>String(x.petId)===petId&&x.done&&x.completedAt&&reportInRange(String(x.completedAt).slice(0,10),periodStart,monthEnd));
+  const expenseTotal=petExpenses.reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+  const categories={};
+  petExpenses.forEach(x=>{const key=x.category||'Другое';categories[key]=(categories[key]||0)+(Number(x.amount)||0)});
+  return {petId,name:p.name||'Питомец',expenseTotal,expenseCount:petExpenses.length,categories,checklistCompleted:completions.length,careHistoryCount:petHistory.length,healthRecordsCount:healthRecords.length,weights:weights.map(x=>({date:x.date,weight:Number(x.weight)})),completedTasks:completedTasks.length,dataCount:petExpenses.length+completions.length+petHistory.length+healthRecords.length+weights.length+completedTasks.length};
+ });
+ monthlyPetReports[month]={month,periodStart,periodEnd:monthEnd,generatedAt:today(),pets:petReports};
+ save('clawMonthlyPetReports',monthlyPetReports);
+}
+function renderMonthlyReports(){
+ const root=$('premiumMonthlyReports');if(!root)return;
+ const reports=Object.values(monthlyPetReports||{}).sort((a,b)=>b.month.localeCompare(a.month));
+ if(!reports.length){root.innerHTML='<div class="premium-monthly-empty">Первый отчёт появится после завершения первого месяца использования. В нём будут только фактически внесённые данные.</div>';return}
+ root.innerHTML='<div class="premium-month-group">'+reports.map(report=>{
+  const periodStart=report.periodStart||report.month+'-01';
+  const periodEnd=report.periodEnd||report.month+'-31';
+  const cards=(report.pets||[]).map(p=>{
+   const latest=p.weights&&p.weights.length?p.weights[p.weights.length-1]:null;
+   const weightLabel=latest?String(latest.weight).replace('.',',')+' кг':'Нет измерений';
+   const expenseLabel=p.expenseCount?(Number(p.expenseTotal)||0).toLocaleString('ru-RU')+' ₽':'Нет записей';
+   const careCount=(p.checklistCompleted||0)+(p.careHistoryCount||0)+(p.completedTasks||0);
+   const healthLabel=p.healthRecordsCount?p.healthRecordsCount+' записей':'Нет записей';
+   const empty=p.dataCount===0;
+   return '<article class="premium-month-card"><div class="premium-month-pet"><strong>'+safe(p.name)+'</strong><small>'+(empty?'Начало наблюдений':'Сводка за период')+'</small></div><div class="premium-month-stats"><div class="premium-month-stat"><span>Расходы</span><strong>'+expenseLabel+'</strong></div><div class="premium-month-stat"><span>Вес</span><strong>'+safe(weightLabel)+'</strong></div><div class="premium-month-stat"><span>Уход и выполненные задачи</span><strong>'+careCount+'</strong></div><div class="premium-month-stat"><span>Записи о здоровье</span><strong>'+safe(healthLabel)+'</strong></div></div><p class="premium-month-note">'+(empty?'За этот период пока нет записей. Когда начнёшь отмечать уход, добавлять измерения или расходы, они появятся в следующей сводке.':(p.weights&&p.weights.length<2?'Для динамики веса пока недостаточно измерений. ':'')+'Отчёт собран только из данных, внесённых владельцем.')+'</p></article>';
+  }).join('');
+  return '<div><h3 class="premium-month-title">'+safe(reportMonthLabel(report.month))+'</h3><p class="premium-month-note">Период: '+safe(periodStart)+' — '+safe(periodEnd)+'</p><div class="premium-month-group">'+(cards||'<div class="premium-monthly-empty">В этот период профили питомцев ещё не были добавлены.</div>')+'</div></div>';
+ }).join('')+'</div>';
+}
+
 /* Общий запуск */
 function render(){
- renderPets();renderCare();renderChecklist();renderHistory();renderExpenses();renderGuide();renderHomeOverview();renderHomeDashboard();renderHomeEditorial();
+ renderPets();renderCare();renderChecklist();renderHistory();renderExpenses();renderGuide();renderHomeOverview();renderHomeDashboard();renderHomeEditorial();renderMonthlyReports();
  if($('profilePage')?.classList.contains('active'))renderProfile();
 }
 normalizePetMeasurements();
+generateMonthlyReportsIfDue();
 persist();
 if(ClawMobileStorage.getText('clawTheme')==='dark')document.body.classList.add('dark');
 const savedPalette=ClawMobileStorage.getText('clawPalette');
