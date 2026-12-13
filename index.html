@@ -5404,7 +5404,7 @@ function guideSelectCollection(id){
 }
 function guideFilterTopics(){
  const raw=($('guideSearchInput')?.value||'').trim().toLocaleLowerCase('ru').replace(/ё/g,'е');
- const q=raw.split(/\\s+/).filter(Boolean);$('guideSearchClear').hidden=!raw;
+ const q=raw.split(/\s+/).filter(Boolean);$('guideSearchClear').hidden=!raw;
  if(raw){
   $('guideContinueReading').hidden=true;$('guideReadingStats').hidden=true;$('guideFavorites').hidden=true;$('guideRecentlyRead').hidden=true;$('guideTopicGrid').hidden=true;$('guideCollections').hidden=true;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=true;$('guidePremiumShelf').hidden=true;
   const ranked=guideArticles.map(a=>{
