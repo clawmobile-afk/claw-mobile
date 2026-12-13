@@ -2880,6 +2880,20 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .guide-reader-note{margin-top:21px;padding:14px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:15px;background:var(--card2);font-size:11px;line-height:1.65}
 .guide-reader-note strong{display:block;margin-bottom:4px;color:var(--accent);font-size:10px;letter-spacing:.5px}
 .guide-reader-related{margin-top:23px}.guide-reader-related h3{font-size:16px;margin:0 0 10px}
+/* Guide practical blocks */
+.guide-practical-plan,.guide-watch-list{margin-top:25px;padding:17px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
+.guide-practical-plan h3,.guide-watch-list h3{display:flex;align-items:center;gap:8px;margin:0 0 13px;font-size:16px;letter-spacing:-.2px}
+.guide-practical-plan h3:before,.guide-watch-list h3:before{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:8px;background:var(--card2);color:var(--accent);font-size:12px}
+.guide-practical-plan h3:before{content:"✓"}
+.guide-watch-list h3:before{content:"!"}
+.guide-practical-plan ol{display:grid;gap:9px;margin:0;padding:0;list-style:none;counter-reset:guide-step}
+.guide-practical-plan ol li{position:relative;min-height:34px;padding:8px 9px 8px 43px;border:1px solid var(--border);border-radius:11px;background:var(--card);color:var(--text);font-size:12px;line-height:1.65;counter-increment:guide-step}
+.guide-practical-plan ol li:before{content:counter(guide-step,decimal-leading-zero);position:absolute;left:10px;top:9px;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.3px}
+.guide-watch-list{background:color-mix(in srgb,var(--card2) 58%,var(--surface))}
+.guide-watch-list ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.guide-watch-list li{position:relative;padding:9px 10px 9px 29px;border:1px solid color-mix(in srgb,var(--accent) 15%,var(--border));border-radius:10px;background:var(--surface);color:var(--text);font-size:12px;line-height:1.65}
+.guide-watch-list li:before{content:"•";position:absolute;left:11px;top:8px;color:var(--accent);font-size:17px;font-weight:900}
+@media(max-width:370px){.guide-practical-plan,.guide-watch-list{padding:13px}.guide-practical-plan ol li{padding-left:39px}}
 .guide-empty-search{padding:20px;border:1px dashed var(--border);border-radius:16px;color:var(--muted);font-size:12px;text-align:center}
 /* Guide library refinement */
 .guide-topic{padding-bottom:35px}
