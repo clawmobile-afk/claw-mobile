@@ -2123,6 +2123,13 @@ input:disabled,select:disabled,textarea:disabled{
    <p>Меньше хлопот.</p>
   </div>
  </div>
+ <section class="section">
+  <div class="section-head">
+   <h2>Мои питомцы</h2>
+   <button class="text-link" onclick="navigate('pets')">Все питомцы →</button>
+  </div>
+  <div class="pets-grid" id="homePets"></div>
+ </section>
  <section class="home-overview" aria-label="Обзор дня">
   <div class="home-date" id="homeOverviewDate"></div>
   <div class="home-today">
@@ -2130,13 +2137,6 @@ input:disabled,select:disabled,textarea:disabled{
    <div class="home-today-copy"><strong id="homeTodayTitle">Ежедневная забота</strong><small id="homeTodaySubtitle">Твой небольшой обзор на сегодня</small></div>
    <div class="home-today-progress" aria-label="Прогресс ежедневного ухода"><span id="homeTodayProgress" style="width:0%"></span></div>
   </div>
- </section>
- <section class="section">
-  <div class="section-head">
-   <h2>Мои питомцы</h2>
-   <button class="text-link" onclick="navigate('pets')">Все питомцы →</button>
-  </div>
-  <div class="pets-grid" id="homePets"></div>
  </section>
 
  <section class="home-reminders section" aria-live="polite">
