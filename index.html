@@ -2613,8 +2613,30 @@ input:disabled,select:disabled,textarea:disabled{
    <div class="premium-showcase-arrows"><button type="button" onclick="movePremiumShowcase(-1)" aria-label="Предыдущая возможность">‹</button><button type="button" onclick="movePremiumShowcase(1)" aria-label="Следующая возможность">›</button></div>
   </div>
   <div class="premium-showcase-hint"><span>ЛИСТАЙ, ЧТОБЫ УВИДЕТЬ БОЛЬШЕ</span><span>01 / 05</span></div>
- </div>
 </section>
+<section class="page" id="petsPage">
+ <div id="petsListView">
+  <h1 class="page-title">Мои питомцы 🐾</h1>
+  <button class="primary" onclick="openPetForm()">＋ Добавить питомца</button>
+  <div class="pets-grid" id="allPets" style="margin-top:18px"></div>
+ </div>
+ <div id="petProfileView" class="pet-profile-screen" style="display:none"></div>
+</section>
+
+<section class="page" id="carePage">
+ <h1 class="page-title">Уход и напоминания</h1>
+ <button class="primary" onclick="openTaskForm()">＋ Добавить событие</button>
+ <div class="care-tabs">
+  <button class="care-tab active" id="calendarTab" onclick="showCareTab('calendar')">Календарь</button>
+  <button class="care-tab" id="checklistTab" onclick="showCareTab('checklist')">Чек-лист</button>
+  <button class="care-tab" id="historyTab" onclick="showCareTab('history')">История ухода</button>
+ </div>
+ <div id="calendarView">
+  <section class="care-today-card" aria-live="polite">
+   <div class="care-today-top"><span class="care-today-kicker">ВАШ ПЛАН НА ДЕНЬ</span><span class="care-today-date" id="careTodayDate"></span></div>
+   <div class="care-today-main"><div class="care-today-mark" aria-hidden="true">♡</div><div class="care-today-copy"><strong id="careTodayHeadline">Сегодня</strong><span id="careTodayDetail">Загрузка событий…</span></div></div>
+   <div class="care-today-foot" id="careTodayNext"></div>
+  </section>
   <div class="care-tools">
    <select id="petFilter" onchange="renderCare()"><option value="all">Все питомцы</option></select>
    <select id="priorityFilter" onchange="renderCare()">
