@@ -2925,6 +2925,22 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 @media(max-width:370px){.guide-topic{padding-bottom:34px}.guide-topic-count{left:10px;bottom:10px;font-size:8px;padding:4px 6px}.guide-premium-shelf{padding:13px}}
 @media(prefers-reduced-motion:reduce){.guide-article-card{transition:none!important}}
 @media(max-width:370px){.guide-reader-hero{padding:17px}.guide-reader-hero h1{font-size:23px}.guide-article-card{padding:11px;gap:9px}.guide-article-symbol{flex-basis:39px;height:39px}}
+
+/* Guide library: clearer editorial hierarchy and scannable metadata */
+.guide-article-card{align-items:flex-start;min-height:0;padding:14px;gap:11px}
+.guide-article-symbol{margin-top:2px;flex:0 0 42px;height:42px}
+.guide-article-copy{gap:0;min-width:0}
+.guide-card-category{display:block;margin:0 0 5px;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.9px;text-transform:uppercase}
+.guide-article-copy strong{font-size:13px;line-height:1.4}
+.guide-card-lead{display:-webkit-box;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.55;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.guide-card-reading{gap:5px;margin-top:9px}
+.guide-card-reading span{padding:5px 7px;border:1px solid color-mix(in srgb,var(--border) 80%,transparent);background:var(--card2);font-size:8px;line-height:1.25}
+.guide-article-arrow{align-self:center;flex:0 0 auto;margin-left:1px}
+.guide-article-card.is-premium .guide-card-category{color:var(--accent)}
+.guide-premium-tag{align-self:flex-start;margin-top:3px;white-space:nowrap}
+.guide-results-head{align-items:center;padding-bottom:11px;border-bottom:1px solid var(--border)}
+.guide-results-count{padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-weight:750}
+@media(max-width:370px){.guide-article-card{padding:11px;gap:8px}.guide-article-symbol{flex-basis:37px;height:37px}.guide-card-reading span{font-size:8px;padding:4px 5px}.guide-premium-tag{font-size:7px;padding:4px}}
 </style>
 </head>
 <body>
@@ -5141,7 +5157,7 @@ const guideArticles=[
 ];
 let guideActiveTopic='',guideActiveArticle='';
 function guideEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function guideCard(a){return '<button class="guide-article-card'+(a.premium?' is-premium':'')+'" type="button" onclick="'+(a.premium?"openPremiumGuidePreview('"+a.id+"')":"guideOpenArticle('"+a.id+"')")+'"><span class="guide-article-symbol">'+(a.premium?'✦':a.icon)+'</span><span class="guide-article-copy"><strong>'+guideEscape(a.title)+'</strong><small><span class="guide-card-category">'+guideEscape(guideTopics[a.topic].title)+'</span><span class="guide-card-separator">·</span>'+guideEscape(a.lead)+'</small><span class="guide-card-reading"><span>◷ '+guideEscape(a.time)+'</span><span>'+(a.premium?'Расширенное руководство':'Статья гида')+'</span></span></span>'+(a.premium?'<span class="guide-premium-tag">PREMIUM</span>':'')+'<span class="guide-article-arrow">›</span></button>'}
+function guideCard(a){const sectionCount=a.sections.length;return '<button class="guide-article-card'+(a.premium?' is-premium':'')+'" type="button" aria-label="'+guideEscape((a.premium?'Открыть ознакомительный просмотр: ':'Открыть статью: ')+a.title)+'" onclick="'+(a.premium?"openPremiumGuidePreview('"+a.id+"')":"guideOpenArticle('"+a.id+"')")+'"><span class="guide-article-symbol">'+(a.premium?'✦':a.icon)+'</span><span class="guide-article-copy"><span class="guide-card-category">'+guideEscape(guideTopics[a.topic].title)+'</span><strong>'+guideEscape(a.title)+'</strong><span class="guide-card-lead">'+guideEscape(a.lead)+'</span><span class="guide-card-reading"><span>◷ '+guideEscape(a.time)+'</span><span>'+sectionCount+' '+(sectionCount===1?'раздел':sectionCount<5?'раздела':'разделов')+'</span><span>'+(a.premium?'Расширенное руководство':'Статья гида')+'</span></span></span>'+(a.premium?'<span class="guide-premium-tag">PREMIUM</span>':'')+'<span class="guide-article-arrow" aria-hidden="true">›</span></button>'}
 function guideRenderResults(items,title){
  $('guideReader').hidden=true;$('guideResults').hidden=false;$('guideResultsTitle').textContent=title;
  $('guideResultsCount').textContent=items.length+' '+(items.length===1?'материал':items.length<5?'материала':'материалов');
