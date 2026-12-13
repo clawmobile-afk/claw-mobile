@@ -2871,6 +2871,52 @@ body.dark .home-editorial-banner{
 }
 
 
+
+/* Исправление читаемости светлой темы и тарифов Premium */
+body:not(.dark){
+ --accent-ink:color-mix(in srgb,var(--accent) 48%,var(--text) 52%);
+}
+body:not(.dark)[data-palette="rose"]{--muted:#62595f}
+body:not(.dark)[data-palette="lavender"]{--muted:#625b70}
+body:not(.dark)[data-palette="mint"]{--muted:#56645c}
+body:not(.dark)[data-palette="cream"]{--muted:#665b4e}
+body:not(.dark) #premiumPage .premium-hero-showcase{
+ --ps-text:#29252b;
+ --ps-muted:#5e565d;
+ --ps-accent-text:color-mix(in srgb,var(--accent) 46%,#29252b 54%);
+ --ps-panel:color-mix(in srgb,var(--surface) 96%,var(--card) 4%);
+ --ps-panel-strong:color-mix(in srgb,var(--surface) 90%,var(--card) 10%);
+}
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-card{
+ color:#29252b!important;
+ background:var(--ps-panel)!important;
+ border-color:var(--ps-border)!important;
+ box-shadow:none!important;
+}
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-name,
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-price,
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-price small{
+ color:#29252b!important;
+}
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-label,
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-period,
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-card p,
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-foot{
+ color:#5e565d!important;
+}
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-plan-showcase-badge{
+ color:#29252b!important;
+ background:var(--ps-accent-soft)!important;
+ box-shadow:none!important;
+}
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-log-row>b,
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-total strong,
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-health-metrics strong,
+body:not(.dark) #premiumPage .premium-hero-showcase .premium-guide-demo h3{
+ color:#29252b!important;
+}
+
 </style>
 </head>
 <body>
