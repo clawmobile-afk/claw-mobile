@@ -5312,7 +5312,7 @@ function guideFilterTopics(){
  }
  $('guideBlockHeading').hidden=false;$('guideTopicGrid').hidden=false;$('guideCollections').hidden=!!guideActiveTopic;$('guidePremiumShelf').hidden=false;
  if(guideActiveTopic){$('guidePremiumShelf').hidden=true;guideRenderResults(guideArticles.filter(a=>a.topic===guideActiveTopic),guideTopics[guideActiveTopic].title)}
- else {$('guideResults').hidden=true;const status=$('guideSearchStatus');if(status)status.textContent=''}
+ else {$('guideResults').hidden=true;guideRenderRecentlyRead();const status=$('guideSearchStatus');if(status)status.textContent=''}
 }
 function guideClearSearch(){ $('guideSearchInput').value='';guideActiveTopic='';guideActiveArticle='';guideActiveCollection='';guideResetTopic()}
 function guideSelectTopic(key){
