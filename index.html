@@ -3090,7 +3090,7 @@ function openProfileSection(section){
  if(!home||!detail||!content)return;
  const pages={
  backup:{title:'Резервное копирование',subtitle:'Сохрани записи, чтобы при необходимости перенести их на другое устройство.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">↥</div><strong>Резервная копия</strong><p>Файл включает профили питомцев, записи ухода, расходы и доступные настройки.</p><button class="primary" type="button" onclick="exportData()">Скачать резервную копию</button><label class="secondary profile-import-label">Восстановить из файла<input type="file" accept=".json,application/json" onchange="importData(event)" hidden></label></div>`},
- notifications:{title:'Уведомления и напоминания',subtitle:'Управляй разрешением браузера на уведомления об уходе.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">♧</div><strong>Напоминания об уходе</strong><p id="profileNotificationDescription">Проверяем разрешение браузера…</p><button class="primary" type="button" onclick="enableCareNotifications()">Настроить уведомления</button></div><p class="profile-detail-note">Уведомления приходят, пока Claw Mobile открыт в браузере. Если время не указано, напоминание срабатывает в 09:00. При закрытом приложении уведомления не отправляются.</p>`},
+ notifications:{title:'Уведомления и напоминания',subtitle:'Управляй разрешением браузера на уведомления об уходе.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">♧</div><strong>Напоминания об уходе</strong><p id="profileNotificationDescription">Проверяем разрешение браузера…</p><button class="primary" id="profileNotificationPermissionButton" type="button" onclick="enableCareNotifications()">Настроить уведомления</button></div><p class="profile-detail-note">Уведомления приходят, пока Claw Mobile открыт в браузере. Если время не указано, напоминание срабатывает в 09:00. При закрытом приложении уведомления не отправляются.</p>`},
  privacy:{title:'Данные и конфиденциальность',subtitle:'Понятно и честно о хранении данных.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">◈</div><strong>Данные хранятся на этом устройстве</strong><p>Сейчас Claw Mobile работает в гостевом режиме. Профили питомцев, напоминания и расходы сохраняются в локальном хранилище браузера. Аккаунт и облачная синхронизация пока не подключены.</p></div><div class="profile-detail-card"><strong>Как сохранить данные</strong><p>Создавай резервную копию перед очисткой данных браузера или сменой устройства.</p><button class="secondary" type="button" onclick="openProfileSection('backup')">Перейти к резервной копии</button></div>`},
  about:{title:'О Claw Mobile',subtitle:'Пространство заботы о питомцах.',body:`<div class="profile-detail-card profile-about-card"><div class="profile-about-mark">CM</div><strong>Claw Mobile</strong><p>Помогает хранить информацию о питомцах, планировать уход и следить за расходами в одном пространстве.</p><span>Веб-приложение · Гостевой режим</span></div>`},
  support:{title:'Поддержка и обратная связь',subtitle:'Помоги сделать Claw Mobile удобнее.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">♡</div><strong>Мы хотим услышать твоё мнение</strong><p>Если заметил ошибку или хочешь предложить улучшение, подготовь сообщение с описанием проблемы и раздела, в котором она возникла.</p></div><p class="profile-detail-note">Прямой канал отправки обращений пока не подключён. Не отправляй личные или платёжные данные.</p>`},
@@ -3121,7 +3121,7 @@ function navigate(page,transition='none'){
  else if(transition==='right')target.classList.add('page-enter-right');
  document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
  render();
- if(page==='profile')renderProfile();
+ if(page==='profile'){closeProfileSection();renderProfile();}
  revealPageIcons(page);
  window.scrollTo({top:0,behavior:'instant'});
 }
@@ -4284,16 +4284,17 @@ function renderPaletteSettings(){
  if(description)description.textContent='Выбрана: '+(paletteNames[palette]||paletteNames.rose)+'.';
 }
 function renderNotificationSettings(){
- const description=$('notificationDescription'),button=$('notificationPermissionButton');
- if(!description||!button)return;
+ const descriptions=[$('notificationDescription'),$('profileNotificationDescription')].filter(Boolean);
+ const buttons=[$('notificationPermissionButton'),$('profileNotificationPermissionButton')].filter(Boolean);
+ if(!descriptions.length&&!buttons.length)return;
  if(!('Notification' in window)){
-  description.textContent='Этот браузер не поддерживает уведомления.';
-  button.textContent='Недоступно';button.disabled=true;return;
+  descriptions.forEach(el=>el.textContent='Этот браузер не поддерживает уведомления.');
+  buttons.forEach(el=>{el.textContent='Недоступно';el.disabled=true});return;
  }
  const permission=Notification.permission;
- description.textContent=permission==='granted'?'Уведомления разрешены. Проверка событий выполняется, пока приложение открыто.':permission==='denied'?'Доступ запрещён в настройках браузера.':'Разреши браузеру показывать уведомления о событиях.';
- button.textContent=permission==='granted'?'Уведомления включены':permission==='denied'?'Разрешить в настройках браузера':'Включить уведомления';
- button.disabled=permission==='granted'||permission==='denied';
+ const message=permission==='granted'?'Уведомления разрешены. Проверка событий выполняется, пока приложение открыто.':permission==='denied'?'Доступ запрещён в настройках браузера.':'Разреши браузеру показывать уведомления о событиях.';
+ descriptions.forEach(el=>el.textContent=message);
+ buttons.forEach(el=>{el.textContent=permission==='granted'?'Уведомления включены':permission==='denied'?'Разрешить в настройках браузера':'Включить уведомления';el.disabled=permission==='granted'||permission==='denied'});
 }
 async function enableCareNotifications(){
  if(!('Notification' in window)){alert('Этот браузер не поддерживает уведомления.');renderNotificationSettings();return}
