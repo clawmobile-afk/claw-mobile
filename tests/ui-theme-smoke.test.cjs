@@ -7,6 +7,8 @@ const palettes = ['rose', 'lavender', 'mint', 'cream'];
 const themes = ['light', 'dark'];
 
 function rgb(value) {
+  const hex = value.match(/^#([0-9a-f]{6})$/i);
+  if (hex) return [0, 2, 4].map(i => parseInt(hex[1].slice(i, i + 2), 16));
   const modern = value.match(/color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i);
   if (modern) return modern.slice(1, 4).map(Number).map(v => v * 255);
   const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
@@ -97,7 +99,7 @@ test('theme and palette matrix: all 8 combinations render with readable premium 
       assert.ok(contrast(premium.metricValue.color, premium.metric.background) >= 4.5, `Murka metric contrast failed in ${theme}/${palette}`);
       assert.ok(contrast(premium.metricLabel.color, premium.metric.background) >= 4.5, `Murka label contrast failed in ${theme}/${palette}`);
       assert.ok(contrast(premium.guideTitle.color, premium.guide.background) >= 4.5, `Guide title contrast failed in ${theme}/${palette}`);
-      assert.equal(premium.chartStroke, premium.accent, `Murka chart does not use selected palette in ${theme}/${palette}`);
+      assert.deepEqual(rgb(premium.chartStroke), rgb(premium.accent), `Murka chart does not use selected palette in ${theme}/${palette}`);
 
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       assert.equal(overflow, false, `Horizontal overflow at 390px in ${theme}/${palette}`);
