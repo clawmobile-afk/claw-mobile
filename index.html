@@ -2987,6 +2987,41 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-guide-demo h3{
 #premiumPage .premium-album-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:10px;color:var(--ps-muted);font-size:6px;font-weight:800;letter-spacing:.25px}
 #premiumPage .premium-album-foot b{color:var(--ps-accent-text);font-size:7px}
 @media(max-width:370px){#premiumPage .premium-album-grid{grid-template-rows:62px 62px}#premiumPage .premium-album-demo{padding:10px!important}}
+
+/* Фотоальбом Premium — редакционная карточка воспоминаний */
+#premiumPage .premium-album-demo{padding:13px!important;border:1px solid var(--ps-border)!important;border-radius:20px!important;background:var(--ps-panel)!important;box-shadow:0 12px 28px color-mix(in srgb,var(--text) 7%,transparent)!important;color:var(--ps-text)!important}
+#premiumPage .premium-album-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#premiumPage .premium-album-identity{display:flex;align-items:center;gap:9px;min-width:0}
+#premiumPage .premium-album-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--ps-accent-soft);color:var(--ps-accent-text);font-size:17px}
+#premiumPage .premium-album-identity strong{display:block;color:var(--ps-text)!important;font-size:10px;font-weight:850}
+#premiumPage .premium-album-identity small{display:block;margin-top:3px;color:var(--ps-muted)!important;font-size:7px}
+#premiumPage .premium-album-menu{color:var(--ps-muted);font-size:15px;letter-spacing:1px}
+#premiumPage .premium-album-toolbar{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:8px;color:var(--ps-muted);font-size:6px;font-weight:800;letter-spacing:.35px}
+#premiumPage .premium-album-toolbar b{padding:6px 8px;border:1px solid var(--ps-border);border-radius:8px;background:var(--ps-accent-soft);color:var(--ps-accent-text);font-size:7px}
+#premiumPage .premium-album-feature{position:relative;overflow:hidden;height:150px;border-radius:14px;background:var(--ps-panel-strong)}
+#premiumPage .premium-album-scene{display:block;width:100%;height:100%;object-fit:cover}
+#premiumPage .premium-album-feature:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(30,22,25,.5));pointer-events:none}
+#premiumPage .premium-album-feature-label,#premiumPage .premium-album-feature-date,#premiumPage .premium-album-feature-heart{position:absolute;z-index:1;color:#fff}
+#premiumPage .premium-album-feature-label{left:10px;top:10px;padding:5px 7px;border:1px solid #ffffff55;border-radius:20px;background:#28212755;font-size:6px;font-weight:850;letter-spacing:.8px}
+#premiumPage .premium-album-feature-date{left:11px;bottom:10px;font-size:10px;font-weight:850}
+#premiumPage .premium-album-feature-heart{right:11px;bottom:8px;font-size:18px}
+#premiumPage .premium-album-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 2px 10px}
+#premiumPage .premium-album-caption strong{display:block;color:var(--ps-text)!important;font-size:9px}
+#premiumPage .premium-album-caption small{display:block;margin-top:3px;color:var(--ps-muted)!important;font-size:7px}
+#premiumPage .premium-album-caption>span{color:var(--ps-accent-text);font-size:16px}
+#premiumPage .premium-album-section-head{display:flex;align-items:center;justify-content:space-between;margin:1px 0 7px}
+#premiumPage .premium-album-section-head b{color:var(--ps-muted);font-size:6px;letter-spacing:.8px}
+#premiumPage .premium-album-section-head span{color:var(--ps-accent-text);font-size:7px;font-weight:800}
+#premiumPage .premium-album-moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#premiumPage .premium-album-moment{position:relative;display:flex;min-width:0;height:65px;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:7px;border-radius:10px;background:var(--ps-accent-soft)}
+#premiumPage .premium-album-moment:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,color-mix(in srgb,var(--ps-accent) 15%,transparent),color-mix(in srgb,var(--ps-muted) 13%,var(--ps-panel-strong)))}
+#premiumPage .premium-album-moment span{position:absolute;top:7px;left:8px;color:var(--ps-accent-text);font-size:16px}
+#premiumPage .premium-album-moment small,#premiumPage .premium-album-moment b{position:relative;z-index:1;color:var(--ps-text)!important;font-size:6px}
+#premiumPage .premium-album-moment b{margin-top:2px;font-size:7px}
+#premiumPage .premium-album-bottom{display:flex;justify-content:space-between;gap:5px;margin-top:10px;padding-top:8px;border-top:1px solid var(--ps-border);color:var(--ps-muted);font-size:6px;font-weight:750}
+#premiumPage .premium-album-bottom span:last-child{color:var(--ps-accent-text)}
+#premiumPage .premium-album-showcase-slide .premium-slide-caption{margin-top:9px}
+@media(max-width:370px){#premiumPage .premium-album-demo{padding:10px!important}#premiumPage .premium-album-feature{height:132px}#premiumPage .premium-album-moment{height:58px}}
 </style>
 </head>
 <body>
@@ -3123,6 +3158,38 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-guide-demo h3{
      </div>
      <div class="premium-slide-caption">Больше полезных знаний в одном месте</div>
     </article>
+    <article class="premium-showcase-slide premium-album-showcase-slide">
+     <div class="premium-hero-copy">
+      <span class="premium-hero-eyebrow">ЛИЧНАЯ ИСТОРИЯ ТВОЕГО ПИТОМЦА</span>
+      <h2>Не просто снимки.<br><em>Целая история.</em></h2>
+      <p>Собирай самые тёплые моменты в личном альбоме: с датами, подписями и удобным просмотром по месяцам.</p>
+     </div>
+     <div class="premium-demo-window premium-slide-visual premium-album-demo" aria-label="Пример премиального фотоальбома Мурки">
+      <div class="premium-album-head"><div class="premium-album-identity"><span class="premium-album-avatar">✦</span><div><strong>Фотоальбом Мурки</strong><small>24 воспоминания · 2026</small></div></div><span class="premium-album-menu">•••</span></div>
+      <div class="premium-album-toolbar"><span>‹　НОЯБРЬ</span><b>ДЕКАБРЬ 2026　⌄</b><span>ЯНВАРЬ　›</span></div>
+      <div class="premium-album-feature">
+       <svg class="premium-album-scene" viewBox="0 0 360 190" role="img" aria-label="Кошка отдыхает в кресле у окна">
+        <defs><linearGradient id="albumRoom" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eadbd2"/><stop offset="1" stop-color="#c5a99f"/></linearGradient><linearGradient id="albumWindow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d7e5e5"/><stop offset="1" stop-color="#f4e3c9"/></linearGradient><linearGradient id="albumChair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b98782"/><stop offset="1" stop-color="#8f6668"/></linearGradient></defs>
+        <rect width="360" height="190" rx="15" fill="url(#albumRoom)"/><circle cx="275" cy="38" r="22" fill="#f7e4b7" opacity=".8"/>
+        <rect x="26" y="18" width="155" height="116" rx="7" fill="#f7eee3"/><rect x="33" y="25" width="141" height="102" rx="4" fill="url(#albumWindow)"/>
+        <path d="M33 95Q70 64 105 93T174 84V127H33Z" fill="#a9b9ae"/><path d="M33 107Q73 81 110 107T174 99V127H33Z" fill="#8eaa9c"/>
+        <path d="M22 18Q43 22 43 50V136Q32 128 22 136ZM181 18Q163 28 163 50V136Q174 128 181 136Z" fill="#c18d8d"/>
+        <rect y="145" width="360" height="45" fill="#9d8178" opacity=".45"/><ellipse cx="221" cy="157" rx="103" ry="15" fill="#755a58" opacity=".2"/>
+        <path d="M145 145Q133 107 155 94Q183 77 248 92Q280 100 284 145Z" fill="url(#albumChair)"/><path d="M151 145Q153 117 180 111Q226 101 265 119L276 160H143Z" fill="#d7b6a7"/>
+        <path d="M177 119Q159 94 174 72L184 48L204 65Q224 58 242 68L259 50L265 82Q275 112 248 126Z" fill="#8a6960"/><ellipse cx="220" cy="102" rx="38" ry="33" fill="#b68e7d"/>
+        <path d="M187 78L184 51L207 68M239 67L260 50L255 83" fill="#8a6960"/><path d="M192 97Q199 92 205 97M234 97Q241 92 247 97" fill="none" stroke="#51413d" stroke-width="3" stroke-linecap="round"/>
+        <path d="M215 108Q220 113 225 108M205 110Q220 122 235 110" fill="none" stroke="#6b4c49" stroke-width="2" stroke-linecap="round"/><path d="M187 107L153 103M188 113L154 118M250 107L285 101M250 113L285 118" stroke="#f1e4d8" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M267 143Q299 136 302 118Q310 99 297 93" fill="none" stroke="#8a6960" stroke-width="13" stroke-linecap="round"/><path d="M307 149Q318 133 325 118" stroke="#6e8270" stroke-width="4" stroke-linecap="round"/><ellipse cx="318" cy="113" rx="7" ry="15" transform="rotate(-35 318 113)" fill="#879d82"/>
+       </svg>
+       <span class="premium-album-feature-label">ИЗБРАННЫЙ МОМЕНТ</span><span class="premium-album-feature-date">12 декабря</span><span class="premium-album-feature-heart">♡</span>
+      </div>
+      <div class="premium-album-caption"><div><strong>Тихое утро дома</strong><small>Мурка · любимое место у окна</small></div><span>♡</span></div>
+      <div class="premium-album-section-head"><b>ЕЩЁ ИЗ ДЕКАБРЯ</b><span>Все фото　→</span></div>
+      <div class="premium-album-moments"><div class="premium-album-moment moment-sun"><span>☀</span><small>08 дек.</small><b>На солнышке</b></div><div class="premium-album-moment moment-play"><span>✧</span><small>05 дек.</small><b>Время играть</b></div><div class="premium-album-moment moment-sleep"><span>♡</span><small>02 дек.</small><b>Сладкий сон</b></div></div>
+      <div class="premium-album-bottom"><span>▦　24 фотографии</span><span>История по месяцам　⌄</span></div>
+     </div>
+     <div class="premium-slide-caption">Личный фотоархив с датами, подписями и просмотром по месяцам</div>
+    </article>
     <article class="premium-showcase-slide premium-plan-showcase-slide">
      <div class="premium-hero-copy">
       <span class="premium-hero-eyebrow">ТВОЙ СЛЕДУЮЩИЙ УРОВЕНЬ ЗАБОТЫ</span>
@@ -3151,28 +3218,6 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-guide-demo h3{
      <div class="premium-plan-showcase-foot">Профили питомцев, базовый уход и напоминания останутся бесплатными.</div>
      <div class="premium-slide-caption">Выбери подписку, которая подходит тебе</div>
     </article>
-    <article class="premium-showcase-slide premium-album-showcase-slide">
-     <div class="premium-hero-copy">
-      <span class="premium-hero-eyebrow">ЛИЧНАЯ ИСТОРИЯ ТВОЕГО ПИТОМЦА</span>
-      <h2>Моменты, которые<br><em>хочется сохранить.</em></h2>
-      <p>Собирай фотографии в одном месте, добавляй подписи и возвращайся к любимым воспоминаниям по месяцам и годам.</p>
-     </div>
-     <div class="premium-demo-window premium-slide-visual premium-album-demo" aria-label="Пример премиального фотоальбома питомца">
-      <div class="premium-album-head">
-       <div><span class="premium-album-avatar">🐈</span><div><strong>Фотоальбом Мурки</strong><small>Личная история · 24 фото</small></div></div>
-       <span class="premium-album-more">•••</span>
-      </div>
-      <div class="premium-album-month"><span>ДЕКАБРЬ 2026</span><b>⌄</b></div>
-      <div class="premium-album-grid">
-       <div class="premium-album-photo is-main"><span>🐈</span><small>12 дек.</small></div>
-       <div class="premium-album-photo is-window"><span>☀️</span><small>08 дек.</small></div>
-       <div class="premium-album-photo is-cozy"><span>♡</span><small>05 дек.</small></div>
-       <div class="premium-album-photo is-play"><span>🐾</span><small>02 дек.</small></div>
-      </div>
-      <div class="premium-album-foot"><span>‹　НОЯБРЬ</span><b>Все воспоминания</b><span>ЯНВАРЬ　›</span></div>
-     </div>
-     <div class="premium-slide-caption">Фотографии, подписи и воспоминания по датам</div>
-    </article>
    </div>
   </div>
   <div class="premium-showcase-controls">
@@ -3182,7 +3227,7 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-guide-demo h3{
     <button type="button" aria-label="Слайд 3" onclick="goPremiumShowcase(2)"></button>
     <button type="button" aria-label="Слайд 4" onclick="goPremiumShowcase(3)"></button>
     <button type="button" aria-label="Фотоальбом" onclick="goPremiumShowcase(4)"></button>
-     <button type="button" aria-label="Подписки" onclick="goPremiumShowcase(5)"></button>
+    <button type="button" aria-label="Подписки" onclick="goPremiumShowcase(5)"></button>
    </div>
    <div class="premium-showcase-arrows"><button type="button" onclick="movePremiumShowcase(-1)" aria-label="Предыдущая возможность">‹</button><button type="button" onclick="movePremiumShowcase(1)" aria-label="Следующая возможность">›</button></div>
   </div>
