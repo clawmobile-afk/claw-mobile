@@ -4633,6 +4633,8 @@ const ClawMobileData=(()=>{
   const data=raw.data&&typeof raw.data==='object'&&!Array.isArray(raw.data)?raw.data:raw;
   const preferences=raw.preferences&&typeof raw.preferences==='object'?raw.preferences:{};
   const merged={...data,...preferences};
+   // Old Guide preferences must not return from backups after the section reset.
+   delete merged.guideFavorites;delete merged.guideMemoFavorites;delete merged.guideChecklistProgress;
   if(!Array.isArray(merged.pets)||!Array.isArray(merged.tasks)||!Array.isArray(merged.expenses))throw Error('В файле не найдены основные данные');
   if(merged.history!==undefined&&!Array.isArray(merged.history))throw Error('Повреждена история');
   if(merged.feeding!==undefined&&(!merged.feeding||typeof merged.feeding!=='object'||Array.isArray(merged.feeding)))throw Error('Повреждены данные кормления');
@@ -4695,7 +4697,10 @@ function importData(event){
  };
  reader.readAsText(file);
 }
- function renderHomeOverview(){
+ /* =====================================================
+   ДОМАШНИЙ ЭКРАН
+ ===================================================== */
+function renderHomeOverview(){
  const date=$('homeOverviewDate');
  if(!date)return;
  const now=today();
