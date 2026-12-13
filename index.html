@@ -2529,7 +2529,7 @@ input:disabled,select:disabled,textarea:disabled{
    </div>
    <div class="expense-budget-track"><div class="expense-budget-fill" id="expenseBudgetFill"></div></div>
    <div class="expense-budget-status" id="expenseBudgetStatus">Задай месячный лимит, чтобы контролировать расходы.</div>
-   <div class="expense-budget-form"><input id="expenseBudgetInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Сумма бюджета" aria-label="Бюджет на месяц"><button class="primary" type="button" onclick="saveMonthlyBudget()">Сохранить</button></div>
+   <div class="expense-budget-form"><input id="expenseBudgetInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Введи бюджет на месяц" aria-label="Бюджет на месяц" onchange="saveMonthlyBudget()" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"></div>
   </div>
  </div>
  <div class="panel expense-month-overview" style="margin-top:12px;padding:13px">
