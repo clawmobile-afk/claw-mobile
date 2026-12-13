@@ -3831,13 +3831,13 @@ function openPetPhotoStory(id){
  if(!id){
   if(!pets.length){openModal('Фотоистория',`<div class="pet-photo-story-modal"><p>Сначала добавь питомца — тогда можно будет открыть его будущую фотоисторию.</p><button class="primary" type="button" style="width:100%" onclick="closeModal();openPetForm()">＋ Добавить питомца</button></div>`);return}
   const choices=pets.map(p=>{
-   const thumb=p.photo?'<img src="'+safe(p.photo)+'" alt="">':'<span class="pets-photo-story-pet-art">✦</span>';
+   const thumb=p.photo?'<img src="'+safe(p.photo)+'" alt="">':'<span class="pets-photo-story-pet-art">'+defaultPetArt(p.species)+'</span>';
    return '<button class="pets-photo-story-pet" type="button" onclick="openPetPhotoStory(\''+safe(p.id)+'\')">'+thumb+'<span>'+safe(p.name)+'</span><b>›</b></button>';
   }).join('');
   openModal('Фотоистория',`<div class="pet-photo-story-modal"><p>Выбери питомца, чьи воспоминания хочешь сохранить.</p><div class="pets-photo-story-choose">${choices}</div><div class="pet-photo-story-coming">✦ Claw Premium · функция готовится к запуску</div></div>`);return;
  }
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
- const cover=p.photo?'<img src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">':'✦';
+ const cover=p.photo?'<img src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">':defaultPetArt(p.species,true);
  openModal('Фотоистория · '+p.name,`
   <div class="pet-photo-story-modal">
    <div class="pet-photo-story-modal-cover">${cover}</div>
