@@ -5167,7 +5167,7 @@ function collectPetMonthStats(p,start,end){
 function generateMonthlyReportsIfDue(){
  const now=new Date(),previous=new Date(now.getFullYear(),now.getMonth()-1,1);
  const month=localDate(previous).slice(0,7);
- if(monthlyPetReports[month])return;
+ if(monthlyPetReports[month]&&(monthlyPetReports[month].pets||[]).every(p=>p.healthRecordsChange!==undefined&&p.careDaysShare!==undefined))return;
  const bounds=reportMonthBounds(month),monthStart=bounds.start,monthEnd=bounds.end;
  const knownDates=[];
  expenses.forEach(x=>{if(x.date)knownDates.push(x.date)});
