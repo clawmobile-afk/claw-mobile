@@ -5469,32 +5469,6 @@ function exportPremiumReportsPdf(){
  const w=window.open('','_blank');
  if(!w){alert('Разреши всплывающие окна для Claw Mobile, чтобы сохранить PDF.');return}
  w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}
-/* Guide visual pass 3 — premium preview hierarchy */
-#guidePage .premium-reader-hero{padding:clamp(22px,4vw,32px);border-color:color-mix(in srgb,var(--accent) 38%,var(--border));background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 42%),linear-gradient(145deg,var(--surface),var(--card2))}
-#guidePage .premium-reader-hero .guide-reader-category{display:inline-flex;align-items:center;gap:6px}
-#guidePage .premium-reader-hero .guide-reader-icon{width:48px;height:48px;border:1px solid color-mix(in srgb,var(--accent) 20%,var(--border));background:color-mix(in srgb,var(--accent) 10%,var(--card));font-size:23px}
-#guidePage .premium-reader-hero h1{max-width:680px;line-height:1.12;text-wrap:balance}
-#guidePage .premium-reader-hero .guide-reader-meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:15px}
-#guidePage .guide-premium-preview-extras{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;margin:18px 0}
-#guidePage .guide-premium-preview-extras>div{height:100%;padding:14px;border-radius:15px;background:var(--card)}
-#guidePage .guide-premium-preview-extras small{letter-spacing:.75px;line-height:1.4}
-#guidePage .guide-premium-preview-extras p{font-size:12px;line-height:1.65}
-#guidePage .guide-premium-preview-outline{padding:17px;border-radius:18px;background:linear-gradient(145deg,var(--surface),var(--card2))}
-#guidePage .guide-premium-preview-outline>small{letter-spacing:1px;line-height:1.45}
-#guidePage .guide-premium-preview-outline ol{gap:7px}
-#guidePage .guide-premium-preview-outline li{min-height:38px;display:flex;align-items:center;padding:9px 10px 9px 42px;border:1px solid color-mix(in srgb,var(--border) 75%,transparent);border-radius:11px;background:var(--surface);font-size:12px}
-#guidePage .guide-premium-preview-outline li:before{left:11px;top:50%;display:grid;place-items:center;width:22px;height:22px;transform:translateY(-50%);border-radius:7px;background:var(--card2);font-size:8px}
-#guidePage .guide-premium-preview-tools{gap:8px;margin-top:14px;padding-top:13px}
-#guidePage .guide-premium-preview-tools span{display:flex;align-items:flex-start;gap:7px;font-size:11px}
-#guidePage .guide-premium-locked{position:relative;overflow:hidden;margin-top:20px;padding:20px;border-radius:20px;background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 48%),linear-gradient(145deg,var(--card2),var(--surface))}
-#guidePage .guide-premium-locked>span{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:8px;background:var(--surface);letter-spacing:.8px}
-#guidePage .guide-premium-locked h3{margin:12px 0 7px;font-size:19px;letter-spacing:-.35px}
-#guidePage .guide-premium-locked p{max-width:620px;font-size:12px;line-height:1.7}
-#guidePage .guide-premium-locked button{min-height:46px;padding:12px 15px;border-radius:13px;transition:filter .16s ease,transform .16s ease}
-#guidePage .guide-premium-locked button:active{transform:scale(.99);filter:brightness(.96)}
-@media(max-width:520px){#guidePage .guide-premium-preview-extras{grid-template-columns:1fr}}
-@media(max-width:370px){#guidePage .premium-reader-hero{padding:19px 16px}#guidePage .guide-premium-preview-outline{padding:13px}#guidePage .guide-premium-locked{padding:16px}}
-@media(prefers-reduced-motion:reduce){#guidePage .guide-premium-locked button{transition:none}}
 </style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script>window.onload=()=>window.print()<\\/script></body></html>');
  w.document.close();
 }
