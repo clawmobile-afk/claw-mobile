@@ -2375,6 +2375,23 @@ input:disabled,select:disabled,textarea:disabled{
 @media(prefers-reduced-motion:reduce){.premium-demo-window,.premium-demo-bars em{animation:none}}
 
 
+
+/* Финальный слайд с тарифами Claw Premium */
+.premium-plan-showcase-slide .premium-hero-copy{min-height:122px}
+.premium-plan-showcase-cards{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+.premium-plan-showcase-card{position:relative;display:flex;min-width:0;flex-direction:column;padding:13px 11px 12px;border:1px solid rgba(255,255,255,.15);border-radius:16px;background:linear-gradient(150deg,rgba(255,255,255,.105),rgba(255,255,255,.045));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.12);color:#fff3f6;overflow:hidden}
+.premium-plan-showcase-card.is-yearly{border-color:rgba(239,195,209,.58);background:radial-gradient(circle at 85% 0,rgba(231,177,194,.2),transparent 42%),linear-gradient(150deg,rgba(171,119,139,.28),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,235,241,.14),0 0 24px rgba(218,161,180,.12)}
+.premium-plan-showcase-label{color:#d8c0c9;font-size:6px;font-weight:850;letter-spacing:1px}
+.premium-plan-showcase-name{margin-top:7px;font-size:15px;letter-spacing:-.3px}
+.premium-plan-showcase-price{margin-top:12px;color:#fff7f9;font-size:clamp(23px,6vw,30px);font-weight:850;letter-spacing:-1.1px;white-space:nowrap}
+.premium-plan-showcase-price small{font-size:15px;color:#f0d4dd}
+.premium-plan-showcase-period{min-height:22px;margin-top:1px;color:#d9cbd0;font-size:7px;line-height:1.45}
+.premium-plan-showcase-rule{height:1px;margin:9px 0;background:rgba(255,255,255,.13)}
+.premium-plan-showcase-card p{margin:0;color:#e0d2d7;font-size:8px;line-height:1.5}
+.premium-plan-showcase-badge{align-self:flex-start;margin:-3px 0 8px;padding:4px 7px;border-radius:20px;background:linear-gradient(90deg,#e8bdca,#f4dce3);color:#352a30;font-size:6px;font-weight:900;letter-spacing:.55px;box-shadow:0 3px 13px rgba(231,189,202,.18)}
+.premium-plan-showcase-foot{position:relative;z-index:1;margin-top:11px;padding:9px 10px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(255,255,255,.055);color:#dfd0d6;font-size:8px;line-height:1.45;text-align:center}
+.premium-plan-showcase-slide .premium-slide-caption{margin-top:9px}
+@media(max-width:370px){.premium-plan-showcase-cards{gap:7px}.premium-plan-showcase-card{padding:11px 8px}.premium-plan-showcase-price{font-size:22px}.premium-plan-showcase-card p{font-size:7px}}
 /* Claw Premium — интерактивная презентация возможностей */
 .premium-showcase{padding-bottom:15px}
 .premium-showcase-viewport{position:relative;z-index:1;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
@@ -2555,6 +2572,34 @@ input:disabled,select:disabled,textarea:disabled{
      </div>
      <div class="premium-slide-caption">Больше полезных знаний в одном месте</div>
     </article>
+    <article class="premium-showcase-slide premium-plan-showcase-slide">
+     <div class="premium-hero-copy">
+      <span class="premium-hero-eyebrow">ТВОЙ СЛЕДУЮЩИЙ УРОВЕНЬ ЗАБОТЫ</span>
+      <h2>Больше ясности.<br><em>Больше возможностей.</em></h2>
+      <p>Выбери удобный формат Claw Premium и открой расширенные инструменты, подробные отчёты и материалы для заботы о питомцах.</p>
+     </div>
+     <div class="premium-plan-showcase-cards">
+      <article class="premium-plan-showcase-card">
+       <span class="premium-plan-showcase-label">ГИБКИЙ ФОРМАТ</span>
+       <strong class="premium-plan-showcase-name">На месяц</strong>
+       <div class="premium-plan-showcase-price">399 <small>₽</small></div>
+       <span class="premium-plan-showcase-period">за один месяц</span>
+       <div class="premium-plan-showcase-rule"></div>
+       <p>Попробуй все возможности Premium и решай, когда продлевать подписку.</p>
+      </article>
+      <article class="premium-plan-showcase-card is-yearly">
+       <span class="premium-plan-showcase-badge">ВЫГОДНЕЕ НА 30%</span>
+       <span class="premium-plan-showcase-label">МАКСИМУМ ВЫГОДЫ</span>
+       <strong class="premium-plan-showcase-name">На год</strong>
+       <div class="premium-plan-showcase-price">3 350 <small>₽</small></div>
+       <span class="premium-plan-showcase-period">за целый год · около 279 ₽/мес.</span>
+       <div class="premium-plan-showcase-rule"></div>
+       <p>Один платёж на год и экономия 1 438 ₽ по сравнению с помесячной оплатой.</p>
+      </article>
+     </div>
+     <div class="premium-plan-showcase-foot">Профили питомцев, базовый уход и напоминания останутся бесплатными.</div>
+     <div class="premium-slide-caption">Выбери подписку, которая подходит тебе</div>
+    </article>
    </div>
   </div>
   <div class="premium-showcase-controls">
@@ -2563,10 +2608,11 @@ input:disabled,select:disabled,textarea:disabled{
     <button type="button" aria-label="Слайд 2" onclick="goPremiumShowcase(1)"></button>
     <button type="button" aria-label="Слайд 3" onclick="goPremiumShowcase(2)"></button>
     <button type="button" aria-label="Слайд 4" onclick="goPremiumShowcase(3)"></button>
+    <button type="button" aria-label="Подписки" onclick="goPremiumShowcase(4)"></button>
    </div>
    <div class="premium-showcase-arrows"><button type="button" onclick="movePremiumShowcase(-1)" aria-label="Предыдущая возможность">‹</button><button type="button" onclick="movePremiumShowcase(1)" aria-label="Следующая возможность">›</button></div>
   </div>
-  <div class="premium-showcase-hint"><span>ЛИСТАЙ, ЧТОБЫ УВИДЕТЬ БОЛЬШЕ</span><span>01 / 04</span></div>
+  <div class="premium-showcase-hint"><span>ЛИСТАЙ, ЧТОБЫ УВИДЕТЬ БОЛЬШЕ</span><span>01 / 05</span></div>
  </div>
  <section class="premium-monthly-reports">
   <div class="premium-monthly-head"><div><span>ВАША ИСТОРИЯ</span><h2>Ежемесячные отчёты</h2><p>Каждый месяц Claw собирает сводку по каждому питомцу на основе записей, которые вы добавили.</p></div><div class="premium-monthly-mark">✦</div></div>
@@ -2627,26 +2673,7 @@ input:disabled,select:disabled,textarea:disabled{
   <button type="button" class="premium-article-button" onclick="navigate('guide')">Открыть Гид <span>→</span></button>
  </section>
 
- <section class="premium-plans" aria-labelledby="premiumPlansTitle">
-  <div class="premium-plans-heading"><span>ВЫБЕРИ СВОЙ ФОРМАТ</span><h2 id="premiumPlansTitle">Подписка Claw Premium</h2><p>Все возможности Premium — по месячной или годовой подписке.</p></div>
-  <div class="premium-plan-grid">
-   <article class="premium-plan">
-    <div class="premium-plan-ribbon-placeholder" aria-hidden="true"></div>
-    <div class="premium-plan-name">Месячная</div>
-    <div class="premium-plan-price">399 <span>₽ / месяц</span></div>
-    <p>Оплата раз в месяц. Можно будет отменить перед следующим продлением.</p>
-    <div class="premium-plan-foot">Гибкий вариант на короткий срок</div>
-   </article>
-   <article class="premium-plan premium-plan-yearly">
-    <div class="premium-plan-ribbon">ВЫГОДНЕЕ НА 30%</div>
-    <div class="premium-plan-name">Годовая</div>
-    <div class="premium-plan-price">3 350 <span>₽ / год</span></div>
-    <p>Один платёж за год — без ежемесячных списаний.</p>
-    <div class="premium-plan-foot"><strong>Экономия 1 438 ₽ за год</strong> · около 279 ₽ в месяц</div>
-   </article>
-  </div>
-  <div class="premium-plans-caption">Цены предварительно утверждены. Подписка и оплата пока не подключены.</div>
- </section>
+
  <div class="premium-note"><strong>Основы заботы останутся бесплатными.</strong> Профили питомцев, уход и напоминания, базовый учёт расходов, здоровье и обычные статьи будут доступны всем. Количество питомцев также не ограничивается.</div>
 </section>
 <section class="page" id="petsPage">
@@ -5627,8 +5654,8 @@ setInterval(checkCareNotifications,30000);
 document.addEventListener("visibilitychange",checkCareNotifications);
 
 function premiumShowcaseIndex(){const v=document.getElementById('premiumShowcaseViewport');return v?Math.round(v.scrollLeft/Math.max(1,v.clientWidth)):0}
-function updatePremiumShowcase(){const v=document.getElementById('premiumShowcaseViewport');if(!v)return;const i=Math.max(0,Math.min(3,premiumShowcaseIndex()));document.querySelectorAll('.premium-showcase-dots button').forEach((b,n)=>{b.classList.toggle('active',n===i);if(n===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});const label=document.querySelector('.premium-showcase-hint span:last-child');if(label)label.textContent=String(i+1).padStart(2,'0')+' / 04'}
-function goPremiumShowcase(index){const v=document.getElementById('premiumShowcaseViewport');if(!v)return;const i=Math.max(0,Math.min(3,index));v.scrollTo({left:i*v.clientWidth,behavior:'smooth'});updatePremiumShowcase()}
+function updatePremiumShowcase(){const v=document.getElementById('premiumShowcaseViewport');if(!v)return;const i=Math.max(0,Math.min(4,premiumShowcaseIndex()));document.querySelectorAll('.premium-showcase-dots button').forEach((b,n)=>{b.classList.toggle('active',n===i);if(n===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});const label=document.querySelector('.premium-showcase-hint span:last-child');if(label)label.textContent=String(i+1).padStart(2,'0')+' / 05'}
+function goPremiumShowcase(index){const v=document.getElementById('premiumShowcaseViewport');if(!v)return;const i=Math.max(0,Math.min(4,index));v.scrollTo({left:i*v.clientWidth,behavior:'smooth'});updatePremiumShowcase()}
 function movePremiumShowcase(direction){goPremiumShowcase(premiumShowcaseIndex()+direction)}
 </script>
 </body>
