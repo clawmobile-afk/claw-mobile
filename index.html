@@ -3909,14 +3909,17 @@ function openExpenseForm(){
   <form class="expense-entry-form" onsubmit="addExpense(event)">
    <p class="expense-form-intro">Запиши покупку или оплату — расходы аккуратно сохранятся в общей истории.</p>
    <label class="form-field expense-amount-field"><span>Сумма расхода</span><div class="expense-amount-wrap"><input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0" required><b>₽</b></div></label>
-   <label class="form-field"><span>Категория</span><select name="category"><option>Корм</option><option>Лакомства</option><option>Игрушки</option><option>Аксессуары</option><option>Гигиена</option><option>Ветеринария</option><option>Лекарства</option><option>Другое</option></select></label>
+   <label class="form-field"><span>Категория</span><select name="category"><option>Корм и лакомства</option><option>Игрушки</option><option>Аксессуары</option><option>Гигиена</option><option>Ветеринария</option><option>Лекарства</option><option>Другое</option></select></label>
    <label class="form-field"><span>Для кого</span><select name="petId"><option value="">Общий расход</option>${pets.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join('')}</select></label>
    <label class="form-field"><span>Дата покупки</span><input type="date" name="date" required value="${today()}"></label>
    <label class="form-field expense-comment-field"><span>Комментарий <small>необязательно</small></span><textarea name="comment" rows="2" placeholder="Например, корм на месяц…"></textarea></label>
    <button class="primary expense-submit-btn" type="submit">Добавить расход</button>
   </form>`);
 }
-function addExpense(event){
+function expenseCategoryLabel(category){
+  return category==='Корм'||category==='Лакомства'?'Корм и лакомства':(category||'Другое');
+ }
+ function addExpense(event){
  event.preventDefault();const d=new FormData(event.target);
  expenses.push({id:uid(),petId:d.get('petId'),category:d.get('category'),amount:Number(d.get('amount')),date:d.get('date'),comment:d.get('comment')});
  persist();closeModal();renderExpenses();
@@ -3924,11 +3927,11 @@ function addExpense(event){
 function openEditExpenseForm(id){
  const expense=expenses.find(e=>String(e.id)===String(id));
  if(!expense)return;
- const categories=['Корм','Лакомства','Игрушки','Аксессуары','Гигиена','Ветеринария','Лекарства','Другое'];
+ const categories=['Корм и лакомства','Игрушки','Аксессуары','Гигиена','Ветеринария','Лекарства','Другое'];
  openModal('Редактировать расход',`
  <form onsubmit="saveExpenseEdit(event,'${safe(expense.id)}')">
   <label class="form-field"><span>Питомец</span><select name="petId"><option value="">Общий расход</option>${pets.map(p=>`<option value="${safe(p.id)}" ${String(p.id)===String(expense.petId)?'selected':''}>${safe(p.name)}</option>`).join('')}</select></label>
-  <label class="form-field"><span>Категория</span><select name="category">${categories.map(c=>`<option ${c===(expense.category||'Другое')?'selected':''}>${c}</option>`).join('')}${categories.includes(expense.category)?'':`<option selected>${safe(expense.category)}</option>`}</select></label>
+  <label class="form-field"><span>Категория</span><select name="category">${categories.map(c=>`<option ${c===expenseCategoryLabel(expense.category||'Другое')?'selected':''}>${c}</option>`).join('')}${categories.includes(expenseCategoryLabel(expense.category||'Другое'))?'':`<option selected>${safe(expense.category)}</option>`}</select></label>
   <label class="form-field"><span>Сумма, ₽</span><input name="amount" type="number" min="0.01" step="0.01" required value="${Number(expense.amount)||''}"></label>
   <label class="form-field"><span>Дата</span><input type="date" name="date" required value="${safe(expense.date||today())}"></label>
   <label class="form-field"><span>Комментарий</span><textarea name="comment">${safe(expense.comment||'')}</textarea></label>
@@ -4010,7 +4013,7 @@ function renderExpenses(){
 
  $('expenseMonthTotal').textContent=monthTotal.toLocaleString('ru-RU')+' ₽';
  const groups={};
- monthItems.forEach(e=>{const key=e.category||'Другое';groups[key]=(groups[key]||0)+(Number(e.amount)||0)});
+ monthItems.forEach(e=>{const key=expenseCategoryLabel(e.category);groups[key]=(groups[key]||0)+(Number(e.amount)||0)});
  const groupRows=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
  $('expenseCategories').innerHTML=groupRows.length?groupRows.map(([name,value])=>{
   const percent=monthTotal?Math.round(value/monthTotal*100):0;
@@ -4046,7 +4049,7 @@ function renderExpenses(){
  $('allExpenses').innerHTML=sorted.length?sorted.map(e=>`
  <div class="panel" style="margin-bottom:10px">
   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-   <div><strong>${safe(e.category||'Другое')}</strong><div style="font-size:12px;color:var(--muted);margin-top:5px">${safe(e.date||'Дата не указана')} · ${safe(e.petId?petName(e.petId):'Общий расход')}</div></div>
+   <div><strong>${safe(expenseCategoryLabel(e.category))}</strong><div style="font-size:12px;color:var(--muted);margin-top:5px">${safe(e.date||'Дата не указана')} · ${safe(e.petId?petName(e.petId):'Общий расход')}</div></div>
    <div style="text-align:right;flex-shrink:0">
    <strong style="font-size:18px;white-space:nowrap;display:block">${(Number(e.amount)||0).toLocaleString('ru-RU')} ₽</strong>
    <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px">
