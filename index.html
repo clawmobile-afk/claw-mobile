@@ -2609,6 +2609,10 @@ body{
  --ui-on-accent:#29252b;
 }
 body.dark{color-scheme:dark}
+body:not(.dark){--muted:#6b6267}
+body:not(.dark)[data-palette="lavender"]{--muted:#655d76}
+body:not(.dark)[data-palette="mint"]{--muted:#5e6d64}
+body:not(.dark)[data-palette="cream"]{--muted:#6a6155}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
  outline:2px solid var(--accent)!important;outline-offset:3px
 }
@@ -2732,6 +2736,11 @@ body.dark .hero:after{
  color:var(--ps-text)!important;background:var(--ps-panel)!important;
  border:1px solid var(--ps-border)!important;box-shadow:none!important;
  backdrop-filter:none!important
+}
+body.dark #premiumPage .premium-hero-showcase{--ps-accent-text:var(--accent)}
+body.dark .home-editorial-banner{
+ background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 19%,var(--surface)),var(--surface) 72%,color-mix(in srgb,var(--accent2) 24%,var(--surface)))!important;
+ border-color:var(--ui-border);color:var(--text)
 }
 /* Слайд 3: Мурка — одна цельная панель без вложенных рамок */
 #premiumPage .premium-hero-showcase .premium-health-demo{
