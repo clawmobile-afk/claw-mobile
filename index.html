@@ -1316,6 +1316,23 @@ button:focus-visible{
 #expensesPage .expense-summary-card .expense-budget-form button{flex:0 0 auto;min-height:29px;padding:5px 10px;border:0;border-radius:8px;background:var(--surface);color:var(--text);font-size:10px;font-weight:650;box-shadow:none}
 #expensesPage .expense-summary-card .expense-budget-form button:active{transform:scale(.97)}
 
+/* Compact, calm expenses widget refinement. */
+#expensesPage .expense-summary-card{padding:10px 12px;border-radius:15px}
+#expensesPage .expense-summary-card .expense-budget{margin:8px 0 0;padding:9px 0 0;border:0;border-top:1px solid var(--border);border-radius:0;background:transparent;box-shadow:none}
+#expensesPage .expense-summary-card .expense-budget-head{margin:0 0 5px;gap:6px}
+#expensesPage .expense-summary-card .expense-budget-head strong{font-size:12px;font-weight:650}
+#expensesPage .expense-summary-card .expense-budget-values{margin:0 0 7px;align-items:center}
+#expensesPage .expense-summary-card .expense-budget-remaining{font-size:10px}
+#expensesPage .expense-summary-card .expense-budget-remaining strong{font-size:14px;line-height:1.2}
+#expensesPage .expense-summary-card .expense-budget-track{height:5px;background:var(--card2);border-radius:99px}
+#expensesPage .expense-summary-card .expense-budget-fill{background:var(--accent);border-radius:99px}
+#expensesPage .expense-summary-card .expense-budget-fill.over{background:#b97880}
+#expensesPage .expense-summary-card .expense-budget-status{display:none}
+#expensesPage .expense-summary-card .expense-budget-form{margin:8px 0 0;padding:0;border:0;background:transparent;gap:7px}
+#expensesPage .expense-summary-card .expense-budget-form input{min-height:34px;padding:7px 10px;border:1px solid var(--border)!important;border-radius:10px;background:var(--surface)!important;font-size:12px}
+#expensesPage .expense-summary-card .expense-budget-form button{min-height:34px;padding:7px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card2);font-size:11px;font-weight:650}
+
+
 @media(max-width:370px){.expense-summary-card{padding:12px}.expense-total-value{font-size:21px}.expense-add-btn{padding:7px 9px}.expense-month-overview{padding:11px!important}}
 
 
