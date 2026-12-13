@@ -5335,9 +5335,10 @@ for(const article of guideArticles){const extra=guideEditorialSupplements[articl
 
 const guideCollections=[
  {id:'first-steps',title:'Первые недели вместе',lead:'Дом, привычки и первые важные решения.',mark:'⌂',ids:['cat-home','cat-litter','dog-walk','vet-visit','food-change']},
- {id:'health-routine',title:'Здоровье под контролем',lead:'Наблюдения, профилактика и подготовка к врачу.',mark:'♡',ids:['vet-visit','pet-weight','parasite-check','water-intake','premium-health-record','premium-health-senior']},
+ {id:'health-routine',title:'Здоровье под контролем',lead:'Наблюдения, профилактика и подготовка к врачу.',mark:'♡',ids:['vet-visit','pet-weight','parasite-check','water-intake','premium-health-record','premium-health-senior','premium-emergency-ready']},
  {id:'calm-care',title:'Спокойный уход',lead:'Гигиена и процедуры без лишнего стресса.',mark:'✧',ids:['grooming','pet-paws','nail-care','premium-grooming-plan','premium-care-cooperative']},
- {id:'food-basics',title:'Питание без путаницы',lead:'Переход на корм, лакомства и режим.',mark:'◒',ids:['food-change','safe-treats','water-intake','premium-nutrition-label','premium-nutrition-routine']}
+ {id:'food-basics',title:'Питание без путаницы',lead:'Переход на корм, лакомства и режим.',mark:'◒',ids:['food-change','safe-treats','water-intake','premium-nutrition-label','premium-nutrition-routine']},
+ {id:'behavior-wellbeing',title:'Поведение и благополучие',lead:'Адаптация, общение, занятия и спокойствие дома.',mark:'⌁',ids:['cat-home','dog-training','dog-alone','premium-cat-behavior','premium-cat-enrichment','premium-dog-enrichment','premium-dog-social','premium-multi-pet-home']}
 ];
 const guideRelatedMap={
  'cat-home':['cat-litter','cat-travel','premium-cat-behavior'],'cat-litter':['cat-home','premium-cat-behavior'],
@@ -5353,7 +5354,7 @@ const guideRelatedMap={
  'premium-health-record':['vet-visit','pet-weight','parasite-check'],'premium-nutrition-label':['food-change','safe-treats','premium-nutrition-routine'],
  'premium-grooming-plan':['grooming','nail-care','premium-care-cooperative'],'premium-small-pets':['rabbit-home','bird-home','rodent-home'],
  'premium-cat-enrichment':['cat-home','cat-litter','premium-cat-behavior'],'premium-dog-social':['dog-walk','dog-training','premium-dog-enrichment'],
- 'premium-health-senior':['pet-weight','vet-visit','premium-health-record'],'premium-nutrition-routine':['food-change','safe-treats','water-intake'],
+ 'premium-health-senior':['pet-weight','vet-visit','premium-health-record','premium-emergency-ready'],'premium-emergency-ready':['vet-visit','premium-health-record','parasite-check','cat-travel'],'premium-nutrition-routine':['food-change','safe-treats','water-intake'],
  'premium-care-cooperative':['grooming','nail-care','premium-grooming-plan'],'premium-multi-pet-home':['cat-home','dog-walk','premium-small-pets']
 };
 let guideActiveTopic='',guideActiveArticle='',guideActiveCollection='';
