@@ -2843,6 +2843,37 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .guide-reader-lead{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
 .guide-reader-meta{margin-top:12px;color:var(--muted);font-size:10px}
 .guide-reader-section{margin-top:22px}.guide-reader-section h3{margin:0 0 9px;font-size:16px}
+/* Guide editorial reader */
+.guide-reader{max-width:760px;margin-left:auto;margin-right:auto}
+.guide-reader-top{margin-bottom:16px}
+.guide-back-btn{transition:background .16s ease,border-color .16s ease}
+.guide-back-btn:active{background:var(--card2)}
+.guide-reader-hero{position:relative;overflow:hidden;padding:24px 21px;border-radius:25px}
+.guide-reader-hero:after{content:"";position:absolute;right:-42px;top:-58px;width:170px;height:170px;border:1px solid color-mix(in srgb,var(--accent) 17%,transparent);border-radius:50%;box-shadow:0 0 0 17px color-mix(in srgb,var(--accent) 5%,transparent),0 0 0 35px color-mix(in srgb,var(--accent) 3%,transparent);pointer-events:none}
+.guide-reader-overline{position:relative;z-index:1;margin-bottom:17px;color:var(--accent);font-size:9px;font-weight:850;letter-spacing:1.35px}
+.guide-reader-icon{position:relative;z-index:1;width:48px;height:48px;border:1px solid color-mix(in srgb,var(--accent) 18%,var(--border));border-radius:16px}
+.guide-reader-hero h1{position:relative;z-index:1;max-width:580px;font-size:clamp(26px,6vw,34px);line-height:1.13;letter-spacing:-.9px}
+.guide-reader-lead{position:relative;z-index:1;max-width:570px;font-size:13px;line-height:1.75}
+.guide-reader-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.guide-reader-meta span{padding:6px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:9px;font-weight:750;color:var(--muted)}
+.guide-reader-contents{margin-top:17px;padding:15px;border:1px solid var(--border);border-radius:17px;background:var(--surface)}
+.guide-reader-contents>span{display:block;margin-bottom:10px;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.2px}
+.guide-reader-contents>div{display:flex;flex-wrap:wrap;gap:7px}
+.guide-reader-contents button{max-width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:10px;line-height:1.4;text-align:left}
+.guide-reader-contents button:active{border-color:var(--accent);background:var(--card2)}
+.guide-reader-section{position:relative;margin-top:24px;padding:0 3px 2px;scroll-margin-top:18px}
+.guide-reader-section-index{display:block;margin-bottom:7px;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.2px}
+.guide-reader-section h3{font-size:19px;line-height:1.3;letter-spacing:-.35px;margin-bottom:11px}
+.guide-reader-section p,.guide-reader-section li{font-size:13px;line-height:1.8}
+.guide-reader-section p{max-width:690px;margin-bottom:11px}
+.guide-reader-section ul{gap:9px;margin-top:12px}
+.guide-reader-section li{padding-left:19px}
+.guide-reader-section li:before{top:10px;width:7px;height:7px}
+.guide-reader-note{margin-top:25px;padding:17px 18px;font-size:12px;line-height:1.75}
+.guide-reader-related{padding-top:20px;border-top:1px solid var(--border)}
+.guide-reader-related h3{font-size:18px;margin-bottom:12px}
+@media(max-width:370px){.guide-reader-hero{padding:19px 16px}.guide-reader-hero h1{font-size:25px}.guide-reader-contents{padding:12px}.guide-reader-section h3{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.guide-back-btn{transition:none!important}}
 .guide-reader-section p,.guide-reader-section li{color:var(--text);font-size:12px;line-height:1.75}
 .guide-reader-section p{margin:0 0 9px}.guide-reader-section ul{display:grid;gap:7px;margin:0;padding:0;list-style:none}
 .guide-reader-section li{position:relative;padding-left:17px}.guide-reader-section li:before{content:"";position:absolute;left:1px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
@@ -5114,13 +5145,15 @@ function guideSelectTopic(key){
 }
 function guideOpenArticle(id){
  const a=guideArticles.find(x=>x.id===id);if(!a)return;guideActiveArticle=id;
- const sections=a.sections.map(x=>'<section class="guide-reader-section"><h3>'+guideEscape(x[0])+'</h3>'+x[1].map(p=>'<p>'+guideEscape(p)+'</p>').join('')+(x[2]?'<ul>'+x[2].map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul>':'')+'</section>').join('');
+ const sections=a.sections.map((x,i)=>'<section class="guide-reader-section" id="guide-section-'+i+'"><span class="guide-reader-section-index">РАЗДЕЛ '+String(i+1).padStart(2,'0')+'</span><h3>'+guideEscape(x[0])+'</h3>'+x[1].map(p=>'<p>'+guideEscape(p)+'</p>').join('')+(x[2]?'<ul>'+x[2].map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul>':'')+'</section>').join('');
+ const contents=a.sections.length>1?'<nav class="guide-reader-contents" aria-label="Содержание статьи"><span>В ЭТОЙ СТАТЬЕ</span><div>'+a.sections.map((x,i)=>'<button type="button" onclick="guideJumpToSection('+i+')">'+String(i+1).padStart(2,'0')+' · '+guideEscape(x[0])+'</button>').join('')+'</div></nav>':'';
  const practical=a.premium?'<section class="guide-reader-section guide-practical-plan"><h3>Практический план</h3><ol>'+a.plan.map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ol></section><section class="guide-reader-section guide-watch-list"><h3>На что обратить внимание</h3><ul>'+a.watchFor.map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul></section>':'';
  const related=guideArticles.filter(x=>x.topic===a.topic&&x.id!==a.id).slice(0,2);
  $('guideResults').hidden=true;$('guideTopicGrid').hidden=true;$('guideBlockHeading').hidden=true;$('guideTopicEmpty').hidden=true;$('guidePremiumShelf').hidden=true;
- $('guideReader').innerHTML='<div class="guide-reader-top"><button class="guide-back-btn" type="button" onclick="guideBackToResults()">← Назад к материалам</button><span class="guide-reader-category">'+guideTopics[a.topic].title.toUpperCase()+'</span></div><div class="guide-reader-hero"><span class="guide-reader-icon">'+a.icon+'</span><h1>'+guideEscape(a.title)+'</h1><p class="guide-reader-lead">'+guideEscape(a.lead)+'</p><div class="guide-reader-meta">◷ '+a.time+' на чтение</div></div>'+sections+practical+'<div class="guide-reader-note"><strong>ВАЖНО</strong>'+guideEscape(a.note)+'</div>'+(related.length?'<div class="guide-reader-related"><h3>Читайте также</h3>'+related.map(guideCard).join('')+'</div>':'');
+ $('guideReader').innerHTML='<div class="guide-reader-top"><button class="guide-back-btn" type="button" onclick="guideBackToResults()">← Назад к материалам</button><span class="guide-reader-category">'+guideTopics[a.topic].title.toUpperCase()+'</span></div><div class="guide-reader-hero"><div class="guide-reader-overline">CLAW MOBILE · БИБЛИОТЕКА ЗНАНИЙ</div><span class="guide-reader-icon">'+a.icon+'</span><h1>'+guideEscape(a.title)+'</h1><p class="guide-reader-lead">'+guideEscape(a.lead)+'</p><div class="guide-reader-meta"><span>◷ '+a.time+' на чтение</span><span>'+a.sections.length+' '+(a.sections.length===1?'раздел':a.sections.length<5?'раздела':'разделов')+'</span></div></div>'+contents+sections+practical+'<div class="guide-reader-note"><strong>ВАЖНО</strong>'+guideEscape(a.note)+'</div>'+(related.length?'<div class="guide-reader-related"><h3>Читайте также</h3>'+related.map(guideCard).join('')+'</div>':'');
  $('guideReader').hidden=false;$('guideReader').scrollIntoView({behavior:'smooth',block:'start'});
 }
+function guideJumpToSection(index){const section=$('guideReader')?.querySelector('#guide-section-'+index);if(section)section.scrollIntoView({behavior:'smooth',block:'start'})}
 function openPremiumGuidePreview(id){
  const a=guideArticles.find(x=>x.id===id&&x.premium);if(!a)return;
  $('guideResults').hidden=true;$('guideTopicGrid').hidden=true;$('guideBlockHeading').hidden=true;$('guideTopicEmpty').hidden=true;$('guidePremiumShelf').hidden=true;
