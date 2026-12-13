@@ -2323,6 +2323,44 @@ input:disabled,select:disabled,textarea:disabled{
   #expensesPage .expense-month-overview,
   #expensesPage .expense-analytics-card {padding:12px}
 }
+
+/* Claw Premium — первый экран-презентация */
+.premium-hero-showcase{padding:21px 17px 17px;border-radius:26px;min-height:0;background:radial-gradient(ellipse at 92% 8%,rgba(228,179,194,.28),transparent 35%),radial-gradient(ellipse at 5% 90%,rgba(173,125,143,.2),transparent 44%),linear-gradient(138deg,#242328 0%,#39333a 55%,#51404a 100%);border:1px solid rgba(238,207,216,.34);box-shadow:0 16px 38px rgba(62,40,52,.2),0 0 25px rgba(192,145,164,.13)}
+.premium-hero-showcase:after{right:7px;top:-35px;font-size:125px;color:rgba(248,218,226,.1)}
+.premium-hero-brand{display:flex;align-items:center;gap:11px;position:relative;z-index:1}
+.premium-hero-brand .premium-star{width:37px;height:37px;flex:0 0 37px;border-radius:13px;font-size:20px}
+.premium-hero-brand .premium-kicker{margin:0!important;font-size:9px;letter-spacing:1.8px}
+.premium-hero-copy{position:relative;z-index:1;margin:23px 1px 17px}
+.premium-hero-eyebrow{display:block;margin-bottom:9px;color:#e9bdca;font-size:8px;font-weight:850;letter-spacing:1.35px}
+.premium-hero-showcase h2{margin:0 0 10px;font-size:25px;line-height:1.17;letter-spacing:-.8px}
+.premium-hero-showcase h2 em{font-style:normal;color:#e7bdc8}
+.premium-hero-showcase p{max-width:330px;font-size:11px;line-height:1.6;color:#e0d5d9}
+.premium-demo-window{position:relative;z-index:1;padding:13px 13px 11px;border:1px solid rgba(255,238,243,.22);border-radius:18px;background:linear-gradient(145deg,rgba(255,250,251,.13),rgba(255,250,251,.07));box-shadow:0 10px 24px rgba(10,8,12,.18),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(8px);animation:premiumDemoFloat 6s ease-in-out infinite}
+.premium-demo-top,.premium-demo-total,.premium-demo-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.premium-demo-top{color:#e8cbd3;font-size:7px;font-weight:850;letter-spacing:1px}
+.premium-demo-top span{display:flex;align-items:center;gap:6px}
+.premium-demo-top i{width:6px;height:6px;border-radius:50%;background:#d9aab7;box-shadow:0 0 9px #e7bdc8}
+.premium-demo-top b{font-size:7px;color:#cbbcc2}
+.premium-demo-total{margin:12px 0 10px}
+.premium-demo-total div{display:flex;flex-direction:column;gap:2px}
+.premium-demo-total small{font-size:8px;color:#cbbec3}
+.premium-demo-total strong{font-size:25px;line-height:1.1;letter-spacing:-.8px;color:#fff8f8}
+.premium-demo-change{padding:6px 8px;border:1px solid rgba(235,190,204,.27);border-radius:9px;background:rgba(235,190,204,.12);color:#f0cbd5;font-size:9px;font-weight:800}
+.premium-demo-bars{display:grid;gap:8px}
+.premium-demo-bars>div{display:grid;grid-template-columns:94px minmax(0,1fr) 48px;align-items:center;gap:7px;color:#e4d9dd;font-size:8px}
+.premium-demo-bars i{height:5px;border-radius:9px;background:rgba(255,255,255,.13);overflow:hidden}
+.premium-demo-bars em{display:block;width:var(--bar);height:100%;border-radius:9px;background:linear-gradient(90deg,#c58f9e,#f0cbd5);transform-origin:left;animation:premiumBarReveal 1.4s cubic-bezier(.2,.7,.2,1) both}
+.premium-demo-bars b{text-align:right;font-size:8px;color:#f7e9ed;font-weight:750}
+.premium-demo-foot{margin-top:12px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12);color:#d9c4cb;font-size:7px;font-weight:700}
+.premium-hero-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}
+.premium-hero-bottom>span{font-size:9px;color:#d9cbd0}
+.premium-hero-bottom button{display:inline-flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid rgba(242,207,218,.36);border-radius:11px;background:linear-gradient(110deg,rgba(226,177,192,.24),rgba(255,255,255,.09));color:#fff3f6;font-size:9px;font-weight:800}
+.premium-hero-bottom button b{font-size:13px;color:#f0cbd5}
+@keyframes premiumDemoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes premiumBarReveal{from{transform:scaleX(.25);opacity:.45}to{transform:scaleX(1);opacity:1}}
+@media(max-width:370px){.premium-hero-showcase{padding:18px 13px 14px}.premium-hero-showcase h2{font-size:22px}.premium-demo-bars>div{grid-template-columns:82px minmax(0,1fr) 45px;gap:5px}.premium-demo-foot{font-size:6px}}
+@media(prefers-reduced-motion:reduce){.premium-demo-window,.premium-demo-bars em{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2389,7 +2427,25 @@ input:disabled,select:disabled,textarea:disabled{
 
 <section class="page premium-page" id="premiumPage">
  <button class="premium-back" type="button" onclick="closePremiumPage()">‹ Назад</button>
- <div class="premium-hero"><div class="premium-star">✦</div><div class="premium-kicker" style="margin-top:15px">CLAW MOBILE · PREMIUM</div><h2>Забота, в которой<br>видно больше</h2><p>Понимай, на что уходят деньги, планируй расходы и получай доступ к подробным материалам о жизни и здоровье питомцев.</p><div class="premium-status">✦ Скоро появится</div></div>
+ <div class="premium-hero premium-hero-showcase">
+  <div class="premium-hero-brand"><div class="premium-star">✦</div><span class="premium-kicker">CLAW MOBILE · PREMIUM</span></div>
+  <div class="premium-hero-copy">
+   <span class="premium-hero-eyebrow">БОЛЬШЕ ВОЗМОЖНОСТЕЙ ДЛЯ ЗАБОТЫ</span>
+   <h2>Всё важное о питомце.<br><em>В одной ясной картине.</em></h2>
+   <p>Подробная аналитика, история расходов и персональные отчёты — чтобы видеть больше и планировать увереннее.</p>
+  </div>
+  <div class="premium-demo-window" aria-label="Демонстрация аналитики расходов на примере данных">
+   <div class="premium-demo-top"><span><i></i> ПРИМЕР ДАННЫХ</span><b>ОБЗОР РАСХОДОВ</b></div>
+   <div class="premium-demo-total"><div><small>За месяц</small><strong>8 450 ₽</strong></div><span class="premium-demo-change">↗  +34%</span></div>
+   <div class="premium-demo-bars">
+    <div><span>Корм и лакомства</span><i><em style="--bar:82%"></em></i><b>4 200 ₽</b></div>
+    <div><span>Ветеринар</span><i><em style="--bar:48%"></em></i><b>2 500 ₽</b></div>
+    <div><span>Уход и другое</span><i><em style="--bar:34%"></em></i><b>1 750 ₽</b></div>
+   </div>
+   <div class="premium-demo-foot"><span>История расходов</span><span>Сравнение месяцев</span><span>Отчёты</span></div>
+  </div>
+  <div class="premium-hero-bottom"><span>Наглядно. Спокойно. По делу.</span><button type="button" onclick="document.querySelector('.premium-benefits')?.scrollIntoView({behavior:'smooth',block:'start'})">Смотреть возможности <b>↓</b></button></div>
+ </div>
  <section class="premium-monthly-reports">
   <div class="premium-monthly-head"><div><span>ВАША ИСТОРИЯ</span><h2>Ежемесячные отчёты</h2><p>Каждый месяц Claw собирает сводку по каждому питомцу на основе записей, которые вы добавили.</p></div><div class="premium-monthly-mark">✦</div></div>
   <div id="premiumMonthlyReports"><div class="premium-monthly-empty">Первый отчёт появится после завершения первого месяца использования. В нём будут только фактически внесённые данные.</div></div>
