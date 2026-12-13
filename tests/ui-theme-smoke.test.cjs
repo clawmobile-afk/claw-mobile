@@ -1,0 +1,125 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+const BASE_URL = process.env.CLAW_TEST_URL || 'http://127.0.0.1:4173/';
+const palettes = ['rose', 'lavender', 'mint', 'cream'];
+const themes = ['light', 'dark'];
+
+function rgb(value) {
+  const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+  assert.ok(match, `Expected computed RGB color, received: ${value}`);
+  return match.slice(1, 4).map(Number);
+}
+function luminance(color) {
+  const channels = rgb(color).map(v => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+function contrast(foreground, background) {
+  const a = luminance(foreground), b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+let browser;
+test.before(async () => {
+  browser = await chromium.launch({ headless: true });
+});
+test.after(async () => {
+  if (browser) await browser.close();
+});
+
+test('theme and palette matrix: all 8 combinations render with readable premium slides', async () => {
+  for (const theme of themes) {
+    for (const palette of palettes) {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.addInitScript(() => localStorage.setItem('clawWelcomeSeen', '1'));
+      await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+      await page.evaluate(({ theme, palette }) => {
+        setTheme(theme);
+        setPalette(palette);
+      }, { theme, palette });
+
+      const root = await page.evaluate(() => ({
+        dark: document.body.classList.contains('dark'),
+        palette: document.body.dataset.palette,
+        colorScheme: getComputedStyle(document.body).colorScheme,
+        background: getComputedStyle(document.body).backgroundColor,
+        text: getComputedStyle(document.body).color,
+        accent: getComputedStyle(document.body).getPropertyValue('--accent').trim(),
+        pageIds: ['homePage','premiumPage','petsPage','carePage','guidePage','expensesPage','profilePage','settingsPage']
+          .filter(id => !!document.getElementById(id))
+      }));
+      assert.equal(root.dark, theme === 'dark', `Wrong theme state: ${theme}/${palette}`);
+      assert.equal(root.palette, palette, `Wrong palette state: ${theme}/${palette}`);
+      assert.equal(root.colorScheme, theme, `Native form color-scheme mismatch: ${theme}/${palette}`);
+      assert.equal(root.pageIds.length, 8, 'A primary app page is missing');
+      assert.ok(contrast(root.text, root.background) >= 4.5, `Low body contrast in ${theme}/${palette}`);
+
+      await page.evaluate(() => navigate('premium'));
+      const premium = await page.evaluate(() => {
+        const viewport = document.getElementById('premiumShowcaseViewport');
+        const health = document.querySelector('.premium-health-demo');
+        const pet = document.querySelector('.premium-pet-demo');
+        const metric = document.querySelector('.premium-health-metrics>div');
+        const petName = document.querySelector('.premium-pet-demo strong');
+        const metricValue = document.querySelector('.premium-health-metrics strong');
+        const metricLabel = document.querySelector('.premium-health-metrics small');
+        const guide = document.querySelector('.premium-guide-demo');
+        const guideTitle = document.querySelector('.premium-guide-demo h3');
+        const plan = document.querySelector('.premium-plan-showcase-card');
+        const style = el => {
+          const cs = getComputedStyle(el);
+          return { color: cs.color, background: cs.backgroundColor, border: cs.borderTopWidth, shadow: cs.boxShadow };
+        };
+        return {
+          slides: viewport.querySelectorAll('.premium-showcase-slide').length,
+          health: style(health), pet: style(pet), metric: style(metric),
+          petName: style(petName), metricValue: style(metricValue), metricLabel: style(metricLabel),
+          guide: style(guide), guideTitle: style(guideTitle), plan: style(plan),
+          chartStroke: getComputedStyle(document.querySelector('.premium-health-line svg path:first-child')).stroke,
+          accent: getComputedStyle(document.body).getPropertyValue('--accent').trim()
+        };
+      });
+      assert.equal(premium.slides, 5, 'Premium carousel must contain five slides');
+      assert.equal(premium.health.border, '0px', `Murka panel has an unwanted frame in ${theme}/${palette}`);
+      assert.equal(premium.pet.border, '0px', `Murka header has an unwanted frame in ${theme}/${palette}`);
+      assert.equal(premium.metric.border, '0px', `Murka metric tile has an unwanted frame in ${theme}/${palette}`);
+      assert.equal(premium.pet.shadow, 'none', 'Murka header has a shadow');
+      assert.equal(premium.metric.shadow, 'none', 'Murka metric tile has a shadow');
+      assert.ok(contrast(premium.petName.color, premium.health.background) >= 4.5, `Murka name contrast failed in ${theme}/${palette}`);
+      assert.ok(contrast(premium.metricValue.color, premium.metric.background) >= 4.5, `Murka metric contrast failed in ${theme}/${palette}`);
+      assert.ok(contrast(premium.metricLabel.color, premium.metric.background) >= 4.5, `Murka label contrast failed in ${theme}/${palette}`);
+      assert.ok(contrast(premium.guideTitle.color, premium.guide.background) >= 4.5, `Guide title contrast failed in ${theme}/${palette}`);
+      assert.equal(premium.chartStroke, premium.accent, `Murka chart does not use selected palette in ${theme}/${palette}`);
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      assert.equal(overflow, false, `Horizontal overflow at 390px in ${theme}/${palette}`);
+      assert.deepEqual(errors, [], `Runtime errors in ${theme}/${palette}: ${errors.join('; ')}`);
+      await page.close();
+    }
+  }
+});
+
+test('all main sections can be opened on mobile and desktop without runtime errors or horizontal overflow', async () => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+    const page = await browser.newPage({ viewport });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.addInitScript(() => localStorage.setItem('clawWelcomeSeen', '1'));
+    await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+    for (const name of ['home','pets','care','guide','expenses','profile','settings','premium']) {
+      await page.evaluate(name => navigate(name), name);
+      const active = await page.evaluate(() => document.querySelector('.page.active')?.id);
+      assert.equal(active, name + 'Page', `Navigation failed for ${name} at ${viewport.width}px`);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      assert.equal(overflow, false, `Horizontal overflow in ${name} at ${viewport.width}px`);
+    }
+    assert.deepEqual(errors, [], `Runtime errors at ${viewport.width}px: ${errors.join('; ')}`);
+    await page.close();
+  }
+});
