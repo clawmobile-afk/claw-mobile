@@ -108,8 +108,13 @@ test('theme and palette matrix: all 8 combinations render with readable premium 
           const cs = getComputedStyle(el);
           return { color: cs.color, background: cs.backgroundColor, border: cs.borderTopWidth, shadow: cs.boxShadow };
         };
+        const order = Array.from(viewport.querySelectorAll('.premium-showcase-slide')).map(el =>
+          el.classList.contains('premium-album-showcase-slide') ? 'album' :
+          el.classList.contains('premium-plan-showcase-slide') ? 'plans' : 'other'
+        );
         return {
           slides: viewport.querySelectorAll('.premium-showcase-slide').length,
+          order,
           health: style(health), pet: style(pet), metric: style(metric),
           petName: style(petName), metricValue: style(metricValue), metricLabel: style(metricLabel),
           guide: style(guide), guideTitle: style(guideTitle), plan: style(plan),
@@ -119,6 +124,8 @@ test('theme and palette matrix: all 8 combinations render with readable premium 
         };
       });
       assert.equal(premium.slides, 6, 'Premium carousel must contain six slides');
+      assert.equal(premium.order[4], 'album', 'Photo album must be slide five');
+      assert.equal(premium.order[5], 'plans', 'Subscription plans must be slide six');
       assert.ok(premium.album && premium.albumTitle, 'Premium photo album slide is missing');
       assert.ok(contrast(premium.albumTitle.color, premium.album.background) >= 4.5, `Photo album title contrast failed in ${theme}/${palette}`);
       assert.equal(premium.health.border, '0px', `Murka panel has an unwanted frame in ${theme}/${palette}`);
