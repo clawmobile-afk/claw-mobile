@@ -7,6 +7,8 @@ const palettes = ['rose', 'lavender', 'mint', 'cream'];
 const themes = ['light', 'dark'];
 
 function rgb(value) {
+  const modern = value.match(/color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i);
+  if (modern) return modern.slice(1, 4).map(Number).map(v => v * 255);
   const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
   assert.ok(match, `Expected computed RGB color, received: ${value}`);
   return match.slice(1, 4).map(Number);
