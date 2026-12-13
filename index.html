@@ -2916,9 +2916,9 @@ input:disabled,select:disabled,textarea:disabled{
    <button class="profile-menu-row" type="button" onclick="openProfileSection('privacy')"><span class="profile-menu-icon">◈</span><span><strong>Данные и конфиденциальность</strong><small>Где хранятся твои данные</small></span><b>›</b></button>
    <button class="profile-menu-row" type="button" onclick="openProfileSection('about')"><span class="profile-menu-icon">✦</span><span><strong>О Claw Mobile</strong><small>Информация о приложении</small></span><b>›</b></button>
    <button class="profile-menu-row" type="button" onclick="openProfileSection('support')"><span class="profile-menu-icon">♡</span><span><strong>Поддержка и обратная связь</strong><small>Помощь и предложения</small></span><b>›</b></button>
-   <button class="profile-menu-row" type="button" onclick="openProfileSection('premium')"><span class="profile-menu-icon">✧</span><span><strong>Claw Premium</strong><small>Возможности и управление подпиской</small><em class="profile-premium-label">PREMIUM</em></span><b>›</b></button>
    <button class="profile-menu-row" type="button" onclick="openProfileSection('appearance')"><span class="profile-menu-icon">◐</span><span><strong>Оформление</strong><small>Светлая и тёмная тема, цвет</small></span><b>›</b></button>
   </div>
+  <div class="profile-premium-feature"><div class="profile-premium-feature-top"><span class="profile-premium-feature-mark">✧</span><span class="profile-premium-feature-eyebrow">БОЛЬШЕ ВОЗМОЖНОСТЕЙ</span><span class="profile-premium-feature-tag">PREMIUM</span></div><div class="profile-premium-feature-copy"><strong>Claw Premium</strong><span>Больше заботы, аналитики и полезных инструментов</span></div><button class="profile-premium-feature-action" type="button" onclick="openProfileSection('premium')" aria-label="Открыть Claw Premium">Узнать больше <b>›</b></button></div>
   <div class="settings-footer"><strong>Claw Mobile</strong><span>Пространство заботы о питомцах</span></div>
  </div>
  <div id="profileDetailView" hidden><button class="text-link profile-back-link" type="button" onclick="closeProfileSection()">‹ Назад к профилю</button><div id="profileDetailContent"></div></div>
@@ -5737,7 +5737,27 @@ function exportPremiumReportsPdf(){
  }).join('')+(report.generalExpenses&&report.generalExpenses.count?'<article><h3>Общие расходы</h3><p>Без привязки к конкретному питомцу: '+Number(report.generalExpenses.total||0).toLocaleString('ru-RU')+' ₽ · '+report.generalExpenses.count+' записей</p></article>':'')+'</section>').join('');
  const w=window.open('','_blank');
  if(!w){alert('Разреши всплывающие окна для Claw Mobile, чтобы сохранить PDF.');return}
- w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script>window.onload=()=>window.print()<\\/script></body></html>');
+ w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}
+/* Отдельный акцент Claw Premium в профиле */
+#profileHomeView .profile-premium-feature{
+ position:relative;isolation:isolate;overflow:hidden;margin:18px 0 0;padding:17px 17px 15px;
+ border:1px solid color-mix(in srgb,#d9a4aa 48%,var(--border));border-radius:22px;
+ background:radial-gradient(ellipse at 92% 8%,#d9a4aa35,transparent 42%),linear-gradient(125deg,#302d34 0%,#403640 58%,#514047 100%);
+ color:#fff9f7;box-shadow:0 12px 27px #4b34351c,inset 0 1px 0 #ffffff20;
+}
+#profileHomeView .profile-premium-feature:after{content:"";position:absolute;z-index:-1;width:150px;height:150px;right:-62px;bottom:-98px;border:1px solid #e6b9bd55;border-radius:50%;box-shadow:0 0 0 17px #e6b9bd12,0 0 0 35px #e6b9bd0b;pointer-events:none}
+#profileHomeView .profile-premium-feature-top{display:flex;align-items:center;gap:8px;min-height:30px}
+#profileHomeView .profile-premium-feature-mark{display:grid;place-items:center;width:29px;height:29px;border:1px solid #edc5c766;border-radius:10px;background:#ffffff12;color:#f0c4c6;font-size:17px}
+#profileHomeView .profile-premium-feature-eyebrow{font-size:8px;font-weight:850;letter-spacing:.16em;color:#e5c4c4}
+#profileHomeView .profile-premium-feature-tag{margin-left:auto;padding:5px 8px;border:1px solid #e8c1c65c;border-radius:20px;color:#f3d9d8;font-size:8px;font-weight:850;letter-spacing:.12em}
+#profileHomeView .profile-premium-feature-copy{display:flex;flex-direction:column;gap:5px;margin:14px 0 15px;max-width:85%}
+#profileHomeView .profile-premium-feature-copy strong{font-size:22px;line-height:1.15;letter-spacing:-.7px;font-weight:850;color:#fff9f7}
+#profileHomeView .profile-premium-feature-copy span{font-size:10px;line-height:1.55;color:#e1d4d4}
+#profileHomeView .profile-premium-feature-action{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;border:1px solid #e7c2c566;border-radius:13px;background:linear-gradient(100deg,#d9a4aa,#c78f98);color:#342b30;font-size:10px;font-weight:850;text-align:left;box-shadow:0 4px 12px #100d101c}
+#profileHomeView .profile-premium-feature-action b{font-size:19px;line-height:1;font-weight:500}
+#profileHomeView .profile-premium-feature-action:active{transform:scale(.985)}
+@media(max-width:370px){#profileHomeView .profile-premium-feature{padding:15px;border-radius:19px}#profileHomeView .profile-premium-feature-copy strong{font-size:20px}}
+</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script>window.onload=()=>window.print()<\\/script></body></html>');
  w.document.close();
 }
 /* Общий запуск */
