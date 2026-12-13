@@ -38,23 +38,6 @@ button{cursor:pointer}
 .logo{font-size:26px;font-weight:750;flex:1;letter-spacing:-1px}
 .logo-link{border:0;background:transparent;color:inherit;padding:0;text-align:left;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .logo span{color:var(--accent)}
-
-.premium-header-btn{
- flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
- padding:8px 9px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--border));
- border-radius:11px;background:linear-gradient(135deg,var(--surface),var(--card2));
- color:var(--accent);font-size:10px;font-weight:850;white-space:nowrap;
- box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 9%,transparent)
-}
-.premium-header-btn span{font-size:12px;line-height:1}
-@media(max-width:370px){
- .header{gap:6px}
- .logo-paw{width:30px;height:30px;flex:0 0 30px}
- .logo{font-size:20px;letter-spacing:-.8px;min-width:0}
- .icon-btn{padding:5px}
- .premium-header-btn{gap:3px;padding:7px 6px;font-size:9px}
-}
-
 .icon-btn{
  border:0;background:none;color:var(--text);
  padding:7px;display:flex;align-items:center;justify-content:center
@@ -1687,54 +1670,7 @@ input:disabled,select:disabled,textarea:disabled{
 .welcome-copy p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 auto;max-width:320px}
 .welcome-features{display:grid;gap:7px;margin:13px 0}
 .welcome-feature{
- display:flex;align-items:center;gap:10px;padding:8px
-
-/* Расходы — единая финансовая сводка и компактная история */
-#expensesPage .expense-overview{padding:17px;border:1px solid var(--border);border-radius:21px;background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--card) 48%,var(--surface)));box-shadow:var(--shadow)}
-.expense-overview-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.expense-overview-head>span{font-size:9px;font-weight:850;letter-spacing:1.15px;color:var(--muted)}
-.expense-overview-head input{max-width:145px;min-width:0;padding:7px 8px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:11px}
-.expense-overview-total{margin-top:13px;font-size:34px;font-weight:850;letter-spacing:-1.3px;line-height:1.1}
-.expense-overview-count{margin-top:5px;font-size:11px;color:var(--muted)}
-.expense-categories{margin-top:19px;padding-top:14px;border-top:1px solid var(--border)}
-.expense-categories:empty{display:none}
-.expense-categories>div{margin:11px 0!important}
-.expense-categories>div>div:first-child{font-size:11px!important}
-.expense-categories>div>div:last-child{height:6px!important}
-.expense-add-button{width:100%;margin-top:12px}
-#expensesPage .expense-budget{margin:13px 0;padding:14px 15px;border:1px solid var(--border);border-radius:17px;background:var(--surface);box-shadow:none}
-#expensesPage .expense-budget-caption{font-size:10px}
-#expensesPage .expense-budget-values{margin:10px 0 8px}
-#expensesPage .expense-budget-spent{font-size:20px}
-#expensesPage .expense-budget-form{margin-top:10px}
-#expensesPage .expense-budget-form input{padding:9px 10px;font-size:12px}
-#expensesPage .expense-budget-form button{padding:9px 12px;font-size:11px}
-#expensesPage .expense-analytics{display:grid;gap:14px;margin:14px 0;padding:15px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:none}
-#expensesPage .expense-analytics-card{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-#expensesPage .expense-analytics-card+.expense-analytics-card{padding-top:13px;border-top:1px solid var(--border)}
-#expensesPage .expense-analytics-title{font-size:13px}
-#expensesPage .expense-compare{margin-top:8px}
-#expensesPage .expense-chart{margin-top:10px}
-.expense-premium-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 22px;padding:12px 13px;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--border));border-radius:14px;background:color-mix(in srgb,var(--accent) 6%,var(--surface));color:var(--text);text-align:left}
-.expense-premium-link>span{display:grid;gap:4px;min-width:0}
-.expense-premium-link b{font-size:10px;color:var(--accent);letter-spacing:.5px}
-.expense-premium-link small{font-size:10px;color:var(--muted);line-height:1.35}
-.expense-premium-link>strong{flex:0 0 auto;font-size:10px;color:var(--accent)}
-.expense-history-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 2px 10px}
-.expense-history-head h3{margin:0;font-size:17px}
-.expense-history-head>span{font-size:11px;color:var(--muted)}
-#expensesPage .expense-pet-filter{margin-bottom:4px;box-shadow:none;background:transparent}
-.expense-row{padding:13px 2px;border-bottom:1px solid var(--border)}
-.expense-row-main{display:flex;align-items:center;gap:10px;min-width:0}
-.expense-row-mark{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:var(--card2);color:var(--accent);font-size:22px;line-height:1}
-.expense-row-copy{display:grid;gap:3px;min-width:0;flex:1}
-.expense-row-copy strong{font-size:12px;font-weight:750}
-.expense-row-copy small{font-size:10px;color:var(--muted);line-height:1.35}
-.expense-row-amount{font-size:13px;white-space:nowrap}
-.expense-row-actions{display:flex;justify-content:flex-end;gap:7px;margin:7px 0 0 44px}
-.expense-row-actions button{padding:5px 8px;font-size:10px}
-@media(max-width:370px){.expense-overview{padding:14px}.expense-overview-total{font-size:30px}.expense-overview-head input{max-width:128px}.expense-row{padding:11px 0}.expense-row-mark{flex-basis:30px;width:30px;height:30px}.expense-row-actions{margin-left:40px}}
- 10px;
+ display:flex;align-items:center;gap:10px;padding:8px 10px;
  border:1px solid #eddddc;border-radius:13px;background:#fffaf8;
  font-size:11px;line-height:1.4
 }
@@ -2180,7 +2116,6 @@ input:disabled,select:disabled,textarea:disabled{
  <button class="icon-btn" onclick="openGlobalSearch()" aria-label="Поиск по приложению" title="Поиск"><span data-icon="search"></span></button>
  <button class="icon-btn" onclick="navigate('care')" aria-label="Уход"><span data-icon="care"></span></button>
  <button class="icon-btn" onclick="navigate('profile')" aria-label="Профиль"><span data-icon="profile"></span></button>
- <button type="button" class="premium-header-btn" onclick="openPremiumPage('header')" aria-label="Открыть Claw Premium"><span>✦</span> Premium</button>
 </header>
 
 <main>
@@ -2432,28 +2367,67 @@ input:disabled,select:disabled,textarea:disabled{
 
 <section class="page" id="expensesPage">
  <h1 class="page-title">Расходы</h1>
- <div class="expense-overview">
-  <div class="expense-overview-head"><span>РАСХОДЫ ЗА МЕСЯЦ</span><input id="expenseMonth" type="month" value="" onchange="renderExpenses()" aria-label="Выбрать месяц"></div>
-  <div class="expense-overview-total" id="totalExpenses">0 ₽</div>
-  <div class="expense-overview-count" id="expenseCount">0 записей</div>
-  <div class="expense-categories" id="expenseCategories"></div>
+ <div class="panel" style="background:linear-gradient(135deg,var(--surface),var(--card))">
+  <div style="color:var(--muted);font-size:13px">Всего потрачено</div>
+  <div id="totalExpenses" style="font-size:30px;font-weight:750;margin-top:6px">0 ₽</div>
+  <div id="expenseCount" style="font-size:12px;color:var(--muted);margin-top:5px">0 записей</div>
  </div>
- <button class="primary expense-add-button" onclick="openExpenseForm()">＋ Добавить расход</button>
+ <button class="primary" onclick="openExpenseForm()">＋ Добавить расход</button>
+ <div class="panel" style="margin-top:16px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+   <strong>Обзор за месяц</strong>
+   <input id="expenseMonth" type="month" value="" onchange="renderExpenses()" style="max-width:170px">
+  </div>
+  <div id="expenseMonthTotal" style="font-size:26px;font-weight:750;margin-top:12px">0 ₽</div>
+  <div style="font-size:12px;color:var(--muted)">Потрачено за выбранный месяц</div>
+  <div id="expenseCategories" style="margin-top:18px"></div>
+ </div>
+
  <div class="expense-budget">
-  <div class="expense-budget-head"><strong>Бюджет на месяц</strong><span style="font-size:17px">◷</span></div>
-  <div class="expense-budget-caption">Контроль расходов в пределах выбранного лимита.</div>
-  <div class="expense-budget-values"><div><div class="expense-budget-spent" id="expenseBudgetSpent">0 ₽</div><div class="expense-budget-caption">Потрачено</div></div><div class="expense-budget-remaining"><span id="expenseBudgetRemainingLabel">Осталось</span><strong id="expenseBudgetRemaining">—</strong></div></div>
+  <div class="expense-budget-head"><strong>Мой бюджет на месяц</strong><span style="font-size:18px">🎯</span></div>
+  <div class="expense-budget-caption">Установи лимит и следи, сколько осталось на выбранный месяц.</div>
+  <div class="expense-budget-values"><div><div class="expense-budget-spent" id="expenseBudgetSpent">0 ₽</div><div class="expense-budget-caption">Потрачено из бюджета</div></div><div class="expense-budget-remaining"><span id="expenseBudgetRemainingLabel">Осталось</span><strong id="expenseBudgetRemaining">—</strong></div></div>
   <div class="expense-budget-track"><div class="expense-budget-fill" id="expenseBudgetFill"></div></div>
   <div class="expense-budget-status" id="expenseBudgetStatus">Задай месячный лимит, чтобы контролировать расходы.</div>
-  <div class="expense-budget-form"><input id="expenseBudgetInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Лимит, ₽" aria-label="Бюджет на месяц"><button class="primary" type="button" onclick="saveMonthlyBudget()">Сохранить</button></div>
+  <div class="expense-budget-form"><input id="expenseBudgetInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Например, 5000" aria-label="Бюджет на месяц"><button class="primary" type="button" onclick="saveMonthlyBudget()">Сохранить</button></div>
  </div>
  <div class="expense-analytics">
-  <div class="expense-analytics-card"><div class="expense-analytics-title">Динамика расходов</div><div class="expense-analytics-sub" id="expenseCompareLabel">Сравнение с прошлым месяцем</div><div class="expense-compare"><strong class="expense-compare-value" id="expenseCompareValue">—</strong><span class="expense-change" id="expenseCompareChange">—</span></div></div>
-  <div class="expense-analytics-card"><div class="expense-analytics-title">По месяцам</div><div class="expense-analytics-sub">Последние шесть месяцев</div><div class="expense-chart" id="expenseChart"></div></div>
+  <div class="expense-analytics-card">
+   <div class="expense-analytics-title">Сравнение с прошлым месяцем</div>
+   <div class="expense-analytics-sub" id="expenseCompareLabel">Изменение расходов</div>
+   <div class="expense-compare"><strong class="expense-compare-value" id="expenseCompareValue">—</strong><span class="expense-change" id="expenseCompareChange">—</span></div>
+  </div>
+  <div class="expense-analytics-card">
+   <div class="expense-analytics-title">Расходы по месяцам</div>
+   <div class="expense-analytics-sub">Последние шесть месяцев</div>
+   <div class="expense-chart" id="expenseChart"></div>
+  </div>
+  <div class="expense-analytics-card">
+   <div class="expense-analytics-title">На что уходит больше всего</div>
+   <div class="expense-analytics-sub">Три самые затратные категории за выбранный месяц</div>
+   <div class="expense-top-list" id="expenseTopCategories"></div>
+  </div>
  </div>
- <button type="button" class="expense-premium-link" onclick="openExpensePremiumInfo()"><span><b>✦ Claw Premium</b><small>Персональная аналитика и бюджеты по каждому питомцу</small></span><strong>Подробнее →</strong></button>
- <div class="expense-history-head"><h3>История расходов</h3><span id="expenseHistoryCount"></span></div>
- <button type="button" class="expense-pet-filter" onclick="openExpensePetFilter()"><span class="expense-pet-filter-main"><span class="expense-pet-filter-icon">⌕</span><span>Все питомцы</span></span><span class="expense-premium-tag">✦ PREMIUM</span></button>
+ <section class="expense-premium-insight">
+  <div class="expense-premium-insight-head">
+   <div><span>CLAW MOBILE · PREMIUM</span><strong>Персональная аналитика питомцев</strong></div>
+   <b>✦</b>
+  </div>
+  <p>Смотри, сколько стоит забота о каждом питомце, сравнивай расходы и планируй бюджет отдельно для каждого.</p>
+  <div class="expense-premium-insight-points">
+   <div><strong>01</strong><span>Расходы по каждому питомцу</span></div>
+   <div><strong>02</strong><span>Сравнение затрат и динамика</span></div>
+   <div><strong>03</strong><span>Индивидуальные бюджеты</span></div>
+  </div>
+  <button type="button" onclick="openExpensePremiumInfo()">Посмотреть возможности <span>→</span></button>
+ </section>
+ <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px;gap:8px">
+  <h3 style="margin:0">История расходов</h3><span id="expenseHistoryCount" style="font-size:12px;color:var(--muted)"></span>
+ </div>
+ <button type="button" class="expense-pet-filter" onclick="openExpensePetFilter()">
+  <span class="expense-pet-filter-main"><span class="expense-pet-filter-icon">⌕</span><span>Все питомцы</span></span>
+  <span class="expense-premium-tag">✦ PREMIUM</span>
+ </button>
  <div id="allExpenses"></div>
 </section>
 
@@ -3842,13 +3816,14 @@ function openExpensePremiumInfo(){
  `);
 }
 function renderExpenses(){
+ const total=expenses.reduce((s,e)=>s+(Number(e.amount)||0),0);
+ $('totalExpenses').textContent=total.toLocaleString('ru-RU')+' ₽';
+ $('expenseCount').textContent=expenses.length+' '+(expenses.length===1?'запись':expenses.length>1&&expenses.length<5?'записи':'записей');
  const monthInput=$('expenseMonth');
  const month=monthInput&&monthInput.value?monthInput.value:today().slice(0,7);
  if(monthInput&&!monthInput.value)monthInput.value=month;
  const monthItems=expenses.filter(e=>(e.date||'').slice(0,7)===month);
  const monthTotal=monthItems.reduce((sum,e)=>sum+(Number(e.amount)||0),0);
-  $('totalExpenses').textContent=monthTotal.toLocaleString('ru-RU')+' ₽';
-  $('expenseCount').textContent=monthItems.length+' '+(monthItems.length===1?'запись':monthItems.length>1&&monthItems.length<5?'записи':'записей')+' за месяц';
  const budgetInput=$('expenseBudgetInput');
  if(budgetInput&&document.activeElement!==budgetInput)budgetInput.value=monthlyExpenseBudget||'';
  $('expenseBudgetSpent').textContent=monthTotal.toLocaleString('ru-RU')+' ₽';
@@ -3862,6 +3837,8 @@ function renderExpenses(){
  }else{
   budgetRemaining.textContent='—';budgetLabel.textContent='Лимит не задан';budgetFill.style.width='0%';budgetFill.classList.remove('over');budgetStatus.textContent='Задай месячный лимит, чтобы контролировать расходы.';
  }
+
+ $('expenseMonthTotal').textContent=monthTotal.toLocaleString('ru-RU')+' ₽';
  const groups={};
  monthItems.forEach(e=>{const key=e.category||'Другое';groups[key]=(groups[key]||0)+(Number(e.amount)||0)});
  const groupRows=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
@@ -3893,10 +3870,51 @@ function renderExpenses(){
  }
  const maxChart=Math.max(1,...chartMonths.map(x=>x.value));
  $('expenseChart').innerHTML=chartMonths.map(x=>'<div class="expense-chart-col"><span class="expense-chart-value">'+(x.value?x.value.toLocaleString('ru-RU')+' ₽':'')+'</span><div class="expense-chart-track"><div class="expense-chart-bar '+(x.key===month?'current':'')+'" style="height:'+(x.value?Math.max(5,Math.round(x.value/maxChart*100)):3)+'%"></div></div><span class="expense-chart-label">'+safe(x.label)+'</span></div>').join('');
+ $('expenseTopCategories').innerHTML=groupRows.length?groupRows.slice(0,3).map(([name,value])=>'<div class="expense-top-row"><span>'+safe(name)+'</span><strong>'+value.toLocaleString('ru-RU')+' ₽</strong><div class="expense-top-track"><div class="expense-top-fill" style="width:'+(monthTotal?Math.round(value/monthTotal*100):0)+'%"></div></div></div>').join(''):'<div class="empty" style="padding:8px">Пока нет данных за этот месяц.</div>';
  const sorted=[...expenses].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  $('expenseHistoryCount').textContent=expenses.length+' всего';
-  $('allExpenses').innerHTML=sorted.length?sorted.map(e=>`
-  <article class="expense-row"><div class="expense-row-main"><span class="expense-row-mark">·</span><div class="expense-row-copy"><strong>${safe(e.category||'Другое')}</strong><small>${safe(e.date||'Дата не указана')} · ${safe(e.petId?petName(e.petId):'Общий расход')}</small>${e.comment?`<small>${safe(e.comment)}</small>`:''}</div><strong class="expense-row-amount">${(Number(e.amount)||0).toLocaleString('ru-RU')} ₽</strong></div><div class="expense-row-actions"><button type="button" class="secondary" onclick="openEditExpenseForm('${safe(e.id)}')">Изменить</button><button type="button" class="secondary" onclick="deleteExpense('${safe(e.id)}')">Удалить</button></div></article>`).join(''):'<div class="empty">Пока нет расходов. Добавь первую запись, чтобы вести историю затрат.</div>';
+ $('allExpenses').innerHTML=sorted.length?sorted.map(e=>`
+ <div class="panel" style="margin-bottom:10px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+   <div><strong>${safe(e.category||'Другое')}</strong><div style="font-size:12px;color:var(--muted);margin-top:5px">${safe(e.date||'Дата не указана')} · ${safe(e.petId?petName(e.petId):'Общий расход')}</div></div>
+   <div style="text-align:right;flex-shrink:0">
+   <strong style="font-size:18px;white-space:nowrap;display:block">${(Number(e.amount)||0).toLocaleString('ru-RU')} ₽</strong>
+   <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px">
+    <button type="button" class="secondary" onclick="openEditExpenseForm('${safe(e.id)}')" style="padding:6px 10px;font-size:12px">Изменить</button>
+    <button type="button" class="secondary" onclick="deleteExpense('${safe(e.id)}')" style="padding:6px 10px;font-size:12px">Удалить</button>
+   </div>
+  </div>
+  </div>
+  ${e.comment?`<p style="margin:10px 0 0;color:var(--muted);font-size:13px">${safe(e.comment)}</p>`:''}
+ </div>`).join(''):'<div class="empty">Пока нет расходов. Добавь первую запись, чтобы вести историю затрат.</div>';
+}
+/* Тема и резервная копия */
+function setTheme(theme){
+ const dark=theme==='dark';
+ document.body.classList.toggle('dark',dark);
+ ClawMobileStorage.setText('clawTheme',dark?'dark':'light');
+ renderThemeSettings();
+}
+function renderThemeSettings(){
+ const dark=document.body.classList.contains('dark');
+ const lightButton=$('themeLight'),darkButton=$('themeDark'),description=$('themeDescription');
+ if(lightButton){lightButton.classList.toggle('active',!dark);lightButton.setAttribute('aria-pressed',String(!dark))}
+ if(darkButton){darkButton.classList.toggle('active',dark);darkButton.setAttribute('aria-pressed',String(dark))}
+ if(description)description.textContent=dark?'Сейчас включена тёмная тема.':'Сейчас включена светлая тема.';
+}
+const paletteNames={rose:'Пудровая палитра',lavender:'Лавандовая палитра',mint:'Мятная палитра',cream:'Кремовая палитра'};
+function setPalette(palette){
+ if(!Object.prototype.hasOwnProperty.call(paletteNames,palette))return;
+ document.body.dataset.palette=palette;
+ ClawMobileStorage.setText('clawPalette',palette);
+ renderPaletteSettings();
+}
+function renderPaletteSettings(){
+ const palette=document.body.dataset.palette||'rose';
+ document.querySelectorAll('[data-palette-choice]').forEach(button=>{
+  const active=button.dataset.paletteChoice===palette;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
  });
  const description=$('paletteDescription');
  if(description)description.textContent='Выбрана: '+(paletteNames[palette]||paletteNames.rose)+'.';
