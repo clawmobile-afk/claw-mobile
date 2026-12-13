@@ -5182,6 +5182,7 @@ function generateMonthlyReportsIfDue(){
  pets.forEach(p=>{(p.weightHistory||[]).forEach(x=>{if(x.date)knownDates.push(x.date)});(p.healthRecords||[]).forEach(x=>{if(x.date)knownDates.push(x.date)})});
  Object.values(checklistCompletions||{}).forEach(x=>{if(x&&x.date)knownDates.push(x.date)});
  tasks.forEach(x=>{if(x.completedAt)knownDates.push(String(x.completedAt).slice(0,10))});
+ taskCompletionHistory.forEach(x=>{if(x&&x.date)knownDates.push(x.date)});
  let firstUse=ClawMobileStorage.getText('clawReportsStartDate');
  if(!firstUse){firstUse=knownDates.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort()[0]||today();ClawMobileStorage.setText('clawReportsStartDate',firstUse)}
  if(firstUse>monthEnd)return;
@@ -5203,7 +5204,7 @@ function generateMonthlyReportsIfDue(){
   if(current.careDaysCount)insights.push('Отметки в чек-листе есть в '+current.careDaysCount+' из '+daysInPeriod+' дней периода.');
   return {...current,priorExpenseTotal:prior.expenseTotal,expenseChange,weightChange,healthRecordsChange,priorHealthRecordsCount:prior.healthRecordsCount,careDaysShare,daysInPeriod,insights};
  });
- const generalExpenseItems=expenses.filter(x=>(!x.petId||!pets.some(p=>String(p.id)===String(x.petId)))&&reportInRange(x.date,periodStart,monthEnd));
+ const generalExpenseItems=expenses.filter(x=>!x.petId&&reportInRange(x.date,periodStart,monthEnd));
  const generalExpenseCategories={};generalExpenseItems.forEach(x=>{const key=x.category||'Другое';generalExpenseCategories[key]=(generalExpenseCategories[key]||0)+(Number(x.amount)||0)});
  const generalExpenses={total:generalExpenseItems.reduce((sum,x)=>sum+(Number(x.amount)||0),0),count:generalExpenseItems.length,categories:generalExpenseCategories};
  monthlyPetReports[month]={month,periodStart,periodEnd:monthEnd,generatedAt:today(),pets:petReports,generalExpenses};
