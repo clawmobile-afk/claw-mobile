@@ -2577,19 +2577,23 @@ input:disabled,select:disabled,textarea:disabled{
 /* Отдельный акцент Claw Premium в профиле */
 #profileHomeView .profile-premium-feature{
  position:relative;isolation:isolate;overflow:hidden;margin:18px 0 0;padding:17px 17px 15px;
- border:1px solid color-mix(in srgb,#d9a4aa 48%,var(--border));border-radius:22px;
- background:radial-gradient(ellipse at 92% 8%,#d9a4aa35,transparent 42%),linear-gradient(125deg,#302d34 0%,#403640 58%,#514047 100%);
- color:#fff9f7;box-shadow:0 12px 27px #4b34351c,inset 0 1px 0 #ffffff20;
+ border:1px solid color-mix(in srgb,var(--accent) 42%,var(--border));border-radius:22px;
+ background:radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--accent2) 32%,transparent),transparent 42%),linear-gradient(125deg,color-mix(in srgb,var(--card) 72%,var(--surface)),var(--surface) 78%);
+ color:var(--text);box-shadow:0 12px 27px color-mix(in srgb,var(--accent) 12%,transparent),inset 0 1px 0 #ffffff9c;
 }
-#profileHomeView .profile-premium-feature:after{content:"";position:absolute;z-index:-1;width:150px;height:150px;right:-62px;bottom:-98px;border:1px solid #e6b9bd55;border-radius:50%;box-shadow:0 0 0 17px #e6b9bd12,0 0 0 35px #e6b9bd0b;pointer-events:none}
+body.dark #profileHomeView .profile-premium-feature{
+ background:radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--accent2) 24%,transparent),transparent 42%),linear-gradient(125deg,color-mix(in srgb,var(--card) 72%,var(--bg)),color-mix(in srgb,var(--surface) 82%,var(--card)) 78%);
+ box-shadow:0 12px 27px #00000028,inset 0 1px 0 #ffffff12;
+}
+#profileHomeView .profile-premium-feature:after{content:"";position:absolute;z-index:-1;width:150px;height:150px;right:-62px;bottom:-98px;border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);border-radius:50%;box-shadow:0 0 0 17px color-mix(in srgb,var(--accent) 9%,transparent),0 0 0 35px color-mix(in srgb,var(--accent) 5%,transparent);pointer-events:none}
 #profileHomeView .profile-premium-feature-top{display:flex;align-items:center;gap:8px;min-height:30px}
-#profileHomeView .profile-premium-feature-mark{display:grid;place-items:center;width:29px;height:29px;border:1px solid #edc5c766;border-radius:10px;background:#ffffff12;color:#f0c4c6;font-size:17px}
-#profileHomeView .profile-premium-feature-eyebrow{font-size:8px;font-weight:850;letter-spacing:.16em;color:#e5c4c4}
-#profileHomeView .profile-premium-feature-tag{margin-left:auto;padding:5px 8px;border:1px solid #e8c1c65c;border-radius:20px;color:#f3d9d8;font-size:8px;font-weight:850;letter-spacing:.12em}
+#profileHomeView .profile-premium-feature-mark{display:grid;place-items:center;width:29px;height:29px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--border));border-radius:10px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);font-size:17px}
+#profileHomeView .profile-premium-feature-eyebrow{font-size:8px;font-weight:850;letter-spacing:.16em;color:var(--muted)}
+#profileHomeView .profile-premium-feature-tag{margin-left:auto;padding:5px 8px;border:1px solid color-mix(in srgb,var(--accent) 48%,var(--border));border-radius:20px;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface));font-size:8px;font-weight:850;letter-spacing:.12em}
 #profileHomeView .profile-premium-feature-copy{display:flex;flex-direction:column;gap:5px;margin:14px 0 15px;max-width:85%}
-#profileHomeView .profile-premium-feature-copy strong{font-size:22px;line-height:1.15;letter-spacing:-.7px;font-weight:850;color:#fff9f7}
-#profileHomeView .profile-premium-feature-copy span{font-size:10px;line-height:1.55;color:#e1d4d4}
-#profileHomeView .profile-premium-feature-action{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;border:1px solid #e7c2c566;border-radius:13px;background:linear-gradient(100deg,#d9a4aa,#c78f98);color:#342b30;font-size:10px;font-weight:850;text-align:left;box-shadow:0 4px 12px #100d101c}
+#profileHomeView .profile-premium-feature-copy strong{font-size:22px;line-height:1.15;letter-spacing:-.7px;font-weight:850;color:var(--text)}
+#profileHomeView .profile-premium-feature-copy span{font-size:10px;line-height:1.55;color:var(--muted)}
+#profileHomeView .profile-premium-feature-action{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;border:1px solid color-mix(in srgb,var(--accent) 52%,var(--border));border-radius:13px;background:linear-gradient(100deg,var(--accent2),var(--accent));color:#302b30;font-size:10px;font-weight:850;text-align:left;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 20%,transparent)}
 #profileHomeView .profile-premium-feature-action b{font-size:19px;line-height:1;font-weight:500}
 #profileHomeView .profile-premium-feature-action:active{transform:scale(.985)}
 @media(max-width:370px){#profileHomeView .profile-premium-feature{padding:15px;border-radius:19px}#profileHomeView .profile-premium-feature-copy strong{font-size:20px}}
