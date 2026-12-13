@@ -35,7 +35,7 @@ const valid = {
     tasks: [{ id: 't1', petId: 'p1', title: 'Уход', repeatRule: { type: 'weekly', weekdays: [1, 3] } }],
     expenses: [{ id: 'e1', petId: 'p1', amount: 125.5, category: 'Корм', date: '2026-12-01' }],
     history: [{ id: 'h1', petId: 'p1', title: 'Осмотр' }],
-    feeding: { p1: ['08:00', '19:00'] }, checklistPlans: [{ id: 'plan1', petId: 'p1', title: 'Ежедневный уход' }], checklistCompletions: { plan1: { date: '2026-12-01', done: true } },
+    feeding: { p1: ['08:00', '19:00'] },
     checklistPlans: [{ id: 'plan1', petId: 'p1', title: 'Ежедневный уход' }],
     checklistCompletions: { plan1: { date: '2026-12-01', done: true } }
   },
@@ -49,7 +49,7 @@ const valid = {
   }
 };
 
-test('accepts current schema v3 and preserves all data groups', () => {
+test('accepts current schema v4 and preserves all data groups', () => {
   const { api } = loadModule();
   const result = api.normalizeSnapshot(valid);
   assert.equal(result.schemaVersion, 4);
@@ -66,7 +66,7 @@ test('accepts legacy top-level backup without schemaVersion', () => {
     theme: 'dark', profileName: 'Старый профиль'
   };
   const result = api.normalizeSnapshot(legacy);
-  assert.equal(result.schemaVersion, 3);
+  assert.equal(result.schemaVersion, 4);
   assert.equal(result.data.pets[0].id, 'old-pet');
   assert.equal(result.preferences.theme, 'dark');
 });
@@ -117,7 +117,7 @@ test('creates a guest snapshot with separated data and preferences', () => {
     tasks: [{ id: 't2' }],
     expenses: [{ id: 'e2' }],
     history: [{ id: 'h2' }],
-    feeding: { p2: ['07:30'] }, checklistPlans: [], checklistCompletions: {},
+    feeding: { p2: ['07:30'] },
     checklistPlans: [{ id: 'plan2', petId: 'p2' }],
     checklistCompletions: { plan2: { date: '2026-12-02', done: true } },
     monthlyExpenseBudget: 3000,
@@ -152,7 +152,7 @@ function loadImportHandler(overrides = {}) {
   const calls = [];
   const state = {
     pets: [{ id: 'existing' }],
-    tasks: [], expenses: [], history: [], feeding: {},
+    tasks: [], expenses: [], history: [], feeding: {}, checklistPlans: [], checklistCompletions: {},
     monthlyExpenseBudget: 0
   };
   const context = {
