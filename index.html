@@ -2872,9 +2872,15 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .guide-reader-lead{position:relative;z-index:1;max-width:570px;font-size:13px;line-height:1.75}
 .guide-reader-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
 .guide-reader-meta span{padding:6px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:9px;font-weight:750;color:var(--muted)}
-.guide-reader-contents{margin-top:17px;padding:15px;border:1px solid var(--border);border-radius:17px;background:var(--surface)}
-.guide-reader-contents>span{display:block;margin-bottom:10px;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.2px}
-.guide-reader-contents>div{display:flex;flex-wrap:wrap;gap:7px}
+.guide-reader-contents{margin-top:17px;padding:0 14px;border:1px solid var(--border);border-radius:15px;background:var(--surface);box-shadow:var(--shadow)}
+.guide-reader-contents>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;cursor:pointer;list-style:none}
+.guide-reader-contents>summary::-webkit-details-marker{display:none}
+.guide-reader-contents>summary>span{color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.2px}
+.guide-reader-contents>summary>small{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:10px;font-weight:750}
+.guide-reader-contents>summary b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--card);color:var(--accent);font-size:14px;transition:transform .18s ease}
+.guide-reader-contents[open]>summary{padding-bottom:10px;border-bottom:1px solid var(--border)}
+.guide-reader-contents[open]>summary b{transform:rotate(45deg)}
+.guide-reader-contents>div{display:flex;flex-wrap:wrap;gap:7px;padding:12px 0 14px}
 .guide-reader-contents button{max-width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:10px;line-height:1.4;text-align:left}
 .guide-reader-contents button:active{border-color:var(--accent);background:var(--card2)}
 .guide-reader-section{position:relative;margin-top:24px;padding:0 3px 2px;scroll-margin-top:18px}
@@ -2916,6 +2922,8 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .guide-reader-note:before{content:"!";position:absolute;left:15px;top:16px;display:grid;place-items:center;width:22px;height:22px;border-radius:8px;background:var(--surface);color:var(--accent);font-size:13px;font-weight:900}
 .guide-reader-note strong{letter-spacing:.8px}
 @media(max-width:370px){.guide-reader-section:not(.guide-practical-plan):not(.guide-watch-list) ul{padding:10px}.guide-reader-note{padding:14px 13px 14px 43px}.guide-reader-note:before{left:12px;top:14px}}
+.guide-reader-contents button:focus-visible,.guide-reader-contents>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.guide-reader-contents>summary b{transition:none}}
 /* Premium guide worksheets */
 .guide-worksheet{margin-top:27px;padding:18px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border));border-radius:19px;background:linear-gradient(145deg,var(--card2),var(--surface) 72%)}
 .guide-worksheet .guide-reader-section-index{display:inline-flex;align-items:center;gap:6px;margin:0 0 9px;padding:6px 9px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:7px;background:var(--card);font-size:8px;letter-spacing:1px}
@@ -5294,7 +5302,7 @@ function guideReaderPagination(a,relatedArticles){
 function guideOpenArticle(id){
  const a=guideArticles.find(x=>x.id===id);if(!a)return;guideActiveArticle=id;
  const sections=a.sections.map((x,i)=>{const worksheet=!!(a.premium&&i===a.sections.length-1&&x[1].length===0&&x[2]&&x[2].length);return '<section class="guide-reader-section'+(worksheet?' guide-worksheet':'')+'" id="guide-section-'+i+'"><span class="guide-reader-section-index">'+(worksheet?'РАБОЧИЙ ИНСТРУМЕНТ':'РАЗДЕЛ '+String(i+1).padStart(2,'0'))+'</span><h3>'+guideEscape(x[0])+'</h3>'+x[1].map(p=>'<p>'+guideEscape(p)+'</p>').join('')+(x[2]?'<ul>'+x[2].map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul>':'')+(worksheet?'<p class="guide-worksheet-hint">Используйте этот шаблон как опору и возвращайтесь к нему по мере необходимости.</p>':'')+'</section>';}).join('');
- const contents=a.sections.length>1?'<nav class="guide-reader-contents" aria-label="Содержание статьи"><span>В ЭТОЙ СТАТЬЕ</span><div>'+a.sections.map((x,i)=>'<button type="button" onclick="guideJumpToSection('+i+')">'+String(i+1).padStart(2,'0')+' · '+guideEscape(x[0])+'</button>').join('')+'</div></nav>':'';
+ const contents=a.sections.length>1?'<details class="guide-reader-contents"><summary><span>В ЭТОЙ СТАТЬЕ</span><small>'+a.sections.length+' '+(a.sections.length<5?'раздела':'разделов')+' <b aria-hidden="true">＋</b></small></summary><div>'+a.sections.map((x,i)=>'<button type="button" onclick="guideJumpToSection('+i+')">'+String(i+1).padStart(2,'0')+' · '+guideEscape(x[0])+'</button>').join('')+'</div></details>':'';
  const practical=a.premium?'<section class="guide-reader-section guide-practical-plan"><h3>Практический план</h3><ol>'+a.plan.map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ol></section><section class="guide-reader-section guide-watch-list"><h3>На что обратить внимание</h3><ul>'+a.watchFor.map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul></section>':'';
  const relatedIds=guideRelatedMap[a.id]||[];
  const related=relatedIds.map(id=>guideArticles.find(x=>x.id===id)).filter(x=>x&&x.id!==a.id).slice(0,3);
@@ -5303,7 +5311,7 @@ function guideOpenArticle(id){
  $('guideReader').innerHTML=(guideActiveCollection?'<div class="guide-reader-context"><span>Вы читаете подборку «'+guideEscape(guideCollections.find(x=>x.id===guideActiveCollection)?.title||'')+'»</span><button type="button" onclick="guideBackToResults()">К списку подборки →</button></div>':'')+'<div class="guide-reader-top"><button class="guide-back-btn" type="button" onclick="guideBackToResults()">← Назад к материалам</button><span class="guide-reader-category">'+guideTopics[a.topic].title.toUpperCase()+'</span></div><div class="guide-reader-hero"><div class="guide-reader-overline">CLAW MOBILE · БИБЛИОТЕКА ЗНАНИЙ</div><span class="guide-reader-icon">'+a.icon+'</span><h1>'+guideEscape(a.title)+'</h1><p class="guide-reader-lead">'+guideEscape(a.lead)+'</p><div class="guide-reader-meta"><span>◷ '+a.time+' на чтение</span><span>'+a.sections.length+' '+(a.sections.length===1?'раздел':a.sections.length<5?'раздела':'разделов')+'</span></div></div>'+contents+sections+practical+'<div class="guide-reader-note"><strong>ВАЖНО</strong>'+guideEscape(a.note)+'</div>'+guideReaderPagination(a,relatedArticles)+(relatedArticles.length?'<div class="guide-reader-related"><h3>Связанные материалы</h3>'+relatedArticles.map(guideCard).join('')+'</div>':'');
  $('guideReader').hidden=false;$('guideReader').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function guideJumpToSection(index){const section=$('guideReader')?.querySelector('#guide-section-'+index);if(section)section.scrollIntoView({behavior:'smooth',block:'start'})}
+function guideJumpToSection(index){const reader=$('guideReader'),section=reader?.querySelector('#guide-section-'+index);if(!section)return;section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const contents=reader.querySelector('.guide-reader-contents');if(contents)contents.open=false}
 function openPremiumGuidePreview(id){
  const a=guideArticles.find(x=>x.id===id&&x.premium);if(!a)return;
  $('guideResults').hidden=true;$('guideTopicGrid').hidden=true;$('guideBlockHeading').hidden=true;$('guideTopicEmpty').hidden=true;$('guidePremiumShelf').hidden=true;
