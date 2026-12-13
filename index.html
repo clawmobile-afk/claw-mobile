@@ -2799,6 +2799,16 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 @media(max-width:370px){.guide-intro{min-height:205px;padding:20px 16px}.guide-intro-copy{max-width:79%}.guide-intro h1{font-size:27px}.guide-intro-art{right:-19px;opacity:.6}.guide-topic-grid{gap:8px}.guide-topic{min-height:151px;padding:12px 10px}.guide-topic-icon{width:38px;height:38px;margin-bottom:11px}.guide-topic strong{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.guide-topic{transition:none!important}}
 /* Guide thematic collections */
+.guide-recent{margin:18px 0 22px;padding:14px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+.guide-recent[hidden]{display:none}
+.guide-recent-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.guide-recent-head>div>span{display:block;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.15px}
+.guide-recent-head h2{margin:5px 0 4px;font-size:18px;letter-spacing:-.4px}
+.guide-recent-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.guide-recent-head>button{flex:0 0 auto;padding:7px 9px;border:1px solid var(--border);border-radius:9px;background:var(--card2);color:var(--muted);font-size:10px;font-weight:750}
+.guide-recent-list{display:grid;gap:8px}
+.guide-recent-list .guide-article-card{padding:10px 11px;background:var(--card);box-shadow:none}
+@media(max-width:370px){.guide-recent{padding:11px}.guide-recent-head{gap:7px}.guide-recent-head>button{font-size:9px;padding:6px 7px}}
 .guide-collections{margin-top:24px}
 .guide-collections[hidden]{display:none}
 .guide-collections-head{margin:0 3px 12px}
@@ -3264,6 +3274,7 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
   <div class="guide-masthead"><span class="guide-brand">CLAW MOBILE · ГИД</span><span class="guide-version">НОВАЯ РЕДАКЦИЯ</span></div>
   <div class="guide-intro"><div class="guide-intro-copy"><span class="guide-intro-kicker">ЗАБОТА СТАНОВИТСЯ ПРОЩЕ</span><h1>Гид по жизни с питомцем</h1><p>Понятные знания о здоровье, привычках и ежедневной заботе — в одном месте.</p></div><div class="guide-intro-art" aria-hidden="true"><span class="guide-intro-orbit"></span><svg viewBox="0 0 120 120"><path d="M25 51 20 24q-1-8 7-5l20 18M95 51l5-27q1-8-7-5L73 38"/><path d="M25 51c-8 8-12 18-12 29 0 19 19 29 47 29s47-10 47-29c0-11-4-21-12-29-8-8-20-12-35-12S33 43 25 51Z"/><path d="M43 69h.1M77 69h.1M51 85q9 8 18 0"/><path d="M60 77c-4-5-11-2-9 3 2 4 9 7 9 7s7-3 9-7c2-5-5-8-9-3Z"/></svg></div></div>
   <label class="guide-search" for="guideSearchInput"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="guideSearchInput" type="search" aria-label="Поиск по статьям гида" placeholder="Тема, вопрос или ключевое слово" oninput="guideFilterTopics()" autocomplete="off"><button type="button" id="guideSearchClear" onclick="guideClearSearch()" aria-label="Очистить поиск" hidden>×</button></label><p class="guide-search-hint">Поиск по заголовкам, описаниям и содержанию статей</p><p id="guideSearchStatus" class="guide-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <section class="guide-recent" id="guideRecentlyRead" aria-label="Недавно читали" hidden><div class="guide-recent-head"><div><span>ВАША ИСТОРИЯ</span><h2>Недавно читали</h2><p>Быстрый доступ к материалам, которые вы недавно открывали.</p></div><button type="button" onclick="guideClearRecentlyRead()">Очистить</button></div><div class="guide-recent-list" id="guideRecentlyReadList"></div></section>
   <div class="guide-block-head" id="guideBlockHeading"><span>БИБЛИОТЕКА ЗНАНИЙ</span><h2>Выберите направление</h2></div>
   <div class="guide-topic-grid" id="guideTopicGrid">
    <button class="guide-topic" type="button" data-topic="cats" onclick="guideSelectTopic('cats')"><span class="guide-topic-arrow">↗</span><span class="guide-topic-icon"><svg viewBox="0 0 24 24"><path d="m4 10 1-6 5 4h4l5-4 1 6c1 2 1 5-1 7-2 3-5 4-7 4s-5-1-7-4c-2-2-1-5-1-7Z"/><path d="M9 13h.1M15 13h.1M10 17q2 2 4 0"/></svg></span><strong>Кошки</strong><small>Поведение, привычки и домашний комфорт</small></button>
@@ -5265,6 +5276,10 @@ const guideRelatedMap={
 let guideActiveTopic='',guideActiveArticle='',guideActiveCollection='';
 function guideEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function guideCard(a){const sectionCount=a.sections.length;return '<button class="guide-article-card'+(a.premium?' is-premium':'')+'" type="button" aria-label="'+guideEscape((a.premium?'Открыть ознакомительный просмотр: ':'Открыть статью: ')+a.title)+'" onclick="'+(a.premium?"openPremiumGuidePreview('"+a.id+"')":"guideOpenArticle('"+a.id+"')")+'"><span class="guide-article-symbol">'+(a.premium?'✦':a.icon)+'</span><span class="guide-article-copy"><span class="guide-card-category">'+guideEscape(guideTopics[a.topic].title)+'</span><strong>'+guideEscape(a.title)+'</strong><span class="guide-card-lead">'+guideEscape(a.lead)+'</span><span class="guide-card-reading"><span>◷ '+guideEscape(a.time)+'</span><span>'+sectionCount+' '+(sectionCount===1?'раздел':sectionCount<5?'раздела':'разделов')+'</span><span>'+(a.premium?'Расширенное руководство':'Статья гида')+'</span></span></span>'+(a.premium?'<span class="guide-premium-tag">PREMIUM</span>':'')+'<span class="guide-article-arrow" aria-hidden="true">›</span></button>'}
+function guideRecentlyReadIds(){const stored=ClawMobileStorage.read('clawGuideRecentlyRead',[]);return Array.isArray(stored)?stored.filter((id,i,arr)=>typeof id==='string'&&arr.indexOf(id)===i&&guideArticles.some(a=>a.id===id)).slice(0,4):[]}
+function guideTrackRecentlyRead(id){if(!guideArticles.some(a=>a.id===id))return;const next=[id,...guideRecentlyReadIds().filter(x=>x!==id)].slice(0,4);ClawMobileStorage.write('clawGuideRecentlyRead',next);guideRenderRecentlyRead()}
+function guideRenderRecentlyRead(){const section=$('guideRecentlyRead'),list=$('guideRecentlyReadList');if(!section||!list)return;const items=guideRecentlyReadIds().map(id=>guideArticles.find(a=>a.id===id)).filter(Boolean);list.innerHTML=items.map(guideCard).join('');section.hidden=items.length===0}
+function guideClearRecentlyRead(){ClawMobileStorage.write('clawGuideRecentlyRead',[]);guideRenderRecentlyRead()}
 function guideRenderResults(items,title){
  $('guideReader').hidden=true;$('guideResults').hidden=false;$('guideResultsTitle').textContent=title;
  const count=items.length+' '+(items.length===1?'материал':items.length<5?'материала':'материалов');
@@ -5274,7 +5289,7 @@ function guideRenderResults(items,title){
 }
 function guideSelectCollection(id){
  const collection=guideCollections.find(x=>x.id===id);if(!collection)return;
- guideActiveCollection=id;guideActiveTopic='';guideActiveArticle='';
+ guideActiveCollection=id;guideActiveTopic='';guideActiveArticle='';$('guideRecentlyRead').hidden=true;
  $('guideTopicGrid').hidden=true;$('guideCollections').hidden=true;$('guideBlockHeading').hidden=true;$('guidePremiumShelf').hidden=true;$('guideTopicEmpty').hidden=true;
  document.querySelectorAll('.guide-topic').forEach(c=>c.classList.remove('active'));
  const items=collection.ids.map(id=>guideArticles.find(a=>a.id===id)).filter(Boolean);
@@ -5284,7 +5299,7 @@ function guideFilterTopics(){
  const raw=($('guideSearchInput')?.value||'').trim().toLocaleLowerCase('ru').replace(/ё/g,'е');
  const q=raw.split(/\\s+/).filter(Boolean);$('guideSearchClear').hidden=!raw;
  if(raw){
-  $('guideTopicGrid').hidden=true;$('guideCollections').hidden=true;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=true;$('guidePremiumShelf').hidden=true;
+  $('guideRecentlyRead').hidden=true;$('guideTopicGrid').hidden=true;$('guideCollections').hidden=true;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=true;$('guidePremiumShelf').hidden=true;
   const ranked=guideArticles.map(a=>{
    const title=a.title.toLocaleLowerCase('ru').replace(/ё/g,'е'),lead=a.lead.toLocaleLowerCase('ru').replace(/ё/g,'е'),category=guideTopics[a.topic].title.toLocaleLowerCase('ru').replace(/ё/g,'е');
    const body=(a.sections.map(x=>x[0]+' '+x[1].join(' ')+' '+(x[2]||[]).join(' ')).join(' ')+' '+(a.plan||[]).join(' ')+' '+(a.watchFor||[]).join(' ')+' '+a.note).toLocaleLowerCase('ru').replace(/ё/g,'е');
@@ -5301,7 +5316,7 @@ function guideFilterTopics(){
 }
 function guideClearSearch(){ $('guideSearchInput').value='';guideActiveTopic='';guideActiveArticle='';guideActiveCollection='';guideResetTopic()}
 function guideSelectTopic(key){
- if(!guideTopics[key])return;guideActiveTopic=key;guideActiveArticle='';guideActiveCollection='';$('guideCollections').hidden=true;
+ if(!guideTopics[key])return;guideActiveTopic=key;guideActiveArticle='';guideActiveCollection='';$('guideRecentlyRead').hidden=true;$('guideCollections').hidden=true;
  document.querySelectorAll('.guide-topic').forEach(c=>c.classList.toggle('active',c.dataset.topic===key));
  $('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=false;
  $('guidePremiumShelf').hidden=true;guideRenderResults(guideArticles.filter(a=>a.topic===key),guideTopics[key].title);
@@ -5320,7 +5335,7 @@ function guideReaderPagination(a,relatedArticles){
  return '<nav class="guide-reader-pagination" aria-label="Переход между материалами">'+button(previous,'← ПРЕДЫДУЩИЙ МАТЕРИАЛ')+button(next,'СЛЕДУЮЩИЙ МАТЕРИАЛ →')+'</nav>';
 }
 function guideOpenArticle(id){
- const a=guideArticles.find(x=>x.id===id);if(!a)return;guideActiveArticle=id;
+ const a=guideArticles.find(x=>x.id===id);if(!a)return;guideActiveArticle=id;guideTrackRecentlyRead(id);$('guideRecentlyRead').hidden=true;
  const sections=a.sections.map((x,i)=>{const worksheet=!!(a.premium&&i===a.sections.length-1&&x[1].length===0&&x[2]&&x[2].length);const continuation=i>0&&!worksheet;return '<section class="guide-reader-section'+(continuation?' guide-reader-section-continuation':'')+(worksheet?' guide-worksheet':'')+'" id="guide-section-'+i+'"><span class="guide-reader-section-index">'+(worksheet?'РАБОЧИЙ ИНСТРУМЕНТ':'РАЗДЕЛ '+String(i+1).padStart(2,'0'))+'</span><h3>'+guideEscape(x[0])+'</h3>'+x[1].map(p=>'<p>'+guideEscape(p)+'</p>').join('')+(x[2]?'<ul>'+x[2].map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul>':'')+(worksheet?'<p class="guide-worksheet-hint">Используйте этот шаблон как опору и возвращайтесь к нему по мере необходимости.</p>':'')+'</section>';}).join('');
  const contents=a.sections.length>1?'<details class="guide-reader-contents"><summary><span>В ЭТОЙ СТАТЬЕ</span><small>'+a.sections.length+' '+(a.sections.length<5?'раздела':'разделов')+' <b aria-hidden="true">＋</b></small></summary><div>'+a.sections.map((x,i)=>'<button type="button" onclick="guideJumpToSection('+i+')">'+String(i+1).padStart(2,'0')+' · '+guideEscape(x[0])+'</button>').join('')+'</div></details>':'';
 function guideReadingToolbar(a){const saved=guideGetSavedReading(a.id,a.sections.length);return '<div class="guide-reading-tools"><div class="guide-reading-status"><span>ПРОГРЕСС ЧТЕНИЯ</span><strong id="guideReadingLabel">РАЗДЕЛ 01 ИЗ '+String(a.sections.length).padStart(2,'0')+'</strong></div><div class="guide-reading-track" role="progressbar" aria-label="Прогресс чтения статьи" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="guideReadingFill"></span></div><div class="guide-reading-actions"><button type="button" id="guideResumeButton" onclick="guideResumeReading()"'+(saved.index>0?'':' hidden')+'>Продолжить с раздела '+String(saved.index+1).padStart(2,'0')+'</button><button type="button" onclick="guideBackToContents()">↑ К оглавлению</button></div></div>'}
@@ -5340,7 +5355,7 @@ window.addEventListener('scroll',guideUpdateReadingProgress,{passive:true});wind
 }
 function guideJumpToSection(index){const reader=$('guideReader'),section=reader?.querySelector('#guide-section-'+index);if(!section)return;section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const contents=reader.querySelector('.guide-reader-contents');if(contents)contents.open=false}
 function openPremiumGuidePreview(id){
- const a=guideArticles.find(x=>x.id===id&&x.premium);if(!a)return;
+ const a=guideArticles.find(x=>x.id===id&&x.premium);if(!a)return;guideTrackRecentlyRead(id);$('guideRecentlyRead').hidden=true;
  $('guideResults').hidden=true;$('guideTopicGrid').hidden=true;$('guideBlockHeading').hidden=true;$('guideTopicEmpty').hidden=true;$('guidePremiumShelf').hidden=true;
  const sections=a.sections.slice(0,1).map(x=>'<section class="guide-reader-section"><h3>'+guideEscape(x[0])+'</h3>'+x[1].map(p=>'<p>'+guideEscape(p)+'</p>').join('')+(x[2]?'<ul>'+x[2].map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul>':'')+'</section>').join('');
  const previewExtras='<div class="guide-premium-preview-extras">'+(a.plan?.length?'<div><small>ПРИМЕР ПРАКТИЧЕСКОГО ШАГА</small><p>'+guideEscape(a.plan[0])+'</p></div>':'')+(a.watchFor?.length?'<div><small>ВАЖНЫЙ НЮАНС</small><p>'+guideEscape(a.watchFor[0])+'</p></div>':'')+'</div>';
@@ -5355,7 +5370,7 @@ function guideBackToResults(){
  else guideResetTopic();
 }
 function guideResetTopic(){
- guideActiveTopic='';guideActiveArticle='';guideActiveCollection='';$('guideResults').hidden=true;$('guideReader').hidden=true;$('guidePremiumShelf').hidden=false;$('guideCollections').hidden=false;
+ guideActiveTopic='';guideActiveArticle='';guideActiveCollection='';guideRenderRecentlyRead();$('guideResults').hidden=true;$('guideReader').hidden=true;$('guidePremiumShelf').hidden=false;$('guideCollections').hidden=false;
  $('guideTopicGrid').hidden=false;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=false;
  document.querySelectorAll('.guide-topic').forEach(c=>c.classList.remove('active'));
  if($('guideSearchInput'))$('guideSearchInput').value='';if($('guideSearchClear'))$('guideSearchClear').hidden=true;
