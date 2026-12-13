@@ -63,6 +63,24 @@ test('theme and palette matrix: all 8 combinations render with readable premium 
       assert.equal(root.colorScheme, theme, `Native form color-scheme mismatch: ${theme}/${palette}`);
       assert.equal(root.pageIds.length, 8, 'A primary app page is missing');
       assert.ok(contrast(root.text, root.background) >= 4.5, `Low body contrast in ${theme}/${palette}`);
+      const controls = await page.evaluate(() => {
+        const button = document.createElement('button');
+        button.className = 'primary';
+        button.textContent = 'Тест';
+        document.body.appendChild(button);
+        const cs = getComputedStyle(button);
+        const result = { text: cs.color, background: cs.backgroundColor };
+        button.remove();
+        const accentLabel = document.createElement('span');
+        accentLabel.className = 'nav-item active';
+        accentLabel.textContent = 'Тест';
+        document.body.appendChild(accentLabel);
+        result.accentText = getComputedStyle(accentLabel).color;
+        accentLabel.remove();
+        return result;
+      });
+      assert.ok(contrast(controls.text, controls.background) >= 4.5, `Primary button contrast failed in ${theme}/${palette}`);
+      assert.ok(contrast(controls.accentText, root.background) >= 4.5, `Accent label contrast failed in ${theme}/${palette}`);
 
       await page.evaluate(() => navigate('premium'));
       const premium = await page.evaluate(() => {
