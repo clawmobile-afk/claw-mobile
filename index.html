@@ -829,6 +829,11 @@ body.dark[data-palette="cream"]{--accent:#dfbd8b;--accent2:#92744d;--border:#695
 .profile-menu-icon{width:37px;height:37px;display:grid;place-items:center;flex-shrink:0;border-radius:12px;background:var(--card);color:var(--accent);font-size:19px}
 .profile-premium-label{display:inline-block;margin-top:5px;color:var(--accent);font-size:8px;letter-spacing:.1em;font-style:normal}
 .profile-back-link{padding:0 2px 12px}
+#profileDetailView:not([hidden]){animation:profileDetailPush .38s cubic-bezier(.2,.72,.25,1) both;will-change:transform,opacity}
+#profileHomeView:not([hidden]){animation:profileDetailPop .34s cubic-bezier(.2,.72,.25,1) both;will-change:transform,opacity}
+@keyframes profileDetailPush{from{opacity:.55;transform:translate3d(22px,0,0) scale(.99);filter:blur(1.5px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes profileDetailPop{from{opacity:.65;transform:translate3d(-12px,0,0) scale(.995)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#profileDetailView:not([hidden]),#profileHomeView:not([hidden]){animation:none;will-change:auto}}
 .profile-detail-subtitle{margin:-7px 2px 19px;color:var(--muted);font-size:12px;line-height:1.55}
 .profile-detail-card{padding:17px;margin:0 0 12px;border:1px solid var(--border);border-radius:19px;background:var(--surface);box-shadow:var(--shadow)}
 .profile-detail-card>strong{display:block;font-size:14px;line-height:1.4}
