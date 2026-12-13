@@ -2606,9 +2606,10 @@ body{
  --ui-shadow:0 8px 22px color-mix(in srgb,var(--text) 7%,transparent);
  --ui-accent-soft:color-mix(in srgb,var(--accent) 11%,var(--surface));
  --ui-accent-border:color-mix(in srgb,var(--accent) 22%,var(--border));
- --ui-on-accent:#29252b;
+ --ui-on-accent:#19161b;
+ --accent-ink:color-mix(in srgb,var(--accent) 65%,var(--text) 35%);
 }
-body.dark{color-scheme:dark}
+body.dark{color-scheme:dark;--accent-ink:var(--accent)}
 body:not(.dark){--muted:#6b6267}
 body:not(.dark)[data-palette="lavender"]{--muted:#655d76}
 body:not(.dark)[data-palette="mint"]{--muted:#5e6d64}
@@ -2629,8 +2630,9 @@ body.dark .hero:after{
  border-color:var(--ui-border);background:var(--surface);color:var(--accent);
  box-shadow:0 3px 10px color-mix(in srgb,var(--text) 9%,transparent)
 }
-.favorite.active{color:var(--accent)}
+.favorite.active{color:var(--accent-ink)}
 .primary,.care-tab.active{background:var(--accent);border-color:var(--accent);color:var(--ui-on-accent)}
+.logo span,.premium-header-btn,.hero-kicker,.nav-item.active,.event-icon,.pet-open,.pet-chip.species,.care-today-kicker,.care-today-foot,.day-event-icon,.day-event-more,.care-list-heading span{color:var(--accent-ink)}
 .care-today-card,.calendar-box{
  border-color:var(--ui-border);
  box-shadow:var(--ui-shadow)
@@ -2650,13 +2652,13 @@ body.dark .hero:after{
 .calendar-head button{box-shadow:none}
 .day-event-icon,.day-event-more{background:var(--ui-accent-soft);color:var(--accent);border-color:var(--ui-border)}
 .event-tag{background:var(--ui-accent-soft);color:var(--text)}
-.event-tag.important{background:color-mix(in srgb,var(--important) 13%,var(--surface));color:var(--important)}
+.event-tag.important{background:color-mix(in srgb,var(--important) 13%,var(--surface));color:color-mix(in srgb,var(--important) 65%,var(--text) 35%)}
 .event-tag.done{background:color-mix(in srgb,var(--ordinary) 18%,var(--surface));color:var(--text)}
 .home-editorial-banner{
  background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 15%,var(--surface)),var(--surface) 72%,color-mix(in srgb,var(--accent2) 22%,var(--surface)))!important;
  border:1px solid var(--ui-border);color:var(--text)
 }
-.home-editorial-kicker,.home-editorial-copy button{color:var(--accent)}
+.home-editorial-kicker,.home-editorial-copy button{color:var(--accent-ink)}
 .home-editorial-copy p{color:var(--muted)}
 .history-empty-card,.home-stat,.guide-tools,.guide-memo-card,.guide-card{
  background:var(--surface);border-color:var(--ui-border);box-shadow:none
@@ -2678,7 +2680,7 @@ body.dark .hero:after{
  --ps-panel-strong:color-mix(in srgb,var(--surface) 58%,var(--card));
  --ps-border:color-mix(in srgb,var(--border) 82%,var(--muted) 18%);
  --ps-accent:var(--accent);
- --ps-accent-text:color-mix(in srgb,var(--accent) 70%,var(--text) 30%);
+ --ps-accent-text:var(--accent-ink);
  --ps-accent-soft:color-mix(in srgb,var(--accent) 10%,var(--surface));
  color:var(--ps-text)!important;
  background:linear-gradient(145deg,var(--surface),var(--ps-panel) 58%,var(--surface))!important;
