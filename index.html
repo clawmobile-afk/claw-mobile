@@ -2644,14 +2644,6 @@ input:disabled,select:disabled,textarea:disabled{
   </div>
   <button type="button" onclick="openExpensePremiumInfo()">Посмотреть возможности <span>→</span></button>
  </section>
- <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px;gap:8px">
-  <h3 style="margin:0">История расходов</h3><span id="expenseHistoryCount" style="font-size:12px;color:var(--muted)"></span>
- </div>
- <button type="button" class="expense-pet-filter" onclick="openExpensePetFilter()">
-  <span class="expense-pet-filter-main"><span class="expense-pet-filter-icon">⌕</span><span>Все питомцы</span></span>
-  <span class="expense-premium-tag">✦ PREMIUM</span>
- </button>
- <div id="allExpenses"></div>
 </section>
 
 <section class="page" id="profilePage">
@@ -4098,22 +4090,7 @@ function renderExpenses(){
  const maxChart=Math.max(1,...chartMonths.map(x=>x.value));
  $('expenseChart').innerHTML=chartMonths.map(x=>'<div class="expense-chart-col"><span class="expense-chart-value">'+(x.value?x.value.toLocaleString('ru-RU')+' ₽':'')+'</span><div class="expense-chart-track"><div class="expense-chart-bar '+(x.key===month?'current':'')+'" style="height:'+(x.value?Math.max(5,Math.round(x.value/maxChart*100)):3)+'%"></div></div><span class="expense-chart-label">'+safe(x.label)+'</span></div>').join('');
  $('expenseTopCategories').innerHTML=groupRows.length?groupRows.slice(0,3).map(([name,value])=>'<div class="expense-top-row"><span>'+safe(name)+'</span><strong>'+value.toLocaleString('ru-RU')+' ₽</strong><div class="expense-top-track"><div class="expense-top-fill" style="width:'+(monthTotal?Math.round(value/monthTotal*100):0)+'%"></div></div></div>').join(''):'<div class="empty" style="padding:8px">Пока нет данных за этот месяц.</div>';
- const sorted=[...expenses].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- $('expenseHistoryCount').textContent=expenses.length+' всего';
- $('allExpenses').innerHTML=sorted.length?sorted.map(e=>`
- <div class="panel" style="margin-bottom:10px">
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-   <div><strong>${safe(expenseCategoryLabel(e.category))}</strong><div style="font-size:12px;color:var(--muted);margin-top:5px">${safe(e.date||'Дата не указана')} · ${safe(e.petId?petName(e.petId):'Общий расход')}</div></div>
-   <div style="text-align:right;flex-shrink:0">
-   <strong style="font-size:18px;white-space:nowrap;display:block">${(Number(e.amount)||0).toLocaleString('ru-RU')} ₽</strong>
-   <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px">
-    <button type="button" class="secondary" onclick="openEditExpenseForm('${safe(e.id)}')" style="padding:6px 10px;font-size:12px">Изменить</button>
-    <button type="button" class="secondary" onclick="deleteExpense('${safe(e.id)}')" style="padding:6px 10px;font-size:12px">Удалить</button>
-   </div>
-  </div>
-  </div>
-  ${e.comment?`<p style="margin:10px 0 0;color:var(--muted);font-size:13px">${safe(e.comment)}</p>`:''}
- </div>`).join(''):'<div class="empty">Пока нет расходов. Добавь первую запись, чтобы вести историю затрат.</div>';
+ 
 }
 /* Тема и резервная копия */
 function setTheme(theme){
