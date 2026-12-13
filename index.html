@@ -3374,6 +3374,46 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 @media(prefers-reduced-motion:reduce){
  #guidePage .guide-reading-track span{transition:none!important}
 }
+
+/* Guide visual pass 5 — library cards and section transitions; CSS only */
+#guidePage .guide-block-head,
+#guidePage .guide-collections-head,
+#guidePage .guide-results-head{margin-bottom:14px}
+#guidePage .guide-block-head h2,
+#guidePage .guide-collections-head h2,
+#guidePage .guide-results-head h2{letter-spacing:-.45px;line-height:1.25}
+#guidePage .guide-collections-head p{max-width:470px;line-height:1.7}
+#guidePage .guide-collection{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px}
+#guidePage .guide-collection-mark{flex:0 0 auto;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 48%,transparent)}
+#guidePage .guide-collection strong{display:block;max-width:100%;overflow-wrap:anywhere}
+#guidePage .guide-collection small{display:block;max-width:100%;color:var(--muted)}
+#guidePage .guide-results{margin-top:24px}
+#guidePage .guide-results-head{align-items:flex-end;gap:12px}
+#guidePage .guide-results-head>div>span{letter-spacing:1.15px}
+#guidePage .guide-article-list{display:grid;gap:11px}
+#guidePage .guide-article-card{position:relative;align-items:center;gap:12px;min-width:0;padding:14px 15px}
+#guidePage .guide-article-symbol{flex:0 0 42px;display:grid;place-items:center}
+#guidePage .guide-article-copy{min-width:0;gap:4px}
+#guidePage .guide-card-category{color:var(--accent);font-size:9px;font-weight:750;letter-spacing:.65px;text-transform:uppercase}
+#guidePage .guide-article-copy strong{display:block;overflow-wrap:anywhere}
+#guidePage .guide-card-lead{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:var(--muted);font-size:10px;line-height:1.55}
+#guidePage .guide-card-reading{display:flex;flex-wrap:wrap;gap:5px 11px;margin-top:3px;color:var(--muted);font-size:9px;line-height:1.5}
+#guidePage .guide-premium-tag,#guidePage .guide-completed-tag{flex:0 0 auto;border-radius:8px;padding:5px 7px;font-size:8px;letter-spacing:.45px}
+#guidePage .guide-premium-tag{border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));background:color-mix(in srgb,var(--accent) 9%,var(--card));color:var(--text)}
+#guidePage .guide-completed-tag{background:color-mix(in srgb,var(--accent2) 12%,var(--card));color:var(--text)}
+#guidePage .guide-article-arrow{flex:0 0 auto;color:var(--muted)}
+#guidePage .guide-article-card.is-premium{border-color:color-mix(in srgb,var(--accent) 23%,var(--border))}
+#guidePage .guide-article-card.is-completed .guide-article-symbol{background:color-mix(in srgb,var(--accent2) 12%,var(--card))}
+@media(max-width:420px){
+ #guidePage .guide-article-card{gap:9px;padding:12px 11px}
+ #guidePage .guide-article-symbol{flex-basis:38px;height:38px}
+ #guidePage .guide-card-reading{gap:4px 8px}
+ #guidePage .guide-premium-tag,#guidePage .guide-completed-tag{padding:4px 6px}
+}
+@media(prefers-reduced-motion:reduce){
+ #guidePage .guide-collection,#guidePage .guide-article-card{transition:none!important}
+}
+
 </style>
 </head>
 <body>
