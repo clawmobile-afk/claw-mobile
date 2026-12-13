@@ -1249,6 +1249,33 @@ button:focus-visible{
 .expense-budget-form input{flex:1;min-width:0;width:100%;padding:11px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text)}
 .expense-budget-form button{white-space:nowrap;padding:11px 13px}
 
+.expense-summary-card{background:linear-gradient(135deg,var(--surface),var(--card));border:1px solid var(--border);border-radius:18px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.expense-summary-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.expense-summary-label{font-size:12px;color:var(--muted)}
+.expense-total-value{font-size:23px;font-weight:700;letter-spacing:-.35px;line-height:1.25;margin-top:3px}
+.expense-count{font-size:10px;color:var(--muted);margin-top:3px}
+.expense-add-btn{flex:0 0 auto;min-height:36px;padding:8px 12px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font:600 12px inherit;white-space:nowrap}
+.expense-summary-card .expense-budget{margin:11px 0 0;padding:11px 0 0;border:0;border-top:1px solid var(--border);border-radius:0;background:transparent;box-shadow:none}
+.expense-summary-card .expense-budget-head{margin-bottom:0}
+.expense-summary-card .expense-budget-head strong{font-size:12px}
+.expense-summary-card .expense-budget-values{margin:8px 0 7px;align-items:center}
+.expense-summary-card .expense-budget-spent{font-size:16px;font-weight:700;letter-spacing:-.2px}
+.expense-summary-card .expense-budget-caption{font-size:10px}
+.expense-summary-card .expense-budget-remaining{font-size:10px}
+.expense-summary-card .expense-budget-remaining strong{font-size:13px;margin-top:1px}
+.expense-summary-card .expense-budget-track{height:6px}
+.expense-summary-card .expense-budget-status{font-size:10px;margin-top:6px}
+.expense-summary-card .expense-budget-form{margin-top:8px;gap:6px}
+.expense-summary-card .expense-budget-form input{min-height:36px;padding:7px 10px;font-size:12px}
+.expense-summary-card .expense-budget-form button{min-height:36px;padding:7px 11px;font-size:12px}
+.expense-month-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.expense-month-head strong{font-size:13px}
+.expense-month-total{font-size:21px;font-weight:700;letter-spacing:-.3px;margin-top:7px}
+.expense-month-caption{font-size:10px;color:var(--muted)}
+.expense-month-categories{margin-top:11px}
+@media(max-width:370px){.expense-summary-card{padding:12px}.expense-total-value{font-size:21px}.expense-add-btn{padding:7px 9px}.expense-month-overview{padding:11px!important}}
+
+
 /* Единая система кнопок */
 button{
   font-family:inherit;
@@ -2385,29 +2412,34 @@ input:disabled,select:disabled,textarea:disabled{
 
 <section class="page" id="expensesPage">
  <h1 class="page-title">Расходы</h1>
- <div class="panel" style="background:linear-gradient(135deg,var(--surface),var(--card))">
-  <div style="color:var(--muted);font-size:13px">Всего потрачено</div>
-  <div id="totalExpenses" style="font-size:30px;font-weight:750;margin-top:6px">0 ₽</div>
-  <div id="expenseCount" style="font-size:12px;color:var(--muted);margin-top:5px">0 записей</div>
- </div>
- <button class="primary" onclick="openExpenseForm()">＋ Добавить расход</button>
- <div class="panel" style="margin-top:16px">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-   <strong>Обзор за месяц</strong>
-   <input id="expenseMonth" type="month" value="" onchange="renderExpenses()" style="max-width:170px">
+ <div class="expense-summary-card">
+  <div class="expense-summary-top">
+   <div class="expense-summary-total">
+    <div class="expense-summary-label">Всего потрачено</div>
+    <div class="expense-total-value" id="totalExpenses">0 ₽</div>
+    <div class="expense-count" id="expenseCount">0 записей</div>
+   </div>
+   <button type="button" class="expense-add-btn" onclick="openExpenseForm()">＋ Расход</button>
   </div>
-  <div id="expenseMonthTotal" style="font-size:26px;font-weight:750;margin-top:12px">0 ₽</div>
-  <div style="font-size:12px;color:var(--muted)">Потрачено за выбранный месяц</div>
-  <div id="expenseCategories" style="margin-top:18px"></div>
+  <div class="expense-budget">
+   <div class="expense-budget-head"><strong>Бюджет на месяц</strong></div>
+   <div class="expense-budget-values">
+    <div><div class="expense-budget-spent" id="expenseBudgetSpent">0 ₽</div><div class="expense-budget-caption">Потрачено за выбранный месяц</div></div>
+    <div class="expense-budget-remaining"><span id="expenseBudgetRemainingLabel">Осталось</span><strong id="expenseBudgetRemaining">—</strong></div>
+   </div>
+   <div class="expense-budget-track"><div class="expense-budget-fill" id="expenseBudgetFill"></div></div>
+   <div class="expense-budget-status" id="expenseBudgetStatus">Задай месячный лимит, чтобы контролировать расходы.</div>
+   <div class="expense-budget-form"><input id="expenseBudgetInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Сумма бюджета" aria-label="Бюджет на месяц"><button class="primary" type="button" onclick="saveMonthlyBudget()">Сохранить</button></div>
+  </div>
  </div>
-
- <div class="expense-budget">
-  <div class="expense-budget-head"><strong>Мой бюджет на месяц</strong><span style="font-size:18px">🎯</span></div>
-  <div class="expense-budget-caption">Установи лимит и следи, сколько осталось на выбранный месяц.</div>
-  <div class="expense-budget-values"><div><div class="expense-budget-spent" id="expenseBudgetSpent">0 ₽</div><div class="expense-budget-caption">Потрачено из бюджета</div></div><div class="expense-budget-remaining"><span id="expenseBudgetRemainingLabel">Осталось</span><strong id="expenseBudgetRemaining">—</strong></div></div>
-  <div class="expense-budget-track"><div class="expense-budget-fill" id="expenseBudgetFill"></div></div>
-  <div class="expense-budget-status" id="expenseBudgetStatus">Задай месячный лимит, чтобы контролировать расходы.</div>
-  <div class="expense-budget-form"><input id="expenseBudgetInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Например, 5000" aria-label="Бюджет на месяц"><button class="primary" type="button" onclick="saveMonthlyBudget()">Сохранить</button></div>
+ <div class="panel expense-month-overview" style="margin-top:12px;padding:13px">
+  <div class="expense-month-head">
+   <strong>Обзор за месяц</strong>
+   <input id="expenseMonth" type="month" value="" onchange="renderExpenses()" style="max-width:150px;min-height:36px;padding:8px 10px;font-size:12px">
+  </div>
+  <div id="expenseMonthTotal" class="expense-month-total">0 ₽</div>
+  <div class="expense-month-caption">Потрачено за выбранный месяц</div>
+  <div id="expenseCategories" class="expense-month-categories"></div>
  </div>
  <div class="expense-analytics">
   <div class="expense-analytics-card">
