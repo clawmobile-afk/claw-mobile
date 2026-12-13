@@ -2828,6 +2828,20 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .guide-bookmark-button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;margin-top:12px;padding:8px 12px;border:1px solid var(--border);border-radius:11px;background:var(--card2);color:var(--text);font-size:11px;font-weight:800;cursor:pointer}
 .guide-bookmark-button.is-saved{border-color:color-mix(in srgb,var(--accent) 45%,var(--border));background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
 .guide-bookmark-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.guide-continue{margin:18px 0 22px;padding:14px;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--border));border-radius:20px;background:linear-gradient(145deg,var(--surface),var(--card2));box-shadow:var(--shadow)}
+.guide-continue[hidden]{display:none}
+.guide-continue-head{margin:0 2px 12px}
+.guide-continue-head>div>span{display:block;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.15px}
+.guide-continue-head h2{margin:5px 0 4px;font-size:18px;letter-spacing:-.4px}
+.guide-continue-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.guide-continue-list{display:grid;gap:8px}
+.guide-continue-card{display:flex;align-items:center;gap:11px;width:100%;padding:11px;border:1px solid var(--border);border-radius:15px;background:var(--surface);color:var(--text);text-align:left}
+.guide-continue-icon{display:grid;place-items:center;flex:0 0 39px;height:39px;border-radius:12px;background:var(--card2);color:var(--accent);font-size:19px}
+.guide-continue-copy{flex:1;min-width:0}
+.guide-continue-copy strong{display:block;font-size:12px;line-height:1.35}
+.guide-continue-copy small{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.4}
+.guide-continue-action{flex:0 0 auto;color:var(--accent);font-size:10px;font-weight:850;white-space:nowrap}
+@media(max-width:370px){.guide-continue{padding:11px}.guide-continue-card{gap:8px;padding:9px}.guide-continue-action{font-size:9px}}
 .guide-recent{margin:18px 0 22px;padding:14px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
 .guide-recent[hidden]{display:none}
 .guide-recent-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 2px 12px}
@@ -3307,6 +3321,7 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
   <div class="guide-intro"><div class="guide-intro-copy"><span class="guide-intro-kicker">ЗАБОТА СТАНОВИТСЯ ПРОЩЕ</span><h1>Гид по жизни с питомцем</h1><p>Понятные знания о здоровье, привычках и ежедневной заботе — в одном месте.</p></div><div class="guide-intro-art" aria-hidden="true"><span class="guide-intro-orbit"></span><svg viewBox="0 0 120 120"><path d="M25 51 20 24q-1-8 7-5l20 18M95 51l5-27q1-8-7-5L73 38"/><path d="M25 51c-8 8-12 18-12 29 0 19 19 29 47 29s47-10 47-29c0-11-4-21-12-29-8-8-20-12-35-12S33 43 25 51Z"/><path d="M43 69h.1M77 69h.1M51 85q9 8 18 0"/><path d="M60 77c-4-5-11-2-9 3 2 4 9 7 9 7s7-3 9-7c2-5-5-8-9-3Z"/></svg></div></div>
   <label class="guide-search" for="guideSearchInput"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="guideSearchInput" type="search" aria-label="Поиск по статьям гида" placeholder="Тема, вопрос или ключевое слово" oninput="guideFilterTopics()" autocomplete="off"><button type="button" id="guideSearchClear" onclick="guideClearSearch()" aria-label="Очистить поиск" hidden>×</button></label><p class="guide-search-hint">Поиск по заголовкам, описаниям и содержанию статей</p><p id="guideSearchStatus" class="guide-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
   <section class="guide-reading-stats" id="guideReadingStats" aria-label="Статистика чтения"><div class="guide-reading-stats-head"><span>ВАШ ПРОГРЕСС</span><strong>Путь по библиотеке</strong></div><div class="guide-reading-stats-grid"><div class="guide-stat-card"><span class="guide-stat-icon">✓</span><div><strong id="guideCompletedCount">0</strong><small>прочитано</small></div></div><div class="guide-stat-card"><span class="guide-stat-icon">♡</span><div><strong id="guideFavoriteCount">0</strong><small>в избранном</small></div></div><div class="guide-stat-card"><span class="guide-stat-icon">▤</span><div><strong id="guideAvailableCount">0</strong><small>бесплатных статей</small></div></div></div><div class="guide-reading-stats-progress"><div><span>Завершено бесплатных материалов</span><strong id="guideCompletedPercent">0%</strong></div><div class="guide-reading-stats-track"><span id="guideCompletedBar"></span></div></div></section>
+  <section class="guide-continue" id="guideContinueReading" aria-label="Продолжить чтение" hidden><div class="guide-continue-head"><div><span>ВАШ ПРОГРЕСС</span><h2>Продолжить чтение</h2><p>Вернитесь к статье с того места, где остановились.</p></div></div><div class="guide-continue-list" id="guideContinueReadingList"></div></section>
   <section class="guide-favorites" id="guideFavorites" aria-label="Избранные статьи" hidden><div class="guide-favorites-head"><div><span>ВАША БИБЛИОТЕКА</span><h2>Избранное</h2><p>Материалы, которые вы сохранили, чтобы вернуться к ним позже.</p></div><button type="button" onclick="guideClearFavorites()">Очистить</button></div><div class="guide-favorites-list" id="guideFavoritesList"></div></section>
   <section class="guide-recent" id="guideRecentlyRead" aria-label="Недавно читали" hidden><div class="guide-recent-head"><div><span>ВАША ИСТОРИЯ</span><h2>Недавно читали</h2><p>Быстрый доступ к материалам, которые вы недавно открывали.</p></div><button type="button" onclick="guideClearRecentlyRead()">Очистить</button></div><div class="guide-recent-list" id="guideRecentlyReadList"></div></section>
   <div class="guide-block-head" id="guideBlockHeading"><span>БИБЛИОТЕКА ЗНАНИЙ</span><h2>Выберите направление</h2></div>
@@ -5320,6 +5335,8 @@ function guideCompletedIds(){const stored=ClawMobileStorage.read('clawGuideCompl
 function guideMarkCompleted(id){const article=guideArticles.find(a=>a.id===id);if(!article||article.premium)return;const current=guideCompletedIds();if(current.includes(id))return;const next=[...current,id];ClawMobileStorage.write('clawGuideCompleted',next);guideRenderReadingStats()}
 function guideRenderReadingStats(){const completed=guideCompletedIds().length,favorites=guideFavoriteIds().length,total=guideArticles.filter(a=>!a.premium).length,percent=total?Math.round(completed/total*100):0;const set=(id,value)=>{const el=$(id);if(el)el.textContent=String(value)};set('guideCompletedCount',completed);set('guideFavoriteCount',favorites);set('guideAvailableCount',total);set('guideCompletedPercent',percent+'%');const bar=$('guideCompletedBar');if(bar)bar.style.width=percent+'%'}
 function guideClearFavorites(){ClawMobileStorage.write('clawGuideFavorites',[]);guideRenderFavorites();guideRenderReadingStats();guideUpdateBookmarkButton(guideActiveArticle)}
+function guideRenderContinueReading(){const section=$('guideContinueReading'),list=$('guideContinueReadingList');if(!section||!list)return;const saved=ClawMobileStorage.read('clawGuideReadingProgress',{}),completed=guideCompletedIds();const items=Object.entries(saved&&typeof saved==='object'?saved:{}).map(([id,entry])=>{const article=guideArticles.find(a=>a.id===id);if(!article||article.premium||completed.includes(id)||!entry||!Number.isInteger(entry.index)||entry.index<=0)return null;const index=Math.max(0,Math.min(article.sections.length-1,entry.index));return {article,index,updatedAt:Number(entry.updatedAt)||0,title:typeof entry.title==='string'&&entry.title?entry.title:article.sections[index]?.[0]||''}}).filter(Boolean).sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,3);list.innerHTML=items.map(x=>'<button class="guide-continue-card" type="button" onclick="guideContinueReading(\\''+x.article.id+'\\')"><span class="guide-continue-icon">'+x.article.icon+'</span><span class="guide-continue-copy"><strong>'+guideEscape(x.article.title)+'</strong><small>Раздел '+String(x.index+1).padStart(2,'0')+' из '+String(x.article.sections.length).padStart(2,'0')+' · '+guideEscape(x.title)+'</small></span><span class="guide-continue-action">Продолжить →</span></button>').join('');section.hidden=items.length===0}
+function guideContinueReading(id){const article=guideArticles.find(a=>a.id===id&&!a.premium);if(!article)return;guideOpenArticle(id);requestAnimationFrame(()=>guideResumeReading())}
 function guideRecentlyReadIds(){const stored=ClawMobileStorage.read('clawGuideRecentlyRead',[]);return Array.isArray(stored)?stored.filter((id,i,arr)=>typeof id==='string'&&arr.indexOf(id)===i&&guideArticles.some(a=>a.id===id)).slice(0,4):[]}
 function guideTrackRecentlyRead(id){if(!guideArticles.some(a=>a.id===id))return;const next=[id,...guideRecentlyReadIds().filter(x=>x!==id)].slice(0,4);ClawMobileStorage.write('clawGuideRecentlyRead',next);guideRenderRecentlyRead()}
 function guideRenderRecentlyRead(){const section=$('guideRecentlyRead'),list=$('guideRecentlyReadList');if(!section||!list)return;const items=guideRecentlyReadIds().map(id=>guideArticles.find(a=>a.id===id)).filter(Boolean);list.innerHTML=items.map(guideCard).join('');section.hidden=items.length===0}
@@ -5333,7 +5350,7 @@ function guideRenderResults(items,title){
 }
 function guideSelectCollection(id){
  const collection=guideCollections.find(x=>x.id===id);if(!collection)return;
- guideActiveCollection=id;guideActiveTopic='';guideActiveArticle='';$('guideReadingStats').hidden=true;$('guideFavorites').hidden=true;$('guideRecentlyRead').hidden=true;
+ guideActiveCollection=id;guideActiveTopic='';guideActiveArticle='';$('guideContinueReading').hidden=true;$('guideReadingStats').hidden=true;$('guideFavorites').hidden=true;$('guideRecentlyRead').hidden=true;
  $('guideTopicGrid').hidden=true;$('guideCollections').hidden=true;$('guideBlockHeading').hidden=true;$('guidePremiumShelf').hidden=true;$('guideTopicEmpty').hidden=true;
  document.querySelectorAll('.guide-topic').forEach(c=>c.classList.remove('active'));
  const items=collection.ids.map(id=>guideArticles.find(a=>a.id===id)).filter(Boolean);
@@ -5360,7 +5377,7 @@ function guideFilterTopics(){
 }
 function guideClearSearch(){ $('guideSearchInput').value='';guideActiveTopic='';guideActiveArticle='';guideActiveCollection='';guideResetTopic()}
 function guideSelectTopic(key){
- if(!guideTopics[key])return;guideActiveTopic=key;guideActiveArticle='';guideActiveCollection='';$('guideReadingStats').hidden=true;$('guideFavorites').hidden=true;$('guideRecentlyRead').hidden=true;$('guideCollections').hidden=true;
+ if(!guideTopics[key])return;guideActiveTopic=key;guideActiveArticle='';guideActiveCollection='';$('guideContinueReading').hidden=true;$('guideReadingStats').hidden=true;$('guideFavorites').hidden=true;$('guideRecentlyRead').hidden=true;$('guideCollections').hidden=true;
  document.querySelectorAll('.guide-topic').forEach(c=>c.classList.toggle('active',c.dataset.topic===key));
  $('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=false;
  $('guidePremiumShelf').hidden=true;guideRenderResults(guideArticles.filter(a=>a.topic===key),guideTopics[key].title);
@@ -5414,7 +5431,7 @@ function guideBackToResults(){
  else guideResetTopic();
 }
 function guideResetTopic(){
- guideActiveTopic='';guideActiveArticle='';guideActiveCollection='';guideRenderFavorites();guideRenderRecentlyRead();guideRenderReadingStats();$('guideReadingStats').hidden=false;$('guideResults').hidden=true;$('guideReader').hidden=true;$('guidePremiumShelf').hidden=false;$('guideCollections').hidden=false;
+ guideActiveTopic='';guideActiveArticle='';guideActiveCollection='';guideRenderContinueReading();guideRenderFavorites();guideRenderRecentlyRead();guideRenderReadingStats();$('guideReadingStats').hidden=false;$('guideResults').hidden=true;$('guideReader').hidden=true;$('guidePremiumShelf').hidden=false;$('guideCollections').hidden=false;
  $('guideTopicGrid').hidden=false;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=false;
  document.querySelectorAll('.guide-topic').forEach(c=>c.classList.remove('active'));
  if($('guideSearchInput'))$('guideSearchInput').value='';if($('guideSearchClear'))$('guideSearchClear').hidden=true;
