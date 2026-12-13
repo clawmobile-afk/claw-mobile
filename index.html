@@ -5268,7 +5268,8 @@ function guideSelectTopic(key){
 function guideOpenTarget(id){const target=guideArticles.find(x=>x.id===id);if(!target)return;if(target.premium)openPremiumGuidePreview(id);else guideOpenArticle(id)}
 function guideReaderPagination(a,relatedArticles){
  const collection=guideCollections.find(x=>x.id===guideActiveCollection);
- const sequence=collection?collection.ids.map(id=>guideArticles.find(x=>x.id===id)).filter(Boolean):relatedArticles;
+ const collectionSequence=collection?collection.ids.map(id=>guideArticles.find(x=>x.id===id)).filter(Boolean):[];
+ const sequence=collectionSequence.some(x=>x.id===a.id)?collectionSequence:[a,...relatedArticles];
  const index=sequence.findIndex(x=>x.id===a.id);
  const previous=index>0?sequence[index-1]:null;
  const next=index>=0&&index<sequence.length-1?sequence[index+1]:null;
@@ -5294,7 +5295,7 @@ function openPremiumGuidePreview(id){
  $('guideResults').hidden=true;$('guideTopicGrid').hidden=true;$('guideBlockHeading').hidden=true;$('guideTopicEmpty').hidden=true;$('guidePremiumShelf').hidden=true;
  const sections=a.sections.slice(0,1).map(x=>'<section class="guide-reader-section"><h3>'+guideEscape(x[0])+'</h3>'+x[1].map(p=>'<p>'+guideEscape(p)+'</p>').join('')+(x[2]?'<ul>'+x[2].map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul>':'')+'</section>').join('');
  const previewExtras='<div class="guide-premium-preview-extras">'+(a.plan?.length?'<div><small>ПРИМЕР ПРАКТИЧЕСКОГО ШАГА</small><p>'+guideEscape(a.plan[0])+'</p></div>':'')+(a.watchFor?.length?'<div><small>ВАЖНЫЙ НЮАНС</small><p>'+guideEscape(a.watchFor[0])+'</p></div>':'')+'</div>';
- $('guideReader').innerHTML='<div class="guide-reader-top"><button class="guide-back-btn" type="button" onclick="guideBackToResults()">← Назад к гиду</button><span class="guide-reader-category">CLAW PREMIUM</span></div><div class="guide-reader-hero premium-reader-hero"><span class="guide-reader-icon">✦</span><h1>'+guideEscape(a.title)+'</h1><p class="guide-reader-lead">'+guideEscape(a.lead)+'</p><div class="guide-reader-meta">◷ '+a.time+' на чтение · Премиум-материал</div></div>'+sections+previewExtras+'<div class="guide-premium-locked"><span>✦ ПОЛНАЯ ВЕРСИЯ В PREMIUM</span><h3>Продолжение этого руководства</h3><p>В полной версии: подробные шаги, дополнительные рекомендации, практический план и список важных нюансов по теме.</p><button type="button" onclick="openPremiumPage(\'guide\')">Посмотреть Claw Premium <b>→</b></button></div>';
+ $('guideReader').innerHTML=(guideActiveCollection?'<div class="guide-reader-context"><span>Вы читаете подборку «'+guideEscape(guideCollections.find(x=>x.id===guideActiveCollection)?.title||'')+'»</span><button type="button" onclick="guideBackToResults()">К списку подборки →</button></div>':'')+'<div class="guide-reader-top"><button class="guide-back-btn" type="button" onclick="guideBackToResults()">← Назад к гиду</button><span class="guide-reader-category">CLAW PREMIUM</span></div><div class="guide-reader-hero premium-reader-hero"><span class="guide-reader-icon">✦</span><h1>'+guideEscape(a.title)+'</h1><p class="guide-reader-lead">'+guideEscape(a.lead)+'</p><div class="guide-reader-meta">◷ '+a.time+' на чтение · Премиум-материал</div></div>'+sections+previewExtras+'<div class="guide-premium-locked"><span>✦ ПОЛНАЯ ВЕРСИЯ В PREMIUM</span><h3>Продолжение этого руководства</h3><p>В полной версии: подробные шаги, дополнительные рекомендации, практический план и список важных нюансов по теме.</p><button type="button" onclick="openPremiumPage(\'guide\')">Посмотреть Claw Premium <b>→</b></button></div>';
  $('guideReader').hidden=false;$('guideReader').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function guideBackToResults(){
