@@ -1306,6 +1306,16 @@ button:focus-visible{
 #expensesPage .expense-summary-card .expense-budget-track{height:4px}
 #expensesPage .expense-summary-card .expense-budget-form{margin-top:5px;gap:5px}
 
+/* Calm, unified styling for the budget progress and amount editor. */
+#expensesPage .expense-summary-card .expense-budget-track{height:5px;background:var(--border);border-radius:99px}
+#expensesPage .expense-summary-card .expense-budget-fill{background:#aebbc0;border-radius:99px}
+#expensesPage .expense-summary-card .expense-budget-fill.over{background:#c58d88}
+#expensesPage .expense-summary-card .expense-budget-form{display:flex;align-items:center;gap:5px;margin-top:8px;padding:3px 4px 3px 10px;border:1px solid var(--border);border-radius:11px;background:var(--card)}
+#expensesPage .expense-summary-card .expense-budget-form input{flex:1;min-width:0;min-height:30px;padding:5px 2px;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;font-size:12px;color:var(--text)}
+#expensesPage .expense-summary-card .expense-budget-form input:focus{border:0!important;box-shadow:none!important}
+#expensesPage .expense-summary-card .expense-budget-form button{flex:0 0 auto;min-height:29px;padding:5px 10px;border:0;border-radius:8px;background:var(--surface);color:var(--text);font-size:10px;font-weight:650;box-shadow:none}
+#expensesPage .expense-summary-card .expense-budget-form button:active{transform:scale(.97)}
+
 @media(max-width:370px){.expense-summary-card{padding:12px}.expense-total-value{font-size:21px}.expense-add-btn{padding:7px 9px}.expense-month-overview{padding:11px!important}}
 
 
