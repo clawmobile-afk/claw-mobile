@@ -2113,7 +2113,6 @@ input:disabled,select:disabled,textarea:disabled{
 <header class="header">
  <div class="logo-paw" data-icon="paw"></div>
  <button type="button" class="logo logo-link" onclick="navigate('home')" aria-label="Claw Mobile — на главную">Claw <span>Mobile</span></button>
- <button type="button" class="icon-btn header-premium-btn" onclick="openPremiumPage('home')" aria-label="Открыть Claw Premium" title="Claw Premium">✦</button>
  <button class="icon-btn" onclick="openGlobalSearch()" aria-label="Поиск по приложению" title="Поиск"><span data-icon="search"></span></button>
  <button class="icon-btn" onclick="navigate('care')" aria-label="Уход"><span data-icon="care"></span></button>
  <button class="icon-btn" onclick="navigate('profile')" aria-label="Профиль"><span data-icon="profile"></span></button>
@@ -2135,11 +2134,6 @@ input:disabled,select:disabled,textarea:disabled{
    <button class="text-link" onclick="navigate('pets')">Все питомцы →</button>
   </div>
   <div class="pets-grid" id="homePets"></div>
- </section>
- <section class="home-premium" id="homePremium">
-  <div class="home-premium-mark">✦</div>
-  <div class="home-premium-copy"><span>CLAW MOBILE · PREMIUM</span><strong>Больше глубины в заботе</strong><p>Экспертные материалы и практические инструменты — в отдельной подборке.</p></div>
-  <button onclick="openPremiumPage('home')">Подробнее <span>→</span></button>
  </section>
  <section class="home-overview" aria-label="Обзор дня">
   <div class="home-date" id="homeOverviewDate"></div>
@@ -2167,7 +2161,11 @@ input:disabled,select:disabled,textarea:disabled{
    <div class="tip-art" aria-hidden="true"><span>♡</span><i>✦</i></div>
   </div>
  </section>
- 
+ <section class="home-premium" id="homePremium">
+  <div class="home-premium-mark">✦</div>
+  <div class="home-premium-copy"><span>CLAW MOBILE · PREMIUM</span><strong>Больше глубины в заботе</strong><p>Экспертные материалы и практические инструменты — в отдельной подборке.</p></div>
+  <button onclick="openPremiumPage('home')">Подробнее <span>→</span></button>
+ </section>
 </section>
 
 <section class="page premium-page" id="premiumPage">
@@ -5265,11 +5263,7 @@ function exportPremiumReportsPdf(){
  }).join('')+(report.generalExpenses&&report.generalExpenses.count?'<article><h3>Общие расходы</h3><p>Без привязки к конкретному питомцу: '+Number(report.generalExpenses.total||0).toLocaleString('ru-RU')+' ₽ · '+report.generalExpenses.count+' записей</p></article>':'')+'</section>').join('');
  const w=window.open('','_blank');
  if(!w){alert('Разреши всплывающие окна для Claw Mobile, чтобы сохранить PDF.');return}
- w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}
-/* Компактная кнопка Premium в существующей шапке */
-.header-premium-btn{width:34px;height:34px;flex:0 0 34px;padding:0;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--accent);font-size:19px;font-weight:800;box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 12%,transparent)}
-.header-premium-btn:active{transform:scale(.96)}
-</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script>window.onload=()=>window.print()<\\/script></body></html>');
+ w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script>window.onload=()=>window.print()<\\/script></body></html>');
  w.document.close();
 }
 /* Общий запуск */
