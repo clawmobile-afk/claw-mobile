@@ -1166,6 +1166,23 @@ button:focus-visible{
 .expense-top-row strong{font-size:12px;white-space:nowrap}
 .expense-top-track{grid-column:1/-1;height:6px;background:var(--card);border-radius:10px;overflow:hidden}
 .expense-top-fill{height:100%;background:var(--accent);border-radius:10px}
+.expense-premium-insight{
+ position:relative;overflow:hidden;margin:16px 0 20px;padding:17px;
+ border:1px solid color-mix(in srgb,var(--accent) 42%,var(--border));
+ border-radius:20px;
+ background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 48%),linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--card) 75%,var(--surface)));
+ box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 8%,transparent)
+}
+.expense-premium-insight-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.expense-premium-insight-head>div{display:grid;gap:5px}
+.expense-premium-insight-head span{font-size:8px;font-weight:850;letter-spacing:1.15px;color:var(--accent)}
+.expense-premium-insight-head strong{font-size:15px;line-height:1.3;letter-spacing:-.25px}
+.expense-premium-insight-head>b{width:35px;height:35px;display:grid;place-items:center;flex:0 0 35px;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent);font-size:19px}
+.expense-premium-insight>p{margin:10px 0 14px;color:var(--muted);font-size:11px;line-height:1.55}
+.expense-premium-insight-points{display:grid;gap:8px;margin-bottom:15px}
+.expense-premium-insight-points>div{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:650}
+.expense-premium-insight-points strong{font-size:9px;color:var(--accent);letter-spacing:.5px}
+.expense-premium-insight>button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);font-size:11px;font-weight:800}
 .expense-pet-filter{
  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
  padding:12px 14px;margin:0 0 12px;border:1px solid var(--border);
@@ -1183,6 +1200,10 @@ button:focus-visible{
 .expense-premium-pet:disabled{opacity:1;cursor:pointer}
 .expense-premium-pet span:first-child{font-size:14px;font-weight:650}
 .expense-premium-lock{color:var(--accent);font-size:14px}
+.expense-premium-points{display:grid;gap:9px;margin:12px 0 15px}
+.expense-premium-points>div{display:grid;gap:3px;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.expense-premium-points strong{font-size:12px;color:var(--text)}
+.expense-premium-points span{font-size:11px;line-height:1.45;color:var(--muted)}
 .expense-premium-note{font-size:12px;color:var(--muted);line-height:1.55;margin:9px 0 14px}
 .expense-premium-mark{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.8px;margin-bottom:10px}
 
@@ -2368,6 +2389,19 @@ input:disabled,select:disabled,textarea:disabled{
    <div class="expense-top-list" id="expenseTopCategories"></div>
   </div>
  </div>
+ <section class="expense-premium-insight">
+  <div class="expense-premium-insight-head">
+   <div><span>CLAW MOBILE · PREMIUM</span><strong>Персональная аналитика питомцев</strong></div>
+   <b>✦</b>
+  </div>
+  <p>Смотри, сколько стоит забота о каждом питомце, сравнивай расходы и планируй бюджет отдельно для каждого.</p>
+  <div class="expense-premium-insight-points">
+   <div><strong>01</strong><span>Расходы по каждому питомцу</span></div>
+   <div><strong>02</strong><span>Сравнение затрат и динамика</span></div>
+   <div><strong>03</strong><span>Индивидуальные бюджеты</span></div>
+  </div>
+  <button type="button" onclick="openExpensePremiumInfo()">Посмотреть возможности <span>→</span></button>
+ </section>
  <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px;gap:8px">
   <h3 style="margin:0">История расходов</h3><span id="expenseHistoryCount" style="font-size:12px;color:var(--muted)"></span>
  </div>
@@ -3744,11 +3778,17 @@ function openExpensePetFilter(){
  `);
 }
 function openExpensePremiumInfo(){
- openModal('Возможности Premium',`
+ openModal('Персональная аналитика',`
   <div class="expense-premium-mark">✦ CLAW MOBILE PREMIUM</div>
-  <p class="expense-premium-note">В Premium можно будет выбирать отдельного питомца в истории расходов, смотреть его личную статистику и сравнивать затраты между животными.</p>
-  <p class="expense-premium-note">Premium пока находится в разработке. Сейчас все записи расходов доступны бесплатно и продолжают отображаться в общей истории.</p>
-  <button type="button" class="primary" style="width:100%" onclick="closeModal();openPremiumPage('expenses')">Подробнее о Premium</button>
+  <p class="expense-premium-note">Общая история расходов останется бесплатной. В Premium появится отдельный обзор для каждого питомца — без необходимости вручную разбирать все записи.</p>
+  <div class="expense-premium-points">
+   <div><strong>Расходы по питомцам</strong><span>Отдельная история и сумма затрат на каждого любимца.</span></div>
+   <div><strong>Сравнение и динамика</strong><span>Какие категории растут, как меняются расходы от месяца к месяцу.</span></div>
+   <div><strong>Индивидуальные бюджеты</strong><span>Свой месячный лимит для каждого питомца и контроль его использования.</span></div>
+   <div><strong>Расширенные отчёты</strong><span>Понятная сводка затрат за выбранный период.</span></div>
+  </div>
+  <p class="expense-premium-note">Функции готовятся к запуску. Текущие записи, общий бюджет и базовая статистика доступны бесплатно.</p>
+  <button type="button" class="primary" style="width:100%" onclick="closeModal();openPremiumPage('expenses')">Открыть Claw Premium</button>
  `);
 }
 function renderExpenses(){
