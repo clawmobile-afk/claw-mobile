@@ -2729,6 +2729,73 @@ body.dark #premiumPage .premium-hero-showcase{
  border:1px solid var(--ps-border);background:var(--ps-accent-soft);color:var(--ps-accent);
 }
 
+
+/* Точечная доводка карточек и демонстраций на слайдах 3–4 */
+#premiumPage .premium-hero-showcase{
+ --ps-border:color-mix(in srgb,var(--border) 88%,var(--accent) 12%);
+}
+body.dark #premiumPage .premium-hero-showcase{
+ --ps-border:color-mix(in srgb,var(--border) 90%,var(--accent) 10%);
+}
+#premiumPage .premium-hero-showcase .premium-demo-window,
+#premiumPage .premium-hero-showcase .premium-health-demo,
+#premiumPage .premium-hero-showcase .premium-guide-demo{
+ border-color:var(--ps-border);
+ box-shadow:0 7px 18px color-mix(in srgb,var(--text) 5%,transparent);
+}
+#premiumPage .premium-hero-showcase .premium-pet-demo,
+#premiumPage .premium-hero-showcase .premium-health-metrics>div,
+#premiumPage .premium-hero-showcase .premium-guide-art,
+#premiumPage .premium-hero-showcase .premium-plan-showcase-card{
+ border-color:color-mix(in srgb,var(--ps-muted) 15%,transparent);
+ box-shadow:none;
+}
+#premiumPage .premium-hero-showcase .premium-health-metrics>div{
+ background:var(--ps-panel-strong);
+}
+#premiumPage .premium-hero-showcase .premium-health-metrics small{color:var(--ps-muted)}
+#premiumPage .premium-hero-showcase .premium-health-metrics strong{color:var(--ps-text)}
+#premiumPage .premium-hero-showcase .premium-health-metrics em{color:var(--ps-accent)}
+#premiumPage .premium-hero-showcase .premium-health-line{
+ background:transparent!important;
+ color:var(--ps-muted);
+}
+#premiumPage .premium-hero-showcase .premium-health-line>div{color:var(--ps-muted)}
+#premiumPage .premium-hero-showcase .premium-guide-art{
+ border-color:color-mix(in srgb,var(--ps-muted) 16%,transparent);
+ background:linear-gradient(145deg,var(--ps-panel-strong),var(--ps-panel));
+}
+#premiumPage .premium-hero-showcase .premium-guide-art span,
+#premiumPage .premium-hero-showcase .premium-guide-art b,
+#premiumPage .premium-hero-showcase .premium-guide-art i{
+ color:var(--ps-muted);
+ text-shadow:none;
+}
+#premiumPage .premium-hero-showcase .premium-guide-art i{
+ animation:none;
+ opacity:.28;
+}
+#premiumPage .premium-hero-showcase .premium-guide-meta{color:var(--ps-muted)}
+#premiumPage .premium-hero-showcase .premium-guide-tags span{
+ border-color:color-mix(in srgb,var(--ps-muted) 16%,transparent);
+ background:var(--ps-panel);
+ color:var(--ps-muted);
+}
+#premiumPage .premium-hero-showcase .premium-guide-progress{
+ background:color-mix(in srgb,var(--ps-muted) 14%,var(--ps-panel));
+}
+#premiumPage .premium-hero-showcase .premium-guide-progress i{
+ background:var(--accent);
+ box-shadow:none;
+}
+#premiumPage .premium-hero-showcase .premium-star{
+ box-shadow:none;
+ text-shadow:none;
+}
+#premiumPage .premium-hero-showcase .premium-plan-showcase-card.is-yearly{
+ border-color:color-mix(in srgb,var(--ps-muted) 20%,transparent);
+}
+
 </style>
 </head>
 <body>
