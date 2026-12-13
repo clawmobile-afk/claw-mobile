@@ -2941,6 +2941,17 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .guide-results-head{align-items:center;padding-bottom:11px;border-bottom:1px solid var(--border)}
 .guide-results-count{padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-weight:750}
 @media(max-width:370px){.guide-article-card{padding:11px;gap:8px}.guide-article-symbol{flex-basis:37px;height:37px}.guide-card-reading span{font-size:8px;padding:4px 5px}.guide-premium-tag{font-size:7px;padding:4px}}
+
+/* Guide search: relevance, clarity and accessible result feedback */
+.guide-search{margin-bottom:5px}
+.guide-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent),var(--shadow)}
+.guide-search input{font-size:12px}
+.guide-search-hint{margin:6px 4px 0;color:var(--muted);font-size:9px;line-height:1.5}
+.guide-search-status{min-height:0;margin:0 4px;color:var(--muted);font-size:10px;line-height:1.5}
+.guide-search-status:empty{display:none}
+.guide-empty-search{display:grid;gap:7px;padding:20px 17px;border:1px dashed var(--border);border-radius:17px;background:var(--surface);color:var(--muted);font-size:11px;line-height:1.65}
+.guide-empty-search strong{color:var(--text);font-size:13px}
+.guide-article-card:focus-visible,.guide-topic:focus-visible,.guide-search button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -3187,7 +3198,7 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
  <div class="guide-shell">
   <div class="guide-masthead"><span class="guide-brand">CLAW MOBILE · ГИД</span><span class="guide-version">НОВАЯ РЕДАКЦИЯ</span></div>
   <div class="guide-intro"><div class="guide-intro-copy"><span class="guide-intro-kicker">ЗАБОТА СТАНОВИТСЯ ПРОЩЕ</span><h1>Гид по жизни с питомцем</h1><p>Понятные знания о здоровье, привычках и ежедневной заботе — в одном месте.</p></div><div class="guide-intro-art" aria-hidden="true"><span class="guide-intro-orbit"></span><svg viewBox="0 0 120 120"><path d="M25 51 20 24q-1-8 7-5l20 18M95 51l5-27q1-8-7-5L73 38"/><path d="M25 51c-8 8-12 18-12 29 0 19 19 29 47 29s47-10 47-29c0-11-4-21-12-29-8-8-20-12-35-12S33 43 25 51Z"/><path d="M43 69h.1M77 69h.1M51 85q9 8 18 0"/><path d="M60 77c-4-5-11-2-9 3 2 4 9 7 9 7s7-3 9-7c2-5-5-8-9-3Z"/></svg></div></div>
-  <label class="guide-search" for="guideSearchInput"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="guideSearchInput" type="search" placeholder="Найти нужную тему" oninput="guideFilterTopics()" autocomplete="off"><button type="button" id="guideSearchClear" onclick="guideClearSearch()" aria-label="Очистить поиск" hidden>×</button></label>
+  <label class="guide-search" for="guideSearchInput"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="guideSearchInput" type="search" aria-label="Поиск по статьям гида" placeholder="Тема, вопрос или ключевое слово" oninput="guideFilterTopics()" autocomplete="off"><button type="button" id="guideSearchClear" onclick="guideClearSearch()" aria-label="Очистить поиск" hidden>×</button></label><p class="guide-search-hint">Поиск по заголовкам, описаниям и содержанию статей</p><p id="guideSearchStatus" class="guide-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
   <div class="guide-block-head" id="guideBlockHeading"><span>БИБЛИОТЕКА ЗНАНИЙ</span><h2>Выберите направление</h2></div>
   <div class="guide-topic-grid" id="guideTopicGrid">
    <button class="guide-topic" type="button" data-topic="cats" onclick="guideSelectTopic('cats')"><span class="guide-topic-arrow">↗</span><span class="guide-topic-icon"><svg viewBox="0 0 24 24"><path d="m4 10 1-6 5 4h4l5-4 1 6c1 2 1 5-1 7-2 3-5 4-7 4s-5-1-7-4c-2-2-1-5-1-7Z"/><path d="M9 13h.1M15 13h.1M10 17q2 2 4 0"/></svg></span><strong>Кошки</strong><small>Поведение, привычки и домашний комфорт</small></button>
@@ -5160,19 +5171,29 @@ function guideEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;'
 function guideCard(a){const sectionCount=a.sections.length;return '<button class="guide-article-card'+(a.premium?' is-premium':'')+'" type="button" aria-label="'+guideEscape((a.premium?'Открыть ознакомительный просмотр: ':'Открыть статью: ')+a.title)+'" onclick="'+(a.premium?"openPremiumGuidePreview('"+a.id+"')":"guideOpenArticle('"+a.id+"')")+'"><span class="guide-article-symbol">'+(a.premium?'✦':a.icon)+'</span><span class="guide-article-copy"><span class="guide-card-category">'+guideEscape(guideTopics[a.topic].title)+'</span><strong>'+guideEscape(a.title)+'</strong><span class="guide-card-lead">'+guideEscape(a.lead)+'</span><span class="guide-card-reading"><span>◷ '+guideEscape(a.time)+'</span><span>'+sectionCount+' '+(sectionCount===1?'раздел':sectionCount<5?'раздела':'разделов')+'</span><span>'+(a.premium?'Расширенное руководство':'Статья гида')+'</span></span></span>'+(a.premium?'<span class="guide-premium-tag">PREMIUM</span>':'')+'<span class="guide-article-arrow" aria-hidden="true">›</span></button>'}
 function guideRenderResults(items,title){
  $('guideReader').hidden=true;$('guideResults').hidden=false;$('guideResultsTitle').textContent=title;
- $('guideResultsCount').textContent=items.length+' '+(items.length===1?'материал':items.length<5?'материала':'материалов');
- $('guideArticleList').innerHTML=items.length?items.map(guideCard).join(''):'<div class="guide-empty-search">По этому запросу ничего не найдено. Попробуйте другое слово.</div>';
+ const count=items.length+' '+(items.length===1?'материал':items.length<5?'материала':'материалов');
+ $('guideResultsCount').textContent=count;
+ const status=$('guideSearchStatus');if(status)status.textContent=title==='Результаты поиска'?(items.length?'Найдено: '+count:'Ничего не найдено. Попробуйте изменить запрос.'):count;
+ $('guideArticleList').innerHTML=items.length?items.map(guideCard).join(''):'<div class="guide-empty-search"><strong>Пока ничего не нашлось</strong><span>Проверьте написание или попробуйте более короткий запрос — например, «питание», «прогулка» или «уход».</span></div>';
 }
 function guideFilterTopics(){
- const q=($('guideSearchInput')?.value||'').trim().toLocaleLowerCase('ru');$('guideSearchClear').hidden=!q;
- if(q){
+ const raw=($('guideSearchInput')?.value||'').trim().toLocaleLowerCase('ru').replace(/ё/g,'е');
+ const q=raw.split(/\\s+/).filter(Boolean);$('guideSearchClear').hidden=!raw;
+ if(raw){
   $('guideTopicGrid').hidden=true;$('guideTopicEmpty').hidden=true;$('guideBlockHeading').hidden=true;$('guidePremiumShelf').hidden=true;
-  const found=guideArticles.filter(a=>(a.title+' '+a.lead+' '+guideTopics[a.topic].title+' '+a.sections.map(x=>x[0]+' '+x[1].join(' ')+(x[2]||[]).join(' ')).join(' ')).toLocaleLowerCase('ru').includes(q));
-  guideRenderResults(found,'Результаты поиска');return;
+  const ranked=guideArticles.map(a=>{
+   const title=a.title.toLocaleLowerCase('ru').replace(/ё/g,'е'),lead=a.lead.toLocaleLowerCase('ru').replace(/ё/g,'е'),category=guideTopics[a.topic].title.toLocaleLowerCase('ru').replace(/ё/g,'е');
+   const body=(a.sections.map(x=>x[0]+' '+x[1].join(' ')+' '+(x[2]||[]).join(' ')).join(' ')+' '+(a.plan||[]).join(' ')+' '+(a.watchFor||[]).join(' ')+' '+a.note).toLocaleLowerCase('ru').replace(/ё/g,'е');
+   const all=title+' '+lead+' '+category+' '+body;
+   if(!q.every(term=>all.includes(term)))return null;
+   let score=0;q.forEach(term=>{if(title===term)score+=12;else if(title.startsWith(term))score+=8;else if(title.includes(term))score+=6;if(category.includes(term))score+=4;if(lead.includes(term))score+=3;if(body.includes(term))score+=1});
+   return {article:a,score};
+  }).filter(Boolean).sort((a,b)=>b.score-a.score);
+  guideRenderResults(ranked.map(x=>x.article),'Результаты поиска');return;
  }
  $('guideBlockHeading').hidden=false;$('guideTopicGrid').hidden=false;$('guidePremiumShelf').hidden=false;
  if(guideActiveTopic){$('guidePremiumShelf').hidden=true;guideRenderResults(guideArticles.filter(a=>a.topic===guideActiveTopic),guideTopics[guideActiveTopic].title)}
- else $('guideResults').hidden=true;
+ else {$('guideResults').hidden=true;const status=$('guideSearchStatus');if(status)status.textContent=''}
 }
 function guideClearSearch(){ $('guideSearchInput').value='';guideActiveTopic='';guideActiveArticle='';guideResetTopic()}
 function guideSelectTopic(key){
