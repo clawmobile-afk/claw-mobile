@@ -2123,6 +2123,19 @@ input:disabled,select:disabled,textarea:disabled{
    <p>Меньше хлопот.</p>
   </div>
  </div>
+ <section class="home-overview" aria-label="Обзор дня">
+  <div class="home-date" id="homeOverviewDate"></div>
+  <div class="home-today">
+   <div class="home-today-mark" aria-hidden="true">✓</div>
+   <div class="home-today-copy"><strong id="homeTodayTitle">Ежедневная забота</strong><small id="homeTodaySubtitle">Твой небольшой обзор на сегодня</small></div>
+   <div class="home-today-progress" aria-label="Прогресс ежедневного ухода"><span id="homeTodayProgress" style="width:0%"></span></div>
+  </div>
+  <div class="home-stats">
+   <div class="home-stat"><span class="home-stat-icon">♡</span><strong id="homeStatPets">0</strong><small>Питомцев</small></div>
+   <div class="home-stat"><span class="home-stat-icon">✓</span><strong id="homeStatTasks">0</strong><small>Задач в плане</small></div>
+   <div class="home-stat"><span class="home-stat-icon">✦</span><strong id="homeStatDone">0%</strong><small>Выполнено сегодня</small></div>
+  </div>
+ </section>
  <section class="section">
   <div class="section-head">
    <h2>Мои питомцы</h2>
@@ -5030,6 +5043,31 @@ function renderGuide(){
   </section>
  `).join('');
 }
+function renderHomeOverview(){
+ const date=$('homeOverviewDate');
+ if(!date)return;
+ const now=today();
+ date.textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(dateObj(now));
+ let total=0,completed=0;
+ pets.forEach(p=>{
+  checklistPlans.filter(plan=>String(plan.petId)===String(p.id)).forEach(plan=>{
+   (plan.items||[]).forEach(item=>{
+    total++;
+    if(checklistCompletions[checklistCompletionKey(plan,item,p.id,now)])completed++;
+   });
+  });
+ });
+ const percent=total?Math.round(completed/total*100):0;
+ const todayTasks=tasks.filter(task=>occursOn(task,now)&&!task.done).length;
+ $('homeStatPets').textContent=String(pets.length);
+ $('homeStatTasks').textContent=String(total);
+ $('homeStatDone').textContent=percent+'%';
+ $('homeTodayProgress').style.width=percent+'%';
+ $('homeTodayTitle').textContent=total?(percent===100?'Сегодня всё выполнено':'Ежедневная забота'):'Собери план заботы';
+ $('homeTodaySubtitle').textContent=total
+  ? completed+' из '+total+' задач выполнено сегодня'+(todayTasks?' · '+todayTasks+' напомин. на сегодня':'')
+  : 'Добавь подходящие задачи в ежедневный план питомца';
+}
 function renderHomeDashboard(){
  const events=$('homeEvents');
  if(!events)return;
@@ -5103,7 +5141,7 @@ function openGlobalSearchSection(page){closeModal();navigate(page)}
 
 /* Общий запуск */
 function render(){
- renderPets();renderCare();renderChecklist();renderHistory();renderExpenses();renderGuide();renderHomeDashboard();renderHomeEditorial();
+ renderPets();renderCare();renderChecklist();renderHistory();renderExpenses();renderGuide();renderHomeOverview();renderHomeDashboard();renderHomeEditorial();
  if($('profilePage')?.classList.contains('active'))renderProfile();
 }
 normalizePetMeasurements();
