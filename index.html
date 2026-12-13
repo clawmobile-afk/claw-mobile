@@ -2130,11 +2130,6 @@ input:disabled,select:disabled,textarea:disabled{
    <div class="home-today-copy"><strong id="homeTodayTitle">Ежедневная забота</strong><small id="homeTodaySubtitle">Твой небольшой обзор на сегодня</small></div>
    <div class="home-today-progress" aria-label="Прогресс ежедневного ухода"><span id="homeTodayProgress" style="width:0%"></span></div>
   </div>
-  <div class="home-stats">
-   <div class="home-stat"><span class="home-stat-icon">♡</span><strong id="homeStatPets">0</strong><small>Питомцев</small></div>
-   <div class="home-stat"><span class="home-stat-icon">✓</span><strong id="homeStatTasks">0</strong><small>Задач в плане</small></div>
-   <div class="home-stat"><span class="home-stat-icon">✦</span><strong id="homeStatDone">0%</strong><small>Выполнено сегодня</small></div>
-  </div>
  </section>
  <section class="section">
   <div class="section-head">
@@ -5059,9 +5054,6 @@ function renderHomeOverview(){
  });
  const percent=total?Math.round(completed/total*100):0;
  const todayTasks=tasks.filter(task=>occursOn(task,now)&&!task.done).length;
- $('homeStatPets').textContent=String(pets.length);
- $('homeStatTasks').textContent=String(total);
- $('homeStatDone').textContent=percent+'%';
  $('homeTodayProgress').style.width=percent+'%';
  $('homeTodayTitle').textContent=total?(percent===100?'Сегодня всё выполнено':'Ежедневная забота'):'Собери план заботы';
  $('homeTodaySubtitle').textContent=total
