@@ -4201,41 +4201,7 @@ function navigate(page,transition='none'){
  window.scrollTo({top:0,behavior:'instant'});
 }
 
-/* Свайп между основными разделами */
-(function enablePageSwipe(){
- const order=['home','pets','care','guide','expenses','profile'];
- const surface=document.querySelector('main');
- if(!surface)return;
- let startX=0,startY=0,startTarget=null,startTouchId=null;
- const reset=()=>{startTarget=null;startTouchId=null};
- surface.addEventListener('touchstart',event=>{
-  if(event.touches.length!==1){reset();return}
-  const target=event.target;
-  if(target.closest('input,textarea,select,[contenteditable="true"],.calendar-grid,.weekday-picks,[data-swipe-ignore]')){reset();return}
-  if($('modal')?.classList.contains('open')||$('welcomeOverlay')?.classList.contains('open')){reset();return}
-  startX=event.touches[0].clientX;
-  startY=event.touches[0].clientY;
-  startTouchId=event.touches[0].identifier;
-  startTarget=target;
- },{passive:true});
- surface.addEventListener('touchmove',event=>{
-  if(event.touches.length!==1)reset();
- },{passive:true});
- surface.addEventListener('touchend',event=>{
-  if(!startTarget||event.touches.length!==0||!event.changedTouches.length||event.changedTouches[0].identifier!==startTouchId){reset();return}
-  const dx=event.changedTouches[0].clientX-startX;
-  const dy=event.changedTouches[0].clientY-startY;
-  reset();
-  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.35)return;
-  const active=document.querySelector('.page.active');
-  if(!active||active.id==='guidePage')return;
-  const current=order.findIndex(page=>active.id===page+'Page');
-  if(current<0)return;
-  const next=order[current+(dx<0?1:-1)];
-  if(next)navigate(next,dx<0?'left':'right');
- },{passive:true});
- surface.addEventListener('touchcancel',reset,{passive:true});
-})();
+/* Global page swipe removed: navigation is button-driven. */
 function dismissWelcome(){
  ClawMobileStorage.setText('clawWelcomeSeen','1');
  $('welcomeOverlay').classList.remove('open');
