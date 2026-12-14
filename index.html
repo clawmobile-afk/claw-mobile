@@ -3532,6 +3532,45 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 #guidePage .guide-article-rail>.guide-article-card.is-premium{padding:15px 15px 14px;background:var(--surface);border:1px solid var(--border);box-shadow:0 5px 16px #40323b0a}
 #guidePage .guide-article-rail .guide-premium-tag{right:12px;top:44px;padding:4px 7px;border-radius:999px;background:var(--card2);color:var(--accent);font-size:7px;font-weight:900;letter-spacing:.6px}
 #guidePage .guide-premium-rail-label{margin-top:15px}
+
+/* Guide polish: clearer reading hierarchy across light and dark themes. */
+#guidePage .guide-card-lead,
+#guidePage .guide-section-caption,
+#guidePage .guide-collections-head p,
+#guidePage .guide-premium-head p,
+#guidePage .guide-intro p {
+  color: color-mix(in srgb,var(--text) 72%,var(--surface));
+}
+#guidePage .guide-reader-section p,
+#guidePage .guide-reader-section li {
+  font-size: 14px;
+  line-height: 1.82;
+}
+#guidePage .guide-reader-section h3 {
+  margin-bottom: 14px;
+}
+#guidePage .guide-article-rail>.guide-article-card {
+  min-height: 194px;
+}
+#guidePage .guide-article-rail .guide-card-lead {
+  font-size: 11px;
+  line-height: 1.55;
+}
+@media(max-width:520px) {
+  #guidePage .guide-reader-section p,
+  #guidePage .guide-reader-section li {
+    font-size: 13.5px;
+    line-height: 1.78;
+  }
+}
+@media(max-width:370px) {
+  #guidePage .guide-reader-section p,
+  #guidePage .guide-reader-section li {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+}
+
 </style>
 </head>
 <body>
