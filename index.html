@@ -3500,12 +3500,7 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 #guidePage .guide-topic-sections{display:flex;flex-direction:column;gap:29px;margin:17px 0 0}
 #guidePage .guide-topic-sections[hidden]{display:none!important}
 #guidePage .guide-topic-section{--guide-tone:var(--accent);--guide-tone-soft:var(--card2);min-width:0}
-#guidePage .guide-tone-cats{--guide-tone:#c9829d;--guide-tone-soft:#f5e5eb}
-#guidePage .guide-tone-dogs{--guide-tone:#9a927f;--guide-tone-soft:#eeeae1}
-#guidePage .guide-tone-health{--guide-tone:#8a9eb5;--guide-tone-soft:#e7edf3}
-#guidePage .guide-tone-nutrition{--guide-tone:#9aab83;--guide-tone-soft:#edf0e5}
-#guidePage .guide-tone-care{--guide-tone:#b18eaa;--guide-tone-soft:#f0e8ef}
-#guidePage .guide-tone-other{--guide-tone:#c39b77;--guide-tone-soft:#f4ece3}
+#guidePage .guide-tone-cats,#guidePage .guide-tone-dogs,#guidePage .guide-tone-health,#guidePage .guide-tone-nutrition,#guidePage .guide-tone-care,#guidePage .guide-tone-other{--guide-tone:var(--accent);--guide-tone-soft:var(--card2)}
 #guidePage .guide-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 3px}
 #guidePage .guide-section-title-wrap{display:flex;align-items:center;gap:10px;min-width:0}
 #guidePage .guide-section-number{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:12px;background:var(--guide-tone-soft);color:var(--guide-tone);font-size:10px;font-weight:850}
@@ -3535,12 +3530,7 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 #guidePage .guide-premium-rail-head small{display:block;margin-top:2px;color:var(--muted);font-size:9px}
 #guidePage .guide-article-rail-premium>.guide-article-card{min-height:176px}
 #guidePage .guide-rail-empty{display:grid;place-items:center;flex:0 0 190px;min-height:110px;padding:15px;border:1px dashed var(--border);border-radius:18px;color:var(--muted);font-size:10px}
-body.dark #guidePage .guide-tone-cats{--guide-tone:#e0a1b8;--guide-tone-soft:#493944}
-body.dark #guidePage .guide-tone-dogs{--guide-tone:#c2b89e;--guide-tone-soft:#454238}
-body.dark #guidePage .guide-tone-health{--guide-tone:#a9bdd4;--guide-tone-soft:#374451}
-body.dark #guidePage .guide-tone-nutrition{--guide-tone:#b8c79e;--guide-tone-soft:#3c4535}
-body.dark #guidePage .guide-tone-care{--guide-tone:#c9a9c2;--guide-tone-soft:#493d48}
-body.dark #guidePage .guide-tone-other{--guide-tone:#d3ad89;--guide-tone-soft:#4b4036}
+/* Guide sections inherit the app accent in both themes. */
 @media(min-width:700px){#guidePage .guide-article-rail>.guide-article-card{flex-basis:235px;width:235px;min-height:195px}}
 @media(prefers-reduced-motion:reduce){#guidePage .guide-article-rail{scroll-behavior:auto}}
 
@@ -3921,13 +3911,7 @@ body.dark #guidePage .guide-tone-other{--guide-tone:#d3ad89;--guide-tone-soft:#4
   <div class="settings-card">
    <div class="settings-row">
     <div class="settings-row-icon">◉</div>
-    <div class="settings-row-copy"><strong>Цвет приложения</strong><span id="paletteDescription">Выбери оттенки, которые тебе нравятся.</span></div>
-   </div>
-   <div class="palette-options">
-    <button class="palette-option" data-palette-choice="rose" onclick="setPalette('rose')" aria-label="Пудровая палитра"><span class="palette-swatch swatch-rose"></span><span>Пудровая</span></button>
-    <button class="palette-option" data-palette-choice="lavender" onclick="setPalette('lavender')" aria-label="Лавандовая палитра"><span class="palette-swatch swatch-lavender"></span><span>Лавандовая</span></button>
-    <button class="palette-option" data-palette-choice="mint" onclick="setPalette('mint')" aria-label="Мятная палитра"><span class="palette-swatch swatch-mint"></span><span>Мятная</span></button>
-    <button class="palette-option" data-palette-choice="cream" onclick="setPalette('cream')" aria-label="Кремовая палитра"><span class="palette-swatch swatch-cream"></span><span>Кремовая</span></button>
+    <div class="settings-row-copy"><strong>Единая цветовая гамма</strong><span id="paletteDescription">Все разделы используют одну палитру; оттенки меняются только вместе со светлой или тёмной темой.</span></div>
    </div>
   </div>
  </div>
@@ -4169,7 +4153,7 @@ function openProfileSection(section){
  about:{title:'О Claw Mobile',subtitle:'Пространство заботы о питомцах.',body:`<div class="profile-detail-card profile-about-card"><div class="profile-about-mark">CM</div><strong>Claw Mobile</strong><p>Помогает хранить информацию о питомцах, планировать уход и следить за расходами в одном пространстве.</p><span>Веб-приложение · Гостевой режим</span></div>`},
  support:{title:'Поддержка и обратная связь',subtitle:'Помоги сделать Claw Mobile удобнее.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">♡</div><strong>Мы хотим услышать твоё мнение</strong><p>Если заметил ошибку или хочешь предложить улучшение, подготовь сообщение с описанием проблемы и раздела, в котором она возникла.</p></div><p class="profile-detail-note">Прямой канал отправки обращений пока не подключён. Не отправляй личные или платёжные данные.</p>`},
  premium:{title:'Claw Premium',subtitle:'Расширенные инструменты и специальные материалы.',body:`<div class="profile-detail-card profile-premium-detail"><div class="profile-detail-symbol">✧</div><strong>Больше возможностей для заботы</strong><p>Посмотри обзор Premium-функций и варианты подписки.</p><button class="primary" type="button" onclick="openPremiumPage('profile')">Открыть Claw Premium</button></div><p class="profile-detail-note">Оформление и автоматическое продление подписки пока не подключены.</p>`},
- appearance:{title:'Оформление',subtitle:'Выбери комфортный вид приложения.',body:`<div class="profile-detail-card"><strong>Тема приложения</strong><div class="profile-theme-actions"><button class="theme-option" type="button" onclick="setTheme('light')">☀ Светлая</button><button class="theme-option" type="button" onclick="setTheme('dark')">☾ Тёмная</button></div></div><div class="profile-detail-card"><strong>Цветовая палитра</strong><div class="profile-palette-actions"><button class="palette-option" type="button" onclick="setPalette('rose')"><span class="palette-swatch swatch-rose"></span>Пудровая</button><button class="palette-option" type="button" onclick="setPalette('lavender')"><span class="palette-swatch swatch-lavender"></span>Лавандовая</button><button class="palette-option" type="button" onclick="setPalette('mint')"><span class="palette-swatch swatch-mint"></span>Мятная</button><button class="palette-option" type="button" onclick="setPalette('cream')"><span class="palette-swatch swatch-cream"></span>Кремовая</button></div></div>`}
+ appearance:{title:'Оформление',subtitle:'Выбери комфортный вид приложения.',body:`<div class="profile-detail-card"><strong>Тема приложения</strong><div class="profile-theme-actions"><button class="theme-option" type="button" onclick="setTheme('light')">☀ Светлая</button><button class="theme-option" type="button" onclick="setTheme('dark')">☾ Тёмная</button></div></div><div class="profile-detail-card"><strong>Единая цветовая гамма</strong><p>Все разделы используют одну палитру. Цвета автоматически адаптируются только к светлой или тёмной теме.</p></div>`}
  };
  const page=pages[section];if(!page)return;
  content.innerHTML='<h1 class="page-title">'+page.title+'</h1><p class="profile-detail-subtitle">'+page.subtitle+'</p>'+page.body;
@@ -5338,12 +5322,16 @@ function renderThemeSettings(){
  if(darkButton){darkButton.classList.toggle('active',dark);darkButton.setAttribute('aria-pressed',String(dark))}
  if(description)description.textContent=dark?'Сейчас включена тёмная тема.':'Сейчас включена светлая тема.';
 }
-const paletteNames={rose:'Пудровая палитра',lavender:'Лавандовая палитра',mint:'Мятная палитра',cream:'Кремовая палитра'};
-function setPalette(palette){
- if(!Object.prototype.hasOwnProperty.call(paletteNames,palette))return;
- document.body.dataset.palette=palette;
- ClawMobileStorage.setText('clawPalette',palette);
+const paletteNames={rose:'Единая пудровая палитра'};
+function setPalette(){
+ document.body.dataset.palette='rose';
+ ClawMobileStorage.setText('clawPalette','rose');
  renderPaletteSettings();
+}
+function renderPaletteSettings(){
+ document.body.dataset.palette='rose';
+ const description=$('paletteDescription');
+ if(description)description.textContent='Единая палитра для всех разделов.';
 }
 function renderPaletteSettings(){
  const palette=document.body.dataset.palette||'rose';
@@ -5928,8 +5916,8 @@ normalizePetMeasurements();
 generateMonthlyReportsIfDue();
 persist();
 if(ClawMobileStorage.getText('clawTheme')==='dark')document.body.classList.add('dark');
-const savedPalette=ClawMobileStorage.getText('clawPalette');
-document.body.dataset.palette=Object.prototype.hasOwnProperty.call(paletteNames,savedPalette)?savedPalette:'rose';
+document.body.dataset.palette='rose';
+ClawMobileStorage.setText('clawPalette','rose');
 render();
 renderThemeSettings();
 renderPaletteSettings();
