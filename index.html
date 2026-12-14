@@ -4006,7 +4006,13 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
   <div class="settings-card">
    <div class="settings-row">
     <div class="settings-row-icon">◉</div>
-    <div class="settings-row-copy"><strong>Единая цветовая гамма</strong><span id="paletteDescription">Все разделы используют одну палитру; оттенки меняются только вместе со светлой или тёмной темой.</span></div>
+    <div class="settings-row-copy"><strong>Цвет приложения</strong><span id="paletteDescription">Выбери оттенки, которые тебе нравятся.</span></div>
+   </div>
+   <div class="palette-options">
+    <button class="palette-option" data-palette-choice="rose" onclick="setPalette('rose')" aria-label="Пудровая палитра"><span class="palette-swatch swatch-rose"></span><span>Пудровая</span></button>
+    <button class="palette-option" data-palette-choice="lavender" onclick="setPalette('lavender')" aria-label="Лавандовая палитра"><span class="palette-swatch swatch-lavender"></span><span>Лавандовая</span></button>
+    <button class="palette-option" data-palette-choice="mint" onclick="setPalette('mint')" aria-label="Мятная палитра"><span class="palette-swatch swatch-mint"></span><span>Мятная</span></button>
+    <button class="palette-option" data-palette-choice="cream" onclick="setPalette('cream')" aria-label="Кремовая палитра"><span class="palette-swatch swatch-cream"></span><span>Кремовая</span></button>
    </div>
   </div>
  </div>
@@ -5417,16 +5423,12 @@ function renderThemeSettings(){
  if(darkButton){darkButton.classList.toggle('active',dark);darkButton.setAttribute('aria-pressed',String(dark))}
  if(description)description.textContent=dark?'Сейчас включена тёмная тема.':'Сейчас включена светлая тема.';
 }
-const paletteNames={rose:'Единая пудровая палитра'};
-function setPalette(){
- document.body.dataset.palette='rose';
- ClawMobileStorage.setText('clawPalette','rose');
+const paletteNames={rose:'Пудровая палитра',lavender:'Лавандовая палитра',mint:'Мятная палитра',cream:'Кремовая палитра'};
+function setPalette(palette){
+ if(!Object.prototype.hasOwnProperty.call(paletteNames,palette))return;
+ document.body.dataset.palette=palette;
+ ClawMobileStorage.setText('clawPalette',palette);
  renderPaletteSettings();
-}
-function renderPaletteSettings(){
- document.body.dataset.palette='rose';
- const description=$('paletteDescription');
- if(description)description.textContent='Единая палитра для всех разделов.';
 }
 function renderPaletteSettings(){
  const palette=document.body.dataset.palette||'rose';
@@ -6012,8 +6014,8 @@ normalizePetMeasurements();
 generateMonthlyReportsIfDue();
 persist();
 if(ClawMobileStorage.getText('clawTheme')==='dark')document.body.classList.add('dark');
-document.body.dataset.palette='rose';
-ClawMobileStorage.setText('clawPalette','rose');
+const savedPalette=ClawMobileStorage.getText('clawPalette');
+document.body.dataset.palette=Object.prototype.hasOwnProperty.call(paletteNames,savedPalette)?savedPalette:'rose';
 render();
 renderThemeSettings();
 renderPaletteSettings();
