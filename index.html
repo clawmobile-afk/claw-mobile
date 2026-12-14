@@ -3818,6 +3818,20 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
   <div class="guide-masthead"><span class="guide-brand">CLAW MOBILE · ГИД</span><span class="guide-version">НОВАЯ РЕДАКЦИЯ</span></div>
   <div class="guide-intro"><div class="guide-intro-copy"><span class="guide-intro-kicker">ЗАБОТА СТАНОВИТСЯ ПРОЩЕ</span><h1>Гид по жизни с питомцем</h1><p>Понятные знания о здоровье, привычках и ежедневной заботе — в одном месте.</p></div><div class="guide-intro-art" aria-hidden="true"><span class="guide-intro-orbit"></span><svg viewBox="0 0 120 120"><path d="M25 51 20 24q-1-8 7-5l20 18M95 51l5-27q1-8-7-5L73 38"/><path d="M25 51c-8 8-12 18-12 29 0 19 19 29 47 29s47-10 47-29c0-11-4-21-12-29-8-8-20-12-35-12S33 43 25 51Z"/><path d="M43 69h.1M77 69h.1M51 85q9 8 18 0"/><path d="M60 77c-4-5-11-2-9 3 2 4 9 7 9 7s7-3 9-7c2-5-5-8-9-3Z"/></svg></div></div>
   <label class="guide-search" for="guideSearchInput"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="guideSearchInput" type="search" aria-label="Поиск по статьям гида" placeholder="Тема, вопрос или ключевое слово" oninput="guideFilterTopics()" autocomplete="off"><button type="button" id="guideSearchClear" onclick="guideClearSearch()" aria-label="Очистить поиск" hidden>×</button></label><p class="guide-search-hint">Поиск по заголовкам, описаниям и содержанию статей</p><p id="guideSearchStatus" class="guide-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <section class="guide-cute-banners" aria-label="Подсказки гида">
+   <button class="guide-cute-banner guide-cute-banner-main" type="button" onclick="guideSelectTopic('care')">
+    <span class="guide-cute-banner-copy"><small>МАЛЕНЬКИЕ РИТУАЛЫ</small><strong>Забота — в простых мелочах</strong><em>Идеи для уютного дня вместе <b>→</b></em></span>
+    <span class="guide-cute-banner-art" aria-hidden="true">🐾</span>
+   </button>
+   <button class="guide-cute-banner guide-cute-banner-health" type="button" onclick="guideSelectTopic('health')">
+    <span class="guide-cute-banner-copy"><small>НЕЖНАЯ ЗАБОТА</small><strong>Здоровье начинается с внимания</strong><em>Полезные подсказки <b>→</b></em></span>
+    <span class="guide-cute-banner-art" aria-hidden="true">♡</span>
+   </button>
+   <button class="guide-cute-banner guide-cute-banner-premium" type="button" onclick="openPremiumPage('guide')">
+    <span class="guide-cute-banner-copy"><small>ДЛЯ ЛЮБОЗНАТЕЛЬНЫХ</small><strong>Откройте больше с Premium</strong><em>Расширенные гиды и планы <b>→</b></em></span>
+    <span class="guide-cute-banner-art" aria-hidden="true">✦</span>
+   </button>
+  </section>
   <section class="guide-reading-stats" id="guideReadingStats" aria-label="Статистика чтения"><div class="guide-reading-stats-head"><span>ВАШ ПРОГРЕСС</span><strong>Путь по библиотеке</strong></div><div class="guide-reading-stats-grid"><div class="guide-stat-card"><span class="guide-stat-icon">✓</span><div><strong id="guideCompletedCount">0</strong><small>прочитано</small></div></div><div class="guide-stat-card"><span class="guide-stat-icon">♡</span><div><strong id="guideFavoriteCount">0</strong><small>в избранном</small></div></div><div class="guide-stat-card"><span class="guide-stat-icon">▤</span><div><strong id="guideAvailableCount">0</strong><small>бесплатных статей</small></div></div></div><div class="guide-reading-stats-progress"><div><span>Завершено бесплатных материалов</span><strong id="guideCompletedPercent">0%</strong></div><div class="guide-reading-stats-track"><span id="guideCompletedBar"></span></div></div></section>
   <section class="guide-continue" id="guideContinueReading" aria-label="Продолжить чтение" hidden><div class="guide-continue-head"><div><span>ВАШ ПРОГРЕСС</span><h2>Продолжить чтение</h2><p>Вернитесь к статье с того места, где остановились.</p></div></div><div class="guide-continue-list" id="guideContinueReadingList"></div></section>
   <section class="guide-favorites" id="guideFavorites" aria-label="Избранные статьи" hidden><div class="guide-favorites-head"><div><span>ВАША БИБЛИОТЕКА</span><h2>Избранное</h2><p>Материалы, которые вы сохранили, чтобы вернуться к ним позже.</p></div><button type="button" onclick="guideClearFavorites()">Очистить</button></div><div class="guide-favorites-list" id="guideFavoritesList"></div></section>
@@ -5722,7 +5736,29 @@ function exportPremiumReportsPdf(){
  const w=window.open('','_blank');
  if(!w){alert('Разреши всплывающие окна для Claw Mobile, чтобы сохранить PDF.');return}
  w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}'+
-  '</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script>window.onload=()=>window.print()<\\/script></body></html>');
+  '/* Guide cute editorial banners */
+#guidePage .guide-cute-banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 23px}
+#guidePage .guide-cute-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:112px;overflow:hidden;padding:14px 13px;border:1px solid var(--border);border-radius:19px;color:var(--text);text-align:left;box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease}
+#guidePage .guide-cute-banner:active{transform:scale(.985)}
+#guidePage .guide-cute-banner-main{grid-column:1/-1;min-height:122px;background:linear-gradient(112deg,#f5e8e5 0%,#f8efeb 58%,#eee5e8 100%);border-color:#ead9d8}
+#guidePage .guide-cute-banner-health{background:linear-gradient(135deg,#e9eff1,#f3f0ed);border-color:#dce5e7}
+#guidePage .guide-cute-banner-premium{background:linear-gradient(135deg,#f2e9e7,#eee9f0);border-color:#e7dce4}
+#guidePage .guide-cute-banner-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;max-width:79%;min-width:0}
+#guidePage .guide-cute-banner-copy small{margin-bottom:7px;color:#98777a;font-size:8px;font-weight:900;letter-spacing:1.05px}
+#guidePage .guide-cute-banner-copy strong{font-size:13px;line-height:1.35;letter-spacing:-.2px}
+#guidePage .guide-cute-banner-main .guide-cute-banner-copy strong{font-size:16px}
+#guidePage .guide-cute-banner-copy em{margin-top:7px;color:#796e70;font-size:10px;font-style:normal;line-height:1.35}
+#guidePage .guide-cute-banner-copy em b{margin-left:4px;font-size:13px}
+#guidePage .guide-cute-banner-art{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px solid rgba(255,255,255,.72);border-radius:16px;background:rgba(255,255,255,.48);color:#ad8589;font-size:26px;transform:rotate(7deg)}
+#guidePage .guide-cute-banner-main .guide-cute-banner-art{flex-basis:62px;width:62px;height:62px;border-radius:22px;font-size:37px}
+body.dark #guidePage .guide-cute-banner-main{background:linear-gradient(115deg,#494047,#51464e 60%,#484650);border-color:#65545e}
+body.dark #guidePage .guide-cute-banner-health{background:linear-gradient(135deg,#3d474b,#46464b);border-color:#535d60}
+body.dark #guidePage .guide-cute-banner-premium{background:linear-gradient(135deg,#4a4148,#46424e);border-color:#62545f}
+body.dark #guidePage .guide-cute-banner-copy small{color:#d5aeb2}
+body.dark #guidePage .guide-cute-banner-copy em{color:#d0c4c6}
+body.dark #guidePage .guide-cute-banner-art{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:#e0b8bd}
+@media(max-width:390px){#guidePage .guide-cute-banners{gap:8px}#guidePage .guide-cute-banner{padding:12px 10px;min-height:108px}#guidePage .guide-cute-banner-copy strong{font-size:12px}#guidePage .guide-cute-banner-main .guide-cute-banner-copy strong{font-size:15px}#guidePage .guide-cute-banner-art{flex-basis:36px;width:36px;height:36px;font-size:22px}#guidePage .guide-cute-banner-main .guide-cute-banner-art{flex-basis:52px;width:52px;height:52px;font-size:31px}}
+</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script>window.onload=()=>window.print()<\\/script></body></html>');
  w.document.close();
 }
 
