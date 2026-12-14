@@ -3535,6 +3535,15 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 @media(prefers-reduced-motion:reduce){#guidePage .guide-article-rail{scroll-behavior:auto}}
 
 
+/* Premium articles keep the same card design; only the small label differs. */
+#guidePage .guide-article-card.is-premium{padding:14px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+#guidePage .guide-article-card.is-premium .guide-card-category{color:var(--accent)}
+#guidePage .guide-article-card.is-premium .guide-card-reading span:last-child{background:var(--card2);color:var(--muted)}
+#guidePage .guide-premium-rail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 3px 9px;padding:0 0 8px;border-bottom:1px solid var(--border)}
+#guidePage .guide-premium-rail-head>div{display:flex;flex-direction:column;gap:3px}
+#guidePage .guide-premium-rail-head strong{font-size:12px;color:var(--text)}
+#guidePage .guide-premium-rail-head small{font-size:10px;color:var(--muted)}
+#guidePage .guide-premium-rail-count{font-size:9px;color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -5686,15 +5695,6 @@ function exportPremiumReportsPdf(){
  const w=window.open('','_blank');
  if(!w){alert('Разреши всплывающие окна для Claw Mobile, чтобы сохранить PDF.');return}
  w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}
-/* Premium articles keep the same card design; only the small label differs. */
-#guidePage .guide-article-card.is-premium{padding:14px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
-#guidePage .guide-article-card.is-premium .guide-card-category{color:var(--accent)}
-#guidePage .guide-article-card.is-premium .guide-card-reading span:last-child{background:var(--card2);color:var(--muted)}
-#guidePage .guide-premium-rail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 3px 9px;padding:0 0 8px;border-bottom:1px solid var(--border)}
-#guidePage .guide-premium-rail-head>div{display:flex;flex-direction:column;gap:3px}
-#guidePage .guide-premium-rail-head strong{font-size:12px;color:var(--text)}
-#guidePage .guide-premium-rail-head small{font-size:10px;color:var(--muted)}
-#guidePage .guide-premium-rail-count{font-size:9px;color:var(--muted);white-space:nowrap}
 </style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script>window.onload=()=>window.print()<\\/script></body></html>');
  w.document.close();
 }
@@ -5805,7 +5805,7 @@ const guideRelatedMap={
 let guideActiveTopic='',guideActiveArticle='',guideActiveCollection='';
 function guideEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function guideCountWord(value,one,few,many){const n=Math.abs(Number(value))%100,last=n%10;return n>10&&n<20?many:last===1?one:last>=2&&last<=4?few:many}
-function guideCard(a){const sectionCount=a.sections.length,completed=!a.premium&&guideCompletedIds().includes(a.id);return '<button class="guide-article-card'+(a.premium?' is-premium':'')+(completed?' is-completed':'')+'" type="button" aria-label="'+guideEscape((a.premium?'Открыть ознакомительный просмотр: ':'Открыть статью: ')+a.title+(completed?', прочитано':''))+'" onclick="'+(a.premium?"openPremiumGuidePreview('"+a.id+"')":"guideOpenArticle('"+a.id+"')")+'"><span class="guide-article-symbol">'+a.icon+'</span><span class="guide-article-copy"><span class="guide-card-category">'+guideEscape(guideTopics[a.topic].title)+'</span><strong>'+guideEscape(a.title)+'</strong><span class="guide-card-lead">'+guideEscape(a.lead)+'</span><span class="guide-card-reading"><span>◷ '+guideEscape(a.time)+'</span><span>'+sectionCount+' '+guideCountWord(sectionCount,'раздел','раздела','разделов')+'</span><span>'+(a.premium?'Расширенное руководство':'Статья гида')+'</span></span></span>'+(completed?'<span class="guide-completed-tag" aria-label="Статья прочитана">✓ Прочитано</span>':'')+(a.premium?'<span class="guide-premium-tag">PREMIUM</span>':'')+'<span class="guide-article-arrow" aria-hidden="true">›</span></button>'}
+function guideCard(a){const sectionCount=a.sections.length,completed=!a.premium&&guideCompletedIds().includes(a.id);return '<button class="guide-article-card'+(a.premium?' is-premium':'')+(completed?' is-completed':'')+'" type="button" aria-label="'+guideEscape((a.premium?'Открыть ознакомительный просмотр: ':'Открыть статью: ')+a.title+(completed?', прочитано':''))+'" onclick="'+(a.premium?"openPremiumGuidePreview('"+a.id+"')":"guideOpenArticle('"+a.id+"')")+'"><span class="guide-article-symbol">'+a.icon+'</span><span class="guide-article-copy"><span class="guide-card-category">'+guideEscape(guideTopics[a.topic].title)+'</span><strong>'+guideEscape(a.title)+'</strong><span class="guide-card-lead">'+guideEscape(a.lead)+'</span><span class="guide-card-reading"><span>◷ '+guideEscape(a.time)+'</span><span>'+sectionCount+' '+guideCountWord(sectionCount,'раздел','раздела','разделов')+'</span><span>'+'Статья гида'+'</span></span></span>'+(completed?'<span class="guide-completed-tag" aria-label="Статья прочитана">✓ Прочитано</span>':'')+(a.premium?'<span class="guide-premium-tag">PREMIUM</span>':'')+'<span class="guide-article-arrow" aria-hidden="true">›</span></button>'}
 function guideFavoriteIds(){const stored=ClawMobileStorage.read('clawGuideFavorites',[]);return Array.isArray(stored)?stored.filter((id,i,arr)=>typeof id==='string'&&arr.indexOf(id)===i&&guideArticles.some(a=>a.id===id)):[]}
 function guideIsFavorite(id){return guideFavoriteIds().includes(id)}
 function guideToggleFavorite(id){if(!guideArticles.some(a=>a.id===id))return;const current=guideFavoriteIds();const next=current.includes(id)?current.filter(x=>x!==id):[id,...current];ClawMobileStorage.write('clawGuideFavorites',next);guideRenderFavorites();guideRenderReadingStats();guideUpdateBookmarkButton(id)}
