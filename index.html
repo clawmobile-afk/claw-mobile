@@ -3571,6 +3571,65 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
   }
 }
 
+
+/* Guide photographic banner — isolated, responsive and accessible */
+#guidePage .guide-intro-photo{
+ position:relative;isolation:isolate;display:flex;align-items:flex-end;
+ min-height:clamp(285px,52vw,365px);padding:0;overflow:hidden;
+ border:1px solid color-mix(in srgb,var(--accent) 20%,var(--border));
+ border-radius:29px;background:#655b5a;
+ box-shadow:0 14px 34px color-mix(in srgb,var(--text) 10%,transparent)
+}
+#guidePage .guide-intro-photo:before{
+ content:"";position:absolute;inset:0;z-index:0;
+ background:linear-gradient(90deg,rgba(24,22,23,.76) 0%,rgba(24,22,23,.56) 42%,rgba(24,22,23,.12) 100%),
+ linear-gradient(0deg,rgba(24,22,23,.28),transparent 58%);
+ pointer-events:none
+}
+#guidePage .guide-intro-image{
+ position:absolute;inset:0;z-index:-1;width:100%;height:100%;
+ display:block;object-fit:cover;object-position:center 48%
+}
+#guidePage .guide-intro-photo .guide-intro-copy{
+ max-width:78%;padding:31px 27px 29px;color:#fff;
+ text-shadow:0 2px 18px rgba(0,0,0,.24);
+ animation:guideBannerCopyIn .9s cubic-bezier(.2,.7,.25,1) both
+}
+#guidePage .guide-intro-photo .guide-intro-kicker{
+ color:#f4dfe0;font-size:9px;letter-spacing:1.7px;
+ animation:guideBannerCopyIn .85s .08s cubic-bezier(.2,.7,.25,1) both
+}
+#guidePage .guide-intro-photo h1{
+ max-width:420px;margin:14px 0 10px;color:#fff;
+ font-size:clamp(29px,7vw,39px);line-height:1.08;letter-spacing:-1.35px;
+ animation:guideBannerCopyIn .9s .18s cubic-bezier(.2,.7,.25,1) both
+}
+#guidePage .guide-intro-photo p{
+ max-width:330px;margin:0;color:rgba(255,255,255,.9);
+ font-size:13px;line-height:1.7;
+ animation:guideBannerCopyIn .9s .3s cubic-bezier(.2,.7,.25,1) both
+}
+@keyframes guideBannerCopyIn{
+ from{opacity:0;transform:translate3d(0,15px,0);filter:blur(3px)}
+ to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@media(max-width:520px){
+ #guidePage .guide-intro-photo{min-height:290px;border-radius:25px}
+ #guidePage .guide-intro-photo:before{
+  background:linear-gradient(90deg,rgba(24,22,23,.7),rgba(24,22,23,.28) 72%,rgba(24,22,23,.08)),
+  linear-gradient(0deg,rgba(24,22,23,.32),transparent 65%)
+ }
+ #guidePage .guide-intro-photo .guide-intro-copy{max-width:91%;padding:25px 20px 23px}
+ #guidePage .guide-intro-photo h1{max-width:320px;font-size:30px}
+ #guidePage .guide-intro-photo p{max-width:280px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #guidePage .guide-intro-photo .guide-intro-copy,
+ #guidePage .guide-intro-photo .guide-intro-kicker,
+ #guidePage .guide-intro-photo h1,
+ #guidePage .guide-intro-photo p{animation:none;filter:none}
+}
+
 </style>
 </head>
 <body>
@@ -3816,7 +3875,7 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 <section class="page" id="guidePage">
  <div class="guide-shell">
   <div class="guide-masthead"><span class="guide-brand">CLAW MOBILE · ГИД</span><span class="guide-version">НОВАЯ РЕДАКЦИЯ</span></div>
-  <div class="guide-intro"><div class="guide-intro-copy"><span class="guide-intro-kicker">ЗАБОТА СТАНОВИТСЯ ПРОЩЕ</span><h1>Гид по жизни с питомцем</h1><p>Понятные знания о здоровье, привычках и ежедневной заботе — в одном месте.</p></div><div class="guide-intro-art" aria-hidden="true"><span class="guide-intro-orbit"></span><svg viewBox="0 0 120 120"><path d="M25 51 20 24q-1-8 7-5l20 18M95 51l5-27q1-8-7-5L73 38"/><path d="M25 51c-8 8-12 18-12 29 0 19 19 29 47 29s47-10 47-29c0-11-4-21-12-29-8-8-20-12-35-12S33 43 25 51Z"/><path d="M43 69h.1M77 69h.1M51 85q9 8 18 0"/><path d="M60 77c-4-5-11-2-9 3 2 4 9 7 9 7s7-3 9-7c2-5-5-8-9-3Z"/></svg></div></div>
+  <div class="guide-intro guide-intro-photo"><img class="guide-intro-image" src="guide-banner.png" alt="" fetchpriority="high"><div class="guide-intro-copy"><span class="guide-intro-kicker">CLAW MOBILE · БИБЛИОТЕКА ЗАБОТЫ</span><h1>Гид по жизни с питомцем</h1><p>Понятные знания о здоровье, привычках и ежедневной заботе — в одном месте.</p></div></div>
   <label class="guide-search" for="guideSearchInput"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="guideSearchInput" type="search" aria-label="Поиск по статьям гида" placeholder="Тема, вопрос или ключевое слово" oninput="guideFilterTopics()" autocomplete="off"><button type="button" id="guideSearchClear" onclick="guideClearSearch()" aria-label="Очистить поиск" hidden>×</button></label><p class="guide-search-hint">Поиск по заголовкам, описаниям и содержанию статей</p><p id="guideSearchStatus" class="guide-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
   <section class="guide-reading-stats" id="guideReadingStats" aria-label="Статистика чтения"><div class="guide-reading-stats-head"><span>ВАШ ПРОГРЕСС</span><strong>Путь по библиотеке</strong></div><div class="guide-reading-stats-grid"><div class="guide-stat-card"><span class="guide-stat-icon">✓</span><div><strong id="guideCompletedCount">0</strong><small>прочитано</small></div></div><div class="guide-stat-card"><span class="guide-stat-icon">♡</span><div><strong id="guideFavoriteCount">0</strong><small>в избранном</small></div></div><div class="guide-stat-card"><span class="guide-stat-icon">▤</span><div><strong id="guideAvailableCount">0</strong><small>бесплатных статей</small></div></div></div><div class="guide-reading-stats-progress"><div><span>Завершено бесплатных материалов</span><strong id="guideCompletedPercent">0%</strong></div><div class="guide-reading-stats-track"><span id="guideCompletedBar"></span></div></div></section>
   <section class="guide-continue" id="guideContinueReading" aria-label="Продолжить чтение" hidden><div class="guide-continue-head"><div><span>ВАШ ПРОГРЕСС</span><h2>Продолжить чтение</h2><p>Вернитесь к статье с того места, где остановились.</p></div></div><div class="guide-continue-list" id="guideContinueReadingList"></div></section>
