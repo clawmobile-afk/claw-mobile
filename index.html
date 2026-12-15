@@ -3597,20 +3597,22 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 }
 #guidePage .guide-intro-photo .guide-intro-copy{
  position:relative;z-index:2;max-width:56%;padding:20px 24px;
- color:#302b2c;text-shadow:0 1px 8px rgba(255,255,255,.28)
+ color:#302b2c;text-shadow:0 1px 7px rgba(255,255,255,.38)
 }
 #guidePage .guide-intro-photo .guide-intro-kicker{
- color:#a66f78;font-size:9px;font-weight:850;letter-spacing:1.45px;
+ color:#98636d;font-size:10px;font-weight:800;letter-spacing:1.15px;
+ line-height:1.35;
  animation:guideBannerCopyIn .75s .04s cubic-bezier(.2,.7,.25,1) both
 }
 #guidePage .guide-intro-photo h1{
- max-width:360px;margin:12px 0 8px;color:#302b2c;
- font-size:clamp(23px,4.2vw,35px);line-height:1.08;letter-spacing:-1.15px;
+ max-width:360px;margin:10px 0 8px;color:#292426;
+ font-size:clamp(24px,4.2vw,35px);font-weight:800;
+ line-height:1.08;letter-spacing:-1.2px;
  animation:guideBannerCopyIn .85s .14s cubic-bezier(.2,.7,.25,1) both
 }
 #guidePage .guide-intro-photo p{
- max-width:310px;margin:0;color:#62575a;
- font-size:clamp(11px,1.7vw,13px);line-height:1.55;
+ max-width:310px;margin:0;color:#51484a;font-weight:550;
+ font-size:clamp(12px,1.7vw,13px);line-height:1.5;
  animation:guideBannerCopyIn .85s .25s cubic-bezier(.2,.7,.25,1) both
 }
 @keyframes guideBannerCopyIn{
@@ -3881,7 +3883,7 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 <section class="page" id="guidePage">
  <div class="guide-shell">
   <div class="guide-masthead"><span class="guide-brand">CLAW MOBILE · ГИД</span><span class="guide-version">НОВАЯ РЕДАКЦИЯ</span></div>
-  <div class="guide-intro guide-intro-photo"><img class="guide-intro-image" src="guide-banner.png" alt="" fetchpriority="high"><div class="guide-intro-copy"><span class="guide-intro-kicker">CLAW MOBILE · БИБЛИОТЕКА ЗАБОТЫ</span><h1>Гид по жизни с питомцем</h1><p>Понятные знания о здоровье, привычках и ежедневной заботе — в одном месте.</p></div></div>
+  <div class="guide-intro guide-intro-photo"><img class="guide-intro-image" src="guide-banner.png" alt="" fetchpriority="high"><div class="guide-intro-copy"><span class="guide-intro-kicker">CLAW MOBILE · БИБЛИОТЕКА ЗАБОТЫ</span><h1>Гид по жизни с питомцем</h1><p>Всё важное о здоровье, привычках и заботе — бережно и понятно.</p></div></div>
   <label class="guide-search" for="guideSearchInput"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="guideSearchInput" type="search" aria-label="Поиск по статьям гида" placeholder="Тема, вопрос или ключевое слово" oninput="guideFilterTopics()" autocomplete="off"><button type="button" id="guideSearchClear" onclick="guideClearSearch()" aria-label="Очистить поиск" hidden>×</button></label><p class="guide-search-hint">Поиск по заголовкам, описаниям и содержанию статей</p><p id="guideSearchStatus" class="guide-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
   <section class="guide-reading-stats" id="guideReadingStats" aria-label="Статистика чтения"><div class="guide-reading-stats-head"><span>ВАШ ПРОГРЕСС</span><strong>Путь по библиотеке</strong></div><div class="guide-reading-stats-grid"><div class="guide-stat-card"><span class="guide-stat-icon">✓</span><div><strong id="guideCompletedCount">0</strong><small>прочитано</small></div></div><div class="guide-stat-card"><span class="guide-stat-icon">♡</span><div><strong id="guideFavoriteCount">0</strong><small>в избранном</small></div></div><div class="guide-stat-card"><span class="guide-stat-icon">▤</span><div><strong id="guideAvailableCount">0</strong><small>бесплатных статей</small></div></div></div><div class="guide-reading-stats-progress"><div><span>Завершено бесплатных материалов</span><strong id="guideCompletedPercent">0%</strong></div><div class="guide-reading-stats-track"><span id="guideCompletedBar"></span></div></div></section>
   <section class="guide-continue" id="guideContinueReading" aria-label="Продолжить чтение" hidden><div class="guide-continue-head"><div><span>ВАШ ПРОГРЕСС</span><h2>Продолжить чтение</h2><p>Вернитесь к статье с того места, где остановились.</p></div></div><div class="guide-continue-list" id="guideContinueReadingList"></div></section>
