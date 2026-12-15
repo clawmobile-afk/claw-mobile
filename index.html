@@ -3737,6 +3737,15 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 
 /* Keep the reading progress panel in normal document flow; never pin it over article text. */
 #guidePage .guide-reading-tools{position:static!important;top:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* Premium Guide list markers: restore clear spacing from text on narrow screens. */
+#guidePage .guide-practical-plan ol li{padding-left:49px}
+#guidePage .guide-watch-list li{padding-left:36px}
+@media(max-width:370px){
+ #guidePage .guide-practical-plan ol li{padding-left:46px}
+ #guidePage .guide-watch-list li{padding-left:33px}
+}
+
 </style>
 </head>
 <body>
