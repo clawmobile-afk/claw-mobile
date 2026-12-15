@@ -153,3 +153,68 @@ test('all main sections can be opened on mobile and desktop without runtime erro
     await page.close();
   }
 });
+
+
+test('Guide content, search, article reader, favorites and Premium preview work across themes and mobile widths', async () => {
+  for (const theme of themes) {
+    for (const viewport of [{ width: 320, height: 740 }, { width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+      const page = await browser.newPage({ viewport });
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.addInitScript(() => localStorage.setItem('clawWelcomeSeen', '1'));
+      await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+      await page.evaluate(theme => setTheme(theme), theme);
+      await page.evaluate(() => navigate('guide'));
+
+      const overview = await page.evaluate(() => {
+        const banner = document.querySelector('#guidePage .guide-intro-photo');
+        const image = banner?.querySelector('img');
+        const title = banner?.querySelector('h1');
+        const rails = [...document.querySelectorAll('#guideTopicSections .guide-article-rail')];
+        return {
+          topicSections: document.querySelectorAll('#guideTopicSections .guide-topic-section').length,
+          cards: document.querySelectorAll('#guideTopicSections .guide-article-card').length,
+          premiumCards: document.querySelectorAll('#guideTopicSections .guide-article-card.is-premium').length,
+          imageLoaded: !!image && image.complete && image.naturalWidth > 0,
+          bannerTitle: title?.textContent?.trim(),
+          bannerTextColor: title ? getComputedStyle(title).color : '',
+          railCount: rails.length,
+          pageOverflow: document.documentElement.scrollWidth > window.innerWidth + 1
+        };
+      });
+      assert.equal(overview.topicSections, 6, 'Guide must show all six topic sections');
+      assert.equal(overview.cards, 31, 'All Guide articles must be present in topic rails');
+      assert.equal(overview.premiumCards, 13, 'Premium articles must be marked separately');
+      assert.ok(overview.railCount >= 6, 'Horizontal article rails are missing');
+      assert.ok(overview.imageLoaded, 'Guide banner image did not load');
+      assert.equal(overview.bannerTitle, 'Гид по жизни с питомцем');
+      assert.deepEqual(rgb(overview.bannerTextColor), [48, 43, 45], 'Banner title must stay dark in both app themes');
+      assert.equal(overview.pageOverflow, false, `Guide causes page overflow at ${viewport.width}px in ${theme} theme`);
+
+      const firstFreeCard = page.locator('#guideTopicSections .guide-topic-section:first-child .guide-article-rail:not(.guide-article-rail-premium) .guide-article-card').first();
+      await firstFreeCard.click();
+      await page.locator('#guideReader').waitFor({ state: 'visible' });
+      assert.ok(await page.locator('#guideReader h1').count(), 'Free article reader did not open');
+      await page.locator('#guideBookmarkButton').click();
+      assert.equal(await page.locator('#guideBookmarkButton').getAttribute('aria-pressed'), 'true', 'Bookmark did not activate');
+      await page.locator('#guideReader .guide-back-btn').click();
+      await page.locator('#guideFavorites').waitFor({ state: 'visible' });
+      assert.equal(await page.locator('#guideFavoritesList .guide-article-card').count(), 1, 'Favorite article was not restored to the favorites shelf');
+
+      await page.locator('#guideSearchInput').fill('кошки');
+      await page.locator('#guideResults').waitFor({ state: 'visible' });
+      assert.ok(await page.locator('#guideArticleList .guide-article-card').count() > 0, 'Guide search returned no results for a known topic');
+      await page.locator('#guideSearchClear').click();
+      assert.equal(await page.locator('#guideResults').isHidden(), true, 'Clearing search did not restore the Guide overview');
+
+      await page.locator('#guideTopicSections .guide-article-rail-premium .guide-article-card').first().click();
+      await page.locator('#guideReader .premium-reader-hero').waitFor({ state: 'visible' });
+      assert.ok(await page.locator('#guideReader .guide-premium-locked').count(), 'Premium preview is missing its full-version section');
+      await page.locator('#guideReader .guide-back-btn').click();
+      assert.equal(await page.locator('#guideReader').isHidden(), true, 'Back navigation did not close the Premium preview');
+
+      assert.deepEqual(errors, [], `Guide runtime errors at ${viewport.width}px in ${theme} theme: ${errors.join('; ')}`);
+      await page.close();
+    }
+  }
+});
