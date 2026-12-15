@@ -3630,6 +3630,16 @@ body.dark #guidePage .guide-intro-photo:before{
  #guidePage .guide-intro-photo h1{font-size:22px}
  #guidePage .guide-intro-photo p{font-size:12px}
 }
+/* Explicit contrast guard: dark ink on the light banner, light ink only on dark theme. */
+body:not(.dark) #guidePage .guide-intro-photo .guide-intro-copy,
+body:not(.dark) #guidePage .guide-intro-photo h1,
+body:not(.dark) #guidePage .guide-intro-photo p{color:#302b2d!important}
+body:not(.dark) #guidePage .guide-intro-photo .guide-intro-kicker{color:#98636d!important}
+body.dark #guidePage .guide-intro-photo .guide-intro-copy,
+body.dark #guidePage .guide-intro-photo h1,
+body.dark #guidePage .guide-intro-photo p{color:#f7f1ef!important}
+body.dark #guidePage .guide-intro-photo .guide-intro-kicker{color:#e2b4b8!important}
+
 @media(prefers-reduced-motion:reduce){
  #guidePage .guide-intro-photo .guide-intro-copy,
  #guidePage .guide-intro-photo .guide-intro-kicker,
