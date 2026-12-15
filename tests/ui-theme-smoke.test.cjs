@@ -360,40 +360,32 @@ test('Guide search, reading progress, saved position and keyboard rail navigatio
   await page.locator('#guideContinueReading').waitFor({ state: 'visible' });
   assert.ok(await page.locator('#guideContinueReadingList .guide-continue-card').count() > 0,
     'Continue reading shelf did not appear after saving progress');
-  await page.evaluate(() => {
-    window.__guideJumpTrace = [];
-    const original = window.guideJumpToSection;
-    window.guideJumpToSection = index => {
-      const section = document.querySelector('#guideReader #guide-section-' + index);
-      const before = { index, found: !!section, top: section?.getBoundingClientRect().top, scrollY: window.scrollY, scrollHeight: document.documentElement.scrollHeight };
-      const result = original(index);
-      window.__guideJumpTrace.push({ before, after: { top: section?.getBoundingClientRect().top, scrollY: window.scrollY } });
-      return result;
-    };
-  });
   await page.locator('#guideContinueReadingList .guide-continue-card').first().click();
   await page.waitForFunction(() => {
     const section = document.querySelector('#guideReader #guide-section-1');
-    return !!section && section.getBoundingClientRect().top < 180;
-  }, null, { timeout: 5000 }).catch(() => {});
-  const resumeDebug = await page.evaluate(() => ({
-    top: document.querySelector('#guide-section-1')?.getBoundingClientRect().top,
-    scrollY: window.scrollY,
-    activeArticle: guideActiveArticle,
-    saved: ClawMobileStorage.read('clawGuideReadingProgress', {}),
-    readerHidden: document.querySelector('#guideReader')?.hidden,
-    reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    jumpTrace: window.__guideJumpTrace
-  }));
-  assert.ok(resumeDebug.top !== undefined && resumeDebug.top >= 0 && resumeDebug.top < 180,
-    'Continue reading did not return to the saved section: ' + JSON.stringify(resumeDebug));
+    return !!section && section.getBoundingClientRect().top >= 0 && section.getBoundingClientRect().top < 180;
+  }, null, { timeout: 5000 });
+  const reducedMotionTop = await page.evaluate(() => document.querySelector('#guideReader #guide-section-1')?.getBoundingClientRect().top);
+  assert.ok(reducedMotionTop !== undefined && reducedMotionTop >= 0 && reducedMotionTop < 180,
+    'Reduced-motion continue reading did not return to the saved section');
 
+  await page.evaluate(() => guideBackToResults());
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('#guideContinueReadingList .guide-continue-card').first().click();
+  await page.waitForFunction(() => {
+    const section = document.querySelector('#guideReader #guide-section-1');
+    return !!section && section.getBoundingClientRect().top >= 0 && section.getBoundingClientRect().top < 180;
+  }, null, { timeout: 5000 });
+  const normalMotionTop = await page.evaluate(() => document.querySelector('#guideReader #guide-section-1')?.getBoundingClientRect().top);
+  assert.ok(normalMotionTop !== undefined && normalMotionTop >= 0 && normalMotionTop < 180,
+    'Smooth continue reading did not return to the saved section');
+
+  await page.evaluate(() => guideBackToResults());
   const rail = page.locator('#guideTopicSections .guide-article-rail').first();
   await rail.focus();
-  await page.keyboard.press('End');
+  for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
   const railScroll = await rail.evaluate(element => ({ left: element.scrollLeft, max: element.scrollWidth - element.clientWidth }));
-  assert.ok(railScroll.max <= 1 || railScroll.left > 0, 'Article rail cannot be keyboard-scrolled');
-
+  assert.ok(railScroll.max > 1 && railScroll.left > 0, 'Article rail cannot be keyboard-scrolled');
   assert.deepEqual(errors, [], 'Guide search/progress test produced runtime errors: ' + errors.join('; '));
   await page.close();
 });
