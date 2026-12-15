@@ -3572,56 +3572,62 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 }
 
 
-/* Guide photographic banner — isolated, responsive and accessible */
+/* Guide photographic banner — preserve the original image ratio and keep the text on its clear left side */
 #guidePage .guide-intro-photo{
- position:relative;isolation:isolate;display:flex;align-items:flex-end;
- min-height:clamp(285px,52vw,365px);padding:0;overflow:hidden;
+ position:relative;isolation:isolate;display:flex;align-items:center;
+ width:100%;height:auto;min-height:0;aspect-ratio:1821 / 864;
+ padding:0;overflow:hidden;
  border:1px solid color-mix(in srgb,var(--accent) 20%,var(--border));
- border-radius:29px;background:#655b5a;
- box-shadow:0 14px 34px color-mix(in srgb,var(--text) 10%,transparent)
+ border-radius:27px;background:#f1e4df;
+ box-shadow:0 12px 30px color-mix(in srgb,var(--text) 8%,transparent)
 }
 #guidePage .guide-intro-photo:before{
- content:"";position:absolute;inset:0;z-index:0;
- background:linear-gradient(90deg,rgba(24,22,23,.76) 0%,rgba(24,22,23,.56) 42%,rgba(24,22,23,.12) 100%),
- linear-gradient(0deg,rgba(24,22,23,.28),transparent 58%);
+ content:"";position:absolute;inset:0;z-index:1;
+ background:linear-gradient(90deg,
+  rgba(255,250,247,.97) 0%,
+  rgba(255,250,247,.91) 29%,
+  rgba(255,250,247,.68) 43%,
+  rgba(255,250,247,.16) 61%,
+  transparent 75%);
  pointer-events:none
 }
 #guidePage .guide-intro-image{
- position:absolute;inset:0;z-index:-1;width:100%;height:100%;
- display:block;object-fit:cover;object-position:center 48%
+ position:absolute;inset:0;z-index:0;width:100%;height:100%;
+ display:block;object-fit:cover;object-position:center center
 }
 #guidePage .guide-intro-photo .guide-intro-copy{
- max-width:78%;padding:31px 27px 29px;color:#fff;
- text-shadow:0 2px 18px rgba(0,0,0,.24);
- animation:guideBannerCopyIn .9s cubic-bezier(.2,.7,.25,1) both
+ position:relative;z-index:2;max-width:56%;padding:20px 24px;
+ color:#302b2c;text-shadow:0 1px 8px rgba(255,255,255,.28)
 }
 #guidePage .guide-intro-photo .guide-intro-kicker{
- color:#f4dfe0;font-size:9px;letter-spacing:1.7px;
- animation:guideBannerCopyIn .85s .08s cubic-bezier(.2,.7,.25,1) both
+ color:#a66f78;font-size:9px;font-weight:850;letter-spacing:1.45px;
+ animation:guideBannerCopyIn .75s .04s cubic-bezier(.2,.7,.25,1) both
 }
 #guidePage .guide-intro-photo h1{
- max-width:420px;margin:14px 0 10px;color:#fff;
- font-size:clamp(29px,7vw,39px);line-height:1.08;letter-spacing:-1.35px;
- animation:guideBannerCopyIn .9s .18s cubic-bezier(.2,.7,.25,1) both
+ max-width:360px;margin:12px 0 8px;color:#302b2c;
+ font-size:clamp(23px,4.2vw,35px);line-height:1.08;letter-spacing:-1.15px;
+ animation:guideBannerCopyIn .85s .14s cubic-bezier(.2,.7,.25,1) both
 }
 #guidePage .guide-intro-photo p{
- max-width:330px;margin:0;color:rgba(255,255,255,.9);
- font-size:13px;line-height:1.7;
- animation:guideBannerCopyIn .9s .3s cubic-bezier(.2,.7,.25,1) both
+ max-width:310px;margin:0;color:#62575a;
+ font-size:clamp(11px,1.7vw,13px);line-height:1.55;
+ animation:guideBannerCopyIn .85s .25s cubic-bezier(.2,.7,.25,1) both
 }
 @keyframes guideBannerCopyIn{
- from{opacity:0;transform:translate3d(0,15px,0);filter:blur(3px)}
+ from{opacity:0;transform:translate3d(0,12px,0);filter:blur(2px)}
  to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
 }
 @media(max-width:520px){
- #guidePage .guide-intro-photo{min-height:290px;border-radius:25px}
- #guidePage .guide-intro-photo:before{
-  background:linear-gradient(90deg,rgba(24,22,23,.7),rgba(24,22,23,.28) 72%,rgba(24,22,23,.08)),
-  linear-gradient(0deg,rgba(24,22,23,.32),transparent 65%)
- }
- #guidePage .guide-intro-photo .guide-intro-copy{max-width:91%;padding:25px 20px 23px}
- #guidePage .guide-intro-photo h1{max-width:320px;font-size:30px}
- #guidePage .guide-intro-photo p{max-width:280px;font-size:12px}
+ #guidePage .guide-intro-photo{border-radius:23px}
+ #guidePage .guide-intro-photo .guide-intro-copy{max-width:59%;padding:12px 15px}
+ #guidePage .guide-intro-photo .guide-intro-kicker{font-size:7px;letter-spacing:1px}
+ #guidePage .guide-intro-photo h1{max-width:230px;margin:8px 0 6px;font-size:clamp(19px,5.3vw,27px);letter-spacing:-.7px}
+ #guidePage .guide-intro-photo p{max-width:220px;font-size:10px;line-height:1.45}
+}
+@media(max-width:370px){
+ #guidePage .guide-intro-photo .guide-intro-copy{max-width:62%;padding:10px 12px}
+ #guidePage .guide-intro-photo h1{font-size:19px}
+ #guidePage .guide-intro-photo p{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
  #guidePage .guide-intro-photo .guide-intro-copy,
