@@ -2776,6 +2776,22 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .pet-photo-story-view-actions{display:flex;gap:8px;flex-wrap:wrap}
 .pet-photo-story-view-actions button{flex:1;min-width:90px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:750 11px Manrope,sans-serif}
 .pet-photo-story-view-actions button.danger{color:#bd6874}
+/* Редакторы фотоистории и кадрирования — мягкая тема */
+.pet-photo-story-caption-editor{display:grid;gap:11px;padding:4px 1px}
+.pet-photo-story-caption-editor-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 28%,var(--border));color:var(--accent);font-size:17px}
+.pet-photo-story-caption-editor p{margin:0;color:color-mix(in srgb,var(--accent) 72%,var(--text));font-size:13px;font-weight:650}
+.pet-photo-story-caption-editor textarea{width:100%;min-height:104px;resize:vertical;padding:13px 14px;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--border));border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 5%,var(--surface)),var(--surface));color:var(--text);font:500 13px/1.55 Manrope,sans-serif;outline:none}
+.pet-photo-story-caption-editor textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
+.pet-photo-story-caption-editor-count{justify-self:end;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
+.pet-photo-story-caption-editor .primary{width:100%;margin-top:3px}
+.pet-photo-editor-preview-wrap{padding:9px;border-radius:24px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 11%,var(--surface)),var(--card2));border:1px solid color-mix(in srgb,var(--accent) 28%,var(--border));box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--accent) 5%,transparent),0 7px 20px color-mix(in srgb,var(--text) 6%,transparent)}
+.pet-photo-editor-preview{border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:17px}
+.photo-editor-note{padding:10px 12px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--accent) 7%,var(--surface));color:color-mix(in srgb,var(--accent) 55%,var(--text))}
+.photo-editor-control{padding:10px 11px;border:1px solid color-mix(in srgb,var(--accent) 18%,var(--border));border-radius:13px;background:color-mix(in srgb,var(--accent) 5%,var(--surface));grid-template-columns:88px minmax(0,1fr) 34px}
+.photo-editor-control label{color:color-mix(in srgb,var(--accent) 55%,var(--text))}
+.photo-editor-control input{accent-color:var(--accent)}
+#newPetPhoto{width:100%;padding:11px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:13px;background:var(--surface);color:var(--text);font:500 12px Manrope,sans-serif}
+
 @media(max-width:360px){.pet-photo-story-card{gap:10px;padding:10px}.pet-photo-story-art{flex-basis:80px;min-height:104px}.pet-photo-story-copy>strong{font-size:15px}.pet-photo-story-month{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 
@@ -4797,8 +4813,19 @@ async function openPetPhotoStoryImage(petId,photoId){
 }
 async function editPetPhotoStoryCaption(petId,photoId){
  const photos=await photoStoryDB.all(petId),photo=photos.find(x=>String(x.id)===String(photoId));if(!photo)return;
- const caption=prompt('Подпись к фотографии:',photo.caption||'');if(caption===null)return;
- photo.caption=caption.trim().slice(0,120);await photoStoryDB.put(photo);openPetPhotoStoryImage(petId,photoId);
+ openModal('Подпись к снимку',`<form class="pet-photo-story-caption-editor" onsubmit="savePetPhotoStoryCaption(event,'${safe(petId)}','${safe(photoId)}')">
+  <div class="pet-photo-story-caption-editor-mark">✦</div>
+  <p>Пара слов об этом моменте</p>
+  <textarea name="caption" maxlength="120" placeholder="Напиши что-нибудь тёплое…">${safe(photo.caption||'')}</textarea>
+  <div class="pet-photo-story-caption-editor-count">${(photo.caption||'').length} / 120</div>
+  <button class="primary" type="submit">Сохранить подпись</button>
+ </form>`);
+}
+async function savePetPhotoStoryCaption(event,petId,photoId){
+ event.preventDefault();
+ const photos=await photoStoryDB.all(petId),photo=photos.find(x=>String(x.id)===String(photoId));if(!photo)return;
+ photo.caption=String(event.target.elements.caption.value||'').trim().slice(0,120);
+ await photoStoryDB.put(photo);openPetPhotoStoryImage(petId,photoId);
 }
 async function deletePetPhotoStoryPhoto(petId,photoId){
  if(!confirm('Удалить эту фотографию из альбома?'))return;
