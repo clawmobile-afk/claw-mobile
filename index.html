@@ -2754,7 +2754,29 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .pet-photo-story-modal-list span{font-size:12px;line-height:1.45;color:var(--text)}
 .pet-photo-story-modal-list span:before{content:"✦";color:var(--accent);margin-right:8px}
 .pet-photo-story-coming{padding:10px 12px;border-radius:12px;background:var(--card2);color:var(--accent);font-size:11px;font-weight:750}
-@media(max-width:360px){.pet-photo-story-card{gap:10px;padding:10px}.pet-photo-story-art{flex-basis:80px;min-height:104px}.pet-photo-story-copy>strong{font-size:15px}}
+/* Фотоистория — рабочий альбом */
+.pet-photo-story-album{display:flex;flex-direction:column;gap:14px}
+.pet-photo-story-album-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pet-photo-story-album-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+.pet-photo-story-add{flex:0 0 auto;border:0;border-radius:13px;padding:11px 13px;background:var(--accent);color:#fff;font:800 12px Manrope,sans-serif}
+.pet-photo-story-month{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pet-photo-story-month-title{grid-column:1/-1;margin:7px 0 2px;color:var(--text);font-size:13px;font-weight:850;text-transform:capitalize}
+.pet-photo-story-thumb{position:relative;display:block;min-width:0;aspect-ratio:1;border:0;border-radius:12px;padding:0;overflow:hidden;background:var(--card2)}
+.pet-photo-story-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pet-photo-story-thumb span{position:absolute;inset:auto 0 0;padding:16px 6px 6px;background:linear-gradient(transparent,#0008);color:#fff;text-align:left;font-size:9px;line-height:1.3}
+.pet-photo-story-empty{padding:22px 15px;border:1px dashed var(--border);border-radius:17px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+.pet-photo-story-form{display:grid;gap:12px}
+.pet-photo-story-form label{display:grid;gap:6px;color:var(--muted);font-size:11px;font-weight:750}
+.pet-photo-story-form input[type=file],.pet-photo-story-form input[type=date],.pet-photo-story-form input[type=text]{width:100%;min-width:0;padding:11px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:500 13px Manrope,sans-serif}
+.pet-photo-story-preview{display:none;width:100%;max-height:210px;object-fit:cover;border-radius:14px}
+.pet-photo-story-view{display:grid;gap:12px}
+.pet-photo-story-view img{display:block;width:100%;max-height:58vh;object-fit:contain;border-radius:15px;background:var(--card2)}
+.pet-photo-story-view-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
+.pet-photo-story-view-caption{margin:0;color:var(--text);font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.pet-photo-story-view-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pet-photo-story-view-actions button{flex:1;min-width:90px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:750 11px Manrope,sans-serif}
+.pet-photo-story-view-actions button.danger{color:#bd6874}
+@media(max-width:360px){.pet-photo-story-card{gap:10px;padding:10px}.pet-photo-story-art{flex-basis:80px;min-height:104px}.pet-photo-story-copy>strong{font-size:15px}.pet-photo-story-month{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Claw Mobile Guide — clean rebuild */
 .guide-shell{padding:3px 0 28px}
@@ -4444,6 +4466,84 @@ function readImage(file){
   const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);
  });
 }
+/* Фотоистория: отдельное IndexedDB-хранилище, не засоряющее localStorage */
+const photoStoryDB=(()=>{
+ let dbPromise;
+ function open(){
+  if(!('indexedDB' in window))return Promise.reject(new Error('Локальное хранилище фото недоступно в этом браузере.'));
+  if(dbPromise)return dbPromise;
+  dbPromise=new Promise((resolve,reject)=>{
+   const request=indexedDB.open('clawMobilePhotoStory',1);
+   request.onupgradeneeded=()=>{
+    const db=request.result;
+    if(!db.objectStoreNames.contains('photos')){
+     const store=db.createObjectStore('photos',{keyPath:'id'});
+     store.createIndex('petId','petId',{unique:false});
+     store.createIndex('date','date',{unique:false});
+    }
+   };
+   request.onsuccess=()=>resolve(request.result);
+   request.onerror=()=>reject(request.error||new Error('Не удалось открыть хранилище фото.'));
+   request.onblocked=()=>reject(new Error('Закрой другие вкладки Claw Mobile и попробуй снова.'));
+  });
+  return dbPromise;
+ }
+ async function transaction(mode,action){
+  const db=await open();
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction('photos',mode),store=tx.objectStore('photos');
+   let result;
+   try{result=action(store)}catch(error){reject(error);return}
+   tx.oncomplete=()=>resolve(result?.result??result);
+   tx.onerror=()=>reject(tx.error||new Error('Ошибка сохранения фото.'));
+   tx.onabort=()=>reject(tx.error||new Error('Операция с фото отменена.'));
+  });
+ }
+ return Object.freeze({
+  async all(petId){
+   const db=await open();
+   return new Promise((resolve,reject)=>{
+    const tx=db.transaction('photos','readonly'),request=tx.objectStore('photos').index('petId').getAll(String(petId));
+    request.onsuccess=()=>resolve((request.result||[]).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0)));
+    request.onerror=()=>reject(request.error||new Error('Не удалось загрузить фотографии.'));
+   });
+  },
+  put(record){return transaction('readwrite',store=>store.put(record))},
+  remove(id){return transaction('readwrite',store=>store.delete(String(id)))},
+  async removePet(petId){
+   const db=await open();
+   return new Promise((resolve,reject)=>{
+    const tx=db.transaction('photos','readwrite'),store=tx.objectStore('photos'),request=store.index('petId').openCursor(String(petId));
+    request.onsuccess=()=>{const cursor=request.result;if(cursor){cursor.delete();cursor.continue()}};
+    tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error||new Error('Не удалось удалить фотоальбом.'));
+   });
+  }
+ });
+})();
+async function compressPhotoStory(file){
+ const data=await readImage(file);
+ return new Promise((resolve,reject)=>{
+  const img=new Image();
+  img.onload=()=>{
+   const max=1500,scale=Math.min(1,max/Math.max(img.width,img.height));
+   const canvas=document.createElement('canvas');
+   canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+   const ctx=canvas.getContext('2d');
+   if(!ctx){reject(new Error('Не удалось обработать фото.'));return}
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   try{resolve(canvas.toDataURL('image/jpeg',.8))}catch(error){reject(error)}
+  };
+  img.onerror=()=>reject(new Error('Не удалось открыть это изображение.'));
+  img.src=data;
+ });
+}
+function photoStoryToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function photoStoryDateLabel(value,withYear=true){
+ if(!value)return 'Дата не указана';
+ const parts=String(value).split('-').map(Number);
+ if(parts.length!==3||!parts.every(Number.isFinite))return value;
+ return new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',...(withYear?{year:'numeric'}:{})}).format(new Date(parts[0],parts[1]-1,parts[2]));
+}
   /* Питомцы */
 function defaultPetArt(species,profile=false){
  if(species==='cat')return `<img class="${profile?'pet-profile-photo':'pet-default-cat'}" src="assets/claw-cat-default.png?v=20261212" alt="Кошка">`;
@@ -4550,6 +4650,10 @@ function renderPetProfile(id){
      </div>
     </div>
    </section>
+   <button class="pet-photo-story-card" type="button" onclick="openPetPhotoStory('\'${safe(id)}\')">
+    <span class="pet-photo-story-art">${p.photo?'<img src="'+safe(p.photo)+'" alt="">':defaultPetArt(p.species)}<span class="pet-photo-story-art-mark">✦</span></span>
+    <span class="pet-photo-story-copy"><span class="pet-photo-story-kicker"><b>✦</b> CLAW PREMIUM</span><strong>Фотоистория</strong><small>Сохраняй важные моменты ${safe(p.name)} в личном альбоме.</small><span class="pet-photo-story-action">Открыть альбом <b>›</b></span></span>
+   </button>
    <h3 class="pet-profile-section-title">Ближайшая забота</h3>
    ${nextCareMarkup}
    <h3 class="pet-profile-section-title">Забота о питомце</h3>
@@ -4575,30 +4679,73 @@ function renderPetProfile(id){
   `;
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function openPetPhotoStory(id){
+async function openPetPhotoStory(id){
  if(!id){
-  if(!pets.length){openModal('Фотоистория',`<div class="pet-photo-story-modal"><p>Сначала добавь питомца — тогда можно будет открыть его будущую фотоисторию.</p><button class="primary" type="button" style="width:100%" onclick="closeModal();openPetForm()">＋ Добавить питомца</button></div>`);return}
+  if(!pets.length){openModal('Фотоистория',`<div class="pet-photo-story-modal"><p>Сначала добавь питомца — тогда можно будет открыть его фотоальбом.</p><button class="primary" type="button" style="width:100%" onclick="closeModal();openPetForm()">＋ Добавить питомца</button></div>`);return}
   const choices=pets.map(p=>{
    const thumb=p.photo?'<img src="'+safe(p.photo)+'" alt="">':'<span class="pets-photo-story-pet-art">'+defaultPetArt(p.species)+'</span>';
    return '<button class="pets-photo-story-pet" type="button" onclick="openPetPhotoStory(\''+safe(p.id)+'\')">'+thumb+'<span>'+safe(p.name)+'</span><b>›</b></button>';
   }).join('');
-  openModal('Фотоистория',`<div class="pet-photo-story-modal"><p>Выбери питомца, чьи воспоминания хочешь сохранить.</p><div class="pets-photo-story-choose">${choices}</div><div class="pet-photo-story-coming">✦ Claw Premium · функция готовится к запуску</div></div>`);return;
+  openModal('Фотоистория',`<div class="pet-photo-story-modal"><p>Выбери питомца, для которого хочешь открыть альбом.</p><div class="pets-photo-story-choose">${choices}</div><div class="pet-photo-story-coming">✦ Claw Premium · личные воспоминания каждого питомца</div></div>`);return;
  }
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
- const cover=p.photo?'<img src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">':defaultPetArt(p.species,true);
- openModal('Фотоистория · '+p.name,`
-  <div class="pet-photo-story-modal">
-   <div class="pet-photo-story-modal-cover">${cover}</div>
-   <p>Собирай самые дорогие воспоминания о ${safe(p.name)} в одном месте — от первых дней дома до сегодняшних моментов.</p>
-   <div class="pet-photo-story-modal-list">
-    <span>Фотографии с датами и личными подписями</span>
-    <span>Хронология по месяцам и годам</span>
-    <span>Красивый альбом важных событий и взросления</span>
-   </div>
-   <div class="pet-photo-story-coming">✦ Премиальная функция готовится к запуску</div>
-   <p>Сохранение и просмотр отдельного фотоальбома пока не подключены. Обычная фотография профиля остаётся бесплатной.</p>
-   <button class="primary" type="button" style="width:100%" onclick="closeModal()">Понятно</button>
-  </div>`);
+ openModal('Фотоистория · '+p.name,`<div class="pet-photo-story-empty">Загружаем фотографии…</div>`);
+ try{
+  const photos=await photoStoryDB.all(id);
+  const groups=new Map();
+  photos.forEach(photo=>{const key=String(photo.date||'').slice(0,7)||'no-date';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(photo)});
+  const gallery=photos.length?[...groups.entries()].map(([key,items])=>{
+   const label=key==='no-date'?'Без даты':new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,1));
+   return '<div class="pet-photo-story-month"><h3 class="pet-photo-story-month-title">'+safe(label)+'</h3>'+items.map(photo=>'<button class="pet-photo-story-thumb" type="button" onclick="openPetPhotoStoryImage(\''+safe(id)+'\',\''+safe(photo.id)+'\')"><img src="'+safe(photo.dataUrl)+'" alt=""><span>'+safe(photo.caption||photoStoryDateLabel(photo.date,false))+'</span></button>').join('')+'</div>';
+  }).join(''):'<div class="pet-photo-story-empty">Здесь пока тихо и пусто — добавь первые фотографии '+safe(p.name)+', чтобы сохранить эти моменты.<br><br>Каждый снимок останется в альбоме с выбранной датой.</div>';
+  openModal('Фотоистория · '+p.name,`<div class="pet-photo-story-album"><div class="pet-photo-story-album-head"><p>${photos.length?photos.length+' '+(photos.length===1?'фотография':photos.length<5?'фотографии':'фотографий')+' · новые снимки сверху':'Личный альбом воспоминаний'}</p><button class="pet-photo-story-add" type="button" onclick="openPetPhotoStoryAdd('\'${safe(id)}\')">＋ Добавить</button></div>${gallery}<div class="pet-photo-story-coming">✦ Claw Premium · фотографии хранятся на этом устройстве</div></div>`);
+ }catch(error){
+  openModal('Фотоистория · '+p.name,`<div class="pet-photo-story-modal"><p>Не удалось открыть локальный фотоальбом. Проверь, что браузер разрешает хранение данных для сайта.</p><button class="primary" type="button" onclick="openPetPhotoStory('\'${safe(id)}\')">Повторить</button></div>`);
+ }
+}
+function openPetPhotoStoryAdd(id){
+ const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
+ openModal('Добавить фотографию',`<form class="pet-photo-story-form" onsubmit="addPetPhotoStory(event,'\'${safe(id)}\')">
+  <label>Фотография<input name="photo" type="file" accept="image/*" required onchange="previewPetPhotoStory(event)"></label>
+  <img id="petPhotoStoryPreview" class="pet-photo-story-preview" alt="Предпросмотр фото">
+  <label>Дата снимка<input name="date" type="date" value="${photoStoryToday()}" required></label>
+  <label>Подпись <span style="font-weight:500">(необязательно)</span><input name="caption" type="text" maxlength="120" placeholder="Например, первый день дома"></label>
+  <button class="primary" type="submit">Сохранить в альбом</button>
+ </form>`);
+}
+function previewPetPhotoStory(event){
+ const file=event.target.files?.[0],img=document.getElementById('petPhotoStoryPreview');if(!file||!img)return;
+ if(!file.type.startsWith('image/')){alert('Выбери изображение.');event.target.value='';return}
+ if(file.size>15*1024*1024){alert('Фото должно быть меньше 15 МБ.');event.target.value='';return}
+ img.src=URL.createObjectURL(file);img.style.display='block';
+}
+async function addPetPhotoStory(event,id){
+ event.preventDefault();
+ const form=event.target,file=form.elements.photo.files?.[0];if(!file)return;
+ if(!file.type.startsWith('image/')||file.size>15*1024*1024){alert('Выбери изображение размером до 15 МБ.');return}
+ const submit=form.querySelector('button[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Сохраняем…'}
+ try{
+  const dataUrl=await compressPhotoStory(file);
+  await photoStoryDB.put({id:uid(),petId:String(id),dataUrl,date:form.elements.date.value||photoStoryToday(),caption:String(form.elements.caption.value||'').trim().slice(0,120),createdAt:Date.now()});
+  await openPetPhotoStory(id);
+ }catch(error){alert(error?.message||'Не удалось сохранить фото. Проверь свободное место в браузере и попробуй ещё раз.');if(submit){submit.disabled=false;submit.textContent='Сохранить в альбом'}}
+}
+async function openPetPhotoStoryImage(petId,photoId){
+ const p=pets.find(x=>String(x.id)===String(petId));if(!p)return;
+ try{
+  const photos=await photoStoryDB.all(petId),index=photos.findIndex(x=>String(x.id)===String(photoId)),photo=photos[index];if(!photo)return;
+  const nav=(next)=>'<button type="button" '+(next<0?'':'')+' onclick="openPetPhotoStoryImage(\''+safe(petId)+'\',\''+safe(photos[(index+next+photos.length)%photos.length].id)+'\')">'+(next<0?'‹ Предыдущее':'Следующее ›')+'</button>';
+  openModal('Фото · '+p.name,`<div class="pet-photo-story-view"><img src="${safe(photo.dataUrl)}" alt=""><div class="pet-photo-story-view-meta"><span>${safe(photoStoryDateLabel(photo.date))}</span><span>${index+1} / ${photos.length}</span></div>${photo.caption?'<p class="pet-photo-story-view-caption">'+safe(photo.caption)+'</p>':'<p class="pet-photo-story-view-caption" style="color:var(--muted)">Без подписи</p>'}<div class="pet-photo-story-view-actions">${photos.length>1?nav(-1)+nav(1):''}<button type="button" onclick="editPetPhotoStoryCaption('\'${safe(petId)}\', '\'${safe(photo.id)}\')">Изменить подпись</button><button class="danger" type="button" onclick="deletePetPhotoStoryPhoto('\'${safe(petId)}\', '\'${safe(photo.id)}\')">Удалить фото</button></div><button class="text-link" type="button" onclick="openPetPhotoStory('\'${safe(petId)}\')">‹ Назад в альбом</button></div>`);
+ }catch(error){alert('Не удалось открыть фотографию.')}
+}
+async function editPetPhotoStoryCaption(petId,photoId){
+ const photos=await photoStoryDB.all(petId),photo=photos.find(x=>String(x.id)===String(photoId));if(!photo)return;
+ const caption=prompt('Подпись к фотографии:',photo.caption||'');if(caption===null)return;
+ photo.caption=caption.trim().slice(0,120);await photoStoryDB.put(photo);openPetPhotoStoryImage(petId,photoId);
+}
+async function deletePetPhotoStoryPhoto(petId,photoId){
+ if(!confirm('Удалить эту фотографию из альбома?'))return;
+ await photoStoryDB.remove(photoId);openPetPhotoStory(petId);
 }
 function openPetHealth(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
@@ -4894,8 +5041,9 @@ async function savePetPhoto(id){
   persist();render();renderPetProfile(id);
  }catch(e){alert('Не удалось сохранить фото.')}
 }
-function deletePet(id){
- if(!confirm('Удалить этого питомца?'))return;
+async function deletePet(id){
+ if(!confirm('Удалить этого питомца и его фотоисторию?'))return;
+ try{await photoStoryDB.removePet(id)}catch(error){alert('Не удалось удалить фотоальбом. Питомец пока не удалён, чтобы не потерять связанные данные.');return}
  pets=pets.filter(p=>String(p.id)!==String(id));
  tasks=tasks.filter(t=>String(t.petId)!==String(id));
  history=history.filter(h=>String(h.petId)!==String(id));
