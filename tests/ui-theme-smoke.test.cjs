@@ -195,6 +195,23 @@ test('Guide content, search, article reader, favorites and Premium preview work 
       await firstFreeCard.click();
       await page.locator('#guideReader').waitFor({ state: 'visible' });
       assert.ok(await page.locator('#guideReader h1').count(), 'Free article reader did not open');
+      const relatedPanel = page.locator('#guideReader .guide-reader-related');
+      await relatedPanel.waitFor({ state: 'visible' });
+      const relatedStyle = await relatedPanel.evaluate(element => {
+        const style = getComputedStyle(element);
+        return {
+          display: style.display,
+          rowGap: parseFloat(style.rowGap),
+          padding: parseFloat(style.paddingTop),
+          radius: parseFloat(style.borderTopLeftRadius),
+          backgroundImage: style.backgroundImage
+        };
+      });
+      assert.equal(relatedStyle.display, 'grid', 'Related materials must be laid out as a separated stack');
+      assert.ok(relatedStyle.rowGap >= 10, 'Related material cards are too close together');
+      assert.ok(relatedStyle.padding >= 12 && relatedStyle.radius >= 18, 'Related materials panel lacks its own visual frame');
+      assert.match(relatedStyle.backgroundImage, /linear-gradient/, 'Related materials panel should have a subtle theme-aware surface');
+      assert.ok(await relatedPanel.locator('.guide-article-card').count() > 0, 'Related materials cards are missing');
       await page.locator('#guideBookmarkButton').click();
       assert.equal(await page.locator('#guideBookmarkButton').getAttribute('aria-pressed'), 'true', 'Bookmark did not activate');
       await page.locator('#guideReader .guide-back-btn').click();
