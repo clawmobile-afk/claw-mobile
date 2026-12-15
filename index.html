@@ -3710,6 +3710,20 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 }
 
 
+
+/* Guide note fix: reserve a dedicated column for the warning icon. */
+#guidePage .guide-reader-note{position:relative;padding-left:52px!important}
+#guidePage .guide-reader-note:before{left:16px;top:16px}
+#guidePage .guide-reader-note strong{display:block;position:relative;margin:0 0 7px;line-height:1.35}
+@media(max-width:520px){
+ #guidePage .guide-reader-note{padding:15px 15px 15px 50px!important}
+ #guidePage .guide-reader-note:before{left:14px;top:15px}
+}
+@media(max-width:370px){
+ #guidePage .guide-reader-note{padding-left:46px!important}
+ #guidePage .guide-reader-note:before{left:12px;top:14px}
+}
+
 </style>
 </head>
 <body>
