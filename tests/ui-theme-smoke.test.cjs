@@ -360,6 +360,17 @@ test('Guide search, reading progress, saved position and keyboard rail navigatio
   await page.locator('#guideContinueReading').waitFor({ state: 'visible' });
   assert.ok(await page.locator('#guideContinueReadingList .guide-continue-card').count() > 0,
     'Continue reading shelf did not appear after saving progress');
+  await page.evaluate(() => {
+    window.__guideJumpTrace = [];
+    const original = window.guideJumpToSection;
+    window.guideJumpToSection = index => {
+      const section = document.querySelector('#guideReader #guide-section-' + index);
+      const before = { index, found: !!section, top: section?.getBoundingClientRect().top, scrollY: window.scrollY, scrollHeight: document.documentElement.scrollHeight };
+      const result = original(index);
+      window.__guideJumpTrace.push({ before, after: { top: section?.getBoundingClientRect().top, scrollY: window.scrollY } });
+      return result;
+    };
+  });
   await page.locator('#guideContinueReadingList .guide-continue-card').first().click();
   await page.waitForTimeout(150);
   const resumeDebug = await page.evaluate(() => ({
@@ -368,7 +379,8 @@ test('Guide search, reading progress, saved position and keyboard rail navigatio
     activeArticle: guideActiveArticle,
     saved: ClawMobileStorage.read('clawGuideReadingProgress', {}),
     readerHidden: document.querySelector('#guideReader')?.hidden,
-    reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    jumpTrace: window.__guideJumpTrace
   }));
   assert.ok(resumeDebug.top !== undefined && resumeDebug.top >= 0 && resumeDebug.top < 180,
     'Continue reading did not return to the saved section: ' + JSON.stringify(resumeDebug));
