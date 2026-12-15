@@ -362,9 +362,16 @@ test('Guide search, reading progress, saved position and keyboard rail navigatio
     'Continue reading shelf did not appear after saving progress');
   await page.locator('#guideContinueReadingList .guide-continue-card').first().click();
   await page.waitForTimeout(150);
-  const resumedTop = await page.evaluate(() => document.querySelector('#guide-section-1')?.getBoundingClientRect().top);
-  assert.ok(resumedTop !== undefined && resumedTop >= 0 && resumedTop < 180,
-    'Continue reading did not return to the saved section');
+  const resumeDebug = await page.evaluate(() => ({
+    top: document.querySelector('#guide-section-1')?.getBoundingClientRect().top,
+    scrollY: window.scrollY,
+    activeArticle: guideActiveArticle,
+    saved: ClawMobileStorage.read('clawGuideReadingProgress', {}),
+    readerHidden: document.querySelector('#guideReader')?.hidden,
+    reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  }));
+  assert.ok(resumeDebug.top !== undefined && resumeDebug.top >= 0 && resumeDebug.top < 180,
+    'Continue reading did not return to the saved section: ' + JSON.stringify(resumeDebug));
 
   const rail = page.locator('#guideTopicSections .guide-article-rail').first();
   await rail.focus();
