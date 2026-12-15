@@ -2780,6 +2780,9 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 
 
 /* Фотоистория — уютный альбом воспоминаний */
+.pet-photo-story-note{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:2px 3px;padding:13px 15px;border:1px dashed color-mix(in srgb,var(--accent) 42%,var(--border));border-radius:16px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),color-mix(in srgb,var(--card2) 65%,var(--surface)));color:color-mix(in srgb,var(--text) 88%,var(--accent));font-size:13px;font-weight:650;line-height:1.45;text-align:center;box-shadow:0 3px 12px color-mix(in srgb,var(--accent) 7%,transparent)}
+.pet-photo-story-note:before{content:"♡";position:absolute;top:5px;left:9px;color:color-mix(in srgb,var(--accent) 60%,var(--muted));font-size:10px;opacity:.8}
+.pet-photo-story-note i{color:var(--accent);font-style:normal;font-size:14px;font-weight:600;white-space:nowrap}
 .pet-photo-story-album{position:relative;gap:17px;padding:13px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:22px;background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 6%,var(--surface)),var(--surface) 48%,color-mix(in srgb,var(--card2) 72%,var(--surface)));box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--accent) 5%,transparent),var(--shadow)}
 .pet-photo-story-album:before{content:"✧  ✦  ✧";display:block;text-align:center;color:color-mix(in srgb,var(--accent) 72%,var(--muted));font-size:12px;letter-spacing:8px;line-height:1}
 .pet-photo-story-album-head{padding:10px 11px;border:1px dashed color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:15px;background:color-mix(in srgb,var(--surface) 82%,var(--accent) 5%)}
@@ -4733,7 +4736,25 @@ async function openPetPhotoStory(id){
    const label=key==='no-date'?'Без даты':new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,1));
    return '<div class="pet-photo-story-month"><h3 class="pet-photo-story-month-title">'+safe(label)+'</h3>'+items.map(photo=>'<button class="pet-photo-story-thumb" type="button" onclick="openPetPhotoStoryImage(\''+safe(id)+'\',\''+safe(photo.id)+'\')"><img src="'+safe(photo.dataUrl)+'" alt=""><span>'+safe(photo.caption||photoStoryDateLabel(photo.date,false))+'</span></button>').join('')+'</div>';
   }).join(''):'<div class="pet-photo-story-empty">Здесь пока тихо и пусто — добавь первые фотографии '+safe(p.name)+', чтобы сохранить эти моменты.<br><br>Каждый снимок останется в альбоме с выбранной датой.</div>';
-  openModal('Фотоистория · '+p.name,`<div class="pet-photo-story-album"><div class="pet-photo-story-album-head"><p>${photos.length?photos.length+' '+(photos.length===1?'фотография':photos.length<5?'фотографии':'фотографий')+' · новые снимки сверху':'Личный альбом воспоминаний'}</p><button class="pet-photo-story-add" type="button" onclick="openPetPhotoStoryAdd('${safe(id)}')">＋ Добавить</button></div>${gallery}<div class="pet-photo-story-coming">✦ Claw Premium · фотографии хранятся на этом устройстве</div></div>`);
+  const storyNotes=[
+   {text:'Ну всё, опять любуюсь',face:''},
+   {text:'Как можно быть таким хорошеньким?',face:'(˶ᵔ ᵕ ᵔ˶)'},
+   {text:'Ладно, ещё одно фото. Последнее. Наверное',face:''},
+   {text:'Посмотрите на эти лапки!!',face:'ฅ^•ﻌ•^ฅ'},
+   {text:'Вот бы подольше не взрослел',face:''},
+   {text:'Опять украл всё внимание',face:'(≧◡≦)'},
+   {text:'Маленький момент, который хочется оставить себе',face:''},
+   {text:'Ну прелесть же',face:'♡'},
+   {text:'Вообще-то я сюда по делам заходила…',face:'(ᵕ—ᴗ—)'},
+   {text:'Кто разрешил быть таким красивым?',face:'(๑˃ᴗ˂)ﻭ'},
+   {text:'Ещё пять минут просто полежу рядом',face:''},
+   {text:'Этот носик, эти лапки…',face:'(｡♥‿♥｡)'}
+  ];
+  const notePool=[...storyNotes];
+  const noteA=notePool.splice(Math.floor(Math.random()*notePool.length),1)[0];
+  const noteB=notePool.splice(Math.floor(Math.random()*notePool.length),1)[0];
+  const renderStoryNote=note=>'<div class="pet-photo-story-note"><span>'+safe(note.text)+'</span>'+(note.face?'<i>'+safe(note.face)+'</i>':'')+'</div>';
+  openModal('Фотоистория · '+p.name,`<div class="pet-photo-story-album"><div class="pet-photo-story-album-head"><p>${photos.length?photos.length+' '+(photos.length===1?'фотография':photos.length<5?'фотографии':'фотографий')+' · новые снимки сверху':'Личный альбом воспоминаний'}</p><button class="pet-photo-story-add" type="button" onclick="openPetPhotoStoryAdd('${safe(id)}')">＋ Добавить</button></div>${renderStoryNote(noteA)}${gallery}${renderStoryNote(noteB)}<div class="pet-photo-story-coming">✦ Claw Premium · фотографии хранятся на этом устройстве</div></div>`);
  }catch(error){
   openModal('Фотоистория · '+p.name,`<div class="pet-photo-story-modal"><p>Не удалось открыть локальный фотоальбом. Проверь, что браузер разрешает хранение данных для сайта.</p><button class="primary" type="button" onclick="openPetPhotoStory('${safe(id)}')">Повторить</button></div>`);
  }
