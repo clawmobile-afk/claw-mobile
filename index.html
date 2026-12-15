@@ -3572,23 +3572,16 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 }
 
 
-/* Guide banner typography follows the approved Home hero treatment.
-   Keep the existing banner dimensions and image placement untouched. */
+/* Guide banner keeps its own light photographic treatment in every app theme.
+   Only typography/overlay contrast is controlled here; image and dimensions stay untouched. */
 #guidePage .guide-intro-photo:before{
  content:"";position:absolute;inset:0;z-index:1;
  background:linear-gradient(90deg,
-  color-mix(in srgb,var(--surface) 94%,transparent) 0%,
-  color-mix(in srgb,var(--surface) 78%,transparent) 30%,
-  color-mix(in srgb,var(--surface) 24%,transparent) 52%,
+  rgba(255,252,249,.96) 0%,
+  rgba(255,252,249,.82) 30%,
+  rgba(255,252,249,.26) 52%,
   transparent 68%);
  pointer-events:none
-}
-body.dark #guidePage .guide-intro-photo:before{
- background:linear-gradient(90deg,
-  color-mix(in srgb,var(--surface) 96%,transparent) 0%,
-  color-mix(in srgb,var(--surface) 80%,transparent) 30%,
-  color-mix(in srgb,var(--surface) 26%,transparent) 52%,
-  transparent 68%)
 }
 #guidePage .guide-intro-image{
  position:absolute;inset:0;z-index:0;width:100%;height:100%;
@@ -3630,15 +3623,11 @@ body.dark #guidePage .guide-intro-photo:before{
  #guidePage .guide-intro-photo h1{font-size:22px}
  #guidePage .guide-intro-photo p{font-size:12px}
 }
-/* Explicit contrast guard: dark ink on the light banner, light ink only on dark theme. */
-body:not(.dark) #guidePage .guide-intro-photo .guide-intro-copy,
-body:not(.dark) #guidePage .guide-intro-photo h1,
-body:not(.dark) #guidePage .guide-intro-photo p{color:#302b2d!important}
-body:not(.dark) #guidePage .guide-intro-photo .guide-intro-kicker{color:#98636d!important}
-body.dark #guidePage .guide-intro-photo .guide-intro-copy,
-body.dark #guidePage .guide-intro-photo h1,
-body.dark #guidePage .guide-intro-photo p{color:#f7f1ef!important}
-body.dark #guidePage .guide-intro-photo .guide-intro-kicker{color:#e2b4b8!important}
+/* The banner is always light, so its text stays dark in BOTH app themes. */
+#guidePage .guide-intro-photo .guide-intro-copy,
+#guidePage .guide-intro-photo h1,
+#guidePage .guide-intro-photo p{color:#302b2d!important}
+#guidePage .guide-intro-photo .guide-intro-kicker{color:#98636d!important}
 
 @media(prefers-reduced-motion:reduce){
  #guidePage .guide-intro-photo .guide-intro-copy,
