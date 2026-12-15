@@ -995,7 +995,7 @@ body.dark{
  --shadow:0 8px 24px #00000020;
 }
 html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){html,.page:not(#homePage){scroll-behavior:auto!important}}
 body{
  background:
   radial-gradient(ellipse at 12% 0%,#eadbd72b 0,transparent 34%),
