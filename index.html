@@ -3732,6 +3732,9 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 #guidePage .guide-article-symbol,
 #guidePage .guide-reader-icon{display:none!important}
 
+
+/* Keep the reading progress panel in normal document flow; never pin it over article text. */
+#guidePage .guide-reading-tools{position:static!important;top:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 </style>
 </head>
 <body>
