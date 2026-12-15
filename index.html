@@ -2753,9 +2753,6 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .pet-photo-story-modal-list{display:grid;gap:8px;padding:13px;border-radius:15px;background:var(--surface);border:1px solid var(--border)}
 .pet-photo-story-modal-list span{font-size:12px;line-height:1.45;color:var(--text)}
 .pet-photo-story-modal-list span:before{content:"✦";color:var(--accent);margin-right:8px}
-.pet-photo-story-note{display:flex;align-items:center;gap:10px;margin:2px 5px;padding:11px 13px;border:1px dashed color-mix(in srgb,var(--accent) 32%,var(--border));border-radius:15px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),color-mix(in srgb,var(--card2) 55%,var(--surface)));box-shadow:0 3px 10px color-mix(in srgb,var(--text) 4%,transparent)}
-.pet-photo-story-note-mark{flex:0 0 auto;color:var(--accent);font-size:17px}
-.pet-photo-story-note p{margin:0;color:color-mix(in srgb,var(--accent) 82%,var(--text));font-size:13px;font-weight:750;line-height:1.45}
 .pet-photo-story-coming{padding:10px 12px;border-radius:12px;background:var(--card2);color:var(--accent);font-size:11px;font-weight:750}
 /* Фотоистория — рабочий альбом */
 .pet-photo-story-album{display:flex;flex-direction:column;gap:14px}
@@ -4732,13 +4729,9 @@ async function openPetPhotoStory(id){
   const photos=await photoStoryDB.all(id);
   const groups=new Map();
   photos.forEach(photo=>{const key=String(photo.date||'').slice(0,7)||'no-date';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(photo)});
-  const storyNotes=['Ну всё, опять любуюсь','Как можно быть таким хорошеньким? (˶ᵔ ᵕ ᵔ˶)'];
-  const gallery=photos.length?[...groups.entries()].map(([key,items],groupIndex)=>{
+  const gallery=photos.length?[...groups.entries()].map(([key,items])=>{
    const label=key==='no-date'?'Без даты':new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,1));
-   const monthHtml='<div class="pet-photo-story-month"><h3 class="pet-photo-story-month-title">'+safe(label)+'</h3>'+items.map(photo=>'<button class="pet-photo-story-thumb" type="button" onclick="openPetPhotoStoryImage(\\''+safe(id)+'\\',\\''+safe(photo.id)+'\\')"><img src="'+safe(photo.dataUrl)+'" alt=""><span>'+safe(photo.caption||photoStoryDateLabel(photo.date,false))+'</span></button>').join('')+'</div>';
-   const noteIndex=groupIndex===0?0:groupIndex===2?1:-1;
-   const note=noteIndex>=0?'<div class="pet-photo-story-note"><span class="pet-photo-story-note-mark">✧</span><p>'+storyNotes[noteIndex]+'</p></div>':'';
-   return monthHtml+note;
+   return '<div class="pet-photo-story-month"><h3 class="pet-photo-story-month-title">'+safe(label)+'</h3>'+items.map(photo=>'<button class="pet-photo-story-thumb" type="button" onclick="openPetPhotoStoryImage(\''+safe(id)+'\',\''+safe(photo.id)+'\')"><img src="'+safe(photo.dataUrl)+'" alt=""><span>'+safe(photo.caption||photoStoryDateLabel(photo.date,false))+'</span></button>').join('')+'</div>';
   }).join(''):'<div class="pet-photo-story-empty">Здесь пока тихо и пусто — добавь первые фотографии '+safe(p.name)+', чтобы сохранить эти моменты.<br><br>Каждый снимок останется в альбоме с выбранной датой.</div>';
   openModal('Фотоистория · '+p.name,`<div class="pet-photo-story-album"><div class="pet-photo-story-album-head"><p>${photos.length?photos.length+' '+(photos.length===1?'фотография':photos.length<5?'фотографии':'фотографий')+' · новые снимки сверху':'Личный альбом воспоминаний'}</p><button class="pet-photo-story-add" type="button" onclick="openPetPhotoStoryAdd('${safe(id)}')">＋ Добавить</button></div>${gallery}<div class="pet-photo-story-coming">✦ Claw Premium · фотографии хранятся на этом устройстве</div></div>`);
  }catch(error){
