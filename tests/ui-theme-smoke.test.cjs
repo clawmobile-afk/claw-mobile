@@ -183,7 +183,7 @@ test('Guide content, search, article reader, favorites and Premium preview work 
         };
       });
       assert.equal(overview.topicSections, 6, 'Guide must show all six topic sections');
-      assert.equal(overview.cards, 31, 'All Guide articles must be present in topic rails');
+      assert.equal(overview.cards, 33, 'All Guide articles must be present in topic rails');
       assert.equal(overview.premiumCards, 13, 'Premium articles must be marked separately');
       assert.ok(overview.railCount >= 6, 'Horizontal article rails are missing');
       assert.ok(overview.imageLoaded, 'Guide banner image did not load');
@@ -279,9 +279,9 @@ test('Guide library data, collections and every article are structurally complet
     };
   });
 
-  assert.equal(audit.total, 31, 'Guide article count changed unexpectedly');
+  assert.equal(audit.total, 33, 'Guide article count changed unexpectedly');
   assert.equal(audit.premium, 13, 'Premium article count changed unexpectedly');
-  assert.equal(audit.free, 18, 'Free article count changed unexpectedly');
+  assert.equal(audit.free, 20, 'Free article count changed unexpectedly');
   assert.deepEqual(audit.duplicateIds, [], 'Article IDs must be unique');
   assert.deepEqual(audit.invalidArticles, [], 'Every article must have complete, valid content');
   assert.deepEqual(audit.invalidCollections, [], 'Collections must only reference existing articles');
@@ -330,7 +330,7 @@ test('Guide search, reading progress, saved position and keyboard rail navigatio
   await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => navigate('guide'));
 
-  for (const query of ['кошки', 'собаки', 'здоровье', 'питание', 'уход', 'птицы']) {
+  for (const query of ['кошки', 'собаки', 'здоровье', 'питание', 'уход', 'птицы', 'аквариум', 'рептилии']) {
     await page.locator('#guideSearchInput').fill(query);
     await page.locator('#guideResults').waitFor({ state: 'visible' });
     assert.ok(await page.locator('#guideArticleList .guide-article-card').count() > 0,
