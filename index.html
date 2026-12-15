@@ -4732,7 +4732,7 @@ async function openPetPhotoStory(id){
   const photos=await photoStoryDB.all(id);
   const groups=new Map();
   photos.forEach(photo=>{const key=String(photo.date||'').slice(0,7)||'no-date';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(photo)});
-  const storyNotes=['Ну всё, опять любуюсь','Как можно быть таким хорошеньким? (˶ᵔ ᵕ ᵔ˶)','Ладно, ещё одно фото. Последнее. Наверное','Посмотрите на эти лапки!! ฅ^•ﻌ•^ฅ','Опять украл всё внимание (≧◡≦)'];
+  const storyNotes=['Ну всё, опять любуюсь','Как можно быть таким хорошеньким? (˶ᵔ ᵕ ᵔ˶)'];
   const gallery=photos.length?[...groups.entries()].map(([key,items],groupIndex)=>{
    const label=key==='no-date'?'Без даты':new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,1));
    const monthHtml='<div class="pet-photo-story-month"><h3 class="pet-photo-story-month-title">'+safe(label)+'</h3>'+items.map(photo=>'<button class="pet-photo-story-thumb" type="button" onclick="openPetPhotoStoryImage(\\''+safe(id)+'\\',\\''+safe(photo.id)+'\\')"><img src="'+safe(photo.dataUrl)+'" alt=""><span>'+safe(photo.caption||photoStoryDateLabel(photo.date,false))+'</span></button>').join('')+'</div>';
