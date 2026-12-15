@@ -2918,6 +2918,11 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .guide-reader-lead{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
 .guide-reader-meta{margin-top:12px;color:var(--muted);font-size:10px}
 .guide-reader-section{margin-top:22px}.guide-reader-section h3{margin:0 0 9px;font-size:16px}
+/* Premium Guide — увеличенный интервал между маркерами и текстом */
+#guideReader.is-premium-article .guide-reader-section ul li{padding-left:25px}
+#guideReader.is-premium-article .guide-reader-section ul li:before{left:2px}
+#guideReader.is-premium-article .guide-practical-plan ol li{padding-left:7px}
+
 /* Guide editorial reader */
 .guide-reader{max-width:760px;margin-left:auto;margin-right:auto}
 .guide-reader-top{margin-bottom:16px}
@@ -6092,7 +6097,7 @@ function guideUpdateReadingProgress(){const reader=$('guideReader');if(!reader||
 function guideBackToContents(){const reader=$('guideReader'),contents=reader?.querySelector('.guide-reader-contents');if(!contents)return;contents.open=true;contents.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});guideUpdateReadingProgress()}
 window.addEventListener('scroll',guideUpdateReadingProgress,{passive:true});window.addEventListener('resize',guideUpdateReadingProgress);
 function guideOpenArticle(id,options={}){
- const a=guideArticles.find(x=>x.id===id);if(!a)return;guideActiveArticle=id;$('guideContinueReading').hidden=true;$('guideFavorites').hidden=true;
+ const a=guideArticles.find(x=>x.id===id);if(!a)return;guideActiveArticle=id;$('guideReader').classList.toggle('is-premium-article',!!a.premium);$('guideContinueReading').hidden=true;$('guideFavorites').hidden=true;
  const sections=a.sections.map((x,i)=>{const worksheet=!!(a.premium&&i===a.sections.length-1&&x[1].length===0&&x[2]&&x[2].length);const continuation=i>0&&!worksheet;return '<section class="guide-reader-section'+(continuation?' guide-reader-section-continuation':'')+(worksheet?' guide-worksheet':'')+'" id="guide-section-'+i+'"><span class="guide-reader-section-index">'+(worksheet?'РАБОЧИЙ ИНСТРУМЕНТ':'РАЗДЕЛ '+String(i+1).padStart(2,'0'))+'</span><h3>'+guideEscape(x[0])+'</h3>'+x[1].map(p=>'<p>'+guideEscape(p)+'</p>').join('')+(x[2]?'<ul>'+x[2].map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul>':'')+(worksheet?'<p class="guide-worksheet-hint">Используйте этот шаблон как опору и возвращайтесь к нему по мере необходимости.</p>':'')+'</section>';}).join('');
  const contents=a.sections.length>1?'<details class="guide-reader-contents"><summary><span>В ЭТОЙ СТАТЬЕ</span><small>'+a.sections.length+' '+guideCountWord(a.sections.length,'раздел','раздела','разделов')+' <b aria-hidden="true">＋</b></small></summary><div>'+a.sections.map((x,i)=>'<button type="button" onclick="guideJumpToSection('+i+')">'+String(i+1).padStart(2,'0')+' · '+guideEscape(x[0])+'</button>').join('')+'</div></details>':'';
  const practical=a.premium?'<section class="guide-reader-section guide-practical-plan"><span class="guide-tool-kicker">ПРИМЕНИТЕ НА ПРАКТИКЕ</span><h3>Практический план</h3><p class="guide-tool-description">Двигайтесь последовательно и подстраивайте каждый шаг под состояние и привычки питомца.</p><span class="guide-tool-count">'+a.plan.length+' '+guideCountWord(a.plan.length,'шаг','шага','шагов')+'</span><ol>'+a.plan.map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ol></section><section class="guide-reader-section guide-watch-list"><span class="guide-tool-kicker">БЕЗОПАСНОСТЬ И ВНИМАНИЕ</span><h3>На что обратить внимание</h3><p class="guide-tool-description">Эти моменты помогут вовремя заметить дискомфорт, риск или ситуацию, когда нужен специалист.</p><span class="guide-tool-count">'+a.watchFor.length+' '+guideCountWord(a.watchFor.length,'пункт','пункта','пунктов')+'</span><ul>'+a.watchFor.map(v=>'<li>'+guideEscape(v)+'</li>').join('')+'</ul></section>':'';
