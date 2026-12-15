@@ -218,3 +218,151 @@ test('Guide content, search, article reader, favorites and Premium preview work 
     }
   }
 });
+
+
+test('Guide library data, collections and every article are structurally complete', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => localStorage.setItem('clawWelcomeSeen', '1'));
+  await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => navigate('guide'));
+
+  const audit = await page.evaluate(() => {
+    const ids = guideArticles.map(article => article.id);
+    const topics = Object.keys(guideTopics);
+    const invalidArticles = guideArticles.filter(article =>
+      !article.id || !article.title?.trim() || !article.lead?.trim() ||
+      !topics.includes(article.topic) || !Array.isArray(article.sections) ||
+      !article.sections.length || article.sections.some(section =>
+        !Array.isArray(section) || !section[0]?.trim() ||
+        !Array.isArray(section[1]) || (!section[1].length && !section[2]?.length) ||
+        (section[2] && !Array.isArray(section[2]))
+      ) || !article.note?.trim() ||
+      (article.premium && (!Array.isArray(article.plan) || !article.plan.length ||
+        !Array.isArray(article.watchFor) || !article.watchFor.length))
+    );
+    const invalidCollections = guideCollections.flatMap(collection =>
+      collection.ids.filter(id => !ids.includes(id)).map(id => collection.id + ':' + id)
+    );
+    const duplicateCollectionIds = guideCollections.flatMap(collection => {
+      const seen = new Set();
+      return collection.ids.filter(id => seen.has(id) || !seen.add(id)).map(id => collection.id + ':' + id);
+    });
+    const topicCounts = Object.fromEntries(topics.map(topic => [
+      topic, guideArticles.filter(article => article.topic === topic).length
+    ]));
+    const banner = document.querySelector('#guidePage .guide-intro-photo');
+    const image = banner?.querySelector('img');
+    const imageBox = image?.getBoundingClientRect();
+    const bannerBox = banner?.getBoundingClientRect();
+    return {
+      total: guideArticles.length,
+      premium: guideArticles.filter(article => article.premium).length,
+      free: guideArticles.filter(article => !article.premium).length,
+      duplicateIds: ids.filter((id, index) => ids.indexOf(id) !== index),
+      invalidArticles: invalidArticles.map(article => article.id || '(missing id)'),
+      invalidCollections,
+      duplicateCollectionIds,
+      collectionCount: guideCollections.length,
+      topicCounts,
+      bannerImageFits: !!imageBox && !!bannerBox &&
+        Math.abs(imageBox.width - bannerBox.width) < 1 &&
+        Math.abs(imageBox.height - bannerBox.height) < 1 &&
+        getComputedStyle(image).objectFit === 'cover'
+    };
+  });
+
+  assert.equal(audit.total, 31, 'Guide article count changed unexpectedly');
+  assert.equal(audit.premium, 13, 'Premium article count changed unexpectedly');
+  assert.equal(audit.free, 18, 'Free article count changed unexpectedly');
+  assert.deepEqual(audit.duplicateIds, [], 'Article IDs must be unique');
+  assert.deepEqual(audit.invalidArticles, [], 'Every article must have complete, valid content');
+  assert.deepEqual(audit.invalidCollections, [], 'Collections must only reference existing articles');
+  assert.deepEqual(audit.duplicateCollectionIds, [], 'A collection must not list the same article twice');
+  assert.equal(audit.collectionCount, 7, 'Expected all seven curated collections');
+  assert.ok(audit.bannerImageFits, 'Guide banner image must cover the banner without distortion');
+
+  for (const article of await page.evaluate(() => guideArticles.map(({ id, premium, sections }) => ({
+    id, premium, sectionCount: sections.length
+  })))) {
+    if (article.premium) {
+      await page.evaluate(id => openPremiumGuidePreview(id), article.id);
+      await page.locator('#guideReader .premium-reader-hero').waitFor({ state: 'visible' });
+      assert.equal(await page.locator('#guideReader .guide-premium-preview-outline li').count(), article.sectionCount,
+        'Premium preview outline is incomplete: ' + article.id);
+      assert.ok(await page.locator('#guideReader .guide-premium-locked').isVisible(),
+        'Premium preview lock is missing: ' + article.id);
+    } else {
+      await page.evaluate(id => guideOpenArticle(id), article.id);
+      await page.locator('#guideReader .guide-reader-hero').waitFor({ state: 'visible' });
+      assert.equal(await page.locator('#guideReader .guide-reader-section[id^="guide-section-"]').count(), article.sectionCount,
+        'Article sections did not render: ' + article.id);
+      assert.ok((await page.locator('#guideReader .guide-reader-note').innerText()).trim().length > 20,
+        'Article safety note is empty: ' + article.id);
+    }
+    await page.evaluate(() => guideBackToResults());
+    assert.equal(await page.locator('#guideReader').isHidden(), true, 'Back navigation failed for ' + article.id);
+  }
+
+  for (const collection of await page.evaluate(() => guideCollections.map(({ id, ids }) => ({ id, count: ids.length })))) {
+    await page.evaluate(id => guideSelectCollection(id), collection.id);
+    assert.equal(await page.locator('#guideArticleList .guide-article-card').count(), collection.count,
+      'Collection result count mismatch: ' + collection.id);
+  }
+
+  assert.deepEqual(errors, [], 'Guide content audit produced runtime errors: ' + errors.join('; '));
+  await page.close();
+});
+
+test('Guide search, reading progress, saved position and keyboard rail navigation remain usable', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => localStorage.setItem('clawWelcomeSeen', '1'));
+  await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => navigate('guide'));
+
+  for (const query of ['кошки', 'собаки', 'здоровье', 'питание', 'уход', 'птицы']) {
+    await page.locator('#guideSearchInput').fill(query);
+    await page.locator('#guideResults').waitFor({ state: 'visible' });
+    assert.ok(await page.locator('#guideArticleList .guide-article-card').count() > 0,
+      'Search returned no results for category keyword: ' + query);
+  }
+
+  await page.locator('#guideSearchInput').fill('zzq-no-such-guide-topic');
+  assert.equal(await page.locator('#guideArticleList .guide-article-card').count(), 0,
+    'Unknown search query should not return unrelated articles');
+  assert.match(await page.locator('#guideSearchStatus').innerText(), /Ничего не найдено/);
+  await page.locator('#guideSearchClear').click();
+  assert.equal(await page.locator('#guideResults').isHidden(), true, 'Search clear did not restore the overview');
+
+  const freeArticle = await page.evaluate(() => guideArticles.find(article => !article.premium && article.sections.length > 1).id);
+  await page.evaluate(id => guideOpenArticle(id), freeArticle);
+  const sectionButtons = page.locator('#guideReader .guide-reader-contents button');
+  assert.ok(await sectionButtons.count() > 1, 'Multi-section article should expose a table of contents');
+  await sectionButtons.nth(1).click();
+  await page.waitForTimeout(100);
+  await page.evaluate(() => window.scrollTo(0, document.querySelector('#guide-section-1').getBoundingClientRect().top + window.scrollY - 100));
+  await page.waitForTimeout(100);
+  const savedProgress = await page.evaluate(id => ClawMobileStorage.read('clawGuideReadingProgress', {})[id], freeArticle);
+  assert.equal(savedProgress?.index, 1, 'Reading position was not saved at the active section');
+  await page.locator('#guideReader .guide-back-btn').click();
+  await page.locator('#guideContinueReading').waitFor({ state: 'visible' });
+  assert.ok(await page.locator('#guideContinueReadingList .guide-continue-card').count() > 0,
+    'Continue reading shelf did not appear after saving progress');
+  await page.locator('#guideContinueReadingList .guide-continue-card').first().click();
+  await page.waitForTimeout(150);
+  const resumedTop = await page.evaluate(() => document.querySelector('#guide-section-1')?.getBoundingClientRect().top);
+  assert.ok(resumedTop !== undefined && resumedTop < window.innerHeight,
+    'Continue reading did not return to the saved section');
+
+  const rail = page.locator('#guideTopicSections .guide-article-rail').first();
+  await rail.focus();
+  await page.keyboard.press('End');
+  const railScroll = await rail.evaluate(element => ({ left: element.scrollLeft, max: element.scrollWidth - element.clientWidth }));
+  assert.ok(railScroll.max <= 1 || railScroll.left > 0, 'Article rail cannot be keyboard-scrolled');
+
+  assert.deepEqual(errors, [], 'Guide search/progress test produced runtime errors: ' + errors.join('; '));
+  await page.close();
+});
