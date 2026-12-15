@@ -363,7 +363,7 @@ test('Guide search, reading progress, saved position and keyboard rail navigatio
   await page.locator('#guideContinueReadingList .guide-continue-card').first().click();
   await page.waitForTimeout(150);
   const resumedTop = await page.evaluate(() => document.querySelector('#guide-section-1')?.getBoundingClientRect().top);
-  assert.ok(resumedTop !== undefined && resumedTop < window.innerHeight,
+  assert.ok(resumedTop !== undefined && resumedTop < page.viewportSize().height,
     'Continue reading did not return to the saved section');
 
   const rail = page.locator('#guideTopicSections .guide-article-rail').first();
