@@ -3584,11 +3584,12 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 #guidePage .guide-intro-photo:before{
  content:"";position:absolute;inset:0;z-index:1;
  background:linear-gradient(90deg,
-  rgba(255,250,247,.97) 0%,
-  rgba(255,250,247,.91) 29%,
-  rgba(255,250,247,.68) 43%,
-  rgba(255,250,247,.16) 61%,
-  transparent 75%);
+  rgba(255,250,247,.99) 0%,
+  rgba(255,250,247,.96) 34%,
+  rgba(255,250,247,.84) 48%,
+  rgba(255,250,247,.42) 63%,
+  rgba(255,250,247,.08) 78%,
+  transparent 88%);
  pointer-events:none
 }
 #guidePage .guide-intro-image{
@@ -3596,25 +3597,41 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
  display:block;object-fit:cover;object-position:center center
 }
 #guidePage .guide-intro-photo .guide-intro-copy{
- position:relative;z-index:2;max-width:56%;padding:20px 24px;
- color:#302b2c;text-shadow:0 1px 7px rgba(255,255,255,.38)
+ position:relative;z-index:2;max-width:59%;padding:20px 24px;
+ color:#30282b;text-shadow:0 1px 12px rgba(255,250,247,.72)
 }
 #guidePage .guide-intro-photo .guide-intro-kicker{
- color:#98636d;font-size:10px;font-weight:800;letter-spacing:1.15px;
- line-height:1.35;
+ display:block;margin-bottom:2px;color:#98636d;font-size:10px;
+ font-weight:800;letter-spacing:1.2px;line-height:1.4;
+ text-shadow:0 1px 8px rgba(255,250,247,.9);
  animation:guideBannerCopyIn .75s .04s cubic-bezier(.2,.7,.25,1) both
 }
 #guidePage .guide-intro-photo h1{
- max-width:360px;margin:10px 0 8px;color:#292426;
- font-size:clamp(24px,4.2vw,35px);font-weight:800;
- line-height:1.08;letter-spacing:-1.2px;
+ max-width:360px;margin:10px 0 9px;color:#30282b;
+ font-size:clamp(25px,4.4vw,36px);font-weight:800;
+ line-height:1.08;letter-spacing:-1.25px;
+ text-shadow:0 2px 14px rgba(255,250,247,.9);
  animation:guideBannerCopyIn .85s .14s cubic-bezier(.2,.7,.25,1) both
 }
 #guidePage .guide-intro-photo p{
- max-width:310px;margin:0;color:#51484a;font-weight:550;
- font-size:clamp(12px,1.7vw,13px);line-height:1.5;
+ max-width:310px;margin:0;color:#55494c;
+ font-size:clamp(12px,1.75vw,13px);font-weight:550;line-height:1.55;
+ text-shadow:0 1px 10px rgba(255,250,247,.95);
  animation:guideBannerCopyIn .85s .25s cubic-bezier(.2,.7,.25,1) both
 }
+body.dark #guidePage .guide-intro-photo:before{
+ background:linear-gradient(90deg,
+  rgba(38,35,41,.97) 0%,
+  rgba(38,35,41,.93) 34%,
+  rgba(38,35,41,.79) 49%,
+  rgba(38,35,41,.38) 65%,
+  rgba(38,35,41,.06) 80%,
+  transparent 89%)
+}
+body.dark #guidePage .guide-intro-photo .guide-intro-copy{color:#fbf4f1;text-shadow:0 1px 12px rgba(25,22,28,.8)}
+body.dark #guidePage .guide-intro-photo .guide-intro-kicker{color:#e2b4b8;text-shadow:0 1px 9px rgba(25,22,28,.9)}
+body.dark #guidePage .guide-intro-photo h1{color:#fff8f5;text-shadow:0 2px 14px rgba(25,22,28,.95)}
+body.dark #guidePage .guide-intro-photo p{color:#eee2e2;text-shadow:0 1px 10px rgba(25,22,28,.95)}
 @keyframes guideBannerCopyIn{
  from{opacity:0;transform:translate3d(0,12px,0);filter:blur(2px)}
  to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
