@@ -372,7 +372,10 @@ test('Guide search, reading progress, saved position and keyboard rail navigatio
     };
   });
   await page.locator('#guideContinueReadingList .guide-continue-card').first().click();
-  await page.waitForTimeout(150);
+  await page.waitForFunction(() => {
+    const section = document.querySelector('#guideReader #guide-section-1');
+    return !!section && section.getBoundingClientRect().top < 180;
+  }, null, { timeout: 5000 }).catch(() => {});
   const resumeDebug = await page.evaluate(() => ({
     top: document.querySelector('#guide-section-1')?.getBoundingClientRect().top,
     scrollY: window.scrollY,
