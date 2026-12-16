@@ -2754,6 +2754,27 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .pet-photo-story-modal-list span{font-size:12px;line-height:1.45;color:var(--text)}
 .pet-photo-story-modal-list span:before{content:"✦";color:var(--accent);margin-right:8px}
 .pet-photo-story-coming{padding:10px 12px;border-radius:12px;background:var(--card2);color:var(--accent);font-size:11px;font-weight:750}
+
+.photo-story-editor{display:grid;gap:11px;min-width:0}
+.photo-story-editor-stage{width:100%;min-height:210px;max-height:42vh;display:grid;place-items:center;overflow:hidden;border-radius:18px;background:repeating-conic-gradient(var(--card2) 0% 25%,var(--surface) 0% 50%) 50%/18px 18px;border:1px solid var(--border);transition:aspect-ratio .18s ease}
+.photo-story-editor-stage img{display:block;width:100%;height:100%;max-height:42vh;object-fit:contain;transition:filter .15s ease,transform .15s ease,border .15s ease}
+.photo-story-editor-hint{text-align:center;color:var(--muted);font-size:10px}
+.photo-story-editor-tools{display:grid;gap:12px}
+.photo-story-editor-head{display:flex;align-items:center;justify-content:space-between;color:var(--text);font-size:13px}
+.photo-story-editor-head button{border:0;background:none;color:var(--accent);font-size:11px;font-weight:750}
+.photo-story-editor-label{margin-bottom:-6px;color:var(--muted);font-size:11px;font-weight:800}
+.photo-story-editor-range{display:grid;gap:6px;color:var(--text);font-size:11px}
+.photo-story-editor-range span{display:flex;justify-content:space-between;gap:8px}
+.photo-story-editor-range b{color:var(--accent);font-variant-numeric:tabular-nums}
+.photo-story-editor-range input{width:100%;accent-color:var(--accent);cursor:pointer}
+.photo-story-editor-choices{display:flex;flex-wrap:wrap;gap:7px}
+.photo-story-editor-choices button,.photo-story-editor-bottom button,.photo-story-editor-compare{min-height:38px;padding:8px 11px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font:700 10px Manrope,sans-serif;cursor:pointer;touch-action:manipulation}
+.photo-story-editor-choices button.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--surface));color:var(--accent)}
+.photo-story-editor-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.photo-story-editor-compare{width:100%;color:var(--muted)}
+.photo-story-editor-save{width:100%}
+@media(max-width:390px){.photo-story-editor-stage,.photo-story-editor-stage img{max-height:36vh}.photo-story-editor-choices{gap:6px}.photo-story-editor-choices button{padding:8px 9px}}
+
 /* Фотоистория — рабочий альбом */
 .pet-photo-story-album{display:flex;flex-direction:column;gap:14px}
 .pet-photo-story-album-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -4827,9 +4848,66 @@ async function openPetPhotoStoryImage(petId,photoId){
  try{
   const photos=await photoStoryDB.all(petId),index=photos.findIndex(x=>String(x.id)===String(photoId)),photo=photos[index];if(!photo)return;
   const nav=(next)=>'<button type="button" '+(next<0?'':'')+' onclick="openPetPhotoStoryImage(\''+safe(petId)+'\',\''+safe(photos[(index+next+photos.length)%photos.length].id)+'\')">'+(next<0?'‹ Предыдущее':'Следующее ›')+'</button>';
-  openModal('Фото · '+p.name,`<div class="pet-photo-story-view"><img src="${safe(photo.dataUrl)}" alt=""><div class="pet-photo-story-view-meta"><span>${safe(photoStoryDateLabel(photo.date))}</span><span>${index+1} / ${photos.length}</span></div>${photo.caption?'<p class="pet-photo-story-view-caption">'+safe(photo.caption)+'</p>':'<p class="pet-photo-story-view-caption" style="color:var(--muted)">Без подписи</p>'}<div class="pet-photo-story-view-actions">${photos.length>1?nav(-1)+nav(1):''}<button type="button" onclick="editPetPhotoStoryCaption('${safe(petId)}', '${safe(photo.id)}')">Изменить подпись</button><button class="danger" type="button" onclick="deletePetPhotoStoryPhoto('${safe(petId)}', '${safe(photo.id)}')">Удалить фото</button></div><button class="text-link" type="button" onclick="openPetPhotoStory('${safe(petId)}')">‹ Назад в альбом</button></div>`);
+  openModal('Фото · '+p.name,`<div class="pet-photo-story-view"><img src="${safe(photo.dataUrl)}" alt="" style="${photoStoryEditorCss(photo.editor)}"><div class="pet-photo-story-view-meta"><span>${safe(photoStoryDateLabel(photo.date))}</span><span>${index+1} / ${photos.length}</span></div>${photo.caption?'<p class="pet-photo-story-view-caption">'+safe(photo.caption)+'</p>':'<p class="pet-photo-story-view-caption" style="color:var(--muted)">Без подписи</p>'}<div class="pet-photo-story-view-actions"><button type="button" onclick="openPetPhotoStoryEditor('${safe(petId)}','${safe(photo.id)}')">✦ Редактировать фото</button>${photos.length>1?nav(-1)+nav(1):''}<button type="button" onclick="editPetPhotoStoryCaption('${safe(petId)}', '${safe(photo.id)}')">Изменить подпись</button><button class="danger" type="button" onclick="deletePetPhotoStoryPhoto('${safe(petId)}', '${safe(photo.id)}')">Удалить фото</button></div><button class="text-link" type="button" onclick="openPetPhotoStory('${safe(petId)}')">‹ Назад в альбом</button></div>`);
  }catch(error){alert('Не удалось открыть фотографию.')}
 }
+
+const photoStoryPresets={original:'none',warm:'sepia(.13) saturate(1.08) brightness(1.03)',soft:'brightness(1.07) contrast(.92) saturate(.88)',film:'sepia(.18) contrast(.96) saturate(.82)',cozy:'sepia(.1) saturate(.92) brightness(1.02)'};
+function photoStoryEditorDefaults(v={}){return {rotate:Number(v.rotate)||0,flip:!!v.flip,preset:photoStoryPresets[v.preset]!==undefined?v.preset:'original',brightness:Number(v.brightness??100),contrast:Number(v.contrast??100),saturation:Number(v.saturation??100),x:Number(v.x??50),y:Number(v.y??50),ratio:['original','1:1','4:3','16:9','3:4'].includes(v.ratio)?v.ratio:'original',frame:['none','soft','rose','film'].includes(v.frame)?v.frame:'none'}}
+function photoStoryEditorCss(v={}){const e=photoStoryEditorDefaults(v),f=e.frame==='soft'?'4px solid var(--surface)':e.frame==='rose'?'4px solid var(--accent)':e.frame==='film'?'7px solid #e8dfd3':'1px solid transparent';return 'object-position:'+e.x+'% '+e.y+'%;filter:'+(photoStoryPresets[e.preset]||'none')+' brightness('+(e.brightness/100)+') contrast('+(e.contrast/100)+') saturate('+(e.saturation/100)+');transform:rotate('+e.rotate+'deg) scaleX('+(e.flip?-1:1)+');border:'+f+';'}
+async function openPetPhotoStoryEditor(petId,photoId){
+ try{
+  const photos=await photoStoryDB.all(petId),photo=photos.find(x=>String(x.id)===String(photoId));if(!photo)return;
+  window.photoStoryEditorContext={petId:String(petId),photoId:String(photoId)};window.photoStoryEditorState=photoStoryEditorDefaults(photo.editor||{});window.photoStoryEditorUndo=[];window.photoStoryEditorRedo=[];
+  const e=window.photoStoryEditorState;
+  const ratio=e.ratio==='original'?'auto':e.ratio.replace(':',' / ');
+  const ratioButtons=[['original','Оригинал'],['1:1','Квадрат'],['4:3','4:3'],['16:9','16:9'],['3:4','Портрет']].map(([v,t])=>'<button type="button" data-ratio="'+v+'" class="'+(e.ratio===v?'active':'')+'" onclick="photoStoryEditorSet(this.dataset.key||\'ratio\',this.dataset.ratio)">'+t+'</button>').join('');
+  const presetButtons=[['original','Оригинал'],['warm','Warm'],['soft','Soft'],['film','Film'],['cozy','Cozy']].map(([v,t])=>'<button type="button" data-preset="'+v+'" class="'+(e.preset===v?'active':'')+'" onclick="photoStoryEditorSet(\'preset\',this.dataset.preset)">'+t+'</button>').join('');
+  const frameButtons=[['none','Без рамки'],['soft','Мягкая'],['rose','Розовая'],['film','Плёнка']].map(([v,t])=>'<button type="button" data-frame="'+v+'" class="'+(e.frame===v?'active':'')+'" onclick="photoStoryEditorSet(\'frame\',this.dataset.frame)">'+t+'</button>').join('');
+  openModal('Редактор фото',`
+   <div class="photo-story-editor">
+    <div class="photo-story-editor-stage" id="photoStoryEditorStage" style="aspect-ratio:${ratio}"><img id="photoStoryEditorPreview" src="${safe(photo.dataUrl)}" alt="Предпросмотр фотографии" style="${photoStoryEditorCss(e)}"></div>
+    <div class="photo-story-editor-hint">Все изменения сразу видны на фотографии</div>
+    <div class="photo-story-editor-tools">
+     <div class="photo-story-editor-head"><strong>Кадрирование</strong><button type="button" onclick="photoStoryEditorResetPosition()">По центру</button></div>
+     <label class="photo-story-editor-range"><span>По горизонтали <b id="photoStoryXValue">${e.x}%</b></span><input type="range" min="0" max="100" value="${e.x}" oninput="photoStoryEditorRange('x',this.value)"></label>
+     <label class="photo-story-editor-range"><span>По вертикали <b id="photoStoryYValue">${e.y}%</b></span><input type="range" min="0" max="100" value="${e.y}" oninput="photoStoryEditorRange('y',this.value)"></label>
+     <div class="photo-story-editor-choices"><button type="button" onclick="photoStoryEditorAction('rotate',-90)">↶ Повернуть</button><button type="button" onclick="photoStoryEditorAction('rotate',90)">↻ Повернуть</button><button type="button" onclick="photoStoryEditorAction('flip')">⇋ Отразить</button></div>
+     <div class="photo-story-editor-label">Формат кадра</div><div class="photo-story-editor-choices">${ratioButtons}</div>
+     <div class="photo-story-editor-label">Фильтры</div><div class="photo-story-editor-choices">${presetButtons}</div>
+     <label class="photo-story-editor-range"><span>Свет <b id="photoStoryBrightnessValue">${e.brightness}%</b></span><input type="range" min="70" max="130" value="${e.brightness}" onpointerdown="photoStoryEditorPush()" oninput="photoStoryEditorRange('brightness',this.value)"></label>
+     <label class="photo-story-editor-range"><span>Контраст <b id="photoStoryContrastValue">${e.contrast}%</b></span><input type="range" min="70" max="130" value="${e.contrast}" onpointerdown="photoStoryEditorPush()" oninput="photoStoryEditorRange('contrast',this.value)"></label>
+     <label class="photo-story-editor-range"><span>Насыщенность <b id="photoStorySaturationValue">${e.saturation}%</b></span><input type="range" min="0" max="150" value="${e.saturation}" onpointerdown="photoStoryEditorPush()" oninput="photoStoryEditorRange('saturation',this.value)"></label>
+     <div class="photo-story-editor-label">Рамка</div><div class="photo-story-editor-choices">${frameButtons}</div>
+     <div class="photo-story-editor-bottom"><button type="button" onclick="photoStoryEditorUndoAction()">↶ Отменить</button><button type="button" onclick="photoStoryEditorRedoAction()">↷ Повторить</button><button type="button" onclick="photoStoryEditorReset()">Сбросить</button></div>
+     <button type="button" class="photo-story-editor-compare" onpointerdown="photoStoryEditorCompare(true)" onpointerup="photoStoryEditorCompare(false)" onpointerleave="photoStoryEditorCompare(false)" onpointercancel="photoStoryEditorCompare(false)">Удерживай, чтобы сравнить с оригиналом</button>
+     <button type="button" class="primary photo-story-editor-save" onclick="savePetPhotoStoryEdits()">Сохранить изменения</button>
+    </div>
+   </div>`);
+  photoStoryEditorApply();
+ }catch(error){alert(error?.message||'Не удалось открыть редактор.')}
+}
+function photoStoryEditorPush(){if(!window.photoStoryEditorState)return;window.photoStoryEditorUndo.push(JSON.stringify(window.photoStoryEditorState));if(window.photoStoryEditorUndo.length>30)window.photoStoryEditorUndo.shift();window.photoStoryEditorRedo=[]}
+function photoStoryEditorApply(){
+ const e=window.photoStoryEditorState;if(!e)return;const img=$('photoStoryEditorPreview'),stage=$('photoStoryEditorStage');if(img)img.style.cssText=photoStoryEditorCss(e);if(stage)stage.style.aspectRatio=e.ratio==='original'?'auto':e.ratio.replace(':',' / ');
+ ['x','y','brightness','contrast','saturation'].forEach(k=>{const el=$('photoStory'+k.charAt(0).toUpperCase()+k.slice(1)+'Value');if(el)el.textContent=e[k]+'%'});
+ document.querySelectorAll('.photo-story-editor-choices button').forEach(b=>b.classList.toggle('active',b.dataset.ratio===e.ratio||b.dataset.preset===e.preset||b.dataset.frame===e.frame));
+}
+function photoStoryEditorSet(key,value){photoStoryEditorPush();window.photoStoryEditorState[key]=value;photoStoryEditorApply()}
+function photoStoryEditorAction(key,value){photoStoryEditorPush();if(key==='rotate')window.photoStoryEditorState.rotate=(window.photoStoryEditorState.rotate+value+360)%360;else window.photoStoryEditorState.flip=!window.photoStoryEditorState.flip;photoStoryEditorApply()}
+function photoStoryEditorRange(key,value){window.photoStoryEditorState[key]=Number(value);photoStoryEditorApply()}
+function photoStoryEditorResetPosition(){photoStoryEditorPush();window.photoStoryEditorState.x=50;window.photoStoryEditorState.y=50;photoStoryEditorSyncInputs();photoStoryEditorApply()}
+function photoStoryEditorUndoAction(){if(!window.photoStoryEditorUndo?.length)return;window.photoStoryEditorRedo.push(JSON.stringify(window.photoStoryEditorState));window.photoStoryEditorState=JSON.parse(window.photoStoryEditorUndo.pop());photoStoryEditorSyncInputs();photoStoryEditorApply()}
+function photoStoryEditorRedoAction(){if(!window.photoStoryEditorRedo?.length)return;window.photoStoryEditorUndo.push(JSON.stringify(window.photoStoryEditorState));window.photoStoryEditorState=JSON.parse(window.photoStoryEditorRedo.pop());photoStoryEditorSyncInputs();photoStoryEditorApply()}
+function photoStoryEditorSyncInputs(){const e=window.photoStoryEditorState;document.querySelectorAll('.photo-story-editor-range input').forEach((el,i)=>{const k=['x','y','brightness','contrast','saturation'][i];if(k)el.value=e[k]})}
+function photoStoryEditorReset(){photoStoryEditorPush();window.photoStoryEditorState=photoStoryEditorDefaults();photoStoryEditorSyncInputs();photoStoryEditorApply()}
+function photoStoryEditorCompare(show){const img=$('photoStoryEditorPreview');if(img)img.style.cssText=show?'object-position:50% 50%;filter:none;transform:none;border:0;':photoStoryEditorCss(window.photoStoryEditorState)}
+async function savePetPhotoStoryEdits(){
+ const c=window.photoStoryEditorContext;if(!c)return;
+ try{const photos=await photoStoryDB.all(c.petId),photo=photos.find(x=>String(x.id)===c.photoId);if(!photo)return;photo.editor=photoStoryEditorDefaults(window.photoStoryEditorState);await photoStoryDB.put(photo);await openPetPhotoStoryImage(c.petId,c.photoId)}
+ catch(error){alert(error?.message||'Не удалось сохранить изменения фотографии.')}
+}
+
 async function editPetPhotoStoryCaption(petId,photoId){
  const photos=await photoStoryDB.all(petId),photo=photos.find(x=>String(x.id)===String(photoId));if(!photo)return;
  openModal('Подпись к снимку',`<form class="pet-photo-story-caption-editor" onsubmit="savePetPhotoStoryCaption(event,'${safe(petId)}','${safe(photoId)}')">
