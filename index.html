@@ -3834,6 +3834,21 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
  #guidePage .guide-watch-list li{padding-left:33px}
 }
 
+
+.photo-editor-actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.photo-editor-actions button{flex:1;min-width:0;font-size:11px;padding:10px 8px}
+.photo-editor-section-title{margin:17px 2px 8px;color:var(--accent);font-size:11px;font-weight:850;letter-spacing:.4px}
+.photo-editor-choice-row{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:none}
+.photo-editor-choice-row::-webkit-scrollbar{display:none}
+.photo-choice{flex:0 0 auto;min-height:36px;padding:8px 11px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--muted);font:700 11px Manrope,sans-serif}
+.photo-choice.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
+.pet-photo-editor-preview-wrap[data-ratio="1:1"]{aspect-ratio:1/1;height:auto}
+.pet-photo-editor-preview-wrap[data-ratio="4:3"]{aspect-ratio:4/3;height:auto}
+.pet-photo-editor-preview-wrap[data-ratio="16:9"]{aspect-ratio:16/9;height:auto}
+.pet-photo-editor-preview-wrap[data-ratio="3:4"]{aspect-ratio:3/4;height:auto}
+.photo-editor-original{filter:none!important;transform:none!important;border:0!important}
+@media(max-width:370px){.photo-editor-actions{gap:5px}.photo-editor-actions button{font-size:10px;padding:9px 5px}.photo-choice{padding:8px 9px}}
+
 </style>
 </head>
 <body>
@@ -4638,7 +4653,7 @@ function renderPets(){
  const makeCards=list=>list.map(p=>`
  <article class="pet-card" onclick="openPet('${safe(p.id)}')">
   <div class="pet-photo">
-   ${p.photo?`<img src="${p.photo}" alt="${safe(p.name)}" style="object-position:${Number(p.photoPosition?.x??50)}% ${Number(p.photoPosition?.y??50)}%">`:defaultPetArt(p.species)}
+   ${p.photo?`<img src="${p.photo}" alt="${safe(p.name)}" style="object-position:${Number(p.photoPosition?.x??50)}% ${Number(p.photoPosition?.y??50)}%;${petPhotoCss(p)}">`:defaultPetArt(p.species)}
    <button class="favorite ${p.favorite?'active':''}" aria-label="Избранное" onclick="event.stopPropagation();toggleFavorite('${safe(p.id)}')">${p.favorite?'♥':'♡'}</button>
   </div>
   <div class="pet-info">
@@ -5069,7 +5084,7 @@ function updatePet(event,id){
 }
 function editPetPhoto(id){
  const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
- const x=Number(p.photoPosition?.x??50),y=Number(p.photoPosition?.y??50);
+ const x=Number(p.photoPosition?.x??50),y=Number(p.photoPosition?.y??50);window.petPhotoEditorExtra={...(p.photoEditor||{}),rotate:Number(p.photoEditor?.rotate||0),flip:!!p.photoEditor?.flip,preset:p.photoEditor?.preset||'original',brightness:Number(p.photoEditor?.brightness??100),contrast:Number(p.photoEditor?.contrast??100),saturation:Number(p.photoEditor?.saturation??100),ratio:p.photoEditor?.ratio||'4:3',frame:p.photoEditor?.frame||'none'};window.petPhotoEditorUndo=[];window.petPhotoEditorRedo=[];
  const preview=p.photo?'<img id="petPhotoCropPreview" onpointerdown="startPetPhotoDrag(event)" class="pet-photo-editor-preview" src="'+safe(p.photo)+'" style="object-position:'+x+'% '+y+'%" alt="Предпросмотр фото">':'<div id="petPhotoCropPreview" class="pet-profile-placeholder">🐾</div>';
  openModal('Настроить фотографию',`
   <div class="pet-photo-editor-preview-wrap">${preview}</div>
@@ -5077,14 +5092,41 @@ function editPetPhoto(id){
   <label class="form-field"><span>Новое фото (необязательно)</span><input type="file" accept="image/*" id="newPetPhoto" onchange="previewPetPhotoCrop(event)"></label>
   <div class="photo-editor-control"><label for="petPhotoX">По горизонтали</label><input id="petPhotoX" type="range" min="0" max="100" value="${x}" oninput="updatePetPhotoCrop()"><span class="photo-editor-value" id="petPhotoXValue">${x}%</span></div>
   <div class="photo-editor-control"><label for="petPhotoY">По вертикали</label><input id="petPhotoY" type="range" min="0" max="100" value="${y}" oninput="updatePetPhotoCrop()"><span class="photo-editor-value" id="petPhotoYValue">${y}%</span></div>
+
+  <div class="photo-editor-section-title">Поворот и кадр</div>
+  <div class="photo-editor-actions"><button type="button" class="secondary" onclick="photoExtraAction('rotate',-90)">↶ Повернуть</button><button type="button" class="secondary" onclick="photoExtraAction('rotate',90)">↻ Повернуть</button><button type="button" class="secondary" onclick="photoExtraAction('flip')">⇋ Отразить</button></div>
+  <div class="photo-editor-choice-row"><button type="button" class="photo-choice" data-ratio="1:1" onclick="photoExtraSet('ratio','1:1')">Квадрат</button><button type="button" class="photo-choice" data-ratio="4:3" onclick="photoExtraSet('ratio','4:3')">4:3</button><button type="button" class="photo-choice" data-ratio="16:9" onclick="photoExtraSet('ratio','16:9')">16:9</button><button type="button" class="photo-choice" data-ratio="3:4" onclick="photoExtraSet('ratio','3:4')">Портрет</button></div>
+  <div class="photo-editor-section-title">Фильтры</div>
+  <div class="photo-editor-choice-row"><button type="button" class="photo-choice" onclick="photoExtraSet('preset','original')">Оригинал</button><button type="button" class="photo-choice" onclick="photoExtraSet('preset','warm')">Warm</button><button type="button" class="photo-choice" onclick="photoExtraSet('preset','soft')">Soft</button><button type="button" class="photo-choice" onclick="photoExtraSet('preset','film')">Film</button><button type="button" class="photo-choice" onclick="photoExtraSet('preset','cozy')">Cozy</button></div>
+  <div class="photo-editor-control"><label for="photoBrightness">Свет</label><input id="photoBrightness" type="range" min="70" max="130" value="100" oninput="photoExtraRange('brightness',this.value)"><span class="photo-editor-value" id="photoBrightnessValue">100%</span></div>
+  <div class="photo-editor-control"><label for="photoContrast">Контраст</label><input id="photoContrast" type="range" min="70" max="130" value="100" oninput="photoExtraRange('contrast',this.value)"><span class="photo-editor-value" id="photoContrastValue">100%</span></div>
+  <div class="photo-editor-control"><label for="photoSaturation">Цвет</label><input id="photoSaturation" type="range" min="0" max="160" value="100" oninput="photoExtraRange('saturation',this.value)"><span class="photo-editor-value" id="photoSaturationValue">100%</span></div>
+  <div class="photo-editor-section-title">Рамки</div>
+  <div class="photo-editor-choice-row"><button type="button" class="photo-choice" onclick="photoExtraSet('frame','none')">Без рамки</button><button type="button" class="photo-choice" onclick="photoExtraSet('frame','soft')">Мягкая</button><button type="button" class="photo-choice" onclick="photoExtraSet('frame','rose')">Пудровая</button><button type="button" class="photo-choice" onclick="photoExtraSet('frame','film')">Плёнка</button></div>
+  <div class="photo-editor-actions"><button type="button" class="secondary" onclick="photoExtraUndo()">↶ Отменить</button><button type="button" class="secondary" onclick="photoExtraRedo()">↷ Вернуть</button><button type="button" class="secondary" onclick="photoExtraReset()">Сбросить</button></div>
+  <button type="button" class="secondary" onpointerdown="photoEditorCompare(true)" onpointerup="photoEditorCompare(false)" onpointerleave="photoEditorCompare(false)" onpointercancel="photoEditorCompare(false)">Зажми, чтобы увидеть оригинал</button>
   <button class="primary" onclick="savePetPhoto('${safe(id)}')">Сохранить положение</button>`);
 }
 function updatePetPhotoCrop(){
  const x=Number($('petPhotoX')?.value??50),y=Number($('petPhotoY')?.value??50),img=$('petPhotoCropPreview');
- if(img&&img.tagName==='IMG')img.style.objectPosition=x+'% '+y+'%';
+ if(img&&img.tagName==='IMG'){img.style.objectPosition=x+'% '+y+'%';photoExtraApply()}
  if($('petPhotoXValue'))$('petPhotoXValue').textContent=x+'%';
  if($('petPhotoYValue'))$('petPhotoYValue').textContent=y+'%';
 }
+
+const photoPresetFilters={original:'none',warm:'sepia(.13) saturate(1.08) brightness(1.03)',soft:'brightness(1.07) contrast(.92) saturate(.88)',film:'sepia(.18) contrast(.96) saturate(.82)',cozy:'sepia(.1) saturate(.92) brightness(1.02)'};
+function photoExtraSnapshot(){return JSON.stringify(window.petPhotoEditorExtra||{})}
+function photoExtraPush(){window.petPhotoEditorUndo.push(photoExtraSnapshot());if(window.petPhotoEditorUndo.length>25)window.petPhotoEditorUndo.shift();window.petPhotoEditorRedo=[]}
+function photoExtraSet(key,value){photoExtraPush();window.petPhotoEditorExtra[key]=value;photoExtraApply()}
+function photoExtraAction(key,value){photoExtraPush();if(key==='rotate')window.petPhotoEditorExtra.rotate=(Number(window.petPhotoEditorExtra.rotate||0)+value+360)%360;else window.petPhotoEditorExtra.flip=!window.petPhotoEditorExtra.flip;photoExtraApply()}
+function photoExtraRange(key,value){window.petPhotoEditorExtra[key]=Number(value);const el=$('photo'+key.charAt(0).toUpperCase()+key.slice(1)+'Value');if(el)el.textContent=value+'%';photoExtraApply()}
+function photoExtraUndo(){if(!window.petPhotoEditorUndo.length)return;window.petPhotoEditorRedo.push(photoExtraSnapshot());window.petPhotoEditorExtra=JSON.parse(window.petPhotoEditorUndo.pop());photoExtraApply()}
+function photoExtraRedo(){if(!window.petPhotoEditorRedo.length)return;window.petPhotoEditorUndo.push(photoExtraSnapshot());window.petPhotoEditorExtra=JSON.parse(window.petPhotoEditorRedo.pop());photoExtraApply()}
+function photoExtraReset(){photoExtraPush();window.petPhotoEditorExtra={rotate:0,flip:false,preset:'original',brightness:100,contrast:100,saturation:100,ratio:'4:3',frame:'none'};['Brightness','Contrast','Saturation'].forEach(k=>{const el=$('photo'+k);if(el)el.value=100});photoExtraApply()}
+function photoExtraApply(){const s=window.petPhotoEditorExtra||{},img=$('petPhotoCropPreview');if(img&&img.tagName==='IMG'){img.style.filter=(photoPresetFilters[s.preset]||'none')+' brightness('+(Number(s.brightness??100)/100)+') contrast('+(Number(s.contrast??100)/100)+') saturate('+(Number(s.saturation??100)/100)+')';img.style.transform='rotate('+(Number(s.rotate)||0)+'deg) scaleX('+(s.flip?-1:1)+')';img.style.border=s.frame==='soft'?'4px solid var(--surface)':s.frame==='rose'?'4px solid var(--accent)':s.frame==='film'?'6px solid #e8dfd3':'1px solid transparent'}const wrap=img?.parentElement;if(wrap)wrap.dataset.ratio=s.ratio||'4:3';document.querySelectorAll('.photo-choice').forEach(b=>b.classList.toggle('active',b.dataset.ratio===s.ratio))}
+function photoEditorCompare(show){const img=$('petPhotoCropPreview');if(img&&img.tagName==='IMG')img.classList.toggle('photo-editor-original',!!show)}
+function petPhotoCss(p){const s=p?.photoEditor||{},filter=photoPresetFilters[s.preset]||'none';return 'filter:'+filter+' brightness('+(Number(s.brightness??100)/100)+') contrast('+(Number(s.contrast??100)/100)+') saturate('+(Number(s.saturation??100)/100)+');transform:rotate('+(Number(s.rotate)||0)+'deg) scaleX('+(s.flip?-1:1)+');'}
+
 function startPetPhotoDrag(event){
  const img=$('petPhotoCropPreview');if(!img||img.tagName!=='IMG')return;
  event.preventDefault();
@@ -5121,7 +5163,7 @@ async function savePetPhoto(id){
  if(!p.photo&&!file){alert('Сначала выбери фото.');return}
  try{
   if(file)p.photo=await compressImage(await readImage(file));
-  p.photoPosition={x:Number($('petPhotoX').value),y:Number($('petPhotoY').value)};
+  p.photoPosition={x:Number($('petPhotoX').value),y:Number($('petPhotoY').value)};p.photoEditor={...window.petPhotoEditorExtra};
   persist();render();renderPetProfile(id);
  }catch(e){alert('Не удалось сохранить фото.')}
 }
