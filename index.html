@@ -3849,6 +3849,10 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 .photo-editor-original{filter:none!important;transform:none!important;border:0!important}
 @media(max-width:370px){.photo-editor-actions{gap:5px}.photo-editor-actions button{font-size:10px;padding:9px 5px}.photo-choice{padding:8px 9px}}
 
+
+.pet-photo-editor-preview-wrap{position:relative;width:100%;aspect-ratio:4/3;min-height:0;overflow:hidden}
+.pet-photo-editor-preview-wrap .pet-photo-editor-preview{width:100%;height:100%;min-height:0;object-fit:cover}
+
 </style>
 </head>
 <body>
@@ -4681,7 +4685,7 @@ function backToPets(){
 function renderPetProfile(id){
   const p=pets.find(x=>String(x.id)===String(id));if(!p)return;
   const photo=p.photo
-   ? '<img style="object-position:'+Number(p.photoPosition?.x??50)+'% '+Number(p.photoPosition?.y??50)+'%" src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">'
+   ? '<img style="object-position:'+Number(p.photoPosition?.x??50)+'% '+Number(p.photoPosition?.y??50)+'%;'+petPhotoCss(p)+'" src="'+safe(p.photo)+'" alt="'+safe(p.name)+'">'
    : defaultPetArt(p.species,true);
   const petTasks=tasks.filter(t=>String(t.petId)===String(id));
   const upcoming=petTasks.filter(t=>!t.done).length;
@@ -5105,7 +5109,7 @@ function editPetPhoto(id){
   <div class="photo-editor-choice-row"><button type="button" class="photo-choice" onclick="photoExtraSet('frame','none')">Без рамки</button><button type="button" class="photo-choice" onclick="photoExtraSet('frame','soft')">Мягкая</button><button type="button" class="photo-choice" onclick="photoExtraSet('frame','rose')">Пудровая</button><button type="button" class="photo-choice" onclick="photoExtraSet('frame','film')">Плёнка</button></div>
   <div class="photo-editor-actions"><button type="button" class="secondary" onclick="photoExtraUndo()">↶ Отменить</button><button type="button" class="secondary" onclick="photoExtraRedo()">↷ Вернуть</button><button type="button" class="secondary" onclick="photoExtraReset()">Сбросить</button></div>
   <button type="button" class="secondary" onpointerdown="photoEditorCompare(true)" onpointerup="photoEditorCompare(false)" onpointerleave="photoEditorCompare(false)" onpointercancel="photoEditorCompare(false)">Зажми, чтобы увидеть оригинал</button>
-  <button class="primary" onclick="savePetPhoto('${safe(id)}')">Сохранить положение</button>`);
+  <button class="primary" onclick="savePetPhoto('${safe(id)}')">Сохранить положение</button>`);photoExtraApply();
 }
 function updatePetPhotoCrop(){
  const x=Number($('petPhotoX')?.value??50),y=Number($('petPhotoY')?.value??50),img=$('petPhotoCropPreview');
