@@ -4791,7 +4791,7 @@ async function openPetPhotoStory(id){
   photos.forEach(photo=>{const key=String(photo.date||'').slice(0,7)||'no-date';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(photo)});
   const gallery=photos.length?[...groups.entries()].map(([key,items])=>{
    const label=key==='no-date'?'Без даты':new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,1));
-   return '<div class="pet-photo-story-month"><h3 class="pet-photo-story-month-title">'+safe(label)+'</h3>'+items.map(photo=>'<button class="pet-photo-story-thumb" type="button" onclick="openPetPhotoStoryImage(\''+safe(id)+'\',\''+safe(photo.id)+'\')"><img src="'+safe(photo.dataUrl)+'" alt=""><span>'+safe(photo.caption||photoStoryDateLabel(photo.date,false))+'</span></button>').join('')+'</div>';
+   return '<div class="pet-photo-story-month"><h3 class="pet-photo-story-month-title">'+safe(label)+'</h3>'+items.map(photo=>'<button class="pet-photo-story-thumb" type="button" onclick="openPetPhotoStoryImage(\''+safe(id)+'\',\''+safe(photo.id)+'\')"><img src="'+safe(photo.dataUrl)+'" alt="" style="'+safe(photoStoryEditorCss(photo.editor))+'"><span>'+safe(photo.caption||photoStoryDateLabel(photo.date,false))+'</span></button>').join('')+'</div>';
   }).join(''):'<div class="pet-photo-story-empty">Здесь пока тихо и пусто — добавь первые фотографии '+safe(p.name)+', чтобы сохранить эти моменты.<br><br>Каждый снимок останется в альбоме с выбранной датой.</div>';
   const storyNotes=[
    {text:'Ну что за важная персона',face:''},
@@ -4870,8 +4870,8 @@ async function openPetPhotoStoryEditor(petId,photoId){
     <div class="photo-story-editor-hint">Все изменения сразу видны на фотографии</div>
     <div class="photo-story-editor-tools">
      <div class="photo-story-editor-head"><strong>Кадрирование</strong><button type="button" onclick="photoStoryEditorResetPosition()">По центру</button></div>
-     <label class="photo-story-editor-range"><span>По горизонтали <b id="photoStoryXValue">${e.x}%</b></span><input type="range" min="0" max="100" value="${e.x}" oninput="photoStoryEditorRange('x',this.value)"></label>
-     <label class="photo-story-editor-range"><span>По вертикали <b id="photoStoryYValue">${e.y}%</b></span><input type="range" min="0" max="100" value="${e.y}" oninput="photoStoryEditorRange('y',this.value)"></label>
+     <label class="photo-story-editor-range"><span>По горизонтали <b id="photoStoryXValue">${e.x}%</b></span><input type="range" min="0" max="100" value="${e.x}" onpointerdown="photoStoryEditorPush()" oninput="photoStoryEditorRange('x',this.value)"></label>
+     <label class="photo-story-editor-range"><span>По вертикали <b id="photoStoryYValue">${e.y}%</b></span><input type="range" min="0" max="100" value="${e.y}" onpointerdown="photoStoryEditorPush()" oninput="photoStoryEditorRange('y',this.value)"></label>
      <div class="photo-story-editor-choices"><button type="button" onclick="photoStoryEditorAction('rotate',-90)">↶ Повернуть</button><button type="button" onclick="photoStoryEditorAction('rotate',90)">↻ Повернуть</button><button type="button" onclick="photoStoryEditorAction('flip')">⇋ Отразить</button></div>
      <div class="photo-story-editor-label">Формат кадра</div><div class="photo-story-editor-choices">${ratioButtons}</div>
      <div class="photo-story-editor-label">Фильтры</div><div class="photo-story-editor-choices">${presetButtons}</div>
