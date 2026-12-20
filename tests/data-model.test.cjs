@@ -124,8 +124,6 @@ test('creates a guest snapshot with separated data and preferences', () => {
     checklistCompletions: { plan2: { date: '2026-12-02', done: true } },
     taskCompletionHistory: [{ id: 'done2' }],
     monthlyPetReports: { '2026-12': { month: '2026-12' } },
-    taskCompletionHistory: [{ id: 'done2' }],
-    monthlyPetReports: { '2026-12': { month: '2026-12' } },
     monthlyExpenseBudget: 3000,
     ClawMobileStorage: {
       getStatus: () => ({ mode: 'guest' }),
@@ -262,7 +260,7 @@ test('accepts an empty guest profile and produces an empty snapshot', () => {
   assert.equal(snapshot.storage.mode, 'guest');
 });
 
-test('restores application preferences together with guest data', () => {
+test('restores application preferences together with guest data', async () => {
   const payload = {
     ...valid,
     preferences: {
