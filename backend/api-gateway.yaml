@@ -93,6 +93,28 @@ paths:
         service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
         tag: "$latest"
         payload_format_version: '0.1'
+  /auth/delete-account:
+    post:
+      operationId: deleteAccount
+      responses:
+        '200': { description: Account and cloud data deleted }
+        '401': { description: Unauthorized }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+    options:
+      operationId: deleteAccountOptions
+      responses:
+        '204': { description: CORS preflight }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
   /auth/logout:
     post:
       operationId: logout
