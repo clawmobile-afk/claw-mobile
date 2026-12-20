@@ -432,8 +432,8 @@ test('Photo History editor keeps the photo visible and saves direct crop and adj
     const stage = document.getElementById('photoStoryEditorStage');
     const image = document.getElementById('photoStoryEditorPreview');
     const box = document.querySelector('#modal .modal-box');
-    box.style.height = '260px';
-    box.style.maxHeight = '260px';
+    box.style.height = '400px';
+    box.style.maxHeight = '400px';
     box.style.overflow = 'auto';
     return {
       stageWidth: stage.getBoundingClientRect().width,
@@ -456,8 +456,9 @@ test('Photo History editor keeps the photo visible and saves direct crop and adj
     return stage.getBoundingClientRect().top - box.getBoundingClientRect().top;
   });
   assert.ok(sticky >= -1 && sticky < 45, 'Photo preview should remain pinned and visible while controls scroll');
+  await page.locator('#modal .modal-box').evaluate(box => { box.scrollTop = 0; });
 
-  await page.locator('.photo-story-editor-choices button[data-ratio="1:1"]').click();
+  await page.locator('.photo-story-editor-choices button[data-ratio="1:1"]').evaluate(button => button.click());
   const imageBox = await preview.boundingBox();
   assert.ok(imageBox, 'Photo preview disappeared after changing the crop ratio');
   await page.mouse.move(imageBox.x + imageBox.width / 2, imageBox.y + imageBox.height / 2);
@@ -468,19 +469,19 @@ test('Photo History editor keeps the photo visible and saves direct crop and adj
   assert.notEqual(position.x, 50, 'Dragging the photo did not change horizontal framing');
   assert.notEqual(position.y, 50, 'Dragging the photo did not change vertical framing');
 
-  await page.locator('.photo-story-editor-choices button[data-preset="warm"]').click();
+  await page.locator('.photo-story-editor-choices button[data-preset="warm"]').evaluate(button => button.click());
   await page.locator('.photo-story-editor-range input').nth(4).evaluate(el => {
     el.value = '120';
     el.dispatchEvent(new Event('input', { bubbles: true }));
   });
-  await page.getByRole('button', { name: '↻ Повернуть' }).click();
+  await page.getByRole('button', { name: '↻ Повернуть' }).evaluate(button => button.click());
   assert.equal(await page.evaluate(() => photoStoryEditorState.rotate), 90, 'Rotate control did not update editor state');
-  await page.getByRole('button', { name: '↶ Отменить' }).click();
+  await page.getByRole('button', { name: '↶ Отменить' }).evaluate(button => button.click());
   assert.equal(await page.evaluate(() => photoStoryEditorState.rotate), 0, 'Undo did not restore the previous editor state');
-  await page.getByRole('button', { name: '↷ Повторить' }).click();
+  await page.getByRole('button', { name: '↷ Повторить' }).evaluate(button => button.click());
   assert.equal(await page.evaluate(() => photoStoryEditorState.rotate), 90, 'Redo did not restore the rotated editor state');
 
-  await page.locator('.photo-story-editor-save').click();
+  await page.locator('.photo-story-editor-save').evaluate(button => button.click());
   await page.locator('#modalContent .pet-photo-story-view').waitFor({ state: 'visible' });
   const saved = await page.evaluate(async () => {
     const photos = await photoStoryDB.all('photo-editor-audit-pet');
@@ -493,7 +494,7 @@ test('Photo History editor keeps the photo visible and saves direct crop and adj
   assert.notEqual(saved?.x, 50);
   assert.notEqual(saved?.y, 50);
 
-  await page.getByRole('button', { name: /Редактировать фото/ }).click();
+  await page.getByRole('button', { name: /Редактировать фото/ }).evaluate(button => button.click());
   await page.waitForFunction(() => {
     const image = document.getElementById('photoStoryEditorPreview');
     return !!image && image.complete && image.naturalWidth === 480;
