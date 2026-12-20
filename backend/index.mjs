@@ -196,6 +196,23 @@ async function authenticate(event) {
   });
 }
 
+async function deleteAccount(userId) {
+  return withDb(async sql => sql.begin(async tx => {
+    const users = (await tx`SELECT email FROM Users WHERE user_id = ${userId}`)[0] || [];
+    const email = users[0]?.email;
+    const sessions = (await tx`SELECT token_hash FROM Sessions WHERE user_id = ${userId}`)[0] || [];
+    for (const session of sessions) await tx`DELETE FROM Sessions WHERE token_hash = ${session.token_hash}`;
+    await tx`DELETE FROM UserData WHERE user_id = ${userId}`;
+    await tx`DELETE FROM Subscriptions WHERE user_id = ${userId}`;
+    if (email) {
+      await tx`DELETE FROM LoginCodes WHERE email = ${email}`;
+      await tx`DELETE FROM UserEmails WHERE email = ${email}`;
+      await tx`DELETE FROM Users WHERE user_id = ${userId}`;
+    }
+    return { deleted: true };
+  }));
+}
+
 async function getAccount(userId) {
   return withDb(async sql => {
     const users = (await sql`SELECT email FROM Users WHERE user_id = ${userId}`)[0] || [];
@@ -350,6 +367,10 @@ export async function handler(event) {
     if (!auth) return json(401, { error: 'Нужно войти в аккаунт.' }, origin);
 
     if (path === '/auth/me' && method === 'GET') return json(200, await getAccount(auth.userId), origin);
+    if (path === '/auth/delete-account' && method === 'POST') {
+      await deleteAccount(auth.userId);
+      return json(200, { ok: true, message: 'Аккаунт и облачные данные удалены. Платёжные документы могут храниться отдельно в соответствии с требованиями учёта.' }, origin);
+    }
     if (path === '/auth/logout' && method === 'POST') {
       await withDb(sql => sql`DELETE FROM Sessions WHERE token_hash = ${auth.tokenHash}`);
       return json(200, { ok: true }, origin);
