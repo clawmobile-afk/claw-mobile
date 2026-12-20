@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#faf5f5">
 <link rel="icon" type="image/svg+xml" href="./assets/claw-mobile-icon.svg">
 <link rel="apple-touch-icon" href="./assets/claw-mobile-icon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Claw Mobile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6585,6 +6588,10 @@ function premiumShowcaseIndex(){const v=document.getElementById('premiumShowcase
 function updatePremiumShowcase(){const v=document.getElementById('premiumShowcaseViewport');if(!v)return;const i=Math.max(0,Math.min(4,premiumShowcaseIndex()));document.querySelectorAll('.premium-showcase-dots button').forEach((b,n)=>{b.classList.toggle('active',n===i);if(n===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});const label=document.querySelector('.premium-showcase-hint span:last-child');if(label)label.textContent=String(i+1).padStart(2,'0')+' / 05'}
 function goPremiumShowcase(index){const v=document.getElementById('premiumShowcaseViewport');if(!v)return;const i=Math.max(0,Math.min(4,index));v.scrollTo({left:i*v.clientWidth,behavior:'smooth'});updatePremiumShowcase()}
 function movePremiumShowcase(direction){goPremiumShowcase(premiumShowcaseIndex()+direction)}
+
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}),{once:true});
+}
 </script>
 </body>
 </html>
