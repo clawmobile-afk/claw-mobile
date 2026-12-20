@@ -795,6 +795,11 @@ body.dark[data-palette="cream"]{--accent:#dfbd8b;--accent2:#92744d;--border:#695
  text-transform:uppercase;color:var(--muted);
 }
 #profileHomeView .profile-menu-list{gap:8px}
+.account-action-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.account-action-row button{flex:1;min-width:120px}
+.premium-plan-action{width:100%;margin-top:14px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.premium-plan-action:active{transform:scale(.985)}
+body.dark .premium-plan-action{background:var(--surface);color:var(--text)}
 #profileHomeView .profile-menu-row{
  min-height:68px;padding:11px 13px;gap:12px;border-radius:18px;
  border:1px solid color-mix(in srgb,var(--border) 82%,transparent);
@@ -4023,7 +4028,7 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
        <div class="premium-plan-showcase-price">399 <small>₽</small></div>
        <span class="premium-plan-showcase-period">за один месяц</span>
        <div class="premium-plan-showcase-rule"></div>
-       <p>Попробуй все возможности Premium и решай, когда продлевать подписку.</p>
+       <p>Попробуй все возможности Premium и решай, когда продлевать подписку.</p><button type="button" class="premium-plan-action" data-plan="monthly" onclick="clawStartPremiumCheckout(this.dataset.plan)">Выбрать месяц</button>
       </article>
       <article class="premium-plan-showcase-card is-yearly">
        <span class="premium-plan-showcase-badge">ВЫГОДНЕЕ НА 30%</span>
@@ -4032,7 +4037,7 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
        <div class="premium-plan-showcase-price">3 350 <small>₽</small></div>
        <span class="premium-plan-showcase-period">за целый год · около 279 ₽/мес.</span>
        <div class="premium-plan-showcase-rule"></div>
-       <p>Один платёж на год и экономия 1 438 ₽ по сравнению с помесячной оплатой.</p>
+       <p>Один платёж на год и экономия 1 438 ₽ по сравнению с помесячной оплатой.</p><button type="button" class="premium-plan-action" data-plan="yearly" onclick="clawStartPremiumCheckout(this.dataset.plan)">Выбрать год</button>
       </article>
      </div>
      <div class="premium-plan-showcase-foot">Профили питомцев, базовый уход и напоминания останутся бесплатными.</div>
@@ -4209,6 +4214,7 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
   <div class="profile-name-compact"><label class="form-field"><span>Как к тебе обращаться</span><input id="profileNameInput" type="text" maxlength="40" placeholder="Твоё имя" autocomplete="nickname"></label><button class="secondary" type="button" onclick="saveProfileName()">Сохранить</button></div>
   <div class="profile-section-title">Настройки приложения</div>
   <div class="profile-menu-list">
+   <button class="profile-menu-row" type="button" onclick="openProfileSection('account')"><span class="profile-menu-icon">◎</span><span><strong>Аккаунт и синхронизация</strong><small>Вход и облачная копия данных</small></span><b>›</b></button>
    <button class="profile-menu-row" type="button" onclick="openProfileSection('backup')"><span class="profile-menu-icon">↥</span><span><strong>Резервное копирование и восстановление</strong><small>Сохранение и перенос данных</small></span><b>›</b></button>
    <button class="profile-menu-row" type="button" onclick="openProfileSection('notifications')"><span class="profile-menu-icon">♧</span><span><strong>Уведомления и напоминания</strong><small>Разрешения и работа напоминаний</small></span><b>›</b></button>
    <button class="profile-menu-row" type="button" onclick="openProfileSection('privacy')"><span class="profile-menu-icon">◈</span><span><strong>Данные и конфиденциальность</strong><small>Где хранятся твои данные</small></span><b>›</b></button>
@@ -4492,6 +4498,7 @@ function openProfileSection(section){
  const home=$('profileHomeView'),detail=$('profileDetailView'),content=$('profileDetailContent');
  if(!home||!detail||!content)return;
  const pages={
+ account:{title:'Аккаунт и синхронизация',subtitle:'Один аккаунт для доступа к данным с разных устройств.',body:'<div class="profile-detail-card account-setup-notice" id="accountSetupNotice"><div class="profile-detail-symbol">◎</div><strong>Сервер аккаунтов подготовлен</strong><p>Регистрация станет доступна после подключения серверного адреса. Сейчас твои данные продолжают храниться на этом устройстве.</p><p class="profile-detail-note">Не вводи код, пока сервер не будет подключён.</p></div><div class="profile-detail-card" id="accountLoginCard" hidden><label class="form-field"><span>Электронная почта</span><input id="accountEmailInput" type="email" autocomplete="email" placeholder="name@example.com"></label><button class="primary" type="button" style="width:100%;margin-top:12px" onclick="clawRequestLoginCode()">Отправить код на почту</button><div id="accountCodeStep" hidden><label class="form-field" style="margin-top:14px"><span>Код из письма</span><input id="accountCodeInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label><button class="primary" type="button" style="width:100%;margin-top:10px" onclick="clawVerifyLoginCode()">Войти в аккаунт</button></div><p id="accountLoginMessage" class="profile-detail-note" aria-live="polite"></p></div><div class="profile-detail-card" id="accountConnectedCard" hidden><div class="profile-detail-symbol">♡</div><strong id="accountEmailLabel">Аккаунт подключён</strong><p id="accountPremiumStatus">Проверяем статус Premium…</p><div class="account-action-row"><button class="primary" type="button" onclick="clawSyncPush()">Сохранить в облако</button><button class="secondary" type="button" onclick="clawSyncPull()">Загрузить из облака</button></div><p class="profile-detail-note">Профили, записи ухода, расходы и настройки синхронизируются. Отдельная фотоистория пока остаётся на устройстве.</p><button class="secondary" type="button" style="width:100%;margin-top:10px" onclick="clawLogout()">Выйти из аккаунта</button><p id="accountSyncMessage" class="profile-detail-note" aria-live="polite"></p></div>'},
  backup:{title:'Резервное копирование',subtitle:'Сохрани записи, чтобы при необходимости перенести их на другое устройство.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">↥</div><strong>Резервная копия</strong><p>Файл включает профили питомцев, записи ухода, расходы, историю фотоальбомов и настройки.</p><button class="primary" type="button" onclick="exportData()">Скачать резервную копию</button><label class="secondary profile-import-label">Восстановить из файла<input type="file" accept=".json,application/json" onchange="importData(event)" hidden></label></div>`},
  notifications:{title:'Уведомления и напоминания',subtitle:'Управляй разрешением браузера на уведомления об уходе.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">♧</div><strong>Напоминания об уходе</strong><p id="profileNotificationDescription">Проверяем разрешение браузера…</p><button class="primary" id="profileNotificationPermissionButton" type="button" onclick="enableCareNotifications()">Настроить уведомления</button></div><p class="profile-detail-note">Уведомления приходят, пока Claw Mobile открыт в браузере. Если время не указано, напоминание срабатывает в 09:00. При закрытом приложении уведомления не отправляются.</p>`},
  privacy:{title:'Данные и конфиденциальность',subtitle:'Понятно и честно о хранении данных.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">◈</div><strong>Данные хранятся на этом устройстве</strong><p>Сейчас Claw Mobile работает в гостевом режиме. Профили питомцев, напоминания и расходы сохраняются в локальном хранилище браузера. Аккаунт и облачная синхронизация пока не подключены.</p></div><div class="profile-detail-card"><strong>Как сохранить данные</strong><p>Создавай резервную копию перед очисткой данных браузера или сменой устройства.</p><button class="secondary" type="button" onclick="openProfileSection('backup')">Перейти к резервной копии</button></div>`},
@@ -4503,6 +4510,7 @@ function openProfileSection(section){
  const page=pages[section];if(!page)return;
  content.innerHTML='<h1 class="page-title">'+page.title+'</h1><p class="profile-detail-subtitle">'+page.subtitle+'</p>'+page.body;
  home.hidden=true;detail.hidden=false;
+ if(section==='account')renderAccountPanel();
  if(section==='notifications'&&typeof renderNotificationSettings==='function'){renderNotificationSettings();const desc=$('notificationDescription'),target=$('profileNotificationDescription');if(target&&desc)target.textContent=desc.textContent}
  window.scrollTo({top:0,behavior:'instant'});
 }
@@ -6329,7 +6337,9 @@ function exportPremiumReportsPdf(){
  }).join('')+(report.generalExpenses&&report.generalExpenses.count?'<article><h3>Общие расходы</h3><p>Без привязки к конкретному питомцу: '+Number(report.generalExpenses.total||0).toLocaleString('ru-RU')+' ₽ · '+report.generalExpenses.count+' записей</p></article>':'')+'</section>').join('');
  const w=window.open('','_blank');
  if(!w){alert('Разреши всплывающие окна для Claw Mobile, чтобы сохранить PDF.');return}
- w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}'+'</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script>window.onload=()=>window.print()<\\/script></body></html>');
+ w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}'+'</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script src="./config.js"></script>
+<script src="./account-client.js"></script>
+<script>window.onload=()=>window.print()<\\/script></body></html>');
  w.document.close();
 }
 
