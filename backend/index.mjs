@@ -10,7 +10,6 @@ const CODE_TTL_MS = 10 * 60 * 1000;
 const CODE_COOLDOWN_MS = 60 * 1000;
 const MAX_CODE_ATTEMPTS = 5;
 const MAX_SYNC_BYTES = 5 * 1024 * 1024;
-const encoder = new TextEncoder();
 
 function json(statusCode, payload, origin = '') {
   return {
