@@ -1,0 +1,216 @@
+openapi: 3.0.0
+info:
+  title: Claw Mobile API
+  version: 1.0.0
+  description: Private account, sync and subscription API for Claw Mobile.
+servers:
+  - url: https://REPLACE_WITH_API_GATEWAY_DOMAIN
+paths:
+  /health:
+    get:
+      operationId: health
+      responses:
+        '200': { description: API is available }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+    options:
+      operationId: healthOptions
+      responses:
+        '204': { description: CORS preflight }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+  /auth/request-code:
+    post:
+      operationId: requestLoginCode
+      responses:
+        '200': { description: Code sent }
+        '429': { description: Rate limited }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+    options:
+      operationId: requestLoginCodeOptions
+      responses:
+        '204': { description: CORS preflight }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+  /auth/verify:
+    post:
+      operationId: verifyLoginCode
+      responses:
+        '200': { description: Session created }
+        '400': { description: Invalid or expired code }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+    options:
+      operationId: verifyLoginCodeOptions
+      responses:
+        '204': { description: CORS preflight }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+  /auth/me:
+    get:
+      operationId: getAccount
+      responses:
+        '200': { description: Current account and Premium status }
+        '401': { description: Unauthorized }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+    options:
+      operationId: getAccountOptions
+      responses:
+        '204': { description: CORS preflight }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+  /auth/logout:
+    post:
+      operationId: logout
+      responses:
+        '200': { description: Session revoked }
+        '401': { description: Unauthorized }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+    options:
+      operationId: logoutOptions
+      responses:
+        '204': { description: CORS preflight }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+  /sync/pull:
+    get:
+      operationId: pullCloudData
+      responses:
+        '200': { description: Cloud snapshot and revision }
+        '401': { description: Unauthorized }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+    options:
+      operationId: pullCloudDataOptions
+      responses:
+        '204': { description: CORS preflight }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+  /sync/push:
+    put:
+      operationId: pushCloudData
+      responses:
+        '200': { description: Cloud copy saved }
+        '409': { description: Revision conflict }
+        '413': { description: Payload too large }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+    options:
+      operationId: pushCloudDataOptions
+      responses:
+        '204': { description: CORS preflight }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+  /billing/create:
+    post:
+      operationId: createPremiumPayment
+      responses:
+        '200': { description: Payment URL created }
+        '503': { description: Merchant account is not configured }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+    options:
+      operationId: createPremiumPaymentOptions
+      responses:
+        '204': { description: CORS preflight }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+  /billing/result:
+    post:
+      operationId: robokassaPaymentResult
+      responses:
+        '200': { description: Payment notification accepted }
+        '403': { description: Invalid signature }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+    get:
+      operationId: robokassaPaymentResultGet
+      responses:
+        '200': { description: Payment notification accepted }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
+    options:
+      operationId: robokassaPaymentResultOptions
+      responses:
+        '204': { description: CORS preflight }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_WITH_FUNCTION_ID
+        service_account_id: REPLACE_WITH_INVOKER_SERVICE_ACCOUNT_ID
+        tag: "$latest"
+        payload_format_version: '0.1'
