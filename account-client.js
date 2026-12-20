@@ -130,3 +130,16 @@ async function clawLogout(){
 document.addEventListener('DOMContentLoaded',()=>{
  if(clawAccountToken()&&clawApiBase())clawRefreshAccountStatus();
 });
+
+async function clawDeleteAccount(){
+ if(!confirm('Удалить аккаунт Claw Mobile и облачную копию данных? Это действие нельзя отменить.'))return;
+ if(!confirm('Подтверди удаление аккаунта. Локальные данные на этом устройстве останутся, а облачные данные будут удалены.'))return;
+ try{
+  await clawApiRequest('/auth/delete-account',{method:'POST'});
+  localStorage.removeItem('clawAccountToken');localStorage.removeItem('clawAccountEmail');localStorage.removeItem('clawCloudRevision');
+  window.CLAW_PREMIUM_ACTIVE=false;
+  if(typeof renderMonthlyReports==='function')renderMonthlyReports();
+  renderAccountPanel();
+  clawAccountMessage('Аккаунт и облачные данные удалены. Локальные записи на этом устройстве сохранены.');
+ }catch(error){clawAccountMessage(error.message,true)}
+}
