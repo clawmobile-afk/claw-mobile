@@ -323,7 +323,7 @@ export async function handler(event) {
   const method = requestMethod(event);
   const path = requestPath(event);
   const origin = requestOrigin(event);
-  if (method === 'OPTIONS') return json(204, {}, origin);
+  if (method === 'OPTIONS') return { statusCode: 204, headers: { 'Access-Control-Allow-Origin': APP_ORIGIN, 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Allow-Methods': 'GET, POST, PUT, OPTIONS', 'Vary': 'Origin' }, body: '' };
   if (origin && origin !== APP_ORIGIN) return json(403, { error: 'Origin not allowed' }, origin);
 
   try {
