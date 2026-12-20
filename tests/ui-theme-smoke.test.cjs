@@ -438,12 +438,13 @@ test('Photo History editor keeps the photo visible and saves direct crop and adj
       imageWidth: image.getBoundingClientRect().width,
       imageHeight: image.getBoundingClientRect().height,
       visible: getComputedStyle(image).visibility !== 'hidden' && getComputedStyle(image).display !== 'none',
-      scrollHeight: box.scrollHeight
+      scrollHeight: box.scrollHeight,
+      clientHeight: box.clientHeight
     };
   });
   assert.ok(initial.stageWidth > 250 && initial.stageHeight > 150, 'Editor preview stage is too small');
   assert.ok(initial.imageWidth > 100 && initial.imageHeight > 100 && initial.visible, 'The actual photo is not visible in the editor');
-  assert.ok(initial.scrollHeight > 844, 'Editor controls should be scrollable below the preview');
+  assert.ok(initial.scrollHeight > initial.clientHeight + 10, 'Editor controls should be scrollable below the preview');
 
   await page.locator('#modal .modal-box').evaluate(box => { box.scrollTop = box.scrollHeight; });
   const sticky = await page.evaluate(() => {
