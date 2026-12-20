@@ -492,3 +492,35 @@ test('Photo History editor keeps the photo visible and saves direct crop and adj
   assert.deepEqual(errors, [], 'Photo History editor produced runtime errors: ' + errors.join('; '));
   await page.close();
 });
+
+
+test('account controls stay honest until the private API endpoint is configured', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => localStorage.setItem('clawWelcomeSeen', '1'));
+  await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => {
+    navigate('profile');
+    openProfileSection('account');
+  });
+  const account = await page.evaluate(() => ({
+    apiBase: window.CLAW_API_BASE,
+    setupVisible: !document.getElementById('accountSetupNotice').hidden,
+    loginHidden: document.getElementById('accountLoginCard').hidden,
+    connectedHidden: document.getElementById('accountConnectedCard').hidden,
+    syncClientReady: typeof clawSyncPush === 'function' && typeof clawSyncPull === 'function',
+    menuPresent: [...document.querySelectorAll('.profile-menu-row')].some(button => button.textContent.includes('Аккаунт и синхронизация'))
+  }));
+  assert.equal(account.apiBase, '', 'Public API endpoint must remain empty until backend deployment');
+  assert.equal(account.setupVisible, true, 'Account page must explain that server setup is still required');
+  assert.equal(account.loginHidden, true, 'Login must not be offered against an unconfigured endpoint');
+  assert.equal(account.connectedHidden, true, 'Cloud controls must stay hidden without a session');
+  assert.equal(account.syncClientReady, true, 'Account and sync client functions must be available');
+  assert.equal(account.menuPresent, true, 'Profile must include the account entry');
+  await page.evaluate(() => navigate('premium'));
+  const plans = await page.locator('.premium-plan-action').evaluateAll(buttons => buttons.map(button => button.dataset.plan));
+  assert.deepEqual(plans, ['monthly', 'yearly'], 'Premium must expose both existing subscription terms');
+  assert.deepEqual(errors, [], 'Account settings produced runtime errors: ' + errors.join('; '));
+  await page.close();
+});
