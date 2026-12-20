@@ -30,7 +30,7 @@ test('validates Claw Mobile cloud snapshots and preserves JSON', () => {
   const snapshot = {
     app: 'Claw Mobile',
     schemaVersion: 5,
-    data: { pets: [], tasks: [], expenses: [] },
+    data: { pets: [], tasks: [], expenses: [], history: [], feeding: {}, checklistPlans: [], checklistCompletions: {} },
     preferences: { theme: 'light' }
   };
   assert.equal(validateSnapshot(snapshot), JSON.stringify(snapshot));
