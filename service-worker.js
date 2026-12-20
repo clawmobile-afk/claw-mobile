@@ -1,8 +1,10 @@
-const CACHE_NAME = 'claw-mobile-shell-v1';
+const CACHE_NAME = 'claw-mobile-shell-v2';
 const BASE_URL = new URL('./', self.location.href);
 const CORE_FILES = [
   BASE_URL.href,
   new URL('index.html', BASE_URL).href,
+  new URL('config.js', BASE_URL).href,
+  new URL('account-client.js', BASE_URL).href,
   new URL('manifest.webmanifest', BASE_URL).href,
   new URL('assets/claw-mobile-icon.svg', BASE_URL).href,
   new URL('assets/claw-mobile-monogram.svg', BASE_URL).href,
@@ -29,6 +31,17 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.endsWith('/config.js')) {
+    event.respondWith(fetch(request).then(response => {
+      if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
+      return response;
+    }).catch(async () => (await caches.match(request)) || Response.error()));
+    return;
+  }
 
   if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(fetch(request).then(response => {
