@@ -44,7 +44,7 @@ function parseBody(event) {
 
 function requestPath(event) {
   const raw = event.rawPath || event.path || event.url || '/';
-  try { return new URL(raw, 'https://api.clawmobile.invalid').pathname.replace(/\\/+$/, '') || '/'; }
+  try { return new URL(raw, 'https://api.clawmobile.invalid').pathname.replace(/\/+$/, '') || '/'; }
   catch { return '/'; }
 }
 
