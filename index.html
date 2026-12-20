@@ -4353,6 +4353,8 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
 
 <button class="quick-add-fab" type="button" aria-label="Быстрое действие" aria-haspopup="dialog" onclick="openQuickActions()"><span>＋</span></button>
 
+<script src="./config.js"></script>
+<script src="./account-client.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const iconSVG={
@@ -6337,9 +6339,7 @@ function exportPremiumReportsPdf(){
  }).join('')+(report.generalExpenses&&report.generalExpenses.count?'<article><h3>Общие расходы</h3><p>Без привязки к конкретному питомцу: '+Number(report.generalExpenses.total||0).toLocaleString('ru-RU')+' ₽ · '+report.generalExpenses.count+' записей</p></article>':'')+'</section>').join('');
  const w=window.open('','_blank');
  if(!w){alert('Разреши всплывающие окна для Claw Mobile, чтобы сохранить PDF.');return}
- w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}'+'</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script src="./config.js"></script>
-<script src="./account-client.js"></script>
-<script>window.onload=()=>window.print()<\\/script></body></html>');
+ w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёты Claw Mobile</title><style>body{font:14px Arial,sans-serif;color:#252326;max-width:760px;margin:35px auto;padding:0 24px;line-height:1.55}h1{font-size:25px}h2{font-size:20px;margin-top:30px;text-transform:capitalize}h3{font-size:16px;margin-bottom:8px}h4{font-size:13px;margin:14px 0 4px}article{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}p{margin:5px 0;color:#555}ul{margin:5px 0;padding-left:22px;color:#555}.demo-note{font-weight:bold}@media print{body{margin:12mm auto;padding:0}button{display:none}}'+'</style></head><body><h1>Claw Mobile — отчёты по питомцам</h1><p>Сформировано '+safe(today())+'. Данные основаны на записях владельца.</p>'+rows+'<p>Отчёт не является медицинским заключением и не заменяет консультацию ветеринарного врача.</p><script>window.onload=()=>window.print()<\\/script></body></html>');
  w.document.close();
 }
 
