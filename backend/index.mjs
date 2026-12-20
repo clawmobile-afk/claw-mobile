@@ -9,7 +9,7 @@ const SESSION_DAYS = 30;
 const CODE_TTL_MS = 10 * 60 * 1000;
 const CODE_COOLDOWN_MS = 60 * 1000;
 const MAX_CODE_ATTEMPTS = 5;
-const MAX_SYNC_BYTES = 5 * 1024 * 1024;
+const MAX_SYNC_BYTES = 3 * 1024 * 1024;
 
 function json(statusCode, payload, origin = '') {
   return {
@@ -246,6 +246,10 @@ export function formatPrice(value) {
 export function validateSnapshot(snapshot) {
   if (!snapshot || snapshot.app !== 'Claw Mobile' || !Number.isInteger(Number(snapshot.schemaVersion)) || Number(snapshot.schemaVersion) < 1 || Number(snapshot.schemaVersion) > 5) {
     throw Object.assign(new Error('Формат данных Claw Mobile не распознан.'), { status: 400 });
+  }
+  const data = snapshot.data;
+  if (!data || !Array.isArray(data.pets) || !Array.isArray(data.tasks) || !Array.isArray(data.expenses) || !Array.isArray(data.history) || !Array.isArray(data.checklistPlans) || !data.feeding || typeof data.feeding !== 'object' || Array.isArray(data.feeding) || !data.checklistCompletions || typeof data.checklistCompletions !== 'object' || Array.isArray(data.checklistCompletions)) {
+    throw Object.assign(new Error('В облачную копию попали неполные или повреждённые данные.'), { status: 400 });
   }
   const payload = JSON.stringify(snapshot);
   if (Buffer.byteLength(payload, 'utf8') > MAX_SYNC_BYTES) {
