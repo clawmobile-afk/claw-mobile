@@ -62,6 +62,8 @@ async function clawRefreshAccountStatus(){
   if(typeof renderMonthlyReports==='function')renderMonthlyReports();
   if(window.CLAW_PREMIUM_ACTIVE&&$('guidePage')?.classList.contains('active')&&typeof guideInit==='function')guideInit();
  }catch(error){
+  window.CLAW_PREMIUM_ACTIVE=false;
+  if(typeof renderMonthlyReports==='function')renderMonthlyReports();
   if(error.status===401){localStorage.removeItem('clawAccountToken');renderAccountPanel()}
   else clawAccountMessage(error.message,true);
  }
