@@ -518,6 +518,15 @@ test('account controls stay honest until the private API endpoint is configured'
   assert.equal(account.connectedHidden, true, 'Cloud controls must stay hidden without a session');
   assert.equal(account.syncClientReady, true, 'Account and sync client functions must be available');
   assert.equal(account.menuPresent, true, 'Profile must include the account entry');
+  const entitlement = await page.evaluate(() => {
+    const inactive = guidePremiumPreviewEnabled();
+    window.CLAW_PREMIUM_ACTIVE = true;
+    const active = guidePremiumPreviewEnabled();
+    window.CLAW_PREMIUM_ACTIVE = false;
+    return { inactive, active };
+  });
+  assert.equal(entitlement.inactive, false, 'Premium articles must stay locked without a server-verified entitlement');
+  assert.equal(entitlement.active, true, 'A verified Premium entitlement must unlock full articles');
   await page.evaluate(() => navigate('premium'));
   const plans = await page.locator('.premium-plan-action').evaluateAll(buttons => buttons.map(button => button.dataset.plan));
   assert.deepEqual(plans, ['monthly', 'yearly'], 'Premium must expose both existing subscription terms');
