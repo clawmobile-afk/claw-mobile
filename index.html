@@ -2756,8 +2756,8 @@ body:not(.dark) #premiumPage .premium-hero-showcase .premium-demo-bars b,body:no
 .pet-photo-story-coming{padding:10px 12px;border-radius:12px;background:var(--card2);color:var(--accent);font-size:11px;font-weight:750}
 
 .photo-story-editor{display:grid;gap:11px;min-width:0}
-.photo-story-editor-stage{position:sticky;top:-17px;z-index:4;width:100%;height:min(34vh,300px);min-height:190px;max-height:300px;display:grid;place-items:center;overflow:hidden;border-radius:18px;background:var(--bg);background-image:repeating-conic-gradient(var(--card2) 0% 25%,var(--surface) 0% 50%);background-size:18px 18px;border:1px solid var(--border);box-shadow:0 8px 20px #21151b12;transition:aspect-ratio .18s ease}
-.photo-story-editor-stage img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;transition:filter .15s ease,transform .15s ease,border .15s ease}
+.photo-story-editor-stage{position:sticky;top:0;z-index:4;width:100%;height:min(34vh,300px);min-height:190px;max-height:300px;display:grid;place-items:center;overflow:hidden;border-radius:18px;background:var(--bg);background-image:repeating-conic-gradient(var(--card2) 0% 25%,var(--surface) 0% 50%);background-size:18px 18px;border:1px solid var(--border);box-shadow:0 8px 20px #21151b12;transition:aspect-ratio .18s ease}
+.photo-story-editor-stage img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;touch-action:none;user-select:none;-webkit-user-drag:none;cursor:grab;transition:filter .15s ease,transform .15s ease,border .15s ease}.photo-story-editor-stage img:active{cursor:grabbing}
 .photo-story-editor-hint{text-align:center;color:var(--muted);font-size:10px}
 .photo-story-editor-tools{display:grid;gap:12px}
 .photo-story-editor-head{display:flex;align-items:center;justify-content:space-between;color:var(--text);font-size:13px}
@@ -4866,8 +4866,8 @@ async function openPetPhotoStoryEditor(petId,photoId,pending=null){
   const frameButtons=[['none','Без рамки'],['soft','Мягкая'],['rose','Розовая'],['film','Плёнка']].map(([v,t])=>'<button type="button" data-frame="'+v+'" class="'+(e.frame===v?'active':'')+'" onclick="photoStoryEditorSet(\'frame\',this.dataset.frame)">'+t+'</button>').join('');
   openModal('Редактор фото',`
    <div class="photo-story-editor">
-    <div class="photo-story-editor-stage" id="photoStoryEditorStage" style="aspect-ratio:${ratio}"><img id="photoStoryEditorPreview" src="${safe(photo.dataUrl)}" alt="Предпросмотр фотографии" style="${photoStoryEditorCss(e)}"></div>
-    <div class="photo-story-editor-hint">Все изменения сразу видны на фотографии</div>
+    <div class="photo-story-editor-stage" id="photoStoryEditorStage" style="aspect-ratio:${ratio}"><img id="photoStoryEditorPreview" onpointerdown="photoStoryEditorStartDrag(event)" draggable="false" src="${safe(photo.dataUrl)}" alt="Предпросмотр фотографии" style="${photoStoryEditorCss(e)}"></div>
+    <div class="photo-story-editor-hint">Перетаскивай фото прямо в кадре · изменения сразу видны</div>
     <div class="photo-story-editor-tools">
      <div class="photo-story-editor-head"><strong>Кадрирование</strong><button type="button" onclick="photoStoryEditorResetPosition()">По центру</button></div>
      <label class="photo-story-editor-range"><span>По горизонтали <b id="photoStoryXValue">${e.x}%</b></span><input type="range" min="0" max="100" value="${e.x}" onpointerdown="photoStoryEditorPush()" oninput="photoStoryEditorRange('x',this.value)"></label>
@@ -4892,6 +4892,26 @@ function photoStoryEditorApply(){
  const e=window.photoStoryEditorState;if(!e)return;const img=$('photoStoryEditorPreview'),stage=$('photoStoryEditorStage');if(img)img.style.cssText=photoStoryEditorCss(e);if(stage)stage.style.aspectRatio=e.ratio==='original'?'auto':e.ratio.replace(':',' / ');
  ['x','y','brightness','contrast','saturation'].forEach(k=>{const el=$('photoStory'+k.charAt(0).toUpperCase()+k.slice(1)+'Value');if(el)el.textContent=e[k]+'%'});
  document.querySelectorAll('.photo-story-editor-choices button').forEach(b=>b.classList.toggle('active',b.dataset.ratio===e.ratio||b.dataset.preset===e.preset||b.dataset.frame===e.frame));
+}
+function photoStoryEditorStartDrag(event){
+ const state=window.photoStoryEditorState,stage=$('photoStoryEditorStage');
+ if(!state||!stage||event.button!==undefined&&event.button!==0)return;
+ event.preventDefault();
+ const startX=event.clientX,startY=event.clientY,baseX=state.x,baseY=state.y,rect=stage.getBoundingClientRect();
+ photoStoryEditorPush();
+ const move=e=>{
+  state.x=Math.max(0,Math.min(100,Math.round(baseX-(e.clientX-startX)*100/Math.max(1,rect.width))));
+  state.y=Math.max(0,Math.min(100,Math.round(baseY-(e.clientY-startY)*100/Math.max(1,rect.height))));
+  photoStoryEditorApply();
+ };
+ const stop=()=>{
+  document.removeEventListener('pointermove',move);
+  document.removeEventListener('pointerup',stop);
+  document.removeEventListener('pointercancel',stop);
+ };
+ document.addEventListener('pointermove',move);
+ document.addEventListener('pointerup',stop);
+ document.addEventListener('pointercancel',stop);
 }
 function photoStoryEditorSet(key,value){photoStoryEditorPush();window.photoStoryEditorState[key]=value;photoStoryEditorApply()}
 function photoStoryEditorAction(key,value){photoStoryEditorPush();if(key==='rotate')window.photoStoryEditorState.rotate=(window.photoStoryEditorState.rotate+value+360)%360;else window.photoStoryEditorState.flip=!window.photoStoryEditorState.flip;photoStoryEditorApply()}
