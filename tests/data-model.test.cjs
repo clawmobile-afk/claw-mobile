@@ -10,6 +10,22 @@ assert.notEqual(start, -1, 'ClawMobileData module must exist in index.html');
 assert.notEqual(end, -1, 'ClawMobileData module must be exposed in index.html');
 
 const source = html.slice(start, end);
+const manifest = JSON.parse(fs.readFileSync(new URL('../manifest.webmanifest', `file://${__filename}`), 'utf8'));
+const serviceWorker = fs.readFileSync(new URL('../service-worker.js', `file://${__filename}`), 'utf8');
+
+test('PWA manifest and offline shell are configured for the GitHub Pages subpath', () => {
+  assert.equal(manifest.name, 'Claw Mobile — забота о питомцах');
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(manifest.icons.some(icon => icon.src === './assets/claw-mobile-icon.svg'));
+  assert.match(html, /rel="manifest" href="\.\/manifest\.webmanifest"/);
+  assert.match(html, /navigator\.serviceWorker\.register\('\.\/service-worker\.js'/);
+  assert.match(serviceWorker, /request\.mode === 'navigate'/);
+  assert.match(serviceWorker, /caches\.match\(request\)/);
+  assert.match(serviceWorker, /self\.clients\.claim\(\)/);
+});
+
 function loadModule(overrides = {}) {
   const context = {
     paletteNames: { rose: 'Rose', lavender: 'Lavender' },
