@@ -132,7 +132,7 @@ async function requestCode(body) {
       return { limited: true };
     }
     const code = String(randomInt(0, 1000000)).padStart(6, '0');
-    await sql`UPSERT INTO LoginCodes (email, code_hash, expires_at, attempts, sent_at) VALUES (${email}, ${codeDigest(email, code)}, ${new Date(now.getTime() + CODE_TTL_MS).toISOString()}, 0, ${nowIso})`;
+    await sql`UPSERT INTO LoginCodes (email, code_hash, expires_at, attempts, sent_at) VALUES (${email}, ${codeDigest(email, code)}, ${new Date(now.getTime() + CODE_TTL_MS).toISOString()}, 0n, ${nowIso})`;
     return { code };
   });
   if (result.limited) return { status: 429, body: { error: 'Новый код можно запросить немного позже.' } };
@@ -227,7 +227,7 @@ async function pushSync(userId, body) {
       return { conflict: true, revision: currentRevision };
     }
     const nextRevision = currentRevision + 1;
-    await tx`UPSERT INTO UserData (user_id, revision, payload, updated_at) VALUES (${userId}, ${nextRevision}, ${payload}, ${now})`;
+    await tx`UPSERT INTO UserData (user_id, revision, payload, updated_at) VALUES (${userId}, ${BigInt(nextRevision)}, ${payload}, ${now})`;
     return { conflict: false, revision: nextRevision, updatedAt: now };
   }));
 }
