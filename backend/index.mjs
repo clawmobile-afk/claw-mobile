@@ -255,7 +255,7 @@ export function validateSnapshot(snapshot) {
 }
 
 export function verifyRobokassaSignature(outSum, invoiceId, signature, password) {
-  if (!password || !/^\\d+(?:\\.\\d{1,2})?$/.test(String(outSum)) || !/^\\d{6,20}$/.test(String(invoiceId))) return false;
+  if (!password || !/^[0-9]+([.][0-9]{1,2})?$/.test(String(outSum)) || !/^[0-9]{6,20}$/.test(String(invoiceId))) return false;
   const expected = robokassaHash(String(outSum) + ':' + String(invoiceId) + ':' + password);
   const supplied = String(signature || '').toUpperCase();
   return supplied.length === expected.length && timingSafeEqual(Buffer.from(supplied), Buffer.from(expected));
