@@ -2,9 +2,15 @@
 -- Create these tables in the YDB database before deploying backend/index.mjs.
 
 CREATE TABLE Users (
+  user_id Utf8 NOT NULL,
+  email Utf8 NOT NULL,
+  created_at Utf8 NOT NULL,
+  PRIMARY KEY (user_id)
+);
+
+CREATE TABLE UserEmails (
   email Utf8 NOT NULL,
   user_id Utf8 NOT NULL,
-  created_at Utf8 NOT NULL,
   PRIMARY KEY (email)
 );
 
