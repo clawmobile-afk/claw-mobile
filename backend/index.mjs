@@ -57,7 +57,7 @@ function requestOrigin(event) {
   return event.headers?.origin || event.headers?.Origin || '';
 }
 
-function normalizeEmail(value) {
+export function normalizeEmail(value) {
   const email = String(value || '').trim().toLowerCase();
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw Object.assign(new Error('Проверь адрес электронной почты.'), { status: 400 });
@@ -216,14 +216,7 @@ async function pullSync(userId) {
 }
 
 async function pushSync(userId, body) {
-  const snapshot = body.snapshot;
-  if (!snapshot || snapshot.app !== 'Claw Mobile' || !Number.isInteger(Number(snapshot.schemaVersion)) || Number(snapshot.schemaVersion) < 1 || Number(snapshot.schemaVersion) > 5) {
-    throw Object.assign(new Error('Формат данных Claw Mobile не распознан.'), { status: 400 });
-  }
-  const payload = JSON.stringify(snapshot);
-  if (Buffer.byteLength(payload, 'utf8') > MAX_SYNC_BYTES) {
-    throw Object.assign(new Error('Облачная копия слишком большая. Фотоистория пока не переносится через синхронизацию; используй резервную копию для полного переноса.'), { status: 413 });
-  }
+  const payload = validateSnapshot(body.snapshot);
   const expectedRevision = Number(body.expectedRevision ?? 0);
   if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0) throw Object.assign(new Error('Некорректная версия облачной копии.'), { status: 400 });
   const now = new Date().toISOString();
@@ -239,23 +232,42 @@ async function pushSync(userId, body) {
   }));
 }
 
-function robokassaHash(value) {
+export function robokassaHash(value) {
   const algorithm = String(process.env.ROBOKASSA_HASH_ALGORITHM || 'md5').toLowerCase();
   if (!['md5', 'sha1', 'sha256', 'sha384', 'sha512'].includes(algorithm)) throw new Error('Unsupported Robokassa hash algorithm');
   return createHash(algorithm).update(value, 'utf8').digest('hex').toUpperCase();
 }
 
-function formatPrice(value) {
+export function formatPrice(value) {
   const amount = Number(value);
   if (!Number.isFinite(amount) || amount <= 0 || amount > 100000) throw new Error('Premium price is not configured correctly');
   return amount.toFixed(2);
+}
+
+export function validateSnapshot(snapshot) {
+  if (!snapshot || snapshot.app !== 'Claw Mobile' || !Number.isInteger(Number(snapshot.schemaVersion)) || Number(snapshot.schemaVersion) < 1 || Number(snapshot.schemaVersion) > 5) {
+    throw Object.assign(new Error('Формат данных Claw Mobile не распознан.'), { status: 400 });
+  }
+  const payload = JSON.stringify(snapshot);
+  if (Buffer.byteLength(payload, 'utf8') > MAX_SYNC_BYTES) {
+    throw Object.assign(new Error('Облачная копия слишком большая. Фотоистория пока не переносится через синхронизацию; используй резервную копию для полного переноса.'), { status: 413 });
+  }
+  return payload;
+}
+
+export function verifyRobokassaSignature(outSum, invoiceId, signature, password) {
+  if (!password || !/^\\d+(?:\\.\\d{1,2})?$/.test(String(outSum)) || !/^\\d{6,20}$/.test(String(invoiceId))) return false;
+  const expected = robokassaHash(String(outSum) + ':' + String(invoiceId) + ':' + password);
+  const supplied = String(signature || '').toUpperCase();
+  return supplied.length === expected.length && timingSafeEqual(Buffer.from(supplied), Buffer.from(expected));
 }
 
 async function createPayment(userId, body) {
   const plan = String(body.plan || '');
   if (!['monthly', 'yearly'].includes(plan)) throw Object.assign(new Error('Неизвестный вариант Premium.'), { status: 400 });
   const login = process.env.ROBOKASSA_LOGIN;
-  const password1 = process.env.ROBOKASSA_PASSWORD1;
+  const isTest = process.env.ROBOKASSA_TEST_MODE === 'true';
+  const password1 = isTest ? (process.env.ROBOKASSA_TEST_PASSWORD1 || process.env.ROBOKASSA_PASSWORD1) : process.env.ROBOKASSA_PASSWORD1;
   const monthly = process.env.PREMIUM_MONTHLY_PRICE;
   const yearly = process.env.PREMIUM_YEARLY_PRICE;
   if (!login || !password1 || !monthly || !yearly) throw Object.assign(new Error('Оплата ещё не подключена: магазин и цены должны быть настроены владельцем.'), { status: 503 });
@@ -263,7 +275,6 @@ async function createPayment(userId, body) {
   const invoiceId = String(Date.now()) + String(randomInt(100, 999));
   const description = plan === 'monthly' ? 'Claw Premium — 1 месяц' : 'Claw Premium — 1 год';
   const signature = robokassaHash(login + ':' + amount + ':' + invoiceId + ':' + password1);
-  const isTest = process.env.ROBOKASSA_TEST_MODE === 'true';
   await withDb(async sql => {
     await sql`UPSERT INTO PaymentOrders (invoice_id, user_id, plan, amount, status, created_at) VALUES (${invoiceId}, ${userId}, ${plan}, ${amount}, 'pending', ${new Date().toISOString()})`;
   });
@@ -284,10 +295,10 @@ async function handlePaymentResult(body) {
   const outSum = String(body.OutSum || body.outSum || '');
   const invoiceId = String(body.InvId || body.InvID || body.invId || '');
   const signature = String(body.SignatureValue || body.signatureValue || '').toUpperCase();
-  const password2 = process.env.ROBOKASSA_PASSWORD2;
-  if (!password2 || !/^\d+(?:\.\d{1,2})?$/.test(outSum) || !/^\d{6,20}$/.test(invoiceId)) return text(400, 'bad request');
-  const expected = robokassaHash(outSum + ':' + invoiceId + ':' + password2);
-  if (signature.length !== expected.length || !timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return text(403, 'bad signature');
+  const testMode = process.env.ROBOKASSA_TEST_MODE === 'true';
+  const password2 = testMode ? (process.env.ROBOKASSA_TEST_PASSWORD2 || process.env.ROBOKASSA_PASSWORD2) : process.env.ROBOKASSA_PASSWORD2;
+  if (!/^\d{6,20}$/.test(invoiceId)) return text(400, 'bad request');
+  if (!verifyRobokassaSignature(outSum, invoiceId, signature, password2)) return text(403, 'bad signature');
 
   const result = await withDb(async sql => sql.begin(async tx => {
     const rows = (await tx`SELECT user_id, plan, amount, status FROM PaymentOrders WHERE invoice_id = ${invoiceId}`)[0] || [];
