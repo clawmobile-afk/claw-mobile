@@ -432,6 +432,9 @@ test('Photo History editor keeps the photo visible and saves direct crop and adj
     const stage = document.getElementById('photoStoryEditorStage');
     const image = document.getElementById('photoStoryEditorPreview');
     const box = document.querySelector('#modal .modal-box');
+    box.style.height = '260px';
+    box.style.maxHeight = '260px';
+    box.style.overflow = 'auto';
     return {
       stageWidth: stage.getBoundingClientRect().width,
       stageHeight: stage.getBoundingClientRect().height,
