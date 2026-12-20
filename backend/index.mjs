@@ -165,12 +165,14 @@ async function verifyCode(body) {
       return { error: 'Код не подошёл. Проверь письмо и попробуй ещё раз.' };
     }
     await sql`DELETE FROM LoginCodes WHERE email = ${email}`;
-    let userRows = (await sql`SELECT user_id, email FROM Users WHERE email = ${email}`)[0] || [];
-    let user = userRows[0];
-    if (!user) {
-      user = { user_id: randomUUID(), email };
-      await sql`UPSERT INTO Users (email, user_id, created_at) VALUES (${email}, ${user.user_id}, ${nowIso})`;
+    const emailRows = (await sql`SELECT user_id FROM UserEmails WHERE email = ${email}`)[0] || [];
+    let userId = emailRows[0]?.user_id;
+    if (!userId) {
+      userId = randomUUID();
+      await sql`UPSERT INTO Users (user_id, email, created_at) VALUES (${userId}, ${email}, ${nowIso})`;
+      await sql`UPSERT INTO UserEmails (email, user_id) VALUES (${email}, ${userId})`;
     }
+    const user = { user_id: userId, email };
     await sql`UPSERT INTO Sessions (token_hash, user_id, expires_at, created_at) VALUES (${tokenHash}, ${user.user_id}, ${expiresAt}, ${nowIso})`;
     return { user, expiresAt };
   });
