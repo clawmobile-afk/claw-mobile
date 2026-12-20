@@ -1,0 +1,20 @@
+{
+  "name": "Claw Mobile — забота о питомцах",
+  "short_name": "Claw Mobile",
+  "description": "Профили питомцев, уход, напоминания, фотоистория и расходы.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f4f1",
+  "theme_color": "#f7f4f1",
+  "icons": [
+    {
+      "src": "./assets/claw-mobile-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
