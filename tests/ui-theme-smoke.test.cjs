@@ -406,3 +406,95 @@ test('Guide search, reading progress, saved position and keyboard rail navigatio
   assert.deepEqual(errors, [], 'Guide search/progress test produced runtime errors: ' + errors.join('; '));
   await page.close();
 });
+
+
+test('Photo History editor keeps the photo visible and saves direct crop and adjustment controls', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => localStorage.setItem('clawWelcomeSeen', '1'));
+  await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+
+  await page.evaluate(() => {
+    pets.push({ id: 'photo-editor-audit-pet', name: 'Тестовый питомец' });
+    return openPetPhotoStoryEditor('photo-editor-audit-pet', null, {
+      dataUrl: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='640'%3E%3Crect width='480' height='640' fill='%23c9a4a8'/%3E%3C/svg%3E",
+      date: '2026-12-20',
+      caption: 'Проверка редактора'
+    });
+  });
+  const preview = page.locator('#photoStoryEditorPreview');
+  await page.waitForFunction(() => {
+    const image = document.getElementById('photoStoryEditorPreview');
+    return !!image && image.complete && image.naturalWidth === 480;
+  });
+  const initial = await page.evaluate(() => {
+    const stage = document.getElementById('photoStoryEditorStage');
+    const image = document.getElementById('photoStoryEditorPreview');
+    const box = document.querySelector('#modal .modal-box');
+    return {
+      stageWidth: stage.getBoundingClientRect().width,
+      stageHeight: stage.getBoundingClientRect().height,
+      imageWidth: image.getBoundingClientRect().width,
+      imageHeight: image.getBoundingClientRect().height,
+      visible: getComputedStyle(image).visibility !== 'hidden' && getComputedStyle(image).display !== 'none',
+      scrollHeight: box.scrollHeight
+    };
+  });
+  assert.ok(initial.stageWidth > 250 && initial.stageHeight > 150, 'Editor preview stage is too small');
+  assert.ok(initial.imageWidth > 100 && initial.imageHeight > 100 && initial.visible, 'The actual photo is not visible in the editor');
+  assert.ok(initial.scrollHeight > 844, 'Editor controls should be scrollable below the preview');
+
+  await page.locator('#modal .modal-box').evaluate(box => { box.scrollTop = box.scrollHeight; });
+  const sticky = await page.evaluate(() => {
+    const stage = document.getElementById('photoStoryEditorStage');
+    const box = document.querySelector('#modal .modal-box');
+    return stage.getBoundingClientRect().top - box.getBoundingClientRect().top;
+  });
+  assert.ok(sticky >= -1 && sticky < 45, 'Photo preview should remain pinned and visible while controls scroll');
+
+  await page.locator('.photo-story-editor-choices button[data-ratio="1:1"]').click();
+  const imageBox = await preview.boundingBox();
+  assert.ok(imageBox, 'Photo preview disappeared after changing the crop ratio');
+  await page.mouse.move(imageBox.x + imageBox.width / 2, imageBox.y + imageBox.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(imageBox.x + imageBox.width / 2 + 22, imageBox.y + imageBox.height / 2 + 18);
+  await page.mouse.up();
+  const position = await page.evaluate(() => ({ x: photoStoryEditorState.x, y: photoStoryEditorState.y }));
+  assert.notEqual(position.x, 50, 'Dragging the photo did not change horizontal framing');
+  assert.notEqual(position.y, 50, 'Dragging the photo did not change vertical framing');
+
+  await page.locator('.photo-story-editor-choices button[data-preset="warm"]').click();
+  await page.locator('.photo-story-editor-range input').nth(4).evaluate(el => {
+    el.value = '120';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await page.getByRole('button', { name: '↻ Повернуть' }).click();
+  assert.equal(await page.evaluate(() => photoStoryEditorState.rotate), 90, 'Rotate control did not update editor state');
+  await page.getByRole('button', { name: '↶ Отменить' }).click();
+  assert.equal(await page.evaluate(() => photoStoryEditorState.rotate), 0, 'Undo did not restore the previous editor state');
+  await page.getByRole('button', { name: '↷ Повторить' }).click();
+  assert.equal(await page.evaluate(() => photoStoryEditorState.rotate), 90, 'Redo did not restore the rotated editor state');
+
+  await page.locator('.photo-story-editor-save').click();
+  await page.locator('#modalContent .pet-photo-story-view').waitFor({ state: 'visible' });
+  const saved = await page.evaluate(async () => {
+    const photos = await photoStoryDB.all('photo-editor-audit-pet');
+    return photos[0]?.editor;
+  });
+  assert.equal(saved?.ratio, '1:1');
+  assert.equal(saved?.preset, 'warm');
+  assert.equal(saved?.rotate, 90);
+  assert.equal(saved?.saturation, 120);
+  assert.notEqual(saved?.x, 50);
+  assert.notEqual(saved?.y, 50);
+
+  await page.getByRole('button', { name: /Редактировать фото/ }).click();
+  await page.waitForFunction(() => {
+    const image = document.getElementById('photoStoryEditorPreview');
+    return !!image && image.complete && image.naturalWidth === 480;
+  });
+  assert.equal(await page.evaluate(() => photoStoryEditorState.preset), 'warm', 'Saved filters were not restored');
+  assert.deepEqual(errors, [], 'Photo History editor produced runtime errors: ' + errors.join('; '));
+  await page.close();
+});
