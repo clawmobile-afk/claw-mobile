@@ -285,6 +285,9 @@ export function verifyRobokassaSignature(outSum, invoiceId, signature, password)
 async function createPayment(userId, body) {
   const plan = String(body.plan || '');
   if (!['monthly', 'yearly'].includes(plan)) throw Object.assign(new Error('Неизвестный вариант Premium.'), { status: 400 });
+  if (process.env.PREMIUM_CONTENT_SERVER_READY !== 'true') {
+    throw Object.assign(new Error('Приём оплаты пока выключен: премиум-материалы ещё не перенесены в защищённую серверную выдачу.'), { status: 503 });
+  }
   const login = process.env.ROBOKASSA_LOGIN;
   const isTest = process.env.ROBOKASSA_TEST_MODE === 'true';
   const password1 = isTest ? (process.env.ROBOKASSA_TEST_PASSWORD1 || process.env.ROBOKASSA_PASSWORD1) : process.env.ROBOKASSA_PASSWORD1;
