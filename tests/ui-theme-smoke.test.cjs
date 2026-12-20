@@ -409,7 +409,7 @@ test('Guide search, reading progress, saved position and keyboard rail navigatio
 
 
 test('Photo History editor keeps the photo visible and saves direct crop and adjustment controls', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 390, height: 620 }, deviceScaleFactor: 1 });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(() => localStorage.setItem('clawWelcomeSeen', '1'));
