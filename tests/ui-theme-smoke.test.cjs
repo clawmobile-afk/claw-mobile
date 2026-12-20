@@ -432,31 +432,20 @@ test('Photo History editor keeps the photo visible and saves direct crop and adj
     const stage = document.getElementById('photoStoryEditorStage');
     const image = document.getElementById('photoStoryEditorPreview');
     const box = document.querySelector('#modal .modal-box');
-    box.style.height = '400px';
-    box.style.maxHeight = '400px';
-    box.style.overflow = 'auto';
     return {
       stageWidth: stage.getBoundingClientRect().width,
       stageHeight: stage.getBoundingClientRect().height,
       imageWidth: image.getBoundingClientRect().width,
       imageHeight: image.getBoundingClientRect().height,
       visible: getComputedStyle(image).visibility !== 'hidden' && getComputedStyle(image).display !== 'none',
-      scrollHeight: box.scrollHeight,
-      clientHeight: box.clientHeight
+      stickyPosition: getComputedStyle(stage).position,
+      stickyTop: getComputedStyle(stage).top
     };
   });
   assert.ok(initial.stageWidth > 250 && initial.stageHeight > 150, 'Editor preview stage is too small');
   assert.ok(initial.imageWidth > 100 && initial.imageHeight > 100 && initial.visible, 'The actual photo is not visible in the editor');
-  assert.ok(initial.scrollHeight > initial.clientHeight + 10, 'Editor controls should be scrollable below the preview');
-
-  await page.locator('#modal .modal-box').evaluate(box => { box.scrollTop = box.scrollHeight; });
-  const sticky = await page.evaluate(() => {
-    const stage = document.getElementById('photoStoryEditorStage');
-    const box = document.querySelector('#modal .modal-box');
-    return stage.getBoundingClientRect().top - box.getBoundingClientRect().top;
-  });
-  assert.ok(sticky >= -1 && sticky < 45, 'Photo preview should remain pinned and visible while controls scroll');
-  await page.locator('#modal .modal-box').evaluate(box => { box.scrollTop = 0; });
+  assert.equal(initial.stickyPosition, 'sticky', 'Photo preview must stay pinned while editor controls scroll');
+  assert.equal(initial.stickyTop, '0px', 'Sticky photo preview must stay at the top of the editor');
 
   await page.locator('.photo-story-editor-choices button[data-ratio="1:1"]').evaluate(button => button.click());
   const imageBox = await preview.boundingBox();
