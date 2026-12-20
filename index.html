@@ -6303,6 +6303,10 @@ function previewPremiumReportTest(){
 function clearPremiumReportTest(){premiumReportTestPreview=null;renderMonthlyReports()}
 function renderMonthlyReports(){
  const root=$('premiumMonthlyReports');if(!root)return;
+ if(window.CLAW_PREMIUM_ACTIVE!==true){
+  root.innerHTML='<div class="premium-monthly-empty"><strong>Подробные отчёты входят в Claw Premium</strong><p>Сводки по расходам, весу и регулярности ухода откроются после активации подписки.</p><button class="primary" type="button" data-from="reports" onclick="openPremiumPage(this.dataset.from)">Открыть Claw Premium</button></div>';
+  return;
+ }
  const reports=[...Object.values(monthlyPetReports||{}),...(premiumReportTestPreview?[premiumReportTestPreview]:[])].sort((a,b)=>b.month.localeCompare(a.month));
  if(!reports.length){root.innerHTML='<div class="premium-monthly-empty">Первый отчёт появится после завершения первого месяца использования. В нём будут только фактически внесённые данные.</div>';return}
  root.innerHTML='<div class="premium-report-toolbar"><span>Архив отчётов · '+reports.length+'</span>'+(premiumReportTestPreview?'<button type="button" onclick="clearPremiumReportTest()">Убрать тестовый отчёт</button>':'')+'<button type="button" onclick="exportPremiumReportsPdf()">Сохранить PDF</button></div><div class="premium-month-group">'+reports.map(report=>{
@@ -6462,7 +6466,7 @@ const guideRelatedMap={
 let guideActiveTopic='',guideActiveArticle='',guideActiveCollection='';
 function guideEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function guideCountWord(value,one,few,many){const n=Math.abs(Number(value))%100,last=n%10;return n>10&&n<20?many:last===1?one:last>=2&&last<=4?few:many}
-function guidePremiumPreviewEnabled(){return new URLSearchParams(window.location.search).get('claw-preview')==='1'}
+function guidePremiumPreviewEnabled(){return window.CLAW_PREMIUM_ACTIVE===true||((location.hostname==='localhost'||location.hostname==='127.0.0.1')&&new URLSearchParams(window.location.search).get('claw-preview')==='1')}
 function guideOpenCardArticle(id,isPremium){if(isPremium&&!guidePremiumPreviewEnabled()){openPremiumGuidePreview(id);return}guideOpenArticle(id)}
 function guideCard(a){const sectionCount=a.sections.length,completed=!a.premium&&guideCompletedIds().includes(a.id);return '<button class="guide-article-card'+(a.premium?' is-premium':'')+(completed?' is-completed':'')+'" type="button" aria-label="'+guideEscape((a.premium?(guidePremiumPreviewEnabled()?'Открыть премиум-статью: ':'Открыть ознакомительный просмотр: '):'Открыть статью: ')+a.title+(completed?', прочитано':''))+'" onclick="guideOpenCardArticle(\''+a.id+'\','+(a.premium?'true':'false')+')"><span class="guide-article-symbol">'+a.icon+'</span><span class="guide-article-copy"><span class="guide-card-category">'+guideEscape(guideTopics[a.topic].title)+'</span><strong>'+guideEscape(a.title)+'</strong><span class="guide-card-lead">'+guideEscape(a.lead)+'</span><span class="guide-card-reading"><span>◷ '+guideEscape(a.time)+'</span><span>'+sectionCount+' '+guideCountWord(sectionCount,'раздел','раздела','разделов')+'</span><span>'+'Статья гида'+'</span></span></span>'+(completed?'<span class="guide-completed-tag" aria-label="Статья прочитана">✓ Прочитано</span>':'')+(a.premium?'<span class="guide-premium-tag">PREMIUM</span>':'')+'<span class="guide-article-arrow" aria-hidden="true">›</span></button>'}
 function guideFavoriteIds(){const stored=ClawMobileStorage.read('clawGuideFavorites',[]);return Array.isArray(stored)?stored.filter((id,i,arr)=>typeof id==='string'&&arr.indexOf(id)===i&&guideArticles.some(a=>a.id===id)):[]}
