@@ -4276,7 +4276,7 @@ body.dark #guidePage .guide-reader-hero{background:linear-gradient(135deg,var(--
   <div class="settings-card">
    <div class="settings-row">
     <div class="settings-row-icon">↧</div>
-    <div class="settings-row-copy"><strong>Резервная копия</strong><span>Сохрани данные приложения в файл.</span></div>
+    <div class="settings-row-copy"><strong>Резервная копия</strong><span>Питомцы, записи, расходы и фотоальбомы в одном файле.</span></div>
    </div>
    <div class="settings-actions settings-actions-stack">
     <button class="secondary" onclick="exportData()">Скачать резервную копию</button>
@@ -4486,7 +4486,7 @@ function openProfileSection(section){
  const home=$('profileHomeView'),detail=$('profileDetailView'),content=$('profileDetailContent');
  if(!home||!detail||!content)return;
  const pages={
- backup:{title:'Резервное копирование',subtitle:'Сохрани записи, чтобы при необходимости перенести их на другое устройство.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">↥</div><strong>Резервная копия</strong><p>Файл включает профили питомцев, записи ухода, расходы и доступные настройки.</p><button class="primary" type="button" onclick="exportData()">Скачать резервную копию</button><label class="secondary profile-import-label">Восстановить из файла<input type="file" accept=".json,application/json" onchange="importData(event)" hidden></label></div>`},
+ backup:{title:'Резервное копирование',subtitle:'Сохрани записи, чтобы при необходимости перенести их на другое устройство.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">↥</div><strong>Резервная копия</strong><p>Файл включает профили питомцев, записи ухода, расходы, историю фотоальбомов и настройки.</p><button class="primary" type="button" onclick="exportData()">Скачать резервную копию</button><label class="secondary profile-import-label">Восстановить из файла<input type="file" accept=".json,application/json" onchange="importData(event)" hidden></label></div>`},
  notifications:{title:'Уведомления и напоминания',subtitle:'Управляй разрешением браузера на уведомления об уходе.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">♧</div><strong>Напоминания об уходе</strong><p id="profileNotificationDescription">Проверяем разрешение браузера…</p><button class="primary" id="profileNotificationPermissionButton" type="button" onclick="enableCareNotifications()">Настроить уведомления</button></div><p class="profile-detail-note">Уведомления приходят, пока Claw Mobile открыт в браузере. Если время не указано, напоминание срабатывает в 09:00. При закрытом приложении уведомления не отправляются.</p>`},
  privacy:{title:'Данные и конфиденциальность',subtitle:'Понятно и честно о хранении данных.',body:`<div class="profile-detail-card"><div class="profile-detail-symbol">◈</div><strong>Данные хранятся на этом устройстве</strong><p>Сейчас Claw Mobile работает в гостевом режиме. Профили питомцев, напоминания и расходы сохраняются в локальном хранилище браузера. Аккаунт и облачная синхронизация пока не подключены.</p></div><div class="profile-detail-card"><strong>Как сохранить данные</strong><p>Создавай резервную копию перед очисткой данных браузера или сменой устройства.</p><button class="secondary" type="button" onclick="openProfileSection('backup')">Перейти к резервной копии</button></div>`},
  about:{title:'О Claw Mobile',subtitle:'Пространство заботы о питомцах.',body:`<div class="profile-detail-card profile-about-card"><div class="profile-about-mark">CM</div><strong>Claw Mobile</strong><p>Помогает хранить информацию о питомцах, планировать уход и следить за расходами в одном пространстве.</p><span>Веб-приложение · Гостевой режим</span></div>`},
@@ -6087,10 +6087,10 @@ function importData(event){
    const normalized=ClawMobileData.normalizeSnapshot(JSON.parse(reader.result));
    const d=normalized.data,p=normalized.preferences;
    if(!confirm('Восстановить данные из файла «'+file.name+'»? Текущие записи будут заменены данными резервной копии.'))return;
+   if(Array.isArray(d.photoStory))await photoStoryDB.replaceAll(d.photoStory);
    pets=d.pets;tasks=d.tasks;expenses=d.expenses;history=d.history;feeding=d.feeding;checklistPlans=d.checklistPlans;checklistCompletions=d.checklistCompletions;
    taskCompletionHistory=d.taskCompletionHistory||[];
    monthlyPetReports=d.monthlyPetReports||{};
-   if(Array.isArray(d.photoStory))await photoStoryDB.replaceAll(d.photoStory);
 
    if(Object.prototype.hasOwnProperty.call(p,'monthlyExpenseBudget')){
     monthlyExpenseBudget=Math.max(0,Number(p.monthlyExpenseBudget));
