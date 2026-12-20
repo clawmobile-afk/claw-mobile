@@ -64,6 +64,7 @@ async function clawRefreshAccountStatus(){
  }catch(error){
   window.CLAW_PREMIUM_ACTIVE=false;
   if(typeof renderMonthlyReports==='function')renderMonthlyReports();
+  if(typeof guideInit==='function'&&$('guidePage')?.classList.contains('active'))guideInit();
   if(error.status===401){localStorage.removeItem('clawAccountToken');renderAccountPanel()}
   else clawAccountMessage(error.message,true);
  }
@@ -124,6 +125,7 @@ async function clawLogout(){
  localStorage.removeItem('clawAccountToken');localStorage.removeItem('clawAccountEmail');localStorage.removeItem('clawCloudRevision');
  window.CLAW_PREMIUM_ACTIVE=false;
  if(typeof renderMonthlyReports==='function')renderMonthlyReports();
+ if(typeof guideInit==='function'&&$('guidePage')?.classList.contains('active'))guideInit();
  renderAccountPanel();clawAccountMessage('Ты вышла из аккаунта. Локальные данные на устройстве сохранены.');
 }
 
@@ -139,6 +141,7 @@ async function clawDeleteAccount(){
   localStorage.removeItem('clawAccountToken');localStorage.removeItem('clawAccountEmail');localStorage.removeItem('clawCloudRevision');
   window.CLAW_PREMIUM_ACTIVE=false;
   if(typeof renderMonthlyReports==='function')renderMonthlyReports();
+  if(typeof guideInit==='function'&&$('guidePage')?.classList.contains('active'))guideInit();
   renderAccountPanel();
   clawAccountMessage('Аккаунт и облачные данные удалены. Локальные записи на этом устройстве сохранены.');
  }catch(error){clawAccountMessage(error.message,true)}
