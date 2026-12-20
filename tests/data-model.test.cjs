@@ -13,7 +13,7 @@ const source = html.slice(start, end);
 function loadModule(overrides = {}) {
   const context = {
     paletteNames: { rose: 'Rose', lavender: 'Lavender' },
-    pets: [], tasks: [], expenses: [], history: [], feeding: {}, checklistPlans: [], checklistCompletions: {},
+    pets: [], tasks: [], expenses: [], history: [], feeding: {}, checklistPlans: [], checklistCompletions: {}, taskCompletionHistory: [], monthlyPetReports: {},
     monthlyExpenseBudget: 0,
     document: { body: { dataset: { palette: 'rose' } } },
     ClawMobileStorage: {
@@ -29,7 +29,7 @@ function loadModule(overrides = {}) {
 
 const valid = {
   app: 'Claw Mobile',
-  schemaVersion: 4,
+  schemaVersion: 5,
   data: {
     pets: [{ id: 'p1', name: 'Мята', age: '2 года', weight: '4 кг', photo: 'data:image/jpeg;base64,AA==', favorite: true }],
     tasks: [{ id: 't1', petId: 'p1', title: 'Уход', repeatRule: { type: 'weekly', weekdays: [1, 3] } }],
@@ -37,7 +37,10 @@ const valid = {
     history: [{ id: 'h1', petId: 'p1', title: 'Осмотр' }],
     feeding: { p1: ['08:00', '19:00'] },
     checklistPlans: [{ id: 'plan1', petId: 'p1', title: 'Ежедневный уход' }],
-    checklistCompletions: { plan1: { date: '2026-12-01', done: true } }
+    checklistCompletions: { plan1: { date: '2026-12-01', done: true } },
+    taskCompletionHistory: [{ id: 'done1', taskId: 't1', date: '2026-12-01' }],
+    monthlyPetReports: { '2026-12': { month: '2026-12', pets: [] } },
+    photoStory: [{ id: 'photo1', petId: 'p1', dataUrl: 'data:image/jpeg;base64,AA==' }]
   },
   preferences: {
     monthlyExpenseBudget: 5000,
@@ -49,10 +52,10 @@ const valid = {
   }
 };
 
-test('accepts current schema v4 and preserves all data groups', () => {
+test('accepts current schema v5 and preserves all data groups', () => {
   const { api } = loadModule();
   const result = api.normalizeSnapshot(valid);
-  assert.equal(result.schemaVersion, 4);
+  assert.equal(result.schemaVersion, 5);
   assert.deepEqual(JSON.parse(JSON.stringify(result.data)), JSON.parse(JSON.stringify(valid.data)));
   assert.equal(result.preferences.monthlyExpenseBudget, 5000);
   assert.equal(Object.prototype.hasOwnProperty.call(result.preferences, 'guideFavorites'), false);
@@ -66,7 +69,7 @@ test('accepts legacy top-level backup without schemaVersion', () => {
     theme: 'dark', profileName: 'Старый профиль'
   };
   const result = api.normalizeSnapshot(legacy);
-  assert.equal(result.schemaVersion, 4);
+  assert.equal(result.schemaVersion, 5);
   assert.equal(result.data.pets[0].id, 'old-pet');
   assert.equal(result.preferences.theme, 'dark');
 });
@@ -119,6 +122,10 @@ test('creates a guest snapshot with separated data and preferences', () => {
     feeding: { p2: ['07:30'] },
     checklistPlans: [{ id: 'plan2', petId: 'p2' }],
     checklistCompletions: { plan2: { date: '2026-12-02', done: true } },
+    taskCompletionHistory: [{ id: 'done2' }],
+    monthlyPetReports: { '2026-12': { month: '2026-12' } },
+    taskCompletionHistory: [{ id: 'done2' }],
+    monthlyPetReports: { '2026-12': { month: '2026-12' } },
     monthlyExpenseBudget: 3000,
     ClawMobileStorage: {
       getStatus: () => ({ mode: 'guest' }),
@@ -127,7 +134,7 @@ test('creates a guest snapshot with separated data and preferences', () => {
     read: (_key, fallback) => fallback
   });
   const snapshot = api.createSnapshot();
-  assert.equal(snapshot.schemaVersion, 4);
+  assert.equal(snapshot.schemaVersion, 5);
   assert.equal(snapshot.storage.mode, 'guest');
   assert.equal(snapshot.data.pets[0].id, 'p2');
   assert.equal(snapshot.data.tasks[0].id, 't2');
@@ -149,10 +156,11 @@ function loadImportHandler(overrides = {}) {
   assert.notEqual(handlerEnd, -1, 'importData handler boundary must exist in index.html');
   const handlerSource = html.slice(handlerStart, handlerEnd);
   const calls = [];
+  const readers = [];
   const state = {
     pets: [{ id: 'existing' }],
     tasks: [], expenses: [], history: [], feeding: {}, checklistPlans: [], checklistCompletions: {},
-    monthlyExpenseBudget: 0
+    taskCompletionHistory: [], monthlyPetReports: {}, monthlyExpenseBudget: 0
   };
   const context = {
     ...state,
@@ -161,8 +169,11 @@ function loadImportHandler(overrides = {}) {
       return value;
     }},
     FileReader: class {
-      readAsText() { this.result = JSON.stringify(overrides.payload || valid); this.onload(); }
+      constructor() { readers.push(this); }
+      readAsText() { this.result = JSON.stringify(overrides.payload || valid); this.pending = this.onload(); }
     },
+    photoStoryDB: { replaceAll: async records => calls.push(['replaceAll', records]) },
+    confirm: message => { calls.push(['confirm', message]); return true; },
     ClawMobileStorage: {
       setText: (key, value) => calls.push(['setText', key, value]),
       remove: key => calls.push(['remove', key])
@@ -180,12 +191,14 @@ function loadImportHandler(overrides = {}) {
     ...overrides.globals
   };
   vm.runInNewContext(handlerSource, context);
-  return { context, calls };
+  return { context, calls, readers };
 }
 
-test('imports a valid backup and restores every primary data collection', () => {
-  const { context, calls } = loadImportHandler();
-  context.importData({ target: { files: [{ name: 'backup.json' }] } });
+test('imports a valid backup and restores every primary data collection, including photo albums', async () => {
+  const { context, calls, readers } = loadImportHandler();
+  const input = { target: { files: [{ name: 'backup.json' }], value: 'backup.json' } };
+  context.importData(input);
+  await readers[0].pending;
   assert.equal(context.pets[0].id, 'p1');
   assert.equal(context.tasks[0].id, 't1');
   assert.equal(context.expenses[0].id, 'e1');
@@ -193,13 +206,18 @@ test('imports a valid backup and restores every primary data collection', () => 
   assert.deepEqual(JSON.parse(JSON.stringify(context.feeding)), { p1: ['08:00', '19:00'] });
   assert.deepEqual(JSON.parse(JSON.stringify(context.checklistPlans)), valid.data.checklistPlans);
   assert.deepEqual(JSON.parse(JSON.stringify(context.checklistCompletions)), valid.data.checklistCompletions);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.taskCompletionHistory)), valid.data.taskCompletionHistory);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.monthlyPetReports)), valid.data.monthlyPetReports);
+  assert.ok(calls.some(call => call[0] === 'replaceAll' && call[1][0].id === 'photo1'));
+  assert.equal(input.target.value, '');
   assert.ok(calls.some(call => call[0] === 'persist'));
   assert.ok(calls.some(call => call[0] === 'alert' && call[1].includes('восстановлена')));
 });
 
-test('does not replace existing data when backup validation fails', () => {
-  const { context, calls } = loadImportHandler({ normalizeThrows: true });
-  context.importData({ target: { files: [{ name: 'broken.json' }] } });
+test('does not replace existing data when backup validation fails', async () => {
+  const { context, calls, readers } = loadImportHandler({ normalizeThrows: true });
+  context.importData({ target: { files: [{ name: 'broken.json' }], value: 'broken.json' } });
+  await readers[0].pending;
   assert.equal(context.pets[0].id, 'existing');
   assert.ok(!calls.some(call => call[0] === 'persist'));
   assert.ok(calls.some(call => call[0] === 'alert' && call[1].includes('Не удалось восстановить')));
@@ -238,7 +256,8 @@ test('accepts an empty guest profile and produces an empty snapshot', () => {
   const { api } = loadModule();
   const snapshot = api.createSnapshot();
   assert.deepEqual(JSON.parse(JSON.stringify(snapshot.data)), {
-    pets: [], tasks: [], expenses: [], history: [], feeding: {}, checklistPlans: [], checklistCompletions: {}
+    pets: [], tasks: [], expenses: [], history: [], feeding: {}, checklistPlans: [], checklistCompletions: {},
+    taskCompletionHistory: [], monthlyPetReports: {}
   });
   assert.equal(snapshot.storage.mode, 'guest');
 });
@@ -256,8 +275,9 @@ test('restores application preferences together with guest data', () => {
       heroPhoto: 'data:image/jpeg;base64,HERO'
     }
   };
-  const { context, calls } = loadImportHandler({ payload });
-  context.importData({ target: { files: [{ name: 'full-backup.json' }] } });
+  const { context, calls, readers } = loadImportHandler({ payload });
+  context.importData({ target: { files: [{ name: 'full-backup.json' }], value: 'full-backup.json' } });
+  await readers[0].pending;
 
   assert.equal(context.monthlyExpenseBudget, 4200);
   assert.equal(context.document.body.dataset.palette, 'lavender');
