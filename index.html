@@ -4603,6 +4603,25 @@ const photoStoryDB=(()=>{
     request.onerror=()=>reject(request.error||new Error('Не удалось загрузить фотографии.'));
    });
   },
+  async allRecords(){
+   const db=await open();
+   return new Promise((resolve,reject)=>{
+    const tx=db.transaction('photos','readonly'),request=tx.objectStore('photos').getAll();
+    request.onsuccess=()=>resolve(request.result||[]);
+    request.onerror=()=>reject(request.error||new Error('Не удалось подготовить фотоальбомы к резервному копированию.'));
+   });
+  },
+  async replaceAll(records){
+   const db=await open();
+   return new Promise((resolve,reject)=>{
+    const tx=db.transaction('photos','readwrite'),store=tx.objectStore('photos');
+    store.clear();
+    records.forEach(record=>store.put(record));
+    tx.oncomplete=()=>resolve(true);
+    tx.onerror=()=>reject(tx.error||new Error('Не удалось восстановить фотоальбомы.'));
+    tx.onabort=()=>reject(tx.error||new Error('Восстановление фотоальбомов отменено.'));
+   });
+  },
   put(record){return transaction('readwrite',store=>store.put(record))},
   remove(id){return transaction('readwrite',store=>store.delete(String(id)))},
   async removePet(petId){
@@ -5996,7 +6015,7 @@ function checkCareNotifications(){
    Сейчас активен только локальный гостевой адаптер. Серверный адаптер
    можно будет подключить отдельно, не меняя формат данных приложения. */
 const ClawMobileData=(()=>{
- const SCHEMA_VERSION=4;
+ const SCHEMA_VERSION=5;
  function getStatus(){
   return {...ClawMobileStorage.getStatus(),schemaVersion:SCHEMA_VERSION};
  }
@@ -6004,7 +6023,7 @@ const ClawMobileData=(()=>{
   return {
    app:'Claw Mobile',schemaVersion:SCHEMA_VERSION,exportedAt:new Date().toISOString(),
    storage:{mode:'guest'},
-   data:{pets,tasks,expenses,history,feeding,checklistPlans,checklistCompletions},
+   data:{pets,tasks,expenses,history,feeding,checklistPlans,checklistCompletions,taskCompletionHistory,monthlyPetReports},
    preferences:{
     monthlyExpenseBudget,
     theme:ClawMobileStorage.getText('clawTheme')||'light',
@@ -6032,13 +6051,16 @@ const ClawMobileData=(()=>{
   if(merged.feeding!==undefined&&(!merged.feeding||typeof merged.feeding!=='object'||Array.isArray(merged.feeding)))throw Error('Повреждены данные кормления');
   if(merged.checklistPlans!==undefined&&!Array.isArray(merged.checklistPlans))throw Error('Повреждены планы чек-листов');
   if(merged.checklistCompletions!==undefined&&(!merged.checklistCompletions||typeof merged.checklistCompletions!=='object'||Array.isArray(merged.checklistCompletions)))throw Error('Повреждены отметки чек-листов');
+  if(merged.taskCompletionHistory!==undefined&&!Array.isArray(merged.taskCompletionHistory))throw Error('Повреждена история выполнения ухода');
+  if(merged.monthlyPetReports!==undefined&&(!merged.monthlyPetReports||typeof merged.monthlyPetReports!=='object'||Array.isArray(merged.monthlyPetReports)))throw Error('Повреждены ежемесячные отчёты');
+  if(merged.photoStory!==undefined&&(!Array.isArray(merged.photoStory)||merged.photoStory.some(photo=>!photo||typeof photo!=='object'||Array.isArray(photo)||!['string','number'].includes(typeof photo.id)||!['string','number'].includes(typeof photo.petId)||typeof photo.dataUrl!=='string'||!/^data:image\/(jpeg|png|webp|gif);base64,/i.test(photo.dataUrl))))throw Error('Повреждены фотографии в резервной копии');
 
   if(merged.monthlyExpenseBudget!==undefined&&(!Number.isFinite(Number(merged.monthlyExpenseBudget))||Number(merged.monthlyExpenseBudget)<0))throw Error('Некорректный бюджет');
   if(merged.theme!==undefined&&!['light','dark'].includes(merged.theme))throw Error('Некорректная тема');
   if(merged.palette!==undefined&&!Object.prototype.hasOwnProperty.call(paletteNames,merged.palette))throw Error('Неизвестная цветовая палитра');
   return {
    schemaVersion:SCHEMA_VERSION,
-   data:{pets:merged.pets,tasks:merged.tasks,expenses:merged.expenses,history:Array.isArray(merged.history)?merged.history:[],feeding:merged.feeding&&typeof merged.feeding==='object'?merged.feeding:{},checklistPlans:Array.isArray(merged.checklistPlans)?merged.checklistPlans:[],checklistCompletions:merged.checklistCompletions&&typeof merged.checklistCompletions==='object'?merged.checklistCompletions:{}},
+   data:{pets:merged.pets,tasks:merged.tasks,expenses:merged.expenses,history:Array.isArray(merged.history)?merged.history:[],feeding:merged.feeding&&typeof merged.feeding==='object'?merged.feeding:{},checklistPlans:Array.isArray(merged.checklistPlans)?merged.checklistPlans:[],checklistCompletions:merged.checklistCompletions&&typeof merged.checklistCompletions==='object'?merged.checklistCompletions:{},taskCompletionHistory:Array.isArray(merged.taskCompletionHistory)?merged.taskCompletionHistory:[],monthlyPetReports:merged.monthlyPetReports&&typeof merged.monthlyPetReports==='object'&&!Array.isArray(merged.monthlyPetReports)?merged.monthlyPetReports:{},...(Array.isArray(merged.photoStory)?{photoStory:merged.photoStory}:{})},
    preferences:merged
   };
  }
@@ -6046,20 +6068,29 @@ const ClawMobileData=(()=>{
 })();
 window.ClawMobileData=ClawMobileData;
 function buildGuestDataSnapshot(){return ClawMobileData.createSnapshot()}
-function exportData(){
- const data=buildGuestDataSnapshot();
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='claw-mobile-backup.json';a.click();URL.revokeObjectURL(url);
+async function exportData(){
+ try{
+  const data=buildGuestDataSnapshot();
+  data.data.photoStory=await photoStoryDB.allRecords();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='claw-mobile-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  alert('Резервная копия готова. В неё включены данные, настройки и фотоальбомы.');
+ }catch(error){alert('Не удалось создать резервную копию: '+(error?.message||'проверь свободное место в браузере.'))}
 }
 function importData(event){
- const file=event.target.files[0];if(!file)return;
+ const file=event.target.files?.[0];if(!file)return;
  const reader=new FileReader();
- reader.onload=()=>{
+ reader.onload=async()=>{
   try{
    const normalized=ClawMobileData.normalizeSnapshot(JSON.parse(reader.result));
    const d=normalized.data,p=normalized.preferences;
+   if(!confirm('Восстановить данные из файла «'+file.name+'»? Текущие записи будут заменены данными резервной копии.'))return;
    pets=d.pets;tasks=d.tasks;expenses=d.expenses;history=d.history;feeding=d.feeding;checklistPlans=d.checklistPlans;checklistCompletions=d.checklistCompletions;
+   taskCompletionHistory=d.taskCompletionHistory||[];
+   monthlyPetReports=d.monthlyPetReports||{};
+   if(Array.isArray(d.photoStory))await photoStoryDB.replaceAll(d.photoStory);
 
    if(Object.prototype.hasOwnProperty.call(p,'monthlyExpenseBudget')){
     monthlyExpenseBudget=Math.max(0,Number(p.monthlyExpenseBudget));
@@ -6075,6 +6106,8 @@ function importData(event){
    }
    if(typeof p.welcomeSeen==='boolean')ClawMobileStorage.setText('clawWelcomeSeen',p.welcomeSeen?'1':'0');
    persist();
+   save('clawMonthlyPetReports',monthlyPetReports);
+   save('clawTaskCompletionHistory',taskCompletionHistory);
    if(p.theme==='dark'||p.theme==='light')ClawMobileStorage.setText('clawTheme',p.theme);
    if(p.palette&&Object.prototype.hasOwnProperty.call(paletteNames,p.palette)){
     ClawMobileStorage.setText('clawPalette',p.palette);document.body.dataset.palette=p.palette;
@@ -6084,8 +6117,9 @@ function importData(event){
    }
    document.body.classList.toggle('dark',p.theme==='dark');
    applyHeroPhoto();render();renderProfile();renderThemeSettings();renderPaletteSettings();
-   alert('Резервная копия восстановлена.');
+   alert('Резервная копия восстановлена. Все данные и фотоальбомы из файла загружены.');
   }catch(e){alert('Не удалось восстановить копию: '+(e.message||'проверь файл'))}
+  finally{event.target.value=''}
  };
  reader.readAsText(file);
 }
