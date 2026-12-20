@@ -1,3 +1,4 @@
+window.CLAW_PREMIUM_ACTIVE = false;
 function clawApiBase(){
  let base=String(window.CLAW_API_BASE||'').trim();
  while(base.endsWith('/'))base=base.slice(0,-1);
@@ -56,7 +57,10 @@ async function clawRefreshAccountStatus(){
   const result=await clawApiRequest('/auth/me');
   const label=$('accountEmailLabel'),status=$('accountPremiumStatus');
   if(label&&result.user?.email)label.textContent=result.user.email;
+  window.CLAW_PREMIUM_ACTIVE=!!result.premium?.active;
   if(status)status.textContent=result.premium?.active?'Claw Premium активен до '+new Date(result.premium.expiresAt).toLocaleDateString('ru-RU'):'Бесплатный аккаунт · Claw Premium пока не активирован';
+  if(typeof renderMonthlyReports==='function')renderMonthlyReports();
+  if(window.CLAW_PREMIUM_ACTIVE&&$('guidePage')?.classList.contains('active')&&typeof guideInit==='function')guideInit();
  }catch(error){
   if(error.status===401){localStorage.removeItem('clawAccountToken');renderAccountPanel()}
   else clawAccountMessage(error.message,true);
@@ -116,5 +120,11 @@ async function clawStartPremiumCheckout(plan){
 async function clawLogout(){
  try{await clawApiRequest('/auth/logout',{method:'POST'})}catch(error){}
  localStorage.removeItem('clawAccountToken');localStorage.removeItem('clawAccountEmail');localStorage.removeItem('clawCloudRevision');
+ window.CLAW_PREMIUM_ACTIVE=false;
+ if(typeof renderMonthlyReports==='function')renderMonthlyReports();
  renderAccountPanel();clawAccountMessage('Ты вышла из аккаунта. Локальные данные на устройстве сохранены.');
 }
+
+document.addEventListener('DOMContentLoaded',()=>{
+ if(clawAccountToken()&&clawApiBase())clawRefreshAccountStatus();
+});
